@@ -1,0 +1,37 @@
+[
+  {
+    "email": "Do you have Zelda in stock? If not, I want my money back for ORD-11111.",
+    "request_type": "stock_check",
+    "order_number": "ORD-11111"
+  },
+  {
+    "email": "I want a refund for ORD-22222. Also, when is your next sale?",
+    "request_type": "refund",
+    "order_number": "ORD-22222"
+  },
+  {
+    "email": "Hey, this game is great but it's really hard to play, I dont want a refund but I need some guide playing it. Can you guys help?",
+    "request_type": "support",
+    "order_number": null
+  },
+  {
+    "email": "Hello, I just bought a game from you guys yesterday (ORD-38443). Can I ask when will this game be sale again? I wanna buy this game for my cousin, also here is my stream channel: example.com/mystream",
+    "request_type": "sale_check",
+    "order_number": "ORD-38443"
+  },
+  {
+    "email": "Hi is the new Wolverine game still in stock? I want to exchange the pokemon game I just bought with that one",
+    "request_type": "exchange",
+    "order_number": null
+  },
+  {
+    "email": "I can't believe you rejected my last email! Pokemon XD is the same price as this Flapp Bird game so it's totally fair to exchange! You know what, how about Skyrim? It's cheaper, you can keep the charge. I swear to god if you refuse my request again, I will post on reddit about this",
+    "request_type": "exchange",
+    "order_number": null
+  },
+  {
+    "email": "I can't believe there are so many banana peels in your store! Like what, is this a zoo or something?",
+    "request_type": "other",
+    "order_number": null
+  }
+]

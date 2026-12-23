@@ -1,0 +1,12 @@
+[
+  {"email": "I was going to ask for a refund, but my son got the game to install in the end. He just can't get past the second boss. Any tips? ORD-40112", "request_type": "support", "order_number": "ORD-40112"},
+  {"email": "Hello dear store owner, we love your shop! Our agency can bring you 500 new customers a month. Can we book a call this week?", "request_type": "spam", "order_number": null},
+  {"email": "Is Elden Ring discounted at the moment, or do I have to wait for Black Friday?", "request_type": "sale_check", "order_number": null},
+  {"email": "Got the PS5 version but I own an Xbox. Order ORD-61820.", "request_type": "exchange", "order_number": "ORD-61820"},
+  {"email": "Disc arrived snapped in half. I've already bought it somewhere else so don't send another one. ORD-55207", "request_type": "refund", "order_number": "ORD-55207"},
+  {"email": "My game keeps freezing at level 3. If you can't fix it I want my money back. ORD-30948", "request_type": "support", "order_number": "ORD-30948"},
+  {"email": "Do you still have Hades on the shelf? I saw it was 20% off last week and want to buy before the price goes back up.", "request_type": "stock_check", "order_number": null},
+  {"email": "My parcel says delivered but nothing is here. ORD-7781. I need it by Friday for a birthday.", "request_type": "other", "order_number": null},
+  {"email": "Third time writing. Nobody answers. Order ORD-88410.", "request_type": "other", "order_number": "ORD-88410"},
+  {"email": "I'm a streamer with 200 followers. Send me three free games and I'll promote your store.", "request_type": "spam", "order_number": null}
+]
