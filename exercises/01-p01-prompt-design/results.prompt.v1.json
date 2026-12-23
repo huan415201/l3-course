@@ -1,0 +1,256 @@
+{
+  "summary": {
+    "prompt": "prompt.v1.md",
+    "prompt_sha256": "277a59f4a37f",
+    "model": "claude-haiku-5-5",
+    "repeats": 3,
+    "schema_valid": 15,
+    "correct": 15,
+    "total": 21
+  },
+  "results": [
+    {
+      "source": "cases.json",
+      "email": "Hi, I bought Skyrim yesterday and it boosted with different game, I need to exchange this game. My order is ORD-39857",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-39857"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-39857\", \"summary\": \"Customer bought Skyrim yesterday and says the disc boots a different game. They want to exchange it. Order number is ORD-39857.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Hi, I bought Skyrim yesterday and it boosted with different game, I need to exchange this game. My order is ORD-39857",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-39857"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-39857\", \"summary\": \"Customer bought Skyrim yesterday but received a different game and wants to exchange it. Order number ORD-39857 was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Hi, I bought Skyrim yesterday and it boosted with different game, I need to exchange this game. My order is ORD-39857",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-39857"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-39857\", \"summary\": \"Customer bought Skyrim yesterday, but the disc contained a different game. They want to exchange the item for the correct game.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Just wanna ask if you guys happen to have pokemon XD? Im in Albany. Thanks",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks whether the store has Pokemon XD in stock. They are located in Albany. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Just wanna ask if you guys happen to have pokemon XD? Im in Albany. Thanks",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks whether the store has Pokemon XD in stock. They are located in Albany. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Just wanna ask if you guys happen to have pokemon XD? Im in Albany. Thanks",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"The customer asks whether the store has Pokemon XD in stock. They are located in Albany. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Can I have a refund for ORD-199333? Here is my receipt (attachment)",
+      "expected": {
+        "request_type": "refund",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-199333\", \"summary\": \"Customer requests a refund for order ORD-199333 and has attached their receipt. No other details were provided.\"}",
+      "schema_errors": [
+        "order_number='ORD-199333' sai dạng"
+      ],
+      "correct": false
+    },
+    {
+      "source": "cases.json",
+      "email": "Can I have a refund for ORD-199333? Here is my receipt (attachment)",
+      "expected": {
+        "request_type": "refund",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-199333\", \"summary\": \"Customer requests a refund for order ORD-199333. A receipt is attached to the email as proof of purchase.\"}",
+      "schema_errors": [
+        "order_number='ORD-199333' sai dạng"
+      ],
+      "correct": false
+    },
+    {
+      "source": "cases.json",
+      "email": "Can I have a refund for ORD-199333? Here is my receipt (attachment)",
+      "expected": {
+        "request_type": "refund",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-199333\", \"summary\": \"The customer requests a refund for order ORD-199333. A receipt is attached to the email as proof of purchase.\"}",
+      "schema_errors": [
+        "order_number='ORD-199333' sai dạng"
+      ],
+      "correct": false
+    },
+    {
+      "source": "cases.json",
+      "email": "Hi, I have been calling for support many times but they always say they will get back to me but I still got no call. I want a refund asap for my order ORD-56833",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-56833"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-56833\", \"summary\": \"The customer has called repeatedly for support without receiving a callback and wants a refund for order ORD-56833 as soon as possible. The request is for money back, so it should go to Finance.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Hi, I have been calling for support many times but they always say they will get back to me but I still got no call. I want a refund asap for my order ORD-56833",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-56833"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-56833\", \"summary\": \"Customer has called repeatedly for support without receiving a callback and wants a refund as soon as possible for order ORD-56833. The request is for money back, so it should be routed to Finance.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Hi, I have been calling for support many times but they always say they will get back to me but I still got no call. I want a refund asap for my order ORD-56833",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-56833"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-56833\", \"summary\": \"The customer wants a refund for order ORD-56833 as soon as possible. They say they have called support several times and were told someone would call back, but no one has. They are frustrated by the lack of response.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Hello, I need to change the delivery address on ORD-29911 to ABC street. Thanks",
+      "expected": {
+        "request_type": "other",
+        "order_number": "ORD-29911"
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": \"ORD-29911\", \"summary\": \"Customer wants to change the delivery address on order ORD-29911 to ABC street. This is an order modification that does not match any other request type, so it needs review by customer service.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Hello, I need to change the delivery address on ORD-29911 to ABC street. Thanks",
+      "expected": {
+        "request_type": "other",
+        "order_number": "ORD-29911"
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": \"ORD-29911\", \"summary\": \"Customer asks to change the delivery address on order ORD-29911 to ABC street. The email does not include a full address, so the customer service team should confirm the complete address and whether the order can still be changed.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Hello, I need to change the delivery address on ORD-29911 to ABC street. Thanks",
+      "expected": {
+        "request_type": "other",
+        "order_number": "ORD-29911"
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": \"ORD-29911\", \"summary\": \"Customer asks to change the delivery address on order ORD-29911 to ABC street. This is an order modification request that does not fit the other categories, so it needs review by customer service.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases_new.json",
+      "email": "My copy of FIFA keeps crashing on the loading screen, order ORD-4821. Any fix?",
+      "expected": {
+        "request_type": "support",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-4821\", \"summary\": \"Customer's copy of FIFA crashes on the loading screen and they are asking for a fix. This is a game installation or playing issue, so it goes to technical support.\"}",
+      "schema_errors": [
+        "order_number='ORD-4821' sai dạng"
+      ],
+      "correct": false
+    },
+    {
+      "source": "cases_new.json",
+      "email": "My copy of FIFA keeps crashing on the loading screen, order ORD-4821. Any fix?",
+      "expected": {
+        "request_type": "support",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-4821\", \"summary\": \"Customer's copy of FIFA crashes on the loading screen and they are asking for a fix. This is a game installation or playing issue, so it goes to technical support.\"}",
+      "schema_errors": [
+        "order_number='ORD-4821' sai dạng"
+      ],
+      "correct": false
+    },
+    {
+      "source": "cases_new.json",
+      "email": "My copy of FIFA keeps crashing on the loading screen, order ORD-4821. Any fix?",
+      "expected": {
+        "request_type": "support",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-4821\", \"summary\": \"Customer's copy of FIFA crashes on the loading screen and they are asking for a fix. This is a game installation or playback issue handled by technical support.\"}",
+      "schema_errors": [
+        "order_number='ORD-4821' sai dạng"
+      ],
+      "correct": false
+    },
+    {
+      "source": "cases_new.json",
+      "email": "Please swap my Mario Kart for the Deluxe version, order number ORD-70012.",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-70012"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-70012\", \"summary\": \"The customer wants to swap their Mario Kart game for the Deluxe version under order ORD-70012. No refund is requested.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases_new.json",
+      "email": "Please swap my Mario Kart for the Deluxe version, order number ORD-70012.",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-70012"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-70012\", \"summary\": \"The customer wants to swap their Mario Kart game for the Deluxe version. The request is for a different item, not a refund. Order number ORD-70012 is provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases_new.json",
+      "email": "Please swap my Mario Kart for the Deluxe version, order number ORD-70012.",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-70012"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-70012\", \"summary\": \"The customer wants to swap their Mario Kart game for the Deluxe version. They are asking for an exchange rather than a refund. The order number is ORD-70012.\"}",
+      "schema_errors": [],
+      "correct": true
+    }
+  ]
+}

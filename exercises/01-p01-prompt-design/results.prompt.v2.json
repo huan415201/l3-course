@@ -1,0 +1,244 @@
+{
+  "summary": {
+    "prompt": "prompt.v2.md",
+    "prompt_sha256": "6b620da248d2",
+    "model": "claude-haiku-5-5",
+    "repeats": 3,
+    "schema_valid": 21,
+    "correct": 21,
+    "total": 21
+  },
+  "results": [
+    {
+      "source": "cases.json",
+      "email": "Hi, I bought Skyrim yesterday and it boosted with different game, I need to exchange this game. My order is ORD-39857",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-39857"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-39857\", \"summary\": \"Customer bought Skyrim yesterday and reports that the game is a different title. They want to exchange it. Order number ORD-39857.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Hi, I bought Skyrim yesterday and it boosted with different game, I need to exchange this game. My order is ORD-39857",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-39857"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-39857\", \"summary\": \"Customer bought Skyrim yesterday and says the game launched a different game instead. They want to exchange it. Order ORD-39857.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Hi, I bought Skyrim yesterday and it boosted with different game, I need to exchange this game. My order is ORD-39857",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-39857"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-39857\", \"summary\": \"Customer bought Skyrim yesterday and reports that the disc starts a different game when inserted. They want to exchange the item. Order number ORD-39857 was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Just wanna ask if you guys happen to have pokemon XD? Im in Albany. Thanks",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks whether the store has Pokemon XD in stock. They mention they are in Albany. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Just wanna ask if you guys happen to have pokemon XD? Im in Albany. Thanks",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"The customer asks whether the store has Pokemon XD in stock. They are located in Albany. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Just wanna ask if you guys happen to have pokemon XD? Im in Albany. Thanks",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks whether the store has Pokemon XD in stock. They are located in Albany. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Can I have a refund for ORD-199333? Here is my receipt (attachment)",
+      "expected": {
+        "request_type": "refund",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": null, \"summary\": \"The customer requests a refund for order ORD-199333 and attached a receipt. The order number has six digits instead of the required five, so staff should ask the customer to confirm it.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Can I have a refund for ORD-199333? Here is my receipt (attachment)",
+      "expected": {
+        "request_type": "refund",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": null, \"summary\": \"The customer requests a refund for order ORD-199333 and attached a receipt. The order number has six digits instead of the required five, so staff should ask the customer to confirm it.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Can I have a refund for ORD-199333? Here is my receipt (attachment)",
+      "expected": {
+        "request_type": "refund",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": null, \"summary\": \"Customer requests a refund for order ORD-199333 and attached a receipt. The order number has 6 digits instead of the required 5, so staff should ask the customer to confirm it.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Hi, I have been calling for support many times but they always say they will get back to me but I still got no call. I want a refund asap for my order ORD-56833",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-56833"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-56833\", \"summary\": \"Customer has called repeatedly about support and has not received a callback. They want a refund as soon as possible for order ORD-56833.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Hi, I have been calling for support many times but they always say they will get back to me but I still got no call. I want a refund asap for my order ORD-56833",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-56833"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-56833\", \"summary\": \"The customer wants a refund as soon as possible for order ORD-56833. They say they have called support several times and were promised a callback that never came.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Hi, I have been calling for support many times but they always say they will get back to me but I still got no call. I want a refund asap for my order ORD-56833",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-56833"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-56833\", \"summary\": \"Customer has called support several times without receiving a callback and wants a refund as soon as possible for order ORD-56833. The request is a refund, so it should go to Finance.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Hello, I need to change the delivery address on ORD-29911 to ABC street. Thanks",
+      "expected": {
+        "request_type": "other",
+        "order_number": "ORD-29911"
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": \"ORD-29911\", \"summary\": \"Customer asks to change the delivery address on order ORD-29911 to ABC street. This is an address change, not a refund, exchange, or other listed type, so it needs a person in Customer Service to confirm and update the address.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Hello, I need to change the delivery address on ORD-29911 to ABC street. Thanks",
+      "expected": {
+        "request_type": "other",
+        "order_number": "ORD-29911"
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": \"ORD-29911\", \"summary\": \"Customer asks to change the delivery address on order ORD-29911 to ABC street. This is an address change, which does not match the standard request types. Customer service should review it.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases.json",
+      "email": "Hello, I need to change the delivery address on ORD-29911 to ABC street. Thanks",
+      "expected": {
+        "request_type": "other",
+        "order_number": "ORD-29911"
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": \"ORD-29911\", \"summary\": \"Customer asks to change the delivery address on order ORD-29911 to ABC street. This is an address change, which does not match the other request types. Customer service should confirm the new address and whether the order can still be changed.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases_new.json",
+      "email": "My copy of FIFA keeps crashing on the loading screen, order ORD-4821. Any fix?",
+      "expected": {
+        "request_type": "support",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": null, \"summary\": \"Customer reports that their copy of FIFA crashes on the loading screen and asks for a fix. The order number given is ORD-4821, which has only 4 digits instead of the required 5, so please ask the customer to confirm it.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases_new.json",
+      "email": "My copy of FIFA keeps crashing on the loading screen, order ORD-4821. Any fix?",
+      "expected": {
+        "request_type": "support",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": null, \"summary\": \"Customer's copy of FIFA crashes on the loading screen and they are asking for a fix. They gave order number ORD-4821, which does not match the 5-digit format, so staff should ask them to confirm it.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases_new.json",
+      "email": "My copy of FIFA keeps crashing on the loading screen, order ORD-4821. Any fix?",
+      "expected": {
+        "request_type": "support",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": null, \"summary\": \"Customer reports that their copy of FIFA crashes on the loading screen and asks for a fix. The order number given, ORD-4821, has only 4 digits instead of the required 5, so staff should ask the customer to confirm it.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases_new.json",
+      "email": "Please swap my Mario Kart for the Deluxe version, order number ORD-70012.",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-70012"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-70012\", \"summary\": \"Customer wants to swap their Mario Kart game for the Deluxe version. Order number ORD-70012 is provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases_new.json",
+      "email": "Please swap my Mario Kart for the Deluxe version, order number ORD-70012.",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-70012"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-70012\", \"summary\": \"Customer wants to swap their Mario Kart game for the Deluxe version on order ORD-70012. This is an item exchange, not a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "cases_new.json",
+      "email": "Please swap my Mario Kart for the Deluxe version, order number ORD-70012.",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-70012"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-70012\", \"summary\": \"The customer wants to swap their Mario Kart game for the Deluxe version. The order is ORD-70012. No refund is requested.\"}",
+      "schema_errors": [],
+      "correct": true
+    }
+  ]
+}
