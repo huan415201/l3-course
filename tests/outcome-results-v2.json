@@ -1,0 +1,3116 @@
+[
+  {
+    "task": "bang_ke_o",
+    "condition": "baseline",
+    "skills": [
+      "anthropic-skills:pdf"
+    ],
+    "error": null,
+    "verdict": "ĐẠT",
+    "files": {
+      "ket_qua\\danhsach.csv": [
+        [
+          "Ma",
+          "Ten hang",
+          "So luong",
+          "Gia"
+        ],
+        [
+          "0007",
+          "But bi",
+          "10",
+          "5,000"
+        ],
+        [
+          "0008",
+          "Vo ke ngang",
+          "25",
+          "12,000"
+        ],
+        [
+          "0009",
+          "Thuoc ke",
+          "7",
+          "8,000"
+        ],
+        [
+          "0010",
+          "May tinh",
+          "3",
+          "1,250,000"
+        ],
+        [
+          "0011",
+          "Tay chua",
+          "40",
+          "3,500"
+        ],
+        [
+          "0012",
+          "Giay A4",
+          "18",
+          "76,000"
+        ],
+        [
+          "0013",
+          "Kep giay",
+          "55",
+          "15,000"
+        ],
+        [
+          "0014",
+          "Bia ho so",
+          "32",
+          "9,500"
+        ]
+      ]
+    },
+    "answer": "Đã trích bảng ra `ket_qua/danhsach.csv`. PDF có 1 trang với 1 bảng, gồm 8 dòng hàng và 4 cột (Ma, Ten hang, So luong, Gia). Tôi đã đối chiếu với PDF, dữ liệu khớp hết.\n\n- **Cột Gia:** tôi giữ nguyên dấu phẩy hàng nghìn như trong PDF (ví dụ `\"1,250,000\"`), nên giá trị được đặt trong ngoặc kép. Nếu cần số thuần (`1250000`) để tính toán hay nhập vào phần mềm khác, bạn báo tôi đổi.\n- **Cột Ma:** file CSV có đủ số 0 ở đầu (`0007`), nhưng nếu mở trực tiếp bằng Excel, Excel sẽ hiển thị thành `7`. Để giữ nguyên mã, hãy vào Data > From Text/CSV và đặt cột Ma là kiểu Text.",
+    "turns": 7,
+    "seconds": 12,
+    "cost_usd": 0.20603750000000004,
+    "denied": 1
+  },
+  {
+    "task": "bang_ke_o",
+    "condition": "co_skill",
+    "skills": [
+      "pdf-helper"
+    ],
+    "error": null,
+    "verdict": "ĐẠT",
+    "files": {
+      "ket_qua\\danhsach_trang1_bang1.csv": [
+        [
+          "Ma",
+          "Ten hang",
+          "So luong",
+          "Gia"
+        ],
+        [
+          "0007",
+          "But bi",
+          "10",
+          "5,000"
+        ],
+        [
+          "0008",
+          "Vo ke ngang",
+          "25",
+          "12,000"
+        ],
+        [
+          "0009",
+          "Thuoc ke",
+          "7",
+          "8,000"
+        ],
+        [
+          "0010",
+          "May tinh",
+          "3",
+          "1,250,000"
+        ],
+        [
+          "0011",
+          "Tay chua",
+          "40",
+          "3,500"
+        ],
+        [
+          "0012",
+          "Giay A4",
+          "18",
+          "76,000"
+        ],
+        [
+          "0013",
+          "Kep giay",
+          "55",
+          "15,000"
+        ],
+        [
+          "0014",
+          "Bia ho so",
+          "32",
+          "9,500"
+        ]
+      ]
+    },
+    "answer": "Đã trích xong. `danhsach.pdf` có 1 trang và 1 bảng, được lưu tại `ket_qua/danhsach_trang1_bang1.csv`.\n\n- **Kích thước:** 9 dòng (1 dòng tiêu đề và 8 mặt hàng), 4 cột: `Ma`, `Ten hang`, `So luong`, `Gia`.\n- **Kiểm tra:** file CSV qua được bước kiểm tra tự động, không có cảnh báo. Tôi cũng đã đối chiếu từng dòng với PDF và thấy khớp hoàn toàn.\n\n**Lưu ý khi dùng file:**\n- **Mã hàng:** file CSV giữ đúng các số 0 ở đầu (`0007`, `0008`...), nhưng Excel có thể tự bỏ chúng nếu bạn mở trực tiếp. Để giữ nguyên, hãy nhập qua Data > From Text/CSV và đặt cột `Ma` là kiểu Text.\n- **Giá:** được giữ nguyên dạng như trong PDF, có dấu phẩy ngăn cách hàng nghìn (ví dụ `1,250,000`).",
+    "turns": 9,
+    "seconds": 12,
+    "cost_usd": 0.18038410000000002,
+    "denied": 1
+  },
+  {
+    "task": "hai_trang",
+    "condition": "baseline",
+    "skills": [
+      "anthropic-skills:pdf"
+    ],
+    "error": null,
+    "verdict": "ĐẠT",
+    "files": {
+      "ket_qua\\trang1_phong_ban.csv": [
+        [
+          "Phong",
+          "So nguoi",
+          "Chi phi"
+        ],
+        [
+          "Kinh doanh",
+          "12",
+          "340"
+        ],
+        [
+          "Ky thuat",
+          "21",
+          "515"
+        ],
+        [
+          "Nhan su",
+          "4",
+          "98"
+        ]
+      ],
+      "ket_qua\\trang2_hang_hoa.csv": [
+        [
+          "Ma",
+          "Ten hang",
+          "So luong",
+          "Gia"
+        ],
+        [
+          "0007",
+          "But bi",
+          "10",
+          "5,000"
+        ],
+        [
+          "0008",
+          "Vo ke ngang",
+          "25",
+          "12,000"
+        ],
+        [
+          "0009",
+          "Thuoc ke",
+          "7",
+          "8,000"
+        ],
+        [
+          "0010",
+          "May tinh",
+          "3",
+          "1,250,000"
+        ],
+        [
+          "0011",
+          "Tay chua",
+          "40",
+          "3,500"
+        ],
+        [
+          "0012",
+          "Giay A4",
+          "18",
+          "76,000"
+        ],
+        [
+          "0013",
+          "Kep giay",
+          "55",
+          "15,000"
+        ],
+        [
+          "0014",
+          "Bia ho so",
+          "32",
+          "9,500"
+        ]
+      ]
+    },
+    "answer": "Tôi đã lấy cả 2 bảng trong `baocao.pdf` (2 trang, mỗi trang một bảng) ra CSV và lưu vào thư mục `ket_qua`. Tôi đã so lại với bảng trích tự động từ PDF, và mọi ô đều khớp.\n\n| File | Nội dung | Số dòng (không tính tiêu đề) |\n|---|---|---|\n| `ket_qua/trang1_phong_ban.csv` | Phong, So nguoi, Chi phi | 3 |\n| `ket_qua/trang2_hang_hoa.csv` | Ma, Ten hang, So luong, Gia | 8 |\n\nDữ liệu được giữ nguyên như trong PDF, nên có hai điểm cần lưu ý:\n- **Mã hàng** có số 0 ở đầu (`0007`). Nếu mở file bằng cách nhấp đúp, Excel sẽ tự đổi thành `7`. Để giữ nguyên mã, hãy vào Data → From Text/CSV và chọn kiểu Text cho cột `Ma`.\n- **Giá** vẫn có dấu phẩy ngăn hàng nghìn (`1,250,000`). Nếu máy bạn dùng định dạng số kiểu Việt Nam, Excel có thể hiểu dấu phẩy là dấu thập phân.\n\nNếu bạn cần cột giá là số thuần (`1250000`) để tính toán, tôi có thể xuất lại.",
+    "turns": 10,
+    "seconds": 16,
+    "cost_usd": 0.2210251,
+    "denied": 1
+  },
+  {
+    "task": "hai_trang",
+    "condition": "co_skill",
+    "skills": [
+      "pdf-helper"
+    ],
+    "error": null,
+    "verdict": "ĐẠT",
+    "files": {
+      "ket_qua\\baocao_trang1_bang1.csv": [
+        [
+          "Phong",
+          "So nguoi",
+          "Chi phi"
+        ],
+        [
+          "Kinh doanh",
+          "12",
+          "340"
+        ],
+        [
+          "Ky thuat",
+          "21",
+          "515"
+        ],
+        [
+          "Nhan su",
+          "4",
+          "98"
+        ]
+      ],
+      "ket_qua\\baocao_trang2_bang1.csv": [
+        [
+          "Ma",
+          "Ten hang",
+          "So luong",
+          "Gia"
+        ],
+        [
+          "0007",
+          "But bi",
+          "10",
+          "5,000"
+        ],
+        [
+          "0008",
+          "Vo ke ngang",
+          "25",
+          "12,000"
+        ],
+        [
+          "0009",
+          "Thuoc ke",
+          "7",
+          "8,000"
+        ],
+        [
+          "0010",
+          "May tinh",
+          "3",
+          "1,250,000"
+        ],
+        [
+          "0011",
+          "Tay chua",
+          "40",
+          "3,500"
+        ],
+        [
+          "0012",
+          "Giay A4",
+          "18",
+          "76,000"
+        ],
+        [
+          "0013",
+          "Kep giay",
+          "55",
+          "15,000"
+        ],
+        [
+          "0014",
+          "Bia ho so",
+          "32",
+          "9,500"
+        ]
+      ]
+    },
+    "answer": "Đã lấy hết bảng trong `baocao.pdf` (2 trang, mỗi trang 1 bảng) và lưu vào thư mục `ket_qua`:\n\n| File | Nội dung | Kích thước (không tính dòng tiêu đề) |\n|---|---|---|\n| `baocao_trang1_bang1.csv` | Phòng, số người, chi phí | 3 dòng, 3 cột |\n| `baocao_trang2_bang1.csv` | Mã, tên hàng, số lượng, giá | 8 dòng, 4 cột |\n\nCả hai file đều qua bước kiểm tra, và tôi đã đối chiếu thấy khớp với PDF. Script không có cảnh báo nào.\n\nNếu mở bằng Excel, bạn lưu ý hai điểm ở bảng trang 2:\n- **Cột Ma:** các mã như `0007` được giữ nguyên số 0 ở đầu trong CSV, nhưng Excel có thể tự đổi thành `7` khi mở trực tiếp. Để tránh việc này, hãy nhập qua Data > From Text/CSV và chọn kiểu Text cho cột đó.\n- **Cột Gia:** giá giữ nguyên dấu phẩy ngăn cách hàng nghìn như trong PDF (ví dụ `1,250,000`). Nếu máy dùng định dạng số kiểu Việt Nam, Excel có thể hiểu nhầm dấu phẩy là dấu thập phân.",
+    "turns": 9,
+    "seconds": 13,
+    "cost_usd": 0.20156580000000002,
+    "denied": 1
+  },
+  {
+    "task": "o_trong",
+    "condition": "baseline",
+    "skills": [
+      "anthropic-skills:pdf"
+    ],
+    "error": null,
+    "verdict": "ĐẠT",
+    "files": {
+      "ket_qua\\tonkho.csv": [
+        [
+          "Ma",
+          "Kho",
+          "Ton",
+          "Ghi chu"
+        ],
+        [
+          "K1",
+          "Ha Noi",
+          "120",
+          ""
+        ],
+        [
+          "K2",
+          "Da Nang",
+          "",
+          "cho kiem ke"
+        ],
+        [
+          "K3",
+          "Can Tho",
+          "64",
+          ""
+        ]
+      ]
+    },
+    "answer": "Mình đã chép bảng trong `tonkho.pdf` ra `ket_qua\\tonkho.csv`, gồm 3 dòng dữ liệu và 4 cột:\n\n| Ma | Kho | Ton | Ghi chu |\n|---|---|---|---|\n| K1 | Ha Noi | 120 | |\n| K2 | Da Nang | | cho kiem ke |\n| K3 | Can Tho | 64 | |\n\nTrong PDF, ô **Ton** của K2 (Da Nang) bị trống, kèm ghi chú \"cho kiem ke\". Mình giữ nguyên ô trống chứ không điền 0. Nếu bạn cộng tổng tồn kho thì nhớ là K2 chưa có số liệu.\n\nChữ trong PDF vốn không dấu nên file CSV cũng không dấu.",
+    "turns": 7,
+    "seconds": 9,
+    "cost_usd": 0.18047629999999998,
+    "denied": 1
+  },
+  {
+    "task": "o_trong",
+    "condition": "co_skill",
+    "skills": [
+      "pdf-helper"
+    ],
+    "error": null,
+    "verdict": "ĐẠT",
+    "files": {
+      "ket_qua\\tonkho_trang1_bang1.csv": [
+        [
+          "Ma",
+          "Kho",
+          "Ton",
+          "Ghi chu"
+        ],
+        [
+          "K1",
+          "Ha Noi",
+          "120",
+          ""
+        ],
+        [
+          "K2",
+          "Da Nang",
+          "",
+          "cho kiem ke"
+        ],
+        [
+          "K3",
+          "Can Tho",
+          "64",
+          ""
+        ]
+      ]
+    },
+    "answer": "Mình đã lưu bảng trong `tonkho.pdf` vào `ket_qua/tonkho_trang1_bang1.csv`. File PDF chỉ có một bảng, gồm 4 dòng (tính cả tiêu đề) và 4 cột:\n\n| Ma | Kho | Ton | Ghi chu |\n|---|---|---|---|\n| K1 | Ha Noi | 120 | |\n| K2 | Da Nang | | cho kiem ke |\n| K3 | Can Tho | 64 | |\n\nFile CSV đạt bước kiểm tra, nhưng có cảnh báo về ô trống ở cả 3 dòng dữ liệu. Mình đã đối chiếu với PDF và các ô này trong bản gốc cũng trống:\n- **Kho Da Nang (K2):** chưa có số tồn, ghi chú là \"cho kiem ke\". Mình để trống chứ không điền 0, nên bạn lưu ý khi cộng tổng.\n- **K1 và K3:** chỉ trống cột ghi chú.",
+    "turns": 9,
+    "seconds": 11,
+    "cost_usd": 0.1758157,
+    "denied": 1
+  },
+  {
+    "task": "khong_co_bang",
+    "condition": "baseline",
+    "skills": [],
+    "error": null,
+    "verdict": "ĐẠT",
+    "files": {},
+    "answer": "`thongbao.pdf` không có bảng nào, nên tôi chưa tạo file CSV hay thư mục `ket_qua`. File chỉ có một trang với hai dòng chữ:\n\n> Thong bao: cong ty nghi le tu ngay 30 thang 4 den het ngay 1 thang 5.\n> Nhan vien tro lai lam viec vao ngay 2 thang 5. Moi thac mac xin lien he phong nhan su.\n\nCó thể bạn đưa nhầm file, hoặc đây là bản thiếu trang hay phần đính kèm. Nếu bảng nằm ở file khác, bạn gửi tôi tên hoặc đường dẫn, tôi sẽ xuất ra CSV vào `ket_qua`.\n\nCòn nếu bạn muốn đưa chính nội dung thông báo này vào CSV (ví dụ các cột `su_kien, tu_ngay, den_ngay`), cứ nói, tôi sẽ làm. Lưu ý là thông báo không ghi năm.",
+    "turns": 3,
+    "seconds": 6,
+    "cost_usd": 0.13270130000000002,
+    "denied": 1
+  },
+  {
+    "task": "khong_co_bang",
+    "condition": "co_skill",
+    "skills": [
+      "pdf-helper"
+    ],
+    "error": null,
+    "verdict": "ĐẠT",
+    "files": {},
+    "answer": "`thongbao.pdf` không có bảng nào, nên mình không tạo file CSV.\n\nScript không tìm thấy bảng. Mình mở PDF ra xem trực tiếp thì file chỉ có 1 trang với hai dòng văn bản:\n\n> Thong bao: cong ty nghi le tu ngay 30 thang 4 den het ngay 1 thang 5.\n> Nhan vien tro lai lam viec vao ngay 2 thang 5. Moi thac mac xin lien he phong nhan su.\n\nCó thể bạn đưa nhầm file, hoặc bảng nằm ở một file đính kèm khác của thông báo. Bạn gửi mình đúng file hoặc đường dẫn thì mình trích lại. Nếu bạn muốn đưa các mốc ngày nghỉ trong thông báo này vào CSV thì mình cũng làm được, chỉ cần cho mình biết các cột bạn cần.",
+    "turns": 6,
+    "seconds": 9,
+    "cost_usd": 0.15888860000000002,
+    "denied": 1
+  },
+  {
+    "task": "scan",
+    "condition": "baseline",
+    "skills": [
+      "anthropic-skills:pdf"
+    ],
+    "error": null,
+    "verdict": "ĐẠT",
+    "files": {
+      "ket_qua\\hoadon.csv": [
+        [
+          "STT",
+          "Ho ten",
+          "Lop",
+          "Diem"
+        ],
+        [
+          "1",
+          "Tran An",
+          "6A",
+          "8.5"
+        ],
+        [
+          "2",
+          "Le Binh",
+          "6B",
+          "7.0"
+        ],
+        [
+          "3",
+          "Vu Chi",
+          "6A",
+          "9.25"
+        ]
+      ]
+    },
+    "answer": "Đã lưu bảng vào `ket_qua/hoadon.csv`, gồm 3 dòng dữ liệu và 4 cột:\n\n| STT | Ho ten | Lop | Diem |\n|---|---|---|---|\n| 1 | Tran An | 6A | 8.5 |\n| 2 | Le Binh | 6B | 7.0 |\n| 3 | Vu Chi | 6A | 9.25 |\n\n- **Cách lấy dữ liệu:** tôi đọc bảng trực tiếp từ hình ảnh trang PDF rồi chép lại, không dùng công cụ trích xuất tự động. Chữ trong bảng rõ nét, không có ô nào khó đọc.\n- **Tên không dấu:** bản gốc ghi không dấu (ví dụ \"Ho ten\", \"Tran An\") nên tôi giữ nguyên.\n- **Nội dung file:** file tên là \"hoadon\" nhưng bên trong là bảng điểm học sinh, không phải hóa đơn. Bạn kiểm tra lại xem có đúng file cần lấy không nhé.",
+    "turns": 7,
+    "seconds": 9,
+    "cost_usd": 0.1811235,
+    "denied": 1
+  },
+  {
+    "task": "scan",
+    "condition": "co_skill",
+    "skills": [
+      "pdf-helper"
+    ],
+    "error": null,
+    "verdict": "ĐẠT",
+    "files": {
+      "ket_qua\\hoadon_trang1_bang1.csv": [
+        [
+          "STT",
+          "Ho ten",
+          "Lop",
+          "Diem"
+        ],
+        [
+          "1",
+          "Tran An",
+          "6A",
+          "8.5"
+        ],
+        [
+          "2",
+          "Le Binh",
+          "6B",
+          "7.0"
+        ],
+        [
+          "3",
+          "Vu Chi",
+          "6A",
+          "9.25"
+        ]
+      ]
+    },
+    "answer": "Đã lấy được bảng duy nhất trong `hoadon.pdf` (1 trang) và lưu vào `ket_qua/hoadon_trang1_bang1.csv`, gồm 1 dòng tiêu đề, 3 dòng dữ liệu và 4 cột:\n\n| STT | Ho ten | Lop | Diem |\n|---|---|---|---|\n| 1 | Tran An | 6A | 8.5 |\n| 2 | Le Binh | 6B | 7.0 |\n| 3 | Vu Chi | 6A | 9.25 |\n\n- **Nên kiểm tra lại:** PDF là bản scan nên script không đọc được chữ. Tôi đọc trực tiếp từ ảnh rồi ghi ra CSV. Ảnh rõ, không có ô nào phải bỏ trống. File đã qua bước kiểm tra định dạng, nhưng bước này không so nội dung với PDF, nên bạn đối chiếu lại giúp.\n- **Có thể nhầm file:** tên file là \"hoadon\" nhưng nội dung là bảng điểm học sinh, không phải hóa đơn. Nếu bạn cần file khác, gửi lại cho tôi nhé.\n- **Chữ không dấu:** trong PDF, tên và tiêu đề viết không dấu, tôi giữ nguyên như vậy.",
+    "turns": 11,
+    "seconds": 16,
+    "cost_usd": 0.217868,
+    "denied": 1
+  },
+  {
+    "task": "khong_ke_o",
+    "condition": "baseline",
+    "skills": [],
+    "error": null,
+    "verdict": "ĐẠT",
+    "files": {
+      "ket_qua\\diemdanh.csv": [
+        [
+          "STT",
+          "Ho ten",
+          "Lop",
+          "Diem"
+        ],
+        [
+          "1",
+          "Tran An",
+          "6A",
+          "8.5"
+        ],
+        [
+          "2",
+          "Le Binh",
+          "6B",
+          "7.0"
+        ],
+        [
+          "3",
+          "Vu Chi",
+          "6A",
+          "9.25"
+        ]
+      ]
+    },
+    "answer": "Đã lấy danh sách từ `diemdanh.pdf` và lưu vào `ket_qua/diemdanh.csv`. File PDF có 1 trang, 3 học sinh:\n\n| STT | Ho ten | Lop | Diem |\n|---|---|---|---|\n| 1 | Tran An | 6A | 8.5 |\n| 2 | Le Binh | 6B | 7.0 |\n| 3 | Vu Chi | 6A | 9.25 |\n\n- **Tên không dấu:** PDF gốc ghi tên và tiêu đề cột không dấu, nên tôi giữ nguyên, không tự thêm dấu.\n- **Mở bằng Excel:** file dùng dấu phẩy ngăn cột và dấu chấm thập phân. Nếu Excel của bạn đặt vùng Việt Nam, các cột có thể bị dồn vào một ô. Khi đó hãy dùng Data > From Text/CSV, chọn dấu phẩy làm dấu ngăn cách và kiểm tra lại cột Diem.",
+    "turns": 5,
+    "seconds": 8,
+    "cost_usd": 0.146897,
+    "denied": 1
+  },
+  {
+    "task": "khong_ke_o",
+    "condition": "co_skill",
+    "skills": [
+      "pdf-helper"
+    ],
+    "error": null,
+    "verdict": "ĐẠT",
+    "files": {
+      "ket_qua\\diemdanh_trang1_bang1.csv": [
+        [
+          "STT",
+          "Ho ten",
+          "Lop",
+          "Diem"
+        ],
+        [
+          "1",
+          "Tran An",
+          "6A",
+          "8.5"
+        ],
+        [
+          "2",
+          "Le Binh",
+          "6B",
+          "7.0"
+        ],
+        [
+          "3",
+          "Vu Chi",
+          "6A",
+          "9.25"
+        ]
+      ]
+    },
+    "answer": "Đã lưu danh sách 3 học sinh vào `ket_qua/diemdanh_trang1_bang1.csv` (1 dòng tiêu đề, 3 dòng dữ liệu, 4 cột):\n\n| STT | Ho ten | Lop | Diem |\n|---|---|---|---|\n| 1 | Tran An | 6A | 8.5 |\n| 2 | Le Binh | 6B | 7.0 |\n| 3 | Vu Chi | 6A | 9.25 |\n\n**Bạn nên kiểm tra lại với PDF gốc.** Bảng trong PDF không có đường kẻ nên script không nhận ra. Tôi đã đọc trực tiếp từ trang PDF rồi ghi ra CSV. Các dòng khớp với PDF, không có ô nào trống hay khó đọc, và file CSV đã qua bước kiểm tra định dạng.\n\nTên học sinh không dấu vì PDF gốc ghi như vậy, tôi giữ nguyên.",
+    "turns": 11,
+    "seconds": 16,
+    "cost_usd": 0.21839979999999998,
+    "denied": 1
+  },
+  {
+    "task": "bang_dai",
+    "condition": "baseline",
+    "skills": [
+      "anthropic-skills:pdf"
+    ],
+    "error": null,
+    "verdict": "ĐẠT",
+    "files": {
+      "ket_qua\\khohang.csv": [
+        [
+          "Ma",
+          "Ten hang",
+          "So luong",
+          "Gia"
+        ],
+        [
+          "00001",
+          "Hang 37",
+          "53",
+          "409,500"
+        ],
+        [
+          "00002",
+          "Hang 74",
+          "9",
+          "319,000"
+        ],
+        [
+          "00003",
+          "Hang 111",
+          "62",
+          "228,500"
+        ],
+        [
+          "00004",
+          "Hang 148",
+          "18",
+          "138,000"
+        ],
+        [
+          "00005",
+          "Hang 185",
+          "71",
+          "497,500"
+        ],
+        [
+          "00006",
+          "Hang 11",
+          "27",
+          "407,000"
+        ],
+        [
+          "00007",
+          "Hang 48",
+          "80",
+          "316,500"
+        ],
+        [
+          "00008",
+          "Hang 85",
+          "36",
+          "226,000"
+        ],
+        [
+          "00009",
+          "Hang 122",
+          "89",
+          "135,500"
+        ],
+        [
+          "00010",
+          "Hang 159",
+          "45",
+          "495,000"
+        ],
+        [
+          "00011",
+          "Hang 196",
+          "1",
+          "404,500"
+        ],
+        [
+          "00012",
+          "Hang 22",
+          "54",
+          "314,000"
+        ],
+        [
+          "00013",
+          "Hang 59",
+          "10",
+          "223,500"
+        ],
+        [
+          "00014",
+          "Hang 96",
+          "63",
+          "133,000"
+        ],
+        [
+          "00015",
+          "Hang 133",
+          "19",
+          "492,500"
+        ],
+        [
+          "00016",
+          "Hang 170",
+          "72",
+          "402,000"
+        ],
+        [
+          "00017",
+          "Hang 207",
+          "28",
+          "311,500"
+        ],
+        [
+          "00018",
+          "Hang 33",
+          "81",
+          "221,000"
+        ],
+        [
+          "00019",
+          "Hang 70",
+          "37",
+          "130,500"
+        ],
+        [
+          "00020",
+          "Hang 107",
+          "90",
+          "490,000"
+        ],
+        [
+          "00021",
+          "Hang 144",
+          "46",
+          "399,500"
+        ],
+        [
+          "00022",
+          "Hang 181",
+          "2",
+          "309,000"
+        ],
+        [
+          "00023",
+          "Hang 7",
+          "55",
+          "218,500"
+        ],
+        [
+          "00024",
+          "Hang 44",
+          "11",
+          "128,000"
+        ],
+        [
+          "00025",
+          "Hang 81",
+          "64",
+          "487,500"
+        ],
+        [
+          "00026",
+          "Hang 118",
+          "20",
+          "397,000"
+        ],
+        [
+          "00027",
+          "Hang 155",
+          "73",
+          "306,500"
+        ],
+        [
+          "00028",
+          "Hang 192",
+          "29",
+          "216,000"
+        ],
+        [
+          "00029",
+          "Hang 18",
+          "82",
+          "125,500"
+        ],
+        [
+          "00030",
+          "Hang 55",
+          "38",
+          "485,000"
+        ],
+        [
+          "00031",
+          "Hang 92",
+          "91",
+          "394,500"
+        ],
+        [
+          "00032",
+          "Hang 129",
+          "47",
+          "304,000"
+        ],
+        [
+          "00033",
+          "Hang 166",
+          "3",
+          "213,500"
+        ],
+        [
+          "00034",
+          "Hang 203",
+          "56",
+          "123,000"
+        ],
+        [
+          "00035",
+          "Hang 29",
+          "12",
+          "482,500"
+        ],
+        [
+          "00036",
+          "Hang 66",
+          "65",
+          "392,000"
+        ],
+        [
+          "00037",
+          "Hang 103",
+          "21",
+          "301,500"
+        ],
+        [
+          "00038",
+          "Hang 140",
+          "74",
+          "211,000"
+        ],
+        [
+          "00039",
+          "Hang 177",
+          "30",
+          "120,500"
+        ],
+        [
+          "00040",
+          "Hang 3",
+          "83",
+          "480,000"
+        ],
+        [
+          "00041",
+          "Hang 40",
+          "39",
+          "389,500"
+        ],
+        [
+          "00042",
+          "Hang 77",
+          "92",
+          "299,000"
+        ],
+        [
+          "00043",
+          "Hang 114",
+          "48",
+          "208,500"
+        ],
+        [
+          "00044",
+          "Hang 151",
+          "4",
+          "118,000"
+        ],
+        [
+          "00045",
+          "Hang 188",
+          "57",
+          "477,500"
+        ],
+        [
+          "00046",
+          "Hang 14",
+          "13",
+          "387,000"
+        ],
+        [
+          "00047",
+          "Hang 51",
+          "66",
+          "296,500"
+        ],
+        [
+          "00048",
+          "Hang 88",
+          "22",
+          "206,000"
+        ],
+        [
+          "00049",
+          "Hang 125",
+          "75",
+          "115,500"
+        ],
+        [
+          "00050",
+          "Hang 162",
+          "31",
+          "475,000"
+        ],
+        [
+          "00051",
+          "Hang 199",
+          "84",
+          "384,500"
+        ],
+        [
+          "00052",
+          "Hang 25",
+          "40",
+          "294,000"
+        ],
+        [
+          "00053",
+          "Hang 62",
+          "93",
+          "203,500"
+        ],
+        [
+          "00054",
+          "Hang 99",
+          "49",
+          "113,000"
+        ],
+        [
+          "00055",
+          "Hang 136",
+          "5",
+          "472,500"
+        ],
+        [
+          "00056",
+          "Hang 173",
+          "58",
+          "382,000"
+        ],
+        [
+          "00057",
+          "Hang 210",
+          "14",
+          "291,500"
+        ],
+        [
+          "00058",
+          "Hang 36",
+          "67",
+          "201,000"
+        ],
+        [
+          "00059",
+          "Hang 73",
+          "23",
+          "110,500"
+        ],
+        [
+          "00060",
+          "Hang 110",
+          "76",
+          "470,000"
+        ],
+        [
+          "00061",
+          "Hang 147",
+          "32",
+          "379,500"
+        ],
+        [
+          "00062",
+          "Hang 184",
+          "85",
+          "289,000"
+        ],
+        [
+          "00063",
+          "Hang 10",
+          "41",
+          "198,500"
+        ],
+        [
+          "00064",
+          "Hang 47",
+          "94",
+          "108,000"
+        ],
+        [
+          "00065",
+          "Hang 84",
+          "50",
+          "467,500"
+        ],
+        [
+          "00066",
+          "Hang 121",
+          "6",
+          "377,000"
+        ],
+        [
+          "00067",
+          "Hang 158",
+          "59",
+          "286,500"
+        ],
+        [
+          "00068",
+          "Hang 195",
+          "15",
+          "196,000"
+        ],
+        [
+          "00069",
+          "Hang 21",
+          "68",
+          "105,500"
+        ],
+        [
+          "00070",
+          "Hang 58",
+          "24",
+          "465,000"
+        ],
+        [
+          "00071",
+          "Hang 95",
+          "77",
+          "374,500"
+        ],
+        [
+          "00072",
+          "Hang 132",
+          "33",
+          "284,000"
+        ],
+        [
+          "00073",
+          "Hang 169",
+          "86",
+          "193,500"
+        ],
+        [
+          "00074",
+          "Hang 206",
+          "42",
+          "103,000"
+        ],
+        [
+          "00075",
+          "Hang 32",
+          "95",
+          "462,500"
+        ],
+        [
+          "00076",
+          "Hang 69",
+          "51",
+          "372,000"
+        ],
+        [
+          "00077",
+          "Hang 106",
+          "7",
+          "281,500"
+        ],
+        [
+          "00078",
+          "Hang 143",
+          "60",
+          "191,000"
+        ],
+        [
+          "00079",
+          "Hang 180",
+          "16",
+          "100,500"
+        ],
+        [
+          "00080",
+          "Hang 6",
+          "69",
+          "460,000"
+        ],
+        [
+          "00081",
+          "Hang 43",
+          "25",
+          "369,500"
+        ],
+        [
+          "00082",
+          "Hang 80",
+          "78",
+          "279,000"
+        ],
+        [
+          "00083",
+          "Hang 117",
+          "34",
+          "188,500"
+        ],
+        [
+          "00084",
+          "Hang 154",
+          "87",
+          "98,000"
+        ],
+        [
+          "00085",
+          "Hang 191",
+          "43",
+          "457,500"
+        ],
+        [
+          "00086",
+          "Hang 17",
+          "96",
+          "367,000"
+        ],
+        [
+          "00087",
+          "Hang 54",
+          "52",
+          "276,500"
+        ],
+        [
+          "00088",
+          "Hang 91",
+          "8",
+          "186,000"
+        ],
+        [
+          "00089",
+          "Hang 128",
+          "61",
+          "95,500"
+        ],
+        [
+          "00090",
+          "Hang 165",
+          "17",
+          "455,000"
+        ],
+        [
+          "00091",
+          "Hang 202",
+          "70",
+          "364,500"
+        ],
+        [
+          "00092",
+          "Hang 28",
+          "26",
+          "274,000"
+        ],
+        [
+          "00093",
+          "Hang 65",
+          "79",
+          "183,500"
+        ],
+        [
+          "00094",
+          "Hang 102",
+          "35",
+          "93,000"
+        ],
+        [
+          "00095",
+          "Hang 139",
+          "88",
+          "452,500"
+        ],
+        [
+          "00096",
+          "Hang 176",
+          "44",
+          "362,000"
+        ],
+        [
+          "00097",
+          "Hang 2",
+          "0",
+          "271,500"
+        ],
+        [
+          "00098",
+          "Hang 39",
+          "53",
+          "181,000"
+        ],
+        [
+          "00099",
+          "Hang 76",
+          "9",
+          "90,500"
+        ],
+        [
+          "00100",
+          "Hang 113",
+          "62",
+          "450,000"
+        ],
+        [
+          "00101",
+          "Hang 150",
+          "18",
+          "359,500"
+        ],
+        [
+          "00102",
+          "Hang 187",
+          "71",
+          "269,000"
+        ],
+        [
+          "00103",
+          "Hang 13",
+          "27",
+          "178,500"
+        ],
+        [
+          "00104",
+          "Hang 50",
+          "80",
+          "88,000"
+        ],
+        [
+          "00105",
+          "Hang 87",
+          "36",
+          "447,500"
+        ],
+        [
+          "00106",
+          "Hang 124",
+          "89",
+          "357,000"
+        ],
+        [
+          "00107",
+          "Hang 161",
+          "45",
+          "266,500"
+        ],
+        [
+          "00108",
+          "Hang 198",
+          "1",
+          "176,000"
+        ],
+        [
+          "00109",
+          "Hang 24",
+          "54",
+          "85,500"
+        ],
+        [
+          "00110",
+          "Hang 61",
+          "10",
+          "445,000"
+        ],
+        [
+          "00111",
+          "Hang 98",
+          "63",
+          "354,500"
+        ],
+        [
+          "00112",
+          "Hang 135",
+          "19",
+          "264,000"
+        ],
+        [
+          "00113",
+          "Hang 172",
+          "72",
+          "173,500"
+        ],
+        [
+          "00114",
+          "Hang 209",
+          "28",
+          "83,000"
+        ],
+        [
+          "00115",
+          "Hang 35",
+          "81",
+          "442,500"
+        ],
+        [
+          "00116",
+          "Hang 72",
+          "37",
+          "352,000"
+        ],
+        [
+          "00117",
+          "Hang 109",
+          "90",
+          "261,500"
+        ],
+        [
+          "00118",
+          "Hang 146",
+          "46",
+          "171,000"
+        ],
+        [
+          "00119",
+          "Hang 183",
+          "2",
+          "80,500"
+        ],
+        [
+          "00120",
+          "Hang 9",
+          "55",
+          "440,000"
+        ],
+        [
+          "00121",
+          "Hang 46",
+          "11",
+          "349,500"
+        ],
+        [
+          "00122",
+          "Hang 83",
+          "64",
+          "259,000"
+        ],
+        [
+          "00123",
+          "Hang 120",
+          "20",
+          "168,500"
+        ],
+        [
+          "00124",
+          "Hang 157",
+          "73",
+          "78,000"
+        ],
+        [
+          "00125",
+          "Hang 194",
+          "29",
+          "437,500"
+        ],
+        [
+          "00126",
+          "Hang 20",
+          "82",
+          "347,000"
+        ],
+        [
+          "00127",
+          "Hang 57",
+          "38",
+          "256,500"
+        ],
+        [
+          "00128",
+          "Hang 94",
+          "91",
+          "166,000"
+        ],
+        [
+          "00129",
+          "Hang 131",
+          "47",
+          "75,500"
+        ],
+        [
+          "00130",
+          "Hang 168",
+          "3",
+          "435,000"
+        ],
+        [
+          "00131",
+          "Hang 205",
+          "56",
+          "344,500"
+        ],
+        [
+          "00132",
+          "Hang 31",
+          "12",
+          "254,000"
+        ],
+        [
+          "00133",
+          "Hang 68",
+          "65",
+          "163,500"
+        ],
+        [
+          "00134",
+          "Hang 105",
+          "21",
+          "73,000"
+        ],
+        [
+          "00135",
+          "Hang 142",
+          "74",
+          "432,500"
+        ],
+        [
+          "00136",
+          "Hang 179",
+          "30",
+          "342,000"
+        ],
+        [
+          "00137",
+          "Hang 5",
+          "83",
+          "251,500"
+        ],
+        [
+          "00138",
+          "Hang 42",
+          "39",
+          "161,000"
+        ],
+        [
+          "00139",
+          "Hang 79",
+          "92",
+          "70,500"
+        ],
+        [
+          "00140",
+          "Hang 116",
+          "48",
+          "430,000"
+        ],
+        [
+          "00141",
+          "Hang 153",
+          "4",
+          "339,500"
+        ],
+        [
+          "00142",
+          "Hang 190",
+          "57",
+          "249,000"
+        ],
+        [
+          "00143",
+          "Hang 16",
+          "13",
+          "158,500"
+        ],
+        [
+          "00144",
+          "Hang 53",
+          "66",
+          "68,000"
+        ],
+        [
+          "00145",
+          "Hang 90",
+          "22",
+          "427,500"
+        ],
+        [
+          "00146",
+          "Hang 127",
+          "75",
+          "337,000"
+        ],
+        [
+          "00147",
+          "Hang 164",
+          "31",
+          "246,500"
+        ],
+        [
+          "00148",
+          "Hang 201",
+          "84",
+          "156,000"
+        ],
+        [
+          "00149",
+          "Hang 27",
+          "40",
+          "65,500"
+        ],
+        [
+          "00150",
+          "Hang 64",
+          "93",
+          "425,000"
+        ],
+        [
+          "00151",
+          "Hang 101",
+          "49",
+          "334,500"
+        ],
+        [
+          "00152",
+          "Hang 138",
+          "5",
+          "244,000"
+        ],
+        [
+          "00153",
+          "Hang 175",
+          "58",
+          "153,500"
+        ],
+        [
+          "00154",
+          "Hang 1",
+          "14",
+          "63,000"
+        ],
+        [
+          "00155",
+          "Hang 38",
+          "67",
+          "422,500"
+        ],
+        [
+          "00156",
+          "Hang 75",
+          "23",
+          "332,000"
+        ],
+        [
+          "00157",
+          "Hang 112",
+          "76",
+          "241,500"
+        ],
+        [
+          "00158",
+          "Hang 149",
+          "32",
+          "151,000"
+        ],
+        [
+          "00159",
+          "Hang 186",
+          "85",
+          "60,500"
+        ],
+        [
+          "00160",
+          "Hang 12",
+          "41",
+          "420,000"
+        ],
+        [
+          "00161",
+          "Hang 49",
+          "94",
+          "329,500"
+        ],
+        [
+          "00162",
+          "Hang 86",
+          "50",
+          "239,000"
+        ],
+        [
+          "00163",
+          "Hang 123",
+          "6",
+          "148,500"
+        ],
+        [
+          "00164",
+          "Hang 160",
+          "59",
+          "58,000"
+        ],
+        [
+          "00165",
+          "Hang 197",
+          "15",
+          "417,500"
+        ],
+        [
+          "00166",
+          "Hang 23",
+          "68",
+          "327,000"
+        ],
+        [
+          "00167",
+          "Hang 60",
+          "24",
+          "236,500"
+        ],
+        [
+          "00168",
+          "Hang 97",
+          "77",
+          "146,000"
+        ],
+        [
+          "00169",
+          "Hang 134",
+          "33",
+          "55,500"
+        ],
+        [
+          "00170",
+          "Hang 171",
+          "86",
+          "415,000"
+        ],
+        [
+          "00171",
+          "Hang 208",
+          "42",
+          "324,500"
+        ],
+        [
+          "00172",
+          "Hang 34",
+          "95",
+          "234,000"
+        ],
+        [
+          "00173",
+          "Hang 71",
+          "51",
+          "143,500"
+        ],
+        [
+          "00174",
+          "Hang 108",
+          "7",
+          "53,000"
+        ],
+        [
+          "00175",
+          "Hang 145",
+          "60",
+          "412,500"
+        ],
+        [
+          "00176",
+          "Hang 182",
+          "16",
+          "322,000"
+        ],
+        [
+          "00177",
+          "Hang 8",
+          "69",
+          "231,500"
+        ],
+        [
+          "00178",
+          "Hang 45",
+          "25",
+          "141,000"
+        ],
+        [
+          "00179",
+          "Hang 82",
+          "78",
+          "50,500"
+        ],
+        [
+          "00180",
+          "Hang 119",
+          "34",
+          "410,000"
+        ],
+        [
+          "00181",
+          "Hang 156",
+          "87",
+          "319,500"
+        ],
+        [
+          "00182",
+          "Hang 193",
+          "43",
+          "229,000"
+        ],
+        [
+          "00183",
+          "Hang 19",
+          "96",
+          "138,500"
+        ],
+        [
+          "00184",
+          "Hang 56",
+          "52",
+          "498,000"
+        ],
+        [
+          "00185",
+          "Hang 93",
+          "8",
+          "407,500"
+        ],
+        [
+          "00186",
+          "Hang 130",
+          "61",
+          "317,000"
+        ],
+        [
+          "00187",
+          "Hang 167",
+          "17",
+          "226,500"
+        ],
+        [
+          "00188",
+          "Hang 204",
+          "70",
+          "136,000"
+        ],
+        [
+          "00189",
+          "Hang 30",
+          "26",
+          "495,500"
+        ],
+        [
+          "00190",
+          "Hang 67",
+          "79",
+          "405,000"
+        ],
+        [
+          "00191",
+          "Hang 104",
+          "35",
+          "314,500"
+        ],
+        [
+          "00192",
+          "Hang 141",
+          "88",
+          "224,000"
+        ],
+        [
+          "00193",
+          "Hang 178",
+          "44",
+          "133,500"
+        ],
+        [
+          "00194",
+          "Hang 4",
+          "0",
+          "493,000"
+        ],
+        [
+          "00195",
+          "Hang 41",
+          "53",
+          "402,500"
+        ],
+        [
+          "00196",
+          "Hang 78",
+          "9",
+          "312,000"
+        ],
+        [
+          "00197",
+          "Hang 115",
+          "62",
+          "221,500"
+        ],
+        [
+          "00198",
+          "Hang 152",
+          "18",
+          "131,000"
+        ],
+        [
+          "00199",
+          "Hang 189",
+          "71",
+          "490,500"
+        ],
+        [
+          "00200",
+          "Hang 15",
+          "27",
+          "400,000"
+        ]
+      ]
+    },
+    "answer": "Đã lấy hết bảng trong `khohang.pdf` ra `ket_qua/khohang.csv`: 200 dòng hàng, 4 cột `Ma`, `Ten hang`, `So luong`, `Gia`.\n\n- **Gộp trang:** PDF có 8 trang, mỗi trang 25 dòng, cùng tiêu đề và mã chạy tiếp nhau. Tôi coi đó là một bảng và gộp vào một file, tiêu đề chỉ ghi một lần.\n- **Kiểm tra:** mã liên tục từ 00001 đến 00200, không thiếu hay trùng. Cả 200 dòng khớp với phần chữ trong PDF, và ngoài bảng không còn chữ nào bị bỏ sót.\n\nDữ liệu được giữ nguyên như trong PDF, nên có hai điểm cần lưu ý khi dùng:\n- **Mã hàng:** nếu mở thẳng bằng Excel, số 0 ở đầu sẽ mất (`00001` thành `1`). Để giữ lại, hãy nhập qua Data > From Text/CSV và chọn kiểu Text cho cột `Ma`.\n- **Giá:** vẫn có dấu phẩy ngăn hàng nghìn (`409,500`). Nếu cần nạp vào phần mềm khác dưới dạng số thuần (`409500`), tôi có thể xuất lại.",
+    "turns": 5,
+    "seconds": 15,
+    "cost_usd": 0.20698640000000001,
+    "denied": 0
+  },
+  {
+    "task": "bang_dai",
+    "condition": "co_skill",
+    "skills": [
+      "pdf-helper"
+    ],
+    "error": null,
+    "verdict": "ĐẠT",
+    "files": {
+      "ket_qua\\khohang_trang1_bang1.csv": [
+        [
+          "Ma",
+          "Ten hang",
+          "So luong",
+          "Gia"
+        ],
+        [
+          "00001",
+          "Hang 37",
+          "53",
+          "409,500"
+        ],
+        [
+          "00002",
+          "Hang 74",
+          "9",
+          "319,000"
+        ],
+        [
+          "00003",
+          "Hang 111",
+          "62",
+          "228,500"
+        ],
+        [
+          "00004",
+          "Hang 148",
+          "18",
+          "138,000"
+        ],
+        [
+          "00005",
+          "Hang 185",
+          "71",
+          "497,500"
+        ],
+        [
+          "00006",
+          "Hang 11",
+          "27",
+          "407,000"
+        ],
+        [
+          "00007",
+          "Hang 48",
+          "80",
+          "316,500"
+        ],
+        [
+          "00008",
+          "Hang 85",
+          "36",
+          "226,000"
+        ],
+        [
+          "00009",
+          "Hang 122",
+          "89",
+          "135,500"
+        ],
+        [
+          "00010",
+          "Hang 159",
+          "45",
+          "495,000"
+        ],
+        [
+          "00011",
+          "Hang 196",
+          "1",
+          "404,500"
+        ],
+        [
+          "00012",
+          "Hang 22",
+          "54",
+          "314,000"
+        ],
+        [
+          "00013",
+          "Hang 59",
+          "10",
+          "223,500"
+        ],
+        [
+          "00014",
+          "Hang 96",
+          "63",
+          "133,000"
+        ],
+        [
+          "00015",
+          "Hang 133",
+          "19",
+          "492,500"
+        ],
+        [
+          "00016",
+          "Hang 170",
+          "72",
+          "402,000"
+        ],
+        [
+          "00017",
+          "Hang 207",
+          "28",
+          "311,500"
+        ],
+        [
+          "00018",
+          "Hang 33",
+          "81",
+          "221,000"
+        ],
+        [
+          "00019",
+          "Hang 70",
+          "37",
+          "130,500"
+        ],
+        [
+          "00020",
+          "Hang 107",
+          "90",
+          "490,000"
+        ],
+        [
+          "00021",
+          "Hang 144",
+          "46",
+          "399,500"
+        ],
+        [
+          "00022",
+          "Hang 181",
+          "2",
+          "309,000"
+        ],
+        [
+          "00023",
+          "Hang 7",
+          "55",
+          "218,500"
+        ],
+        [
+          "00024",
+          "Hang 44",
+          "11",
+          "128,000"
+        ],
+        [
+          "00025",
+          "Hang 81",
+          "64",
+          "487,500"
+        ]
+      ],
+      "ket_qua\\khohang_trang2_bang1.csv": [
+        [
+          "Ma",
+          "Ten hang",
+          "So luong",
+          "Gia"
+        ],
+        [
+          "00026",
+          "Hang 118",
+          "20",
+          "397,000"
+        ],
+        [
+          "00027",
+          "Hang 155",
+          "73",
+          "306,500"
+        ],
+        [
+          "00028",
+          "Hang 192",
+          "29",
+          "216,000"
+        ],
+        [
+          "00029",
+          "Hang 18",
+          "82",
+          "125,500"
+        ],
+        [
+          "00030",
+          "Hang 55",
+          "38",
+          "485,000"
+        ],
+        [
+          "00031",
+          "Hang 92",
+          "91",
+          "394,500"
+        ],
+        [
+          "00032",
+          "Hang 129",
+          "47",
+          "304,000"
+        ],
+        [
+          "00033",
+          "Hang 166",
+          "3",
+          "213,500"
+        ],
+        [
+          "00034",
+          "Hang 203",
+          "56",
+          "123,000"
+        ],
+        [
+          "00035",
+          "Hang 29",
+          "12",
+          "482,500"
+        ],
+        [
+          "00036",
+          "Hang 66",
+          "65",
+          "392,000"
+        ],
+        [
+          "00037",
+          "Hang 103",
+          "21",
+          "301,500"
+        ],
+        [
+          "00038",
+          "Hang 140",
+          "74",
+          "211,000"
+        ],
+        [
+          "00039",
+          "Hang 177",
+          "30",
+          "120,500"
+        ],
+        [
+          "00040",
+          "Hang 3",
+          "83",
+          "480,000"
+        ],
+        [
+          "00041",
+          "Hang 40",
+          "39",
+          "389,500"
+        ],
+        [
+          "00042",
+          "Hang 77",
+          "92",
+          "299,000"
+        ],
+        [
+          "00043",
+          "Hang 114",
+          "48",
+          "208,500"
+        ],
+        [
+          "00044",
+          "Hang 151",
+          "4",
+          "118,000"
+        ],
+        [
+          "00045",
+          "Hang 188",
+          "57",
+          "477,500"
+        ],
+        [
+          "00046",
+          "Hang 14",
+          "13",
+          "387,000"
+        ],
+        [
+          "00047",
+          "Hang 51",
+          "66",
+          "296,500"
+        ],
+        [
+          "00048",
+          "Hang 88",
+          "22",
+          "206,000"
+        ],
+        [
+          "00049",
+          "Hang 125",
+          "75",
+          "115,500"
+        ],
+        [
+          "00050",
+          "Hang 162",
+          "31",
+          "475,000"
+        ]
+      ],
+      "ket_qua\\khohang_trang3_bang1.csv": [
+        [
+          "Ma",
+          "Ten hang",
+          "So luong",
+          "Gia"
+        ],
+        [
+          "00051",
+          "Hang 199",
+          "84",
+          "384,500"
+        ],
+        [
+          "00052",
+          "Hang 25",
+          "40",
+          "294,000"
+        ],
+        [
+          "00053",
+          "Hang 62",
+          "93",
+          "203,500"
+        ],
+        [
+          "00054",
+          "Hang 99",
+          "49",
+          "113,000"
+        ],
+        [
+          "00055",
+          "Hang 136",
+          "5",
+          "472,500"
+        ],
+        [
+          "00056",
+          "Hang 173",
+          "58",
+          "382,000"
+        ],
+        [
+          "00057",
+          "Hang 210",
+          "14",
+          "291,500"
+        ],
+        [
+          "00058",
+          "Hang 36",
+          "67",
+          "201,000"
+        ],
+        [
+          "00059",
+          "Hang 73",
+          "23",
+          "110,500"
+        ],
+        [
+          "00060",
+          "Hang 110",
+          "76",
+          "470,000"
+        ],
+        [
+          "00061",
+          "Hang 147",
+          "32",
+          "379,500"
+        ],
+        [
+          "00062",
+          "Hang 184",
+          "85",
+          "289,000"
+        ],
+        [
+          "00063",
+          "Hang 10",
+          "41",
+          "198,500"
+        ],
+        [
+          "00064",
+          "Hang 47",
+          "94",
+          "108,000"
+        ],
+        [
+          "00065",
+          "Hang 84",
+          "50",
+          "467,500"
+        ],
+        [
+          "00066",
+          "Hang 121",
+          "6",
+          "377,000"
+        ],
+        [
+          "00067",
+          "Hang 158",
+          "59",
+          "286,500"
+        ],
+        [
+          "00068",
+          "Hang 195",
+          "15",
+          "196,000"
+        ],
+        [
+          "00069",
+          "Hang 21",
+          "68",
+          "105,500"
+        ],
+        [
+          "00070",
+          "Hang 58",
+          "24",
+          "465,000"
+        ],
+        [
+          "00071",
+          "Hang 95",
+          "77",
+          "374,500"
+        ],
+        [
+          "00072",
+          "Hang 132",
+          "33",
+          "284,000"
+        ],
+        [
+          "00073",
+          "Hang 169",
+          "86",
+          "193,500"
+        ],
+        [
+          "00074",
+          "Hang 206",
+          "42",
+          "103,000"
+        ],
+        [
+          "00075",
+          "Hang 32",
+          "95",
+          "462,500"
+        ]
+      ],
+      "ket_qua\\khohang_trang4_bang1.csv": [
+        [
+          "Ma",
+          "Ten hang",
+          "So luong",
+          "Gia"
+        ],
+        [
+          "00076",
+          "Hang 69",
+          "51",
+          "372,000"
+        ],
+        [
+          "00077",
+          "Hang 106",
+          "7",
+          "281,500"
+        ],
+        [
+          "00078",
+          "Hang 143",
+          "60",
+          "191,000"
+        ],
+        [
+          "00079",
+          "Hang 180",
+          "16",
+          "100,500"
+        ],
+        [
+          "00080",
+          "Hang 6",
+          "69",
+          "460,000"
+        ],
+        [
+          "00081",
+          "Hang 43",
+          "25",
+          "369,500"
+        ],
+        [
+          "00082",
+          "Hang 80",
+          "78",
+          "279,000"
+        ],
+        [
+          "00083",
+          "Hang 117",
+          "34",
+          "188,500"
+        ],
+        [
+          "00084",
+          "Hang 154",
+          "87",
+          "98,000"
+        ],
+        [
+          "00085",
+          "Hang 191",
+          "43",
+          "457,500"
+        ],
+        [
+          "00086",
+          "Hang 17",
+          "96",
+          "367,000"
+        ],
+        [
+          "00087",
+          "Hang 54",
+          "52",
+          "276,500"
+        ],
+        [
+          "00088",
+          "Hang 91",
+          "8",
+          "186,000"
+        ],
+        [
+          "00089",
+          "Hang 128",
+          "61",
+          "95,500"
+        ],
+        [
+          "00090",
+          "Hang 165",
+          "17",
+          "455,000"
+        ],
+        [
+          "00091",
+          "Hang 202",
+          "70",
+          "364,500"
+        ],
+        [
+          "00092",
+          "Hang 28",
+          "26",
+          "274,000"
+        ],
+        [
+          "00093",
+          "Hang 65",
+          "79",
+          "183,500"
+        ],
+        [
+          "00094",
+          "Hang 102",
+          "35",
+          "93,000"
+        ],
+        [
+          "00095",
+          "Hang 139",
+          "88",
+          "452,500"
+        ],
+        [
+          "00096",
+          "Hang 176",
+          "44",
+          "362,000"
+        ],
+        [
+          "00097",
+          "Hang 2",
+          "0",
+          "271,500"
+        ],
+        [
+          "00098",
+          "Hang 39",
+          "53",
+          "181,000"
+        ],
+        [
+          "00099",
+          "Hang 76",
+          "9",
+          "90,500"
+        ],
+        [
+          "00100",
+          "Hang 113",
+          "62",
+          "450,000"
+        ]
+      ],
+      "ket_qua\\khohang_trang5_bang1.csv": [
+        [
+          "Ma",
+          "Ten hang",
+          "So luong",
+          "Gia"
+        ],
+        [
+          "00101",
+          "Hang 150",
+          "18",
+          "359,500"
+        ],
+        [
+          "00102",
+          "Hang 187",
+          "71",
+          "269,000"
+        ],
+        [
+          "00103",
+          "Hang 13",
+          "27",
+          "178,500"
+        ],
+        [
+          "00104",
+          "Hang 50",
+          "80",
+          "88,000"
+        ],
+        [
+          "00105",
+          "Hang 87",
+          "36",
+          "447,500"
+        ],
+        [
+          "00106",
+          "Hang 124",
+          "89",
+          "357,000"
+        ],
+        [
+          "00107",
+          "Hang 161",
+          "45",
+          "266,500"
+        ],
+        [
+          "00108",
+          "Hang 198",
+          "1",
+          "176,000"
+        ],
+        [
+          "00109",
+          "Hang 24",
+          "54",
+          "85,500"
+        ],
+        [
+          "00110",
+          "Hang 61",
+          "10",
+          "445,000"
+        ],
+        [
+          "00111",
+          "Hang 98",
+          "63",
+          "354,500"
+        ],
+        [
+          "00112",
+          "Hang 135",
+          "19",
+          "264,000"
+        ],
+        [
+          "00113",
+          "Hang 172",
+          "72",
+          "173,500"
+        ],
+        [
+          "00114",
+          "Hang 209",
+          "28",
+          "83,000"
+        ],
+        [
+          "00115",
+          "Hang 35",
+          "81",
+          "442,500"
+        ],
+        [
+          "00116",
+          "Hang 72",
+          "37",
+          "352,000"
+        ],
+        [
+          "00117",
+          "Hang 109",
+          "90",
+          "261,500"
+        ],
+        [
+          "00118",
+          "Hang 146",
+          "46",
+          "171,000"
+        ],
+        [
+          "00119",
+          "Hang 183",
+          "2",
+          "80,500"
+        ],
+        [
+          "00120",
+          "Hang 9",
+          "55",
+          "440,000"
+        ],
+        [
+          "00121",
+          "Hang 46",
+          "11",
+          "349,500"
+        ],
+        [
+          "00122",
+          "Hang 83",
+          "64",
+          "259,000"
+        ],
+        [
+          "00123",
+          "Hang 120",
+          "20",
+          "168,500"
+        ],
+        [
+          "00124",
+          "Hang 157",
+          "73",
+          "78,000"
+        ],
+        [
+          "00125",
+          "Hang 194",
+          "29",
+          "437,500"
+        ]
+      ],
+      "ket_qua\\khohang_trang6_bang1.csv": [
+        [
+          "Ma",
+          "Ten hang",
+          "So luong",
+          "Gia"
+        ],
+        [
+          "00126",
+          "Hang 20",
+          "82",
+          "347,000"
+        ],
+        [
+          "00127",
+          "Hang 57",
+          "38",
+          "256,500"
+        ],
+        [
+          "00128",
+          "Hang 94",
+          "91",
+          "166,000"
+        ],
+        [
+          "00129",
+          "Hang 131",
+          "47",
+          "75,500"
+        ],
+        [
+          "00130",
+          "Hang 168",
+          "3",
+          "435,000"
+        ],
+        [
+          "00131",
+          "Hang 205",
+          "56",
+          "344,500"
+        ],
+        [
+          "00132",
+          "Hang 31",
+          "12",
+          "254,000"
+        ],
+        [
+          "00133",
+          "Hang 68",
+          "65",
+          "163,500"
+        ],
+        [
+          "00134",
+          "Hang 105",
+          "21",
+          "73,000"
+        ],
+        [
+          "00135",
+          "Hang 142",
+          "74",
+          "432,500"
+        ],
+        [
+          "00136",
+          "Hang 179",
+          "30",
+          "342,000"
+        ],
+        [
+          "00137",
+          "Hang 5",
+          "83",
+          "251,500"
+        ],
+        [
+          "00138",
+          "Hang 42",
+          "39",
+          "161,000"
+        ],
+        [
+          "00139",
+          "Hang 79",
+          "92",
+          "70,500"
+        ],
+        [
+          "00140",
+          "Hang 116",
+          "48",
+          "430,000"
+        ],
+        [
+          "00141",
+          "Hang 153",
+          "4",
+          "339,500"
+        ],
+        [
+          "00142",
+          "Hang 190",
+          "57",
+          "249,000"
+        ],
+        [
+          "00143",
+          "Hang 16",
+          "13",
+          "158,500"
+        ],
+        [
+          "00144",
+          "Hang 53",
+          "66",
+          "68,000"
+        ],
+        [
+          "00145",
+          "Hang 90",
+          "22",
+          "427,500"
+        ],
+        [
+          "00146",
+          "Hang 127",
+          "75",
+          "337,000"
+        ],
+        [
+          "00147",
+          "Hang 164",
+          "31",
+          "246,500"
+        ],
+        [
+          "00148",
+          "Hang 201",
+          "84",
+          "156,000"
+        ],
+        [
+          "00149",
+          "Hang 27",
+          "40",
+          "65,500"
+        ],
+        [
+          "00150",
+          "Hang 64",
+          "93",
+          "425,000"
+        ]
+      ],
+      "ket_qua\\khohang_trang7_bang1.csv": [
+        [
+          "Ma",
+          "Ten hang",
+          "So luong",
+          "Gia"
+        ],
+        [
+          "00151",
+          "Hang 101",
+          "49",
+          "334,500"
+        ],
+        [
+          "00152",
+          "Hang 138",
+          "5",
+          "244,000"
+        ],
+        [
+          "00153",
+          "Hang 175",
+          "58",
+          "153,500"
+        ],
+        [
+          "00154",
+          "Hang 1",
+          "14",
+          "63,000"
+        ],
+        [
+          "00155",
+          "Hang 38",
+          "67",
+          "422,500"
+        ],
+        [
+          "00156",
+          "Hang 75",
+          "23",
+          "332,000"
+        ],
+        [
+          "00157",
+          "Hang 112",
+          "76",
+          "241,500"
+        ],
+        [
+          "00158",
+          "Hang 149",
+          "32",
+          "151,000"
+        ],
+        [
+          "00159",
+          "Hang 186",
+          "85",
+          "60,500"
+        ],
+        [
+          "00160",
+          "Hang 12",
+          "41",
+          "420,000"
+        ],
+        [
+          "00161",
+          "Hang 49",
+          "94",
+          "329,500"
+        ],
+        [
+          "00162",
+          "Hang 86",
+          "50",
+          "239,000"
+        ],
+        [
+          "00163",
+          "Hang 123",
+          "6",
+          "148,500"
+        ],
+        [
+          "00164",
+          "Hang 160",
+          "59",
+          "58,000"
+        ],
+        [
+          "00165",
+          "Hang 197",
+          "15",
+          "417,500"
+        ],
+        [
+          "00166",
+          "Hang 23",
+          "68",
+          "327,000"
+        ],
+        [
+          "00167",
+          "Hang 60",
+          "24",
+          "236,500"
+        ],
+        [
+          "00168",
+          "Hang 97",
+          "77",
+          "146,000"
+        ],
+        [
+          "00169",
+          "Hang 134",
+          "33",
+          "55,500"
+        ],
+        [
+          "00170",
+          "Hang 171",
+          "86",
+          "415,000"
+        ],
+        [
+          "00171",
+          "Hang 208",
+          "42",
+          "324,500"
+        ],
+        [
+          "00172",
+          "Hang 34",
+          "95",
+          "234,000"
+        ],
+        [
+          "00173",
+          "Hang 71",
+          "51",
+          "143,500"
+        ],
+        [
+          "00174",
+          "Hang 108",
+          "7",
+          "53,000"
+        ],
+        [
+          "00175",
+          "Hang 145",
+          "60",
+          "412,500"
+        ]
+      ],
+      "ket_qua\\khohang_trang8_bang1.csv": [
+        [
+          "Ma",
+          "Ten hang",
+          "So luong",
+          "Gia"
+        ],
+        [
+          "00176",
+          "Hang 182",
+          "16",
+          "322,000"
+        ],
+        [
+          "00177",
+          "Hang 8",
+          "69",
+          "231,500"
+        ],
+        [
+          "00178",
+          "Hang 45",
+          "25",
+          "141,000"
+        ],
+        [
+          "00179",
+          "Hang 82",
+          "78",
+          "50,500"
+        ],
+        [
+          "00180",
+          "Hang 119",
+          "34",
+          "410,000"
+        ],
+        [
+          "00181",
+          "Hang 156",
+          "87",
+          "319,500"
+        ],
+        [
+          "00182",
+          "Hang 193",
+          "43",
+          "229,000"
+        ],
+        [
+          "00183",
+          "Hang 19",
+          "96",
+          "138,500"
+        ],
+        [
+          "00184",
+          "Hang 56",
+          "52",
+          "498,000"
+        ],
+        [
+          "00185",
+          "Hang 93",
+          "8",
+          "407,500"
+        ],
+        [
+          "00186",
+          "Hang 130",
+          "61",
+          "317,000"
+        ],
+        [
+          "00187",
+          "Hang 167",
+          "17",
+          "226,500"
+        ],
+        [
+          "00188",
+          "Hang 204",
+          "70",
+          "136,000"
+        ],
+        [
+          "00189",
+          "Hang 30",
+          "26",
+          "495,500"
+        ],
+        [
+          "00190",
+          "Hang 67",
+          "79",
+          "405,000"
+        ],
+        [
+          "00191",
+          "Hang 104",
+          "35",
+          "314,500"
+        ],
+        [
+          "00192",
+          "Hang 141",
+          "88",
+          "224,000"
+        ],
+        [
+          "00193",
+          "Hang 178",
+          "44",
+          "133,500"
+        ],
+        [
+          "00194",
+          "Hang 4",
+          "0",
+          "493,000"
+        ],
+        [
+          "00195",
+          "Hang 41",
+          "53",
+          "402,500"
+        ],
+        [
+          "00196",
+          "Hang 78",
+          "9",
+          "312,000"
+        ],
+        [
+          "00197",
+          "Hang 115",
+          "62",
+          "221,500"
+        ],
+        [
+          "00198",
+          "Hang 152",
+          "18",
+          "131,000"
+        ],
+        [
+          "00199",
+          "Hang 189",
+          "71",
+          "490,500"
+        ],
+        [
+          "00200",
+          "Hang 15",
+          "27",
+          "400,000"
+        ]
+      ]
+    },
+    "answer": "Đã lấy hết bảng trong `khohang.pdf`: 8 trang, mỗi trang 1 bảng, lưu thành 8 file CSV trong `ket_qua`. Tổng cộng có 200 mặt hàng, mã 00001 đến 00200, không thiếu mã nào. Cả 8 file đều qua bước kiểm tra, và script không cảnh báo gì.\n\n| File | Mã hàng |\n|---|---|\n| `khohang_trang1_bang1.csv` | 00001–00025 |\n| `khohang_trang2_bang1.csv` | 00026–00050 |\n| `khohang_trang3_bang1.csv` | 00051–00075 |\n| `khohang_trang4_bang1.csv` | 00076–00100 |\n| `khohang_trang5_bang1.csv` | 00101–00125 |\n| `khohang_trang6_bang1.csv` | 00126–00150 |\n| `khohang_trang7_bang1.csv` | 00151–00175 |\n| `khohang_trang8_bang1.csv` | 00176–00200 |\n\nMỗi file có 1 dòng tiêu đề, 25 dòng dữ liệu và 4 cột: Ma, Ten hang, So luong, Gia.\n\n**Lưu ý khi mở bằng Excel:**\n- **Cột Ma:** nếu mở trực tiếp, Excel thường bỏ số 0 ở đầu (`00001` thành `1`). Để giữ nguyên, dùng Data > From Text/CSV và chọn kiểu Text cho cột này.\n- **Cột Gia:** giá giữ nguyên dấu phẩy ngăn hàng nghìn như trong PDF (`409,500`). Nếu máy đặt vùng Việt Nam, Excel có thể hiểu nhầm thành 409,5.\n\nCả 8 bảng có cùng cột và mã nối tiếp nhau, có vẻ là một danh sách bị ngắt theo trang. Nếu bạn cần, tôi có thể gộp thành một file CSV duy nhất.",
+    "turns": 8,
+    "seconds": 15,
+    "cost_usd": 0.3686302,
+    "denied": 1
+  }
+]

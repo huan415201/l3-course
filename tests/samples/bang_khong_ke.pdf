@@ -1,0 +1,48 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 597 >>
+stream
+BT /F1 11 Tf 65 705 Td (Ma) Tj ET
+BT /F1 11 Tf 175 705 Td (Ten hang) Tj ET
+BT /F1 11 Tf 285 705 Td (So luong) Tj ET
+BT /F1 11 Tf 395 705 Td (Gia) Tj ET
+BT /F1 11 Tf 65 680 Td (A01) Tj ET
+BT /F1 11 Tf 175 680 Td (But bi) Tj ET
+BT /F1 11 Tf 285 680 Td (10) Tj ET
+BT /F1 11 Tf 395 680 Td (5000) Tj ET
+BT /F1 11 Tf 65 655 Td (A02) Tj ET
+BT /F1 11 Tf 175 655 Td (Vo ke ngang) Tj ET
+BT /F1 11 Tf 285 655 Td (25) Tj ET
+BT /F1 11 Tf 395 655 Td (12000) Tj ET
+BT /F1 11 Tf 65 630 Td (A03) Tj ET
+BT /F1 11 Tf 175 630 Td (Thuoc ke) Tj ET
+BT /F1 11 Tf 285 630 Td (7) Tj ET
+BT /F1 11 Tf 395 630 Td (8000) Tj ET
+
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000889 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+959
+%%EOF

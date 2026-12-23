@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+# Được tạo lại khi chạy test
+tests/eval-project/
+tests/out/
+tests/trigger-results.json

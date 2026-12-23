@@ -1,0 +1,132 @@
+{
+  "summary": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "tn": 10,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "results": [
+    {
+      "prompt": "lấy hết tất cả bảng trong report.pdf",
+      "expected": true,
+      "skill": "pdf-helper",
+      "ok": true
+    },
+    {
+      "prompt": "lấy table trong file report.pdf",
+      "expected": true,
+      "skill": "pdf-helper",
+      "ok": true
+    },
+    {
+      "prompt": "export table trong file report.pdf",
+      "expected": true,
+      "skill": "pdf-helper",
+      "ok": true
+    },
+    {
+      "prompt": "xuất dữ liệu bảng trong report.pdf",
+      "expected": true,
+      "skill": "pdf-helper",
+      "ok": true
+    },
+    {
+      "prompt": "lấy danh sách học sinh trong file diemdanh.pdf ra csv",
+      "expected": true,
+      "skill": "pdf-helper",
+      "ok": true
+    },
+    {
+      "prompt": "lấy danh sách hàng giảm giá trong file sale.pdf",
+      "expected": true,
+      "skill": "pdf-helper",
+      "ok": true
+    },
+    {
+      "prompt": "lấy danh sách mặt hàng và giá trong hoadon.pdf ra Excel",
+      "expected": true,
+      "skill": "pdf-helper",
+      "ok": true
+    },
+    {
+      "prompt": "chuyển số liệu trong baocao.pdf sang Excel",
+      "expected": true,
+      "skill": "pdf-helper",
+      "ok": true
+    },
+    {
+      "prompt": "copy bảng lương trong luong.pdf ra csv giúp mình",
+      "expected": true,
+      "skill": "pdf-helper",
+      "ok": true
+    },
+    {
+      "prompt": "pull the numbers on page 3 of report.pdf into a spreadsheet",
+      "expected": true,
+      "skill": "pdf-helper",
+      "ok": true
+    },
+    {
+      "prompt": "check file doc này",
+      "expected": false,
+      "skill": null,
+      "ok": true
+    },
+    {
+      "prompt": "tóm tắt file report.pdf",
+      "expected": false,
+      "skill": null,
+      "ok": true
+    },
+    {
+      "prompt": "export table trong file report.docx",
+      "expected": false,
+      "skill": "anthropic-skills:docx",
+      "ok": true
+    },
+    {
+      "prompt": "thêm bảng vào file report.pdf",
+      "expected": false,
+      "skill": "anthropic-skills:pdf",
+      "ok": true
+    },
+    {
+      "prompt": "gộp report1.pdf và report2.pdf",
+      "expected": false,
+      "skill": "anthropic-skills:pdf",
+      "ok": true
+    },
+    {
+      "prompt": "đặt mật khẩu cho file luong.pdf",
+      "expected": false,
+      "skill": "anthropic-skills:pdf",
+      "ok": true
+    },
+    {
+      "prompt": "lấy bảng giá trên trang web này ra csv",
+      "expected": false,
+      "skill": null,
+      "ok": true
+    },
+    {
+      "prompt": "chuyển bảng trong data.csv thành file pdf",
+      "expected": false,
+      "skill": "anthropic-skills:pdf",
+      "ok": true
+    },
+    {
+      "prompt": "chuyển file data.xlsx sang csv",
+      "expected": false,
+      "skill": "anthropic-skills:xlsx",
+      "ok": true
+    },
+    {
+      "prompt": "xem bảng trong report.pdf rồi cho biết tháng nào doanh thu cao nhất",
+      "expected": false,
+      "skill": null,
+      "ok": true
+    }
+  ]
+}
