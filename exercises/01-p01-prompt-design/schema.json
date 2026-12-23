@@ -1,0 +1,34 @@
+{
+  "type": "object",
+  "properties": {
+    "request_type": {
+      "type": "string",
+      "enum": [
+        "refund",
+        "exchange",
+        "stock_check",
+        "sale_check",
+        "support",
+        "spam",
+        "other"
+      ]
+    },
+    "order_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^ORD-[0-9]{5}$"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "request_type",
+    "order_number",
+    "summary"
+  ],
+  "additionalProperties": false
+}

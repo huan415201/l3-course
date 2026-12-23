@@ -1,0 +1,27 @@
+[
+  {
+    "email": "Hi, I bought Skyrim yesterday and it boosted with different game, I need to exchange this game. My order is ORD-39857",
+    "request_type": "exchange",
+    "order_number": "ORD-39857"
+  },
+  {
+    "email": "Just wanna ask if you guys happen to have pokemon XD? Im in Albany. Thanks",
+    "request_type": "stock_check",
+    "order_number": null
+  },
+  {
+    "email": "Can I have a refund for ORD-199333? Here is my receipt (attachment)",
+    "request_type": "refund",
+    "order_number": null
+  },
+  {
+    "email": "Hi, I have been calling for support many times but they always say they will get back to me but I still got no call. I want a refund asap for my order ORD-56833",
+    "request_type": "refund",
+    "order_number": "ORD-56833"
+  },
+  {
+    "email": "Hello, I need to change the delivery address on ORD-29911 to ABC street. Thanks",
+    "request_type": "other",
+    "order_number": "ORD-29911"
+  }
+]
