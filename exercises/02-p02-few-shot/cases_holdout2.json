@@ -1,0 +1,12 @@
+[
+  {"email": "Hi, can I have support on the diablo game I just bought? If not I wanna refund. My order number is ORD-12467", "request_type": "support", "order_number": "ORD-12467"},
+  {"email": "Do you guys by any chance have GOTY on the stock? If not I wanna exchange my last purchase with PoE2", "request_type": "stock_check", "order_number": null},
+  {"email": "I just bought GTA6 and it sucks. Do you guys have sale now? I wanna refund if I can't buy any new game to replace it.", "request_type": "sale_check", "order_number": null},
+  {"email": "Refund my preorder ORD-60417 if Starfield isn't going on sale this month.", "request_type": "sale_check", "order_number": "ORD-60417"},
+  {"email": "I want my money back for ORD-71950. If that's not possible, I'll take a different game instead.", "request_type": "refund", "order_number": "ORD-71950"},
+  {"email": "Can you swap my Switch copy of Hollow Knight for the PS5 one? If you can't, I demand a full refund right now. ORD-84326", "request_type": "exchange", "order_number": "ORD-84326"},
+  {"email": "FULL REFUND NOW if nobody can tell me how to get past this black screen! ORD-15873", "request_type": "support", "order_number": "ORD-15873"},
+  {"email": "Send me a replacement controller, mine is dead. Or give me the money back, but I'd rather have the controller. ORD-29064", "request_type": "exchange", "order_number": "ORD-29064"},
+  {"email": "Is the Zelda collector's edition back yet? If it is, I'll return my standard copy for it. ORD-90738", "request_type": "exchange", "order_number": "ORD-90738"},
+  {"email": "I'd like a refund for ORD-36285, unless there's a sale coming where I could get the deluxe version cheaper.", "request_type": "sale_check", "order_number": "ORD-36285"}
+]

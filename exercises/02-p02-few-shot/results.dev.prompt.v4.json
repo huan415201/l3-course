@@ -1,0 +1,400 @@
+{
+  "summary": {
+    "prompt": "prompt.v4.md",
+    "prompt_sha256": "fded15130ea2",
+    "cases": "dev",
+    "cases_sha256": "1ea582520093",
+    "model": "claude-haiku-5-5",
+    "repeats": 5,
+    "schema_valid": 35,
+    "correct": 35,
+    "total": 35
+  },
+  "results": [
+    {
+      "source": "dev",
+      "email": "Do you have Zelda in stock? If not, I want my money back for ORD-11111.",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": "ORD-11111"
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": \"ORD-11111\", \"summary\": \"Customer asks whether Zelda is in stock. If it is not, they want a refund for order ORD-11111.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "Do you have Zelda in stock? If not, I want my money back for ORD-11111.",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": "ORD-11111"
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": \"ORD-11111\", \"summary\": \"Customer asks whether Zelda is in stock. If it is not, they want a refund for order ORD-11111.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "Do you have Zelda in stock? If not, I want my money back for ORD-11111.",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": "ORD-11111"
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": \"ORD-11111\", \"summary\": \"Customer asks whether Zelda is in stock. If it is not, they want a refund for order ORD-11111.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "Do you have Zelda in stock? If not, I want my money back for ORD-11111.",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": "ORD-11111"
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": \"ORD-11111\", \"summary\": \"Customer asks whether Zelda is in stock. If it is not, they want a refund for order ORD-11111.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "Do you have Zelda in stock? If not, I want my money back for ORD-11111.",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": "ORD-11111"
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": \"ORD-11111\", \"summary\": \"Customer asks whether Zelda is in stock. If it is not, they want a refund for order ORD-11111.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "I want a refund for ORD-22222. Also, when is your next sale?",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-22222"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-22222\", \"summary\": \"Customer wants a refund for order ORD-22222. They also asked when the next sale is.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "I want a refund for ORD-22222. Also, when is your next sale?",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-22222"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-22222\", \"summary\": \"Customer wants a refund for order ORD-22222. They also asked when the next sale is.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "I want a refund for ORD-22222. Also, when is your next sale?",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-22222"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-22222\", \"summary\": \"Customer wants a refund for order ORD-22222. They also asked when the next sale is, which Marketing may need to answer.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "I want a refund for ORD-22222. Also, when is your next sale?",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-22222"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-22222\", \"summary\": \"Customer wants a refund for order ORD-22222. They also asked when the next sale is.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "I want a refund for ORD-22222. Also, when is your next sale?",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-22222"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-22222\", \"summary\": \"Customer wants a refund for order ORD-22222. They also asked when the next sale is, which may need a reply from Marketing.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "Hey, this game is great but it's really hard to play, I dont want a refund but I need some guide playing it. Can you guys help?",
+      "expected": {
+        "request_type": "support",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": null, \"summary\": \"Customer finds the game very hard to play and asks for a guide. They do not want a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "Hey, this game is great but it's really hard to play, I dont want a refund but I need some guide playing it. Can you guys help?",
+      "expected": {
+        "request_type": "support",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": null, \"summary\": \"Customer finds a game they purchased hard to play and does not want a refund. They are asking for a guide or help with gameplay.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "Hey, this game is great but it's really hard to play, I dont want a refund but I need some guide playing it. Can you guys help?",
+      "expected": {
+        "request_type": "support",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": null, \"summary\": \"Customer says the game they purchased is very difficult to play and does not want a refund. They are asking for guidance on how to play it.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "Hey, this game is great but it's really hard to play, I dont want a refund but I need some guide playing it. Can you guys help?",
+      "expected": {
+        "request_type": "support",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": null, \"summary\": \"Customer says the game is great but very hard to play. They do not want a refund and are asking for a guide to help them play.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "Hey, this game is great but it's really hard to play, I dont want a refund but I need some guide playing it. Can you guys help?",
+      "expected": {
+        "request_type": "support",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": null, \"summary\": \"Customer says the game they purchased is very hard to play and asks for a guide. They do not want a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "Hello, I just bought a game from you guys yesterday (ORD-38443). Can I ask when will this game be sale again? I wanna buy this game for my cousin, also here is my stream channel: example.com/mystream",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-38443"
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-38443\", \"summary\": \"Customer bought a game yesterday (ORD-38443) and asks when it will go on sale again, because they want to buy it for their cousin. They also shared a stream channel link (example.com/mystream).\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "Hello, I just bought a game from you guys yesterday (ORD-38443). Can I ask when will this game be sale again? I wanna buy this game for my cousin, also here is my stream channel: example.com/mystream",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-38443"
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-38443\", \"summary\": \"Customer bought a game yesterday and asks when it will go on sale again, as they want to buy it for their cousin. The email also includes a link to their stream channel.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "Hello, I just bought a game from you guys yesterday (ORD-38443). Can I ask when will this game be sale again? I wanna buy this game for my cousin, also here is my stream channel: example.com/mystream",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-38443"
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-38443\", \"summary\": \"Customer bought a game yesterday and asks when it will go on sale again, as they want to buy it for their cousin. The email also includes a stream channel link (example.com/mystream).\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "Hello, I just bought a game from you guys yesterday (ORD-38443). Can I ask when will this game be sale again? I wanna buy this game for my cousin, also here is my stream channel: example.com/mystream",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-38443"
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-38443\", \"summary\": \"Customer bought a game yesterday (ORD-38443) and asks when it will go on sale again, so they can buy it for their cousin. They also shared a stream channel link (example.com/mystream).\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "Hello, I just bought a game from you guys yesterday (ORD-38443). Can I ask when will this game be sale again? I wanna buy this game for my cousin, also here is my stream channel: example.com/mystream",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-38443"
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-38443\", \"summary\": \"Customer bought a game yesterday (ORD-38443) and asks when it will go on sale again. They want to buy it for their cousin. They also shared a stream channel link (example.com/mystream).\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "Hi is the new Wolverine game still in stock? I want to exchange the pokemon game I just bought with that one",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange the Pokemon game they just bought for the new Wolverine game. They also asked whether Wolverine is in stock. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "Hi is the new Wolverine game still in stock? I want to exchange the pokemon game I just bought with that one",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange the Pokemon game they just bought for the new Wolverine game. They also asked whether Wolverine is still in stock, so check stock first. No order number was given.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "Hi is the new Wolverine game still in stock? I want to exchange the pokemon game I just bought with that one",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange the Pokemon game they just bought for the new Wolverine game. They also asked whether Wolverine is in stock, so check stock before processing the exchange. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "Hi is the new Wolverine game still in stock? I want to exchange the pokemon game I just bought with that one",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange the Pokemon game they just bought for the new Wolverine game. They also asked whether Wolverine is still in stock, so check availability first.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "Hi is the new Wolverine game still in stock? I want to exchange the pokemon game I just bought with that one",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange the Pokemon game they just bought for the new Wolverine game. They also asked whether Wolverine is still in stock. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "I can't believe you rejected my last email! Pokemon XD is the same price as this Flapp Bird game so it's totally fair to exchange! You know what, how about Skyrim? It's cheaper, you can keep the charge. I swear to god if you refuse my request again, I will post on reddit about this",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange a Pokemon XD purchase for Skyrim (earlier mentioned Flapp Bird) and keep the charge. They say a previous exchange request was rejected and threaten to post on Reddit if refused again. No order number was given.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "I can't believe you rejected my last email! Pokemon XD is the same price as this Flapp Bird game so it's totally fair to exchange! You know what, how about Skyrim? It's cheaper, you can keep the charge. I swear to god if you refuse my request again, I will post on reddit about this",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange a Flappy Bird game for Pokemon XD, or alternatively for Skyrim, and says the customer keeps the charge. They are threatening to post on Reddit if the request is refused again, and they reference a previous rejected email. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "I can't believe you rejected my last email! Pokemon XD is the same price as this Flapp Bird game so it's totally fair to exchange! You know what, how about Skyrim? It's cheaper, you can keep the charge. I swear to god if you refuse my request again, I will post on reddit about this",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange a game they bought, first asking for Pokemon XD in place of a Flapp Bird game, then offering Skyrim instead and saying they can keep the charge. They say a previous email was rejected and threaten to post on Reddit if refused again.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "I can't believe you rejected my last email! Pokemon XD is the same price as this Flapp Bird game so it's totally fair to exchange! You know what, how about Skyrim? It's cheaper, you can keep the charge. I swear to god if you refuse my request again, I will post on reddit about this",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer is following up on a rejected exchange request, asking to swap their purchase (apparently Pokemon XD) for Skyrim, which they say is cheaper, and keep the price difference charged. They threaten to post about it on Reddit if refused again. No order number was given.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "I can't believe you rejected my last email! Pokemon XD is the same price as this Flapp Bird game so it's totally fair to exchange! You know what, how about Skyrim? It's cheaper, you can keep the charge. I swear to god if you refuse my request again, I will post on reddit about this",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange a game, saying Pokemon XD costs the same as Flappy Bird, and now proposes Skyrim instead, offering to let the store keep the charge. They say they are following up on a previous rejected email and will post on Reddit if refused again. No order number was given.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "I can't believe there are so many banana peels in your store! Like what, is this a zoo or something?",
+      "expected": {
+        "request_type": "other",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"No clear request. Customer says there are many banana peels in the store and jokingly asks if it is a zoo.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "I can't believe there are so many banana peels in your store! Like what, is this a zoo or something?",
+      "expected": {
+        "request_type": "other",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"No clear request. Customer remarks that the store has many banana peels and jokes that it is like a zoo.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "I can't believe there are so many banana peels in your store! Like what, is this a zoo or something?",
+      "expected": {
+        "request_type": "other",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"No clear request. Customer jokingly remarks on banana peels in the store and asks if it is a zoo.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "I can't believe there are so many banana peels in your store! Like what, is this a zoo or something?",
+      "expected": {
+        "request_type": "other",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"No clear request. Customer says there are many banana peels in the store and jokes that it is like a zoo.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev",
+      "email": "I can't believe there are so many banana peels in your store! Like what, is this a zoo or something?",
+      "expected": {
+        "request_type": "other",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"No clear request. Customer comments on banana peels in the store and asks if it is a zoo.\"}",
+      "schema_errors": [],
+      "correct": true
+    }
+  ]
+}

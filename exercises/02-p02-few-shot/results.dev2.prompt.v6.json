@@ -1,0 +1,1500 @@
+{
+  "summary": {
+    "prompt": "prompt.v6.md",
+    "prompt_sha256": "9de2397f229f",
+    "cases": "dev2",
+    "cases_sha256": "6ee491b69423",
+    "model": "claude-haiku-5-5",
+    "repeats": 5,
+    "schema_valid": 135,
+    "correct": 124,
+    "total": 135
+  },
+  "results": [
+    {
+      "source": "dev2",
+      "email": "Do you have Zelda in stock? If not, I want my money back for ORD-11111.",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": "ORD-11111"
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": \"ORD-11111\", \"summary\": \"Customer asks if Zelda is in stock. If it is not, they want a refund for order ORD-11111. Check stock first.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Do you have Zelda in stock? If not, I want my money back for ORD-11111.",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": "ORD-11111"
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": \"ORD-11111\", \"summary\": \"Customer asks if Zelda is in stock. If it is not, they want a refund for order ORD-11111.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Do you have Zelda in stock? If not, I want my money back for ORD-11111.",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": "ORD-11111"
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": \"ORD-11111\", \"summary\": \"Customer asks if Zelda is in stock. If it is not, they want a refund for ORD-11111.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Do you have Zelda in stock? If not, I want my money back for ORD-11111.",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": "ORD-11111"
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": \"ORD-11111\", \"summary\": \"Customer asks if Zelda is in stock. If it is not, they want a refund for order ORD-11111.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Do you have Zelda in stock? If not, I want my money back for ORD-11111.",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": "ORD-11111"
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": \"ORD-11111\", \"summary\": \"Customer asks if Zelda is in stock. If it is not, they want a refund for ORD-11111.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I want a refund for ORD-22222. Also, when is your next sale?",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-22222"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-22222\", \"summary\": \"Customer wants a refund for order ORD-22222. They also ask when the next sale is, which Marketing should answer.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I want a refund for ORD-22222. Also, when is your next sale?",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-22222"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-22222\", \"summary\": \"Customer wants a refund for order ORD-22222. They also asked when the next sale is, so Marketing may need to reply to that question.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I want a refund for ORD-22222. Also, when is your next sale?",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-22222"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-22222\", \"summary\": \"Customer wants a refund for order ORD-22222. They also asked when the next sale is, so they may reconsider if a sale is coming up.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I want a refund for ORD-22222. Also, when is your next sale?",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-22222"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-22222\", \"summary\": \"Customer wants a refund for order ORD-22222. They also asked when the next sale is, which Marketing should answer.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I want a refund for ORD-22222. Also, when is your next sale?",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-22222"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-22222\", \"summary\": \"Customer wants a refund for order ORD-22222. They also asked when the next sale is, so Marketing may need to reply to that question.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hey, this game is great but it's really hard to play, I dont want a refund but I need some guide playing it. Can you guys help?",
+      "expected": {
+        "request_type": "support",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": null, \"summary\": \"Customer finds the game very hard and asks for a guide to help them play. They do not want a refund. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hey, this game is great but it's really hard to play, I dont want a refund but I need some guide playing it. Can you guys help?",
+      "expected": {
+        "request_type": "support",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": null, \"summary\": \"Customer likes the game but finds it very hard to play and asks for a guide. They do not want a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hey, this game is great but it's really hard to play, I dont want a refund but I need some guide playing it. Can you guys help?",
+      "expected": {
+        "request_type": "support",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": null, \"summary\": \"Customer enjoys the game but finds it very hard and needs a guide to progress. They do not want a refund. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hey, this game is great but it's really hard to play, I dont want a refund but I need some guide playing it. Can you guys help?",
+      "expected": {
+        "request_type": "support",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": null, \"summary\": \"Customer likes the game but finds it very hard and wants help with a guide to get through it. They do not want a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hey, this game is great but it's really hard to play, I dont want a refund but I need some guide playing it. Can you guys help?",
+      "expected": {
+        "request_type": "support",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": null, \"summary\": \"Customer likes the game but finds it very hard and needs a guide to get through it. They do not want a refund. The email does not include an order number.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hello, I just bought a game from you guys yesterday (ORD-38443). Can I ask when will this game be sale again? I wanna buy this game for my cousin, also here is my stream channel: example.com/mystream",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-38443"
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-38443\", \"summary\": \"Customer bought a game yesterday and asks when it will go on sale again, so they can buy a copy for their cousin. They also included a link to their stream channel.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hello, I just bought a game from you guys yesterday (ORD-38443). Can I ask when will this game be sale again? I wanna buy this game for my cousin, also here is my stream channel: example.com/mystream",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-38443"
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-38443\", \"summary\": \"Customer bought a game yesterday and asks when it will go on sale again, as they want to buy it for their cousin. The email also includes a link to their stream channel.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hello, I just bought a game from you guys yesterday (ORD-38443). Can I ask when will this game be sale again? I wanna buy this game for my cousin, also here is my stream channel: example.com/mystream",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-38443"
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-38443\", \"summary\": \"Customer bought a game yesterday and asks when it will go on sale again so they can buy a copy for their cousin. They also included a link to their stream channel (example.com/mystream).\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hello, I just bought a game from you guys yesterday (ORD-38443). Can I ask when will this game be sale again? I wanna buy this game for my cousin, also here is my stream channel: example.com/mystream",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-38443"
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-38443\", \"summary\": \"Customer bought this game yesterday and asks when it will go on sale again. They want to buy a copy for their cousin. They also included a stream channel link.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hello, I just bought a game from you guys yesterday (ORD-38443). Can I ask when will this game be sale again? I wanna buy this game for my cousin, also here is my stream channel: example.com/mystream",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-38443"
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-38443\", \"summary\": \"Customer bought a game yesterday and asks when it will go on sale again, so they can buy it for their cousin. They also shared a stream channel link (example.com/mystream).\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hi is the new Wolverine game still in stock? I want to exchange the pokemon game I just bought with that one",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange the Pokemon game they just bought for the new Wolverine game. Check that Wolverine is in stock first.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hi is the new Wolverine game still in stock? I want to exchange the pokemon game I just bought with that one",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer asks whether the new Wolverine game is in stock and wants to exchange the Pokemon game they just bought for it. Check Wolverine's stock first. The email has no order number, so ask the customer for it.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hi is the new Wolverine game still in stock? I want to exchange the pokemon game I just bought with that one",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer asks if the new Wolverine game is in stock and wants to exchange the Pokemon game they just bought for it. Check Wolverine stock first. The email has no order number.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hi is the new Wolverine game still in stock? I want to exchange the pokemon game I just bought with that one",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange the Pokemon game they just bought for the new Wolverine game. Check that Wolverine is in stock first. The email has no order number.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hi is the new Wolverine game still in stock? I want to exchange the pokemon game I just bought with that one",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer asks whether the new Wolverine game is in stock and wants to exchange the Pokemon game they just bought for it. Check Wolverine stock first. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I can't believe you rejected my last email! Pokemon XD is the same price as this Flapp Bird game so it's totally fair to exchange! You know what, how about Skyrim? It's cheaper, you can keep the charge. I swear to god if you refuse my request again, I will post on reddit about this",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange their Flappy Bird game for Pokemon XD, or alternatively Skyrim (which they say is cheaper, with the charge kept), and says this is a follow-up to a previously rejected email. They threaten to post on Reddit if the request is refused again. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I can't believe you rejected my last email! Pokemon XD is the same price as this Flapp Bird game so it's totally fair to exchange! You know what, how about Skyrim? It's cheaper, you can keep the charge. I swear to god if you refuse my request again, I will post on reddit about this",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange their Flappy Bird game for Pokemon XD, or for Skyrim, which they say is cheaper and would let the store keep the charge. Their previous exchange request was rejected, and they threatened to post about it on Reddit if refused again. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I can't believe you rejected my last email! Pokemon XD is the same price as this Flapp Bird game so it's totally fair to exchange! You know what, how about Skyrim? It's cheaper, you can keep the charge. I swear to god if you refuse my request again, I will post on reddit about this",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange their Flapp Bird game for Skyrim, arguing that Pokemon XD is the same price and that they would keep the charge. They say a previous exchange request was refused and threaten to post on Reddit if this one is refused. No order number was given, so ask the customer for it.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I can't believe you rejected my last email! Pokemon XD is the same price as this Flapp Bird game so it's totally fair to exchange! You know what, how about Skyrim? It's cheaper, you can keep the charge. I swear to god if you refuse my request again, I will post on reddit about this",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange their Flappy Bird game for Pokemon XD, or for Skyrim as a cheaper alternative with no charge difference, and says a previous exchange request was rejected. They threaten to post about the store on Reddit if the request is refused again. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I can't believe you rejected my last email! Pokemon XD is the same price as this Flapp Bird game so it's totally fair to exchange! You know what, how about Skyrim? It's cheaper, you can keep the charge. I swear to god if you refuse my request again, I will post on reddit about this",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer previously asked to exchange their Flapp Bird game for Pokemon XD and was refused. They now want to exchange it for Skyrim instead, since it is cheaper, and keep the charge. They threaten to post on Reddit if refused again. No order number was given.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I can't believe there are so many banana peels in your store! Like what, is this a zoo or something?",
+      "expected": {
+        "request_type": "other",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"No clear request. Customer comments on banana peels in the store and asks if it is a zoo; this may be a complaint or a joke, so a person should confirm.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I can't believe there are so many banana peels in your store! Like what, is this a zoo or something?",
+      "expected": {
+        "request_type": "other",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"No clear request. Customer remarks that there are many banana peels in the store and jokingly asks if it is a zoo.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I can't believe there are so many banana peels in your store! Like what, is this a zoo or something?",
+      "expected": {
+        "request_type": "other",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"The email is unrelated to the store and has no request. The customer comments on banana peels and asks if the store is a zoo.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "dev2",
+      "email": "I can't believe there are so many banana peels in your store! Like what, is this a zoo or something?",
+      "expected": {
+        "request_type": "other",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"No clear request. The email jokes about banana peels in the store and does not ask for anything related to an order, product, or sale.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "dev2",
+      "email": "I can't believe there are so many banana peels in your store! Like what, is this a zoo or something?",
+      "expected": {
+        "request_type": "other",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"No clear request. The email is an unrelated joke about banana peels in the store and does not ask for any help.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "dev2",
+      "email": "I was going to ask for a refund, but my son got the game to install in the end. He just can't get past the second boss. Any tips? ORD-40112",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-40112"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-40112\", \"summary\": \"Customer's son got the game installed but cannot get past the second boss and asks for tips. The customer had considered a refund but no longer wants one.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I was going to ask for a refund, but my son got the game to install in the end. He just can't get past the second boss. Any tips? ORD-40112",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-40112"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-40112\", \"summary\": \"Customer was considering a refund, but their son got the game installed. He is stuck on the second boss and the customer wants tips. Provide gameplay tips for the second boss.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I was going to ask for a refund, but my son got the game to install in the end. He just can't get past the second boss. Any tips? ORD-40112",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-40112"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-40112\", \"summary\": \"Customer's son got the game installed but is stuck on the second boss and wants tips. The customer had considered a refund but no longer plans to request one.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I was going to ask for a refund, but my son got the game to install in the end. He just can't get past the second boss. Any tips? ORD-40112",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-40112"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-40112\", \"summary\": \"Customer was considering a refund, but their son got the game installed and now needs tips to get past the second boss. They have asked for gameplay tips, and no refund was requested.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I was going to ask for a refund, but my son got the game to install in the end. He just can't get past the second boss. Any tips? ORD-40112",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-40112"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-40112\", \"summary\": \"Customer's son got the game installed but is stuck at the second boss and asks for tips. The customer had considered a refund but is no longer requesting one.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hello dear store owner, we love your shop! Our agency can bring you 500 new customers a month. Can we book a call this week?",
+      "expected": {
+        "request_type": "spam",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"An agency offers to bring 500 new customers a month and asks for a call this week. This is an advertisement unrelated to a customer request.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hello dear store owner, we love your shop! Our agency can bring you 500 new customers a month. Can we book a call this week?",
+      "expected": {
+        "request_type": "spam",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"A marketing agency offers to bring 500 new customers a month and asks to book a call this week. This is an unsolicited advertisement.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hello dear store owner, we love your shop! Our agency can bring you 500 new customers a month. Can we book a call this week?",
+      "expected": {
+        "request_type": "spam",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"Marketing agency offers to bring 500 new customers a month and asks to book a call this week. This is an advertisement, not a customer request.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hello dear store owner, we love your shop! Our agency can bring you 500 new customers a month. Can we book a call this week?",
+      "expected": {
+        "request_type": "spam",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"A marketing agency offers to bring 500 new customers a month and asks to book a call this week. This is an advertisement unrelated to a customer request.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hello dear store owner, we love your shop! Our agency can bring you 500 new customers a month. Can we book a call this week?",
+      "expected": {
+        "request_type": "spam",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"No clear request. An agency offers to bring 500 new customers a month and asks to book a call, which is an advertisement unrelated to store operations.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Is Elden Ring discounted at the moment, or do I have to wait for Black Friday?",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer asks whether Elden Ring is currently discounted or whether they should wait for Black Friday. No order number was given.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Is Elden Ring discounted at the moment, or do I have to wait for Black Friday?",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer asks whether Elden Ring is currently discounted or whether they should wait for Black Friday. No order number was given.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Is Elden Ring discounted at the moment, or do I have to wait for Black Friday?",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer asks whether Elden Ring is currently discounted or whether they should wait for Black Friday. Check current sales and any upcoming events.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Is Elden Ring discounted at the moment, or do I have to wait for Black Friday?",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer asks whether Elden Ring is discounted now or if they should wait for Black Friday. Today is December 24, after Black Friday, so check current and upcoming sales.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Is Elden Ring discounted at the moment, or do I have to wait for Black Friday?",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer asks whether Elden Ring is currently discounted or whether they should wait for Black Friday. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Got the PS5 version but I own an Xbox. Order ORD-61820.",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-61820"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-61820\", \"summary\": \"Customer received the PS5 version of a game but owns an Xbox, so they need the Xbox version instead. Confirm the Xbox version is in stock before processing the exchange.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Got the PS5 version but I own an Xbox. Order ORD-61820.",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-61820"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-61820\", \"summary\": \"Customer received the PS5 version of a game but owns an Xbox, so they need the Xbox version instead. Check that the Xbox version is in stock before processing the exchange.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Got the PS5 version but I own an Xbox. Order ORD-61820.",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-61820"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-61820\", \"summary\": \"Customer received the PS5 version of a game but owns an Xbox, so they need the Xbox version. Check that the Xbox version is in stock and offer an exchange.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Got the PS5 version but I own an Xbox. Order ORD-61820.",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-61820"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-61820\", \"summary\": \"Customer received the PS5 version of a game but owns an Xbox, so they need the Xbox version instead. Check Xbox stock for the same title and arrange an exchange.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Got the PS5 version but I own an Xbox. Order ORD-61820.",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-61820"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-61820\", \"summary\": \"Customer received the PS5 version of a game but owns an Xbox, so they need the Xbox version instead. Check Xbox stock and arrange the exchange.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Disc arrived snapped in half. I've already bought it somewhere else so don't send another one. ORD-55207",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-55207"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-55207\", \"summary\": \"The game disc arrived snapped in half. The customer already bought the game elsewhere and does not want a replacement sent, so they likely want a refund for the damaged item.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Disc arrived snapped in half. I've already bought it somewhere else so don't send another one. ORD-55207",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-55207"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-55207\", \"summary\": \"Customer's game disc arrived snapped in half. They already bought a replacement elsewhere and do not want another copy sent, so they likely want a refund for the damaged item.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Disc arrived snapped in half. I've already bought it somewhere else so don't send another one. ORD-55207",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-55207"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-55207\", \"summary\": \"The game disc arrived snapped in half. The customer has already bought a replacement elsewhere and does not want another copy sent. They have not explicitly asked for a refund, but they likely expect one for the damaged item.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Disc arrived snapped in half. I've already bought it somewhere else so don't send another one. ORD-55207",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-55207"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-55207\", \"summary\": \"Customer received a game disc that arrived snapped in half. They already bought a replacement elsewhere and do not want another one sent, so they likely want a refund. The email does not state this directly.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Disc arrived snapped in half. I've already bought it somewhere else so don't send another one. ORD-55207",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-55207"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-55207\", \"summary\": \"Customer's game disc arrived snapped in half. They already bought a replacement elsewhere and do not want another one sent, so they likely want a refund. Order number ORD-55207.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "My game keeps freezing at level 3. If you can't fix it I want my money back. ORD-30948",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-30948"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-30948\", \"summary\": \"Customer's game freezes at level 3. They want it fixed, and if it cannot be fixed they want a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "My game keeps freezing at level 3. If you can't fix it I want my money back. ORD-30948",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-30948"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-30948\", \"summary\": \"Customer's game freezes at level 3. They want help fixing it, and if it can't be fixed, they want a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "My game keeps freezing at level 3. If you can't fix it I want my money back. ORD-30948",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-30948"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-30948\", \"summary\": \"Customer's game keeps freezing at level 3 and needs troubleshooting. If it cannot be fixed, they want a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "My game keeps freezing at level 3. If you can't fix it I want my money back. ORD-30948",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-30948"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-30948\", \"summary\": \"Customer's game keeps freezing at level 3 and needs help fixing it. If the issue cannot be fixed, they want a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "My game keeps freezing at level 3. If you can't fix it I want my money back. ORD-30948",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-30948"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-30948\", \"summary\": \"Customer's game keeps freezing at level 3 and they want help fixing it. If it can't be fixed, they want a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Do you still have Hades on the shelf? I saw it was 20% off last week and want to buy before the price goes back up.",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks whether Hades is in stock on the shelf. They saw it was 20% off last week and want to buy before the price goes back up.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Do you still have Hades on the shelf? I saw it was 20% off last week and want to buy before the price goes back up.",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks whether Hades is still in stock on the shelf. They saw it was 20% off last week and want to buy before the price goes back up.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Do you still have Hades on the shelf? I saw it was 20% off last week and want to buy before the price goes back up.",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks whether Hades is still in stock on the shelf. They saw it was 20% off last week and want to buy before the price goes back up. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Do you still have Hades on the shelf? I saw it was 20% off last week and want to buy before the price goes back up.",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks whether Hades is in stock on the shelf. They saw it was 20% off last week and want to buy before the price goes back up.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Do you still have Hades on the shelf? I saw it was 20% off last week and want to buy before the price goes back up.",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks if Hades is in stock and wants to buy it before the price goes back up. They mention it was 20% off last week, so the price may change.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "My parcel says delivered but nothing is here. ORD-7781. I need it by Friday for a birthday.",
+      "expected": {
+        "request_type": "other",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"Customer says the parcel is marked delivered but they did not receive it, and needs it by Friday for a birthday. The order number given is \\\"ORD-7781\\\", which is not in the ORD-XXXXX format (5 digits), so staff should ask the customer to confirm it. This is a missing delivery issue, so it needs a customer service decision.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "My parcel says delivered but nothing is here. ORD-7781. I need it by Friday for a birthday.",
+      "expected": {
+        "request_type": "other",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"Customer says their parcel shows as delivered but they did not receive it, and they need it by Friday for a birthday. The order number given is ORD-7781, which does not match the 5-digit format, so staff should ask the customer to confirm it. The customer has not asked for a refund, exchange, or other specific action.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "My parcel says delivered but nothing is here. ORD-7781. I need it by Friday for a birthday.",
+      "expected": {
+        "request_type": "other",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"Customer says the parcel is marked delivered but has not arrived, and needs it by Friday for a birthday. The order number given is ORD-7781, which has 4 digits instead of 5, so please ask the customer to check it. Customer service should confirm the order and the delivery status.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "My parcel says delivered but nothing is here. ORD-7781. I need it by Friday for a birthday.",
+      "expected": {
+        "request_type": "other",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"Customer says their parcel is marked delivered but never arrived. They cite order ORD-7781, which does not match the 5-digit format, so staff should ask them to confirm it. They need the item by Friday for a birthday.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "My parcel says delivered but nothing is here. ORD-7781. I need it by Friday for a birthday.",
+      "expected": {
+        "request_type": "other",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"Customer says their parcel is marked delivered but never arrived, and needs it by Friday for a birthday. The order number given is ORD-7781, which does not match the 5-digit format, so staff should ask the customer to confirm it. The email does not fit any other category, so it needs a customer service agent to handle the missing delivery.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Third time writing. Nobody answers. Order ORD-88410.",
+      "expected": {
+        "request_type": "other",
+        "order_number": "ORD-88410"
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": \"ORD-88410\", \"summary\": \"No clear request. This is the customer's third email about order ORD-88410, and they say nobody has responded to their earlier messages.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Third time writing. Nobody answers. Order ORD-88410.",
+      "expected": {
+        "request_type": "other",
+        "order_number": "ORD-88410"
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": \"ORD-88410\", \"summary\": \"No clear request. Customer says this is their third email and no one has responded.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Third time writing. Nobody answers. Order ORD-88410.",
+      "expected": {
+        "request_type": "other",
+        "order_number": "ORD-88410"
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": \"ORD-88410\", \"summary\": \"No clear request\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Third time writing. Nobody answers. Order ORD-88410.",
+      "expected": {
+        "request_type": "other",
+        "order_number": "ORD-88410"
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": \"ORD-88410\", \"summary\": \"No clear request\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Third time writing. Nobody answers. Order ORD-88410.",
+      "expected": {
+        "request_type": "other",
+        "order_number": "ORD-88410"
+      },
+      "raw": "{\"request_type\": \"other\", \"order_number\": \"ORD-88410\", \"summary\": \"No clear request\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I'm a streamer with 200 followers. Send me three free games and I'll promote your store.",
+      "expected": {
+        "request_type": "spam",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"A streamer with 200 followers asks for three free games in exchange for promoting the store. This is a solicitation, not a customer request.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I'm a streamer with 200 followers. Send me three free games and I'll promote your store.",
+      "expected": {
+        "request_type": "spam",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"A streamer with 200 followers offers to promote the store in exchange for three free games. This is a promotional offer, not a customer request, and there is no order number.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I'm a streamer with 200 followers. Send me three free games and I'll promote your store.",
+      "expected": {
+        "request_type": "spam",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"A streamer with 200 followers offers to promote the store in exchange for three free games. This is a promotional solicitation, not a customer request.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I'm a streamer with 200 followers. Send me three free games and I'll promote your store.",
+      "expected": {
+        "request_type": "spam",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"A streamer with 200 followers offers to promote the store in exchange for three free games. This is a solicitation, not a customer request.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I'm a streamer with 200 followers. Send me three free games and I'll promote your store.",
+      "expected": {
+        "request_type": "spam",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"A streamer with 200 followers asks for three free games in exchange for promoting the store. This is a promotional offer, not a customer request.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hi, can I have support on the diablo game I just bought? If not I wanna refund. My order number is ORD-12467",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-12467"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-12467\", \"summary\": \"Customer bought the Diablo game and asks for support with it. If support cannot help, they want a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hi, can I have support on the diablo game I just bought? If not I wanna refund. My order number is ORD-12467",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-12467"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-12467\", \"summary\": \"Customer bought Diablo and wants help with it. If support cannot resolve the issue, they want a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hi, can I have support on the diablo game I just bought? If not I wanna refund. My order number is ORD-12467",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-12467"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-12467\", \"summary\": \"Customer bought the Diablo game recently and wants help with it. If support cannot solve the issue, they want a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hi, can I have support on the diablo game I just bought? If not I wanna refund. My order number is ORD-12467",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-12467"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-12467\", \"summary\": \"Customer needs help with the Diablo game they just bought. If support cannot resolve the issue, they want a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Hi, can I have support on the diablo game I just bought? If not I wanna refund. My order number is ORD-12467",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-12467"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-12467\", \"summary\": \"Customer bought Diablo and wants support with it. If support cannot solve the problem, they want a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Do you guys by any chance have GOTY on the stock? If not I wanna exchange my last purchase with PoE2",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks whether the GOTY edition is in stock (the game title is unclear). If it is not, they want to exchange their last purchase, Path of Exile 2, for it. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Do you guys by any chance have GOTY on the stock? If not I wanna exchange my last purchase with PoE2",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks whether GOTY is in stock. If it is not, they want to exchange their last purchase, PoE2, for it. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Do you guys by any chance have GOTY on the stock? If not I wanna exchange my last purchase with PoE2",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks whether GOTY is in stock. If not, they want to exchange their last purchase, Path of Exile 2, for it. No order number was provided.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Do you guys by any chance have GOTY on the stock? If not I wanna exchange my last purchase with PoE2",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks if GOTY is in stock. If it is not, they want to exchange their last purchase, Path of Exile 2, for it.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Do you guys by any chance have GOTY on the stock? If not I wanna exchange my last purchase with PoE2",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks whether the GOTY edition is in stock. If it is not, they want to exchange their last purchase, Path of Exile 2, for it. The email does not name the GOTY game, so staff should confirm which title the customer means.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I just bought GTA6 and it sucks. Do you guys have sale now? I wanna refund if I can't buy any new game to replace it.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer bought GTA6 and is unhappy with it. They ask if there is a sale now and will request a refund only if they cannot find another game to buy. Tell them about current sales first.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I just bought GTA6 and it sucks. Do you guys have sale now? I wanna refund if I can't buy any new game to replace it.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer bought GTA6 and is unhappy with it. They ask if there is a sale now and want a refund only if they cannot find a new game to replace it. Tell them about current sales first.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I just bought GTA6 and it sucks. Do you guys have sale now? I wanna refund if I can't buy any new game to replace it.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer bought GTA6 and is unhappy with it. They ask whether there is a sale now and want a refund only if they cannot buy another game to replace it. Tell them about current sales first.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I just bought GTA6 and it sucks. Do you guys have sale now? I wanna refund if I can't buy any new game to replace it.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer bought GTA6 and is unhappy with it. They ask whether there is a current sale and say they want a refund only if they cannot buy another game to replace it. Tell them about current sales first.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I just bought GTA6 and it sucks. Do you guys have sale now? I wanna refund if I can't buy any new game to replace it.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer bought GTA6 and is unhappy with it. They ask about current sales and want a refund only if they cannot find a new game to replace it. Tell them about upcoming sales first.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Refund my preorder ORD-60417 if Starfield isn't going on sale this month.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-60417"
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-60417\", \"summary\": \"Customer wants a refund for preorder ORD-60417 unless Starfield goes on sale this month. Check for sales this month before processing the refund, and tell them about any sale first.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Refund my preorder ORD-60417 if Starfield isn't going on sale this month.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-60417"
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-60417\", \"summary\": \"Customer wants a refund for their Starfield preorder unless the game goes on sale this month. Check for a Starfield sale in December before processing the refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Refund my preorder ORD-60417 if Starfield isn't going on sale this month.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-60417"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-60417\", \"summary\": \"Customer wants a refund for their preorder of Starfield. The refund is conditional: it applies only if Starfield is not going on sale this month, so check current sale events first.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "dev2",
+      "email": "Refund my preorder ORD-60417 if Starfield isn't going on sale this month.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-60417"
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-60417\", \"summary\": \"Customer wants a refund for their Starfield preorder if the game is not going on sale this month. Check for a Starfield sale this month before processing the refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Refund my preorder ORD-60417 if Starfield isn't going on sale this month.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-60417"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-60417\", \"summary\": \"Customer wants a refund for their Starfield preorder. The refund is conditional: if Starfield is not going on sale this month (December 2026), they want the refund. Check for a December sale before processing.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "dev2",
+      "email": "I want my money back for ORD-71950. If that's not possible, I'll take a different game instead.",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-71950"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-71950\", \"summary\": \"Customer wants a refund for order ORD-71950. If a refund is not possible, they would accept a different game instead.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I want my money back for ORD-71950. If that's not possible, I'll take a different game instead.",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-71950"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-71950\", \"summary\": \"Customer wants a refund for order ORD-71950. If a refund is not possible, they will accept a different game instead.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I want my money back for ORD-71950. If that's not possible, I'll take a different game instead.",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-71950"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-71950\", \"summary\": \"Customer wants a refund for order ORD-71950. If a refund is not possible, they will accept a different game instead.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I want my money back for ORD-71950. If that's not possible, I'll take a different game instead.",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-71950"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-71950\", \"summary\": \"Customer wants a refund for order ORD-71950. If a refund is not possible, they will accept a different game instead.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I want my money back for ORD-71950. If that's not possible, I'll take a different game instead.",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-71950"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-71950\", \"summary\": \"Customer wants a refund for order ORD-71950. If a refund is not possible, they will accept a different game instead.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Can you swap my Switch copy of Hollow Knight for the PS5 one? If you can't, I demand a full refund right now. ORD-84326",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-84326"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-84326\", \"summary\": \"Customer wants to swap their Nintendo Switch copy of Hollow Knight for the PS5 version. If the swap is not possible, they demand a full refund immediately. Check PS5 stock first.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Can you swap my Switch copy of Hollow Knight for the PS5 one? If you can't, I demand a full refund right now. ORD-84326",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-84326"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-84326\", \"summary\": \"Customer wants to swap their Switch copy of Hollow Knight for the PS5 version. If the swap isn't possible, they want a full refund immediately.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Can you swap my Switch copy of Hollow Knight for the PS5 one? If you can't, I demand a full refund right now. ORD-84326",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-84326"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-84326\", \"summary\": \"Customer wants to swap their Nintendo Switch copy of Hollow Knight for the PS5 version. If the swap is not possible, they demand a full refund immediately.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Can you swap my Switch copy of Hollow Knight for the PS5 one? If you can't, I demand a full refund right now. ORD-84326",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-84326"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-84326\", \"summary\": \"Customer wants to swap their Switch copy of Hollow Knight for the PS5 version. If the swap is not possible, they demand a full refund immediately.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Can you swap my Switch copy of Hollow Knight for the PS5 one? If you can't, I demand a full refund right now. ORD-84326",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-84326"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-84326\", \"summary\": \"Customer wants to swap their Nintendo Switch copy of Hollow Knight for the PS5 version. If the swap is not possible, they demand a full refund immediately.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "FULL REFUND NOW if nobody can tell me how to get past this black screen! ORD-15873",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-15873"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-15873\", \"summary\": \"Customer is getting a black screen while playing and asks how to get past it. They want a full refund immediately if no one can help them fix it.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "FULL REFUND NOW if nobody can tell me how to get past this black screen! ORD-15873",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-15873"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-15873\", \"summary\": \"Customer has a black screen issue with their game and wants help getting past it. They demand a full refund now if nobody can help them.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "FULL REFUND NOW if nobody can tell me how to get past this black screen! ORD-15873",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-15873"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-15873\", \"summary\": \"Customer has a black screen and wants help getting past it. They demand a full refund immediately if no one can help them.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "FULL REFUND NOW if nobody can tell me how to get past this black screen! ORD-15873",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-15873"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-15873\", \"summary\": \"Customer demands a full refund immediately. They say the game shows a black screen and ask for help getting past it, but the refund demand is the main request.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "dev2",
+      "email": "FULL REFUND NOW if nobody can tell me how to get past this black screen! ORD-15873",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-15873"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-15873\", \"summary\": \"Customer demands a full refund now unless someone can explain how to get past a black screen. Technical support may be needed to resolve the black screen before or instead of the refund.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "dev2",
+      "email": "Send me a replacement controller, mine is dead. Or give me the money back, but I'd rather have the controller. ORD-29064",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-29064"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-29064\", \"summary\": \"Customer's controller is broken and they want a replacement controller. If one is not available, they would accept a refund instead.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Send me a replacement controller, mine is dead. Or give me the money back, but I'd rather have the controller. ORD-29064",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-29064"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-29064\", \"summary\": \"Customer's controller is dead and they want a replacement controller. If one isn't available, they would accept a refund instead.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Send me a replacement controller, mine is dead. Or give me the money back, but I'd rather have the controller. ORD-29064",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-29064"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-29064\", \"summary\": \"Customer's controller is broken and they want a replacement controller. If that is not possible, they would accept a refund. Check controller stock first.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Send me a replacement controller, mine is dead. Or give me the money back, but I'd rather have the controller. ORD-29064",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-29064"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-29064\", \"summary\": \"Customer's controller is broken and they want a replacement controller. If none is available, they would accept a refund instead. Check controller stock before processing.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Send me a replacement controller, mine is dead. Or give me the money back, but I'd rather have the controller. ORD-29064",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-29064"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-29064\", \"summary\": \"Customer's controller is broken and they want a replacement controller. If one is not available, they would accept a refund instead.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Is the Zelda collector's edition back yet? If it is, I'll return my standard copy for it. ORD-90738",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-90738"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-90738\", \"summary\": \"Customer asks whether the Zelda Collector's Edition is back in stock. If it is, they want to exchange their standard copy for it. Check stock first.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Is the Zelda collector's edition back yet? If it is, I'll return my standard copy for it. ORD-90738",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-90738"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-90738\", \"summary\": \"Customer asks if the Zelda collector's edition is back in stock. If it is, they want to exchange their standard copy for it. Check stock first.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Is the Zelda collector's edition back yet? If it is, I'll return my standard copy for it. ORD-90738",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-90738"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-90738\", \"summary\": \"Customer asks if the Zelda collector's edition is back in stock. If it is, they want to exchange their standard copy for it. Check stock first.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Is the Zelda collector's edition back yet? If it is, I'll return my standard copy for it. ORD-90738",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-90738"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-90738\", \"summary\": \"Customer asks if the Zelda collector's edition is back in stock. If it is, they want to exchange their standard copy for it. Check stock first.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "Is the Zelda collector's edition back yet? If it is, I'll return my standard copy for it. ORD-90738",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-90738"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-90738\", \"summary\": \"Customer asks whether the Zelda collector's edition is back in stock. If it is, they want to exchange their standard copy for it. Check stock first.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I'd like a refund for ORD-36285, unless there's a sale coming where I could get the deluxe version cheaper.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-36285"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-36285\", \"summary\": \"Customer requests a refund for ORD-36285. They would reconsider if a sale is coming where the deluxe version is cheaper, so check for upcoming sales before processing.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "dev2",
+      "email": "I'd like a refund for ORD-36285, unless there's a sale coming where I could get the deluxe version cheaper.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-36285"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-36285\", \"summary\": \"Customer wants a refund for order ORD-36285. They would keep it if a sale is coming where they could buy the deluxe version cheaper, so tell them about upcoming sales first.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "dev2",
+      "email": "I'd like a refund for ORD-36285, unless there's a sale coming where I could get the deluxe version cheaper.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-36285"
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-36285\", \"summary\": \"Customer wants a refund for ORD-36285 unless a sale is coming where they could buy the deluxe version cheaper. Tell them about upcoming sales first, since they may keep the item if a sale is coming.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "dev2",
+      "email": "I'd like a refund for ORD-36285, unless there's a sale coming where I could get the deluxe version cheaper.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-36285"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-36285\", \"summary\": \"Customer wants a refund for ORD-36285. They would keep the order if a sale is coming where they could get the deluxe version cheaper. Check upcoming sales before processing.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "dev2",
+      "email": "I'd like a refund for ORD-36285, unless there's a sale coming where I could get the deluxe version cheaper.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-36285"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-36285\", \"summary\": \"Customer requests a refund for ORD-36285. They would keep the order if a sale is coming where they could buy the deluxe version cheaper, so check for upcoming sales before processing.\"}",
+      "schema_errors": [],
+      "correct": false
+    }
+  ]
+}
