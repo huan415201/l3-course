@@ -1,0 +1,14 @@
+[
+  {"email": "If you're planning a winter sale, I'll hold on to my Cuphead copy. Otherwise I'm sending it back for a refund. ORD-44871", "request_type": "sale_check", "order_number": "ORD-44871"},
+  {"email": "Any copies of Celeste left? If they're gone just give me my money back for ORD-52036.", "request_type": "stock_check", "order_number": "ORD-52036"},
+  {"email": "Returning ORD-67120 unless somebody can explain why the game won't install on my laptop.", "request_type": "support", "order_number": "ORD-67120"},
+  {"email": "Is Stray in yet? I'd trade in the Okami I got from you on Monday for it.", "request_type": "exchange", "order_number": null},
+  {"email": "Please refund ORD-73395. If you can't, store credit or a swap is fine too.", "request_type": "refund", "order_number": "ORD-73395"},
+  {"email": "I'd like to swap ORD-81264 for Tunic. If Tunic is sold out, refund me.", "request_type": "exchange", "order_number": "ORD-81264"},
+  {"email": "Your cashier laughed at me yesterday. I've shopped here for ten years. Unbelievable.", "request_type": "other", "order_number": null},
+  {"email": "The birthday party was last Saturday and the game showed up today. He already got it from his uncle. ORD-90417", "request_type": "refund", "order_number": "ORD-90417"},
+  {"email": "We manufacture custom gaming chairs at wholesale prices. Reply to get our 2027 catalogue.", "request_type": "spam", "order_number": null},
+  {"email": "How do I connect a second controller in It Takes Two?", "request_type": "support", "order_number": null},
+  {"email": "My order has said 'processing' since last week, ORD-1882. What is going on?", "request_type": "other", "order_number": null},
+  {"email": "When does the holiday discount on Switch games end?", "request_type": "sale_check", "order_number": null}
+]

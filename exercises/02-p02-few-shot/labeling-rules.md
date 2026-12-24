@@ -9,3 +9,7 @@ Chốt trước khi chạy model. Không sửa nhãn để khớp với câu tr�
 5. `order_number`: lấy mã đúng dạng `ORD-` + 5 chữ số nếu có trong email, dù yêu cầu không cần đến mã đó. Sai dạng hoặc không có: `null`.
 6. Khách không nói thẳng yêu cầu nhưng tình huống cho thấy một hướng xử lý hợp lý nhất: chọn hướng đó. Không có manh mối: `other`.
 7. Người gửi muốn bán dịch vụ hoặc xin đồ miễn phí để đổi lấy quảng bá: `spam`.
+
+## Tiêu chuẩn cho holdout 3 (chốt trước khi đo)
+
+v6 tốt hơn v2 nếu có đủ hai điều: tổng điểm cao hơn, và số email được cải thiện nhiều hơn số email bị tệ đi.

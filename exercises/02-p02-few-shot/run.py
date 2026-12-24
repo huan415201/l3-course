@@ -99,7 +99,7 @@ def main():
         path = HERE / name
         template = path.read_text(encoding="utf-8")
         jobs = [(template, case, group_name) for case in cases for _ in range(REPEATS)]
-        with ThreadPoolExecutor(6) as pool:
+        with ThreadPoolExecutor(9) as pool:
             rows = list(pool.map(check, jobs))
         print(f"== {name} | {group_name}")
         if group_name.startswith("dev"):
