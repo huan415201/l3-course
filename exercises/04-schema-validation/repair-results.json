@@ -1,0 +1,365 @@
+{
+  "model": "claude-haiku-5-5",
+  "results": [
+    {
+      "case": "A viết hoa",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "{\"request_type\": \"Refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund.\"}",
+          "errors": [
+            "request_type='Refund' không nằm trong danh sách"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund for ORD-10001 because the game was a gift and the recipient already owns it.\"}",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "A viết hoa",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "{\"request_type\": \"Refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund.\"}",
+          "errors": [
+            "request_type='Refund' không nằm trong danh sách"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund for order ORD-10001. The game was a gift, and the recipient already owns it.\"}",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "A viết hoa",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "{\"request_type\": \"Refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund.\"}",
+          "errors": [
+            "request_type='Refund' không nằm trong danh sách"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund for ORD-10001. The game was a gift and the recipient already owns it.\"}",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "A viết hoa",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "{\"request_type\": \"Refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund.\"}",
+          "errors": [
+            "request_type='Refund' không nằm trong danh sách"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund for order ORD-10001. The game was a gift, and the recipient already owns it.\"}",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "A viết hoa",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "{\"request_type\": \"Refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund.\"}",
+          "errors": [
+            "request_type='Refund' không nằm trong danh sách"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund for ORD-10001. The game was a gift and the recipient already owns it.\"}",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "B chữ null",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"null\", \"summary\": \"Customer wants a refund.\"}",
+          "errors": [
+            "order_number='null' sai dạng"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": null, \"summary\": \"Customer wants a refund for a game bought yesterday. No order number was provided, so staff should ask for it.\"}",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "B chữ null",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"null\", \"summary\": \"Customer wants a refund.\"}",
+          "errors": [
+            "order_number='null' sai dạng"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": null, \"summary\": \"Customer wants a refund for the game they bought yesterday. No order number was provided.\"}",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "B chữ null",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"null\", \"summary\": \"Customer wants a refund.\"}",
+          "errors": [
+            "order_number='null' sai dạng"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": null, \"summary\": \"Customer wants a refund for the game they received yesterday. No order number was provided.\"}",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "B chữ null",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"null\", \"summary\": \"Customer wants a refund.\"}",
+          "errors": [
+            "order_number='null' sai dạng"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": null, \"summary\": \"Customer wants a refund for a game bought yesterday. No order number was given, so staff should ask the customer for it.\"}",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "B chữ null",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"null\", \"summary\": \"Customer wants a refund.\"}",
+          "errors": [
+            "order_number='null' sai dạng"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": null, \"summary\": \"Customer wants a refund for the game they bought yesterday. No order number was provided, so staff should ask the customer for it.\"}",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "C thiếu summary",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\"}",
+          "errors": [
+            "thiếu summary"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund for order ORD-10001. The game was a gift, and the recipient already owns it.\"}",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "C thiếu summary",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\"}",
+          "errors": [
+            "thiếu summary"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund for ORD-10001 because the game was a gift and the recipient already owns it.\"}",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "C thiếu summary",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\"}",
+          "errors": [
+            "thiếu summary"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund for ORD-10001 because the game was a gift and the recipient already owns it. No indication the box was opened or of any other issue.\"}",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "C thiếu summary",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\"}",
+          "errors": [
+            "thiếu summary"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund for ORD-10001 because the game was a gift and the recipient already owns it. The customer has not indicated whether the game was opened.\"}",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "C thiếu summary",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\"}",
+          "errors": [
+            "thiếu summary"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund for ORD-10001 because the game was a gift and the recipient already owns it. The customer did not state whether the item was opened.\"}",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "E bọc ```json",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "```json\n{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund.\"}\n```",
+          "errors": [
+            "không phải JSON: Expecting value: line 1 column 1 (char 0)"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund for ORD-10001 because the game was a gift and the recipient already owns it.\"}",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "E bọc ```json",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "```json\n{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund.\"}\n```",
+          "errors": [
+            "không phải JSON: Expecting value: line 1 column 1 (char 0)"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund for ORD-10001. The game was a gift and the recipient already owns it.\"}",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "E bọc ```json",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "```json\n{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund.\"}\n```",
+          "errors": [
+            "không phải JSON: Expecting value: line 1 column 1 (char 0)"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund for ORD-10001. The game was a gift and the recipient already owns it.\"}",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "E bọc ```json",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "```json\n{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund.\"}\n```",
+          "errors": [
+            "không phải JSON: Expecting value: line 1 column 1 (char 0)"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund for ORD-10001. The game was a gift and the recipient already owns it.\"}",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "case": "E bọc ```json",
+      "status": "valid",
+      "repairs": 1,
+      "content_ok": true,
+      "attempts": [
+        {
+          "raw": "```json\n{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund.\"}\n```",
+          "errors": [
+            "không phải JSON: Expecting value: line 1 column 1 (char 0)"
+          ]
+        },
+        {
+          "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-10001\", \"summary\": \"Customer wants a refund for ORD-10001. The game was a gift, and the recipient already owns it.\"}",
+          "errors": []
+        }
+      ]
+    }
+  ]
+}
