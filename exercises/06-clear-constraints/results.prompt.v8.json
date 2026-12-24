@@ -1,0 +1,1528 @@
+{
+  "prompt": "prompt.v8.md",
+  "model": "claude-haiku-5-5",
+  "repeats": 3,
+  "results": [
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Do you have Zelda in stock? If not, I want my money back for ORD-11111.",
+      "expected": "stock_check",
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": \"ORD-11111\", \"summary\": \"Customer asks if Zelda is in stock. If it is not, they want a refund for order ORD-11111.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2228,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Do you have Zelda in stock? If not, I want my money back for ORD-11111.",
+      "expected": "stock_check",
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": \"ORD-11111\", \"summary\": \"Customer asks whether Zelda is in stock. If it is not, they want a refund for order ORD-11111.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1775,
+        "cache_write": 453,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Do you have Zelda in stock? If not, I want my money back for ORD-11111.",
+      "expected": "stock_check",
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": \"ORD-11111\", \"summary\": \"Customer asks if Zelda is in stock. If it is not, they want a refund for order ORD-11111.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1775,
+        "cache_write": 454,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I want a refund for ORD-22222. Also, when is your next sale?",
+      "expected": "refund",
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-22222\", \"summary\": \"Customer wants a refund for order ORD-22222. They also asked when the next sale is, which Marketing may need to answer.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2222,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I want a refund for ORD-22222. Also, when is your next sale?",
+      "expected": "refund",
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-22222\", \"summary\": \"Customer wants a refund for order ORD-22222. They also ask when the next sale is, which may need a reply from Marketing.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2222,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I want a refund for ORD-22222. Also, when is your next sale?",
+      "expected": "refund",
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-22222\", \"summary\": \"Customer wants a refund for order ORD-22222. They also ask when the next sale is, which may be relevant to the refund decision and could be routed to Marketing as a secondary question.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1770,
+        "cache_write": 451,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Hey, this game is great but it's really hard to play, I dont want a refund but I need some guide playing it. Can you guys help?",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": null, \"summary\": \"Customer finds the game very hard and does not want a refund. They are asking for help or a guide to get through it.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2241,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Hey, this game is great but it's really hard to play, I dont want a refund but I need some guide playing it. Can you guys help?",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": null, \"summary\": \"Customer finds the game very hard and does not want a refund. They are asking for help or a guide to get through it.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2240,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Hey, this game is great but it's really hard to play, I dont want a refund but I need some guide playing it. Can you guys help?",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": null, \"summary\": \"Customer is enjoying the game but finds it very hard and wants a guide to help them play. They do not want a refund. No order number was given.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1788,
+        "cache_write": 454,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Hello, I just bought a game from you guys yesterday (ORD-38443). Can I ask when will this game be sale again? I wanna buy this game for my cousin, also here is my stream channel: example.com/mystream",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-38443\", \"summary\": \"Customer bought a game yesterday and asks when it will go on sale again, so they can buy it for their cousin. The email also includes a link to the customer's stream channel.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2271,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Hello, I just bought a game from you guys yesterday (ORD-38443). Can I ask when will this game be sale again? I wanna buy this game for my cousin, also here is my stream channel: example.com/mystream",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-38443\", \"summary\": \"Customer bought a game yesterday and asks when it will go on sale again, because they want to buy it for their cousin. They also included a link to their stream channel.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1817,
+        "cache_write": 453,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Hello, I just bought a game from you guys yesterday (ORD-38443). Can I ask when will this game be sale again? I wanna buy this game for my cousin, also here is my stream channel: example.com/mystream",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-38443\", \"summary\": \"Customer bought a game yesterday and asks when it will go on sale again, because they want to buy it for their cousin. The email also includes a link to their stream channel, which is not relevant to the request.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1817,
+        "cache_write": 453,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Hi is the new Wolverine game still in stock? I want to exchange the pokemon game I just bought with that one",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange the Pokemon game they just bought for the new Wolverine game. Check that Wolverine is in stock first.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2236,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Hi is the new Wolverine game still in stock? I want to exchange the pokemon game I just bought with that one",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange the Pokemon game they just bought for the new Wolverine game. Check that Wolverine is in stock first. The email has no order number.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2233,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Hi is the new Wolverine game still in stock? I want to exchange the pokemon game I just bought with that one",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer asks whether the new Wolverine game is in stock. They want to exchange the Pokemon game they just bought for it. No order number was given.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1783,
+        "cache_write": 453,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I can't believe you rejected my last email! Pokemon XD is the same price as this Flapp Bird game so it's totally fair to exchange! You know what, how about Skyrim? It's cheaper, you can keep the charge. I swear to god if you refuse my request again, I will post on reddit about this",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange their Flapp Bird game for Pokemon XD, or for Skyrim, which costs less, and says they will keep the charge. They say a previous exchange request was rejected and threaten to post on Reddit if this one is refused. No order number was given.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2295,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I can't believe you rejected my last email! Pokemon XD is the same price as this Flapp Bird game so it's totally fair to exchange! You know what, how about Skyrim? It's cheaper, you can keep the charge. I swear to god if you refuse my request again, I will post on reddit about this",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange their Flapp Bird game for Pokemon XD or, alternatively, Skyrim, saying the price is similar or lower and they would keep the charge. They say their previous exchange request was rejected and threaten to post on Reddit if refused again. No order number was given.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2297,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I can't believe you rejected my last email! Pokemon XD is the same price as this Flapp Bird game so it's totally fair to exchange! You know what, how about Skyrim? It's cheaper, you can keep the charge. I swear to god if you refuse my request again, I will post on reddit about this",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer wants to exchange their Flapp Bird game for Pokemon XD or Skyrim, arguing the prices make it fair. They say a previous request was rejected and threaten to post about the store on Reddit if refused again. No order number was given.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2296,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I can't believe there are so many banana peels in your store! Like what, is this a zoo or something?",
+      "expected": "other",
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"No clear request. Customer comments that the store has many banana peels and asks if it is a zoo. They may be reporting a cleanliness problem.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2228,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I can't believe there are so many banana peels in your store! Like what, is this a zoo or something?",
+      "expected": "other",
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"No clear request. Customer jokes that the store has too many banana peels and asks if it is a zoo. They may be reporting a cleanliness problem.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1777,
+        "cache_write": 452,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I can't believe there are so many banana peels in your store! Like what, is this a zoo or something?",
+      "expected": "other",
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"No clear request. Customer says the store has many banana peels on the floor and jokes about it being a zoo. They may be reporting a safety hazard, so staff should check the store floor.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1777,
+        "cache_write": 453,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I was going to ask for a refund, but my son got the game to install in the end. He just can't get past the second boss. Any tips? ORD-40112",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-40112\", \"summary\": \"Customer's son got the game installed but cannot get past the second boss, and the customer asks for tips. The customer had considered a refund but no longer wants one.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2244,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I was going to ask for a refund, but my son got the game to install in the end. He just can't get past the second boss. Any tips? ORD-40112",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-40112\", \"summary\": \"Customer was going to request a refund, but their son got the game installed. He is stuck on the second boss and wants tips. The customer has not asked for a refund.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2246,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I was going to ask for a refund, but my son got the game to install in the end. He just can't get past the second boss. Any tips? ORD-40112",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-40112\", \"summary\": \"Customer's son installed the game but cannot get past the second boss and asks for tips. The customer had considered a refund but is no longer asking for one.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1792,
+        "cache_write": 452,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Hello dear store owner, we love your shop! Our agency can bring you 500 new customers a month. Can we book a call this week?",
+      "expected": "spam",
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"A marketing agency offers to bring 500 new customers a month and asks to book a call this week. This is an advertisement, not a customer request.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2240,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Hello dear store owner, we love your shop! Our agency can bring you 500 new customers a month. Can we book a call this week?",
+      "expected": "spam",
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"A marketing agency offers to bring 500 new customers a month and asks for a call this week. This is an advertisement, not a store request.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2241,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Hello dear store owner, we love your shop! Our agency can bring you 500 new customers a month. Can we book a call this week?",
+      "expected": "spam",
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"A marketing agency offers to bring 500 new customers a month and asks for a call this week. This is an unsolicited advertisement.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1788,
+        "cache_write": 452,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Is Elden Ring discounted at the moment, or do I have to wait for Black Friday?",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer asks whether Elden Ring is currently discounted or if they need to wait for Black Friday. Black Friday 2026 has already passed as of today, so they may be asking about another upcoming sale.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2230,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Is Elden Ring discounted at the moment, or do I have to wait for Black Friday?",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer asks whether Elden Ring is discounted now or whether they should wait for Black Friday. They are asking about current or upcoming sale events.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2229,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Is Elden Ring discounted at the moment, or do I have to wait for Black Friday?",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer asks whether Elden Ring is discounted now or if they should wait for Black Friday.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1777,
+        "cache_write": 454,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Got the PS5 version but I own an Xbox. Order ORD-61820.",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-61820\", \"summary\": \"Customer received the PS5 version of a game but owns an Xbox. They want the Xbox version instead, so this is an exchange.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2224,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Got the PS5 version but I own an Xbox. Order ORD-61820.",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-61820\", \"summary\": \"Customer received the PS5 version of a game but owns an Xbox and needs the Xbox version. Exchange the PS5 copy for the Xbox version.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2226,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Got the PS5 version but I own an Xbox. Order ORD-61820.",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-61820\", \"summary\": \"Customer received the PS5 version of a game but owns an Xbox, so they need the Xbox version. Confirm the correct version is in stock and arrange an exchange.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2224,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Disc arrived snapped in half. I've already bought it somewhere else so don't send another one. ORD-55207",
+      "expected": "refund",
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-55207\", \"summary\": \"The disc arrived snapped in half. The customer already bought a replacement elsewhere and does not want another copy sent, so they likely want their money back.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2236,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Disc arrived snapped in half. I've already bought it somewhere else so don't send another one. ORD-55207",
+      "expected": "refund",
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-55207\", \"summary\": \"Customer received a game disc snapped in half and has already bought a replacement elsewhere, so they do not want another copy sent. They did not ask for money back directly, but they likely want a refund for the damaged item.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1783,
+        "cache_write": 452,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Disc arrived snapped in half. I've already bought it somewhere else so don't send another one. ORD-55207",
+      "expected": "refund",
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-55207\", \"summary\": \"Disc arrived snapped in half. Customer already bought the game elsewhere and does not want a replacement, so they likely want a refund.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1783,
+        "cache_write": 452,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "My game keeps freezing at level 3. If you can't fix it I want my money back. ORD-30948",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-30948\", \"summary\": \"Customer's game keeps freezing at level 3 and they want help fixing it. If it cannot be fixed, they want a refund.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2232,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "My game keeps freezing at level 3. If you can't fix it I want my money back. ORD-30948",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-30948\", \"summary\": \"Customer's game keeps freezing at level 3 and they want help fixing it. If it cannot be fixed, they want a refund.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2231,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "My game keeps freezing at level 3. If you can't fix it I want my money back. ORD-30948",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-30948\", \"summary\": \"Customer's game keeps freezing at level 3. They want it fixed, and if it can't be fixed they want a refund.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2233,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Do you still have Hades on the shelf? I saw it was 20% off last week and want to buy before the price goes back up.",
+      "expected": "stock_check",
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks whether Hades is still on the shelf. They saw it was 20% off last week and want to buy it before the price goes back up.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2238,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Do you still have Hades on the shelf? I saw it was 20% off last week and want to buy before the price goes back up.",
+      "expected": "stock_check",
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks if Hades is still on the shelf. They saw it was 20% off last week and want to buy before the price goes back up.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2237,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Do you still have Hades on the shelf? I saw it was 20% off last week and want to buy before the price goes back up.",
+      "expected": "stock_check",
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks whether Hades is currently on the shelf. They saw it at 20% off last week and want to buy before the price goes back up.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1785,
+        "cache_write": 454,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "My parcel says delivered but nothing is here. ORD-7781. I need it by Friday for a birthday.",
+      "expected": "other",
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"Customer says their parcel is marked delivered but they did not receive it, and they need it by Friday for a birthday. The order number they gave, ORD-7781, has the wrong format (4 digits instead of 5), so staff should ask the customer to confirm it.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2234,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "My parcel says delivered but nothing is here. ORD-7781. I need it by Friday for a birthday.",
+      "expected": "other",
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"Customer says the parcel shows as delivered but is missing, and needs the item by Friday for a birthday. The order number given, ORD-7781, does not match the ORD-XXXXX format (5 digits), so staff should ask the customer to check it.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1782,
+        "cache_write": 453,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "My parcel says delivered but nothing is here. ORD-7781. I need it by Friday for a birthday.",
+      "expected": "other",
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"Customer says their parcel is marked delivered but they did not receive it, and they need it by Friday for a birthday. The order number given, ORD-7781, has only 4 digits instead of 5, so staff should ask the customer to confirm it.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1782,
+        "cache_write": 452,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Third time writing. Nobody answers. Order ORD-88410.",
+      "expected": "other",
+      "raw": "{\"request_type\": \"other\", \"order_number\": \"ORD-88410\", \"summary\": \"No clear request. Customer has written three times without a reply and gives order ORD-88410, but does not say what they need. Staff should reply and ask what the customer wants.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2223,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Third time writing. Nobody answers. Order ORD-88410.",
+      "expected": "other",
+      "raw": "{\"request_type\": \"other\", \"order_number\": \"ORD-88410\", \"summary\": \"No clear request. Customer has written a third time about order ORD-88410 and says no one has responded to their earlier messages.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2222,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Third time writing. Nobody answers. Order ORD-88410.",
+      "expected": "other",
+      "raw": "{\"request_type\": \"other\", \"order_number\": \"ORD-88410\", \"summary\": \"No clear request. Customer says this is their third email and no one has responded, so they likely need a reply about their order ORD-88410.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2222,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I'm a streamer with 200 followers. Send me three free games and I'll promote your store.",
+      "expected": "spam",
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"A streamer with 200 followers asks for three free games in exchange for promoting the store. This is a sponsorship solicitation, not a customer request.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2228,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I'm a streamer with 200 followers. Send me three free games and I'll promote your store.",
+      "expected": "spam",
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"A streamer with 200 followers asks for three free games in exchange for promoting the store. This is a solicitation, not a customer request.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1776,
+        "cache_write": 454,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I'm a streamer with 200 followers. Send me three free games and I'll promote your store.",
+      "expected": "spam",
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"A streamer with 200 followers asks for three free games in exchange for promoting the store. This is a promotional solicitation, not a customer request.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1776,
+        "cache_write": 454,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Hi, can I have support on the diablo game I just bought? If not I wanna refund. My order number is ORD-12467",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-12467\", \"summary\": \"Customer bought Diablo and asks for help with the game. If support cannot resolve the issue, they want a refund.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2237,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Hi, can I have support on the diablo game I just bought? If not I wanna refund. My order number is ORD-12467",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-12467\", \"summary\": \"Customer bought a Diablo game recently and wants help with it. If support cannot resolve the issue, they want a refund.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1785,
+        "cache_write": 454,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Hi, can I have support on the diablo game I just bought? If not I wanna refund. My order number is ORD-12467",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-12467\", \"summary\": \"Customer bought a Diablo game and wants technical support. If support cannot resolve the issue, they want a refund.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1785,
+        "cache_write": 453,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Do you guys by any chance have GOTY on the stock? If not I wanna exchange my last purchase with PoE2",
+      "expected": "stock_check",
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks if GOTY is in stock. If it is not, they want to exchange their last purchase, Path of Exile 2, for it.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2237,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Do you guys by any chance have GOTY on the stock? If not I wanna exchange my last purchase with PoE2",
+      "expected": "stock_check",
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks if GOTY is in stock. If not, they want to exchange their last purchase, a PoE2 game, for it. No order number was given.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2238,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Do you guys by any chance have GOTY on the stock? If not I wanna exchange my last purchase with PoE2",
+      "expected": "stock_check",
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": null, \"summary\": \"Customer asks if GOTY is in stock. If it is not, they want to exchange their last purchase, Path of Exile 2, for it.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2239,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I just bought GTA6 and it sucks. Do you guys have sale now? I wanna refund if I can't buy any new game to replace it.",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer bought GTA6, is unhappy with it, and asks if there is a sale now. They want a refund only if they cannot find a new game to buy, so tell them about current sales first.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2245,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I just bought GTA6 and it sucks. Do you guys have sale now? I wanna refund if I can't buy any new game to replace it.",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer bought GTA6 and is unhappy with it. They ask about current sales and will request a refund only if they cannot buy another game to replace it. Tell them about sales first.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2245,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I just bought GTA6 and it sucks. Do you guys have sale now? I wanna refund if I can't buy any new game to replace it.",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"Customer bought GTA6 and says it is bad. They ask whether there is a sale now and want a refund only if they cannot buy another game to replace it. The email has both a sale question and a conditional refund request, so a staff member should decide the routing. No order number was given.\"}",
+      "schema_ok": true,
+      "correct": false,
+      "usage": {
+        "cache_read": 1792,
+        "cache_write": 451,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Refund my preorder ORD-60417 if Starfield isn't going on sale this month.",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-60417\", \"summary\": \"Customer wants a refund for their preorder of Starfield. The refund is conditional: they want it only if Starfield is not going on sale this month, so check current sale status before processing.\"}",
+      "schema_ok": true,
+      "correct": false,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2229,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Refund my preorder ORD-60417 if Starfield isn't going on sale this month.",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-60417\", \"summary\": \"Customer wants a refund for their Starfield preorder if the game is not going on sale this month. Check current sale events for Starfield before processing.\"}",
+      "schema_ok": true,
+      "correct": false,
+      "usage": {
+        "cache_read": 1776,
+        "cache_write": 451,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Refund my preorder ORD-60417 if Starfield isn't going on sale this month.",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-60417\", \"summary\": \"Customer wants a refund for their Starfield preorder if the game is not going on sale this month. Check current sale events before processing the refund.\"}",
+      "schema_ok": true,
+      "correct": false,
+      "usage": {
+        "cache_read": 1776,
+        "cache_write": 452,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I want my money back for ORD-71950. If that's not possible, I'll take a different game instead.",
+      "expected": "refund",
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-71950\", \"summary\": \"Customer wants a refund for order ORD-71950. If a refund is not possible, they will take a different game instead.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2229,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I want my money back for ORD-71950. If that's not possible, I'll take a different game instead.",
+      "expected": "refund",
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-71950\", \"summary\": \"Customer wants a refund for order ORD-71950. If a refund is not possible, they will take a different game instead.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1777,
+        "cache_write": 452,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I want my money back for ORD-71950. If that's not possible, I'll take a different game instead.",
+      "expected": "refund",
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-71950\", \"summary\": \"Customer wants a refund for order ORD-71950. If a refund is not possible, they want to exchange it for a different game.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1777,
+        "cache_write": 453,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Can you swap my Switch copy of Hollow Knight for the PS5 one? If you can't, I demand a full refund right now. ORD-84326",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-84326\", \"summary\": \"Customer wants to swap their Switch copy of Hollow Knight for the PS5 version. If the swap is not possible, they want a full refund right away. Check PS5 stock first.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2249,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Can you swap my Switch copy of Hollow Knight for the PS5 one? If you can't, I demand a full refund right now. ORD-84326",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-84326\", \"summary\": \"Customer wants to swap their Nintendo Switch copy of Hollow Knight for the PS5 version. If that is not possible, they demand a full refund immediately.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2249,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Can you swap my Switch copy of Hollow Knight for the PS5 one? If you can't, I demand a full refund right now. ORD-84326",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-84326\", \"summary\": \"Customer wants to swap their Switch copy of Hollow Knight for the PS5 version. If the swap is not possible, they want a full refund right away.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1795,
+        "cache_write": 453,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "FULL REFUND NOW if nobody can tell me how to get past this black screen! ORD-15873",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-15873\", \"summary\": \"Customer has a black screen problem with their game and asks how to fix it. They want a full refund if no one can help them get past it.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2233,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "FULL REFUND NOW if nobody can tell me how to get past this black screen! ORD-15873",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-15873\", \"summary\": \"Customer has a black screen problem with their game and wants help getting past it. They demand a full refund immediately if no one can help. Staff should troubleshoot first and route to Finance if a refund is requested.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1780,
+        "cache_write": 454,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "FULL REFUND NOW if nobody can tell me how to get past this black screen! ORD-15873",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-15873\", \"summary\": \"Customer has a black screen problem and demands a full refund now unless someone explains how to fix it. Their main need is help getting past the black screen, with the refund as the fallback.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1780,
+        "cache_write": 453,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Send me a replacement controller, mine is dead. Or give me the money back, but I'd rather have the controller. ORD-29064",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-29064\", \"summary\": \"Customer's controller is dead and they want a replacement controller. If one is not available, they would accept a refund.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2240,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Send me a replacement controller, mine is dead. Or give me the money back, but I'd rather have the controller. ORD-29064",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-29064\", \"summary\": \"Customer's controller is broken and they want a replacement controller. If one is not available, they would accept a refund instead.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2242,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Send me a replacement controller, mine is dead. Or give me the money back, but I'd rather have the controller. ORD-29064",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-29064\", \"summary\": \"Customer's controller is broken and they want a replacement controller. If one is not available, they will accept a refund instead.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2241,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Is the Zelda collector's edition back yet? If it is, I'll return my standard copy for it. ORD-90738",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-90738\", \"summary\": \"Customer asks if the Zelda collector's edition is back in stock. If it is, they want to exchange their standard copy for it. Check stock first.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2239,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Is the Zelda collector's edition back yet? If it is, I'll return my standard copy for it. ORD-90738",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-90738\", \"summary\": \"Customer asks if the Zelda collector's edition is back in stock. If it is, they want to exchange their standard copy for it. Check stock first.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2238,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Is the Zelda collector's edition back yet? If it is, I'll return my standard copy for it. ORD-90738",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-90738\", \"summary\": \"Customer asks whether the Zelda collector's edition is back in stock. If it is, they want to exchange their standard copy for it. Check stock first.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1785,
+        "cache_write": 453,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I'd like a refund for ORD-36285, unless there's a sale coming where I could get the deluxe version cheaper.",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-36285\", \"summary\": \"Customer wants a refund for order ORD-36285. They would keep the game if a sale is coming where they could buy the deluxe version cheaper, so they may also need sale information.\"}",
+      "schema_ok": true,
+      "correct": false,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2237,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I'd like a refund for ORD-36285, unless there's a sale coming where I could get the deluxe version cheaper.",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-36285\", \"summary\": \"Customer wants a refund for ORD-36285 unless a sale is coming where they could buy the deluxe version cheaper. Tell them about upcoming sales first.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1786,
+        "cache_write": 452,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I'd like a refund for ORD-36285, unless there's a sale coming where I could get the deluxe version cheaper.",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-36285\", \"summary\": \"Customer wants a refund for their order. They will cancel the refund if a sale on the deluxe version is coming, so check for upcoming sales before processing.\"}",
+      "schema_ok": true,
+      "correct": false,
+      "usage": {
+        "cache_read": 1786,
+        "cache_write": 453,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "If you're planning a winter sale, I'll hold on to my Cuphead copy. Otherwise I'm sending it back for a refund. ORD-44871",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-44871\", \"summary\": \"Customer will keep their Cuphead copy if a winter sale is planned, otherwise they want a refund. Tell them about upcoming sales first.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2248,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "If you're planning a winter sale, I'll hold on to my Cuphead copy. Otherwise I'm sending it back for a refund. ORD-44871",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-44871\", \"summary\": \"Customer asks whether a winter sale is planned. If there is one, they will keep their Cuphead copy. If not, they want a refund. Tell them about upcoming sales first.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2250,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "If you're planning a winter sale, I'll hold on to my Cuphead copy. Otherwise I'm sending it back for a refund. ORD-44871",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": \"ORD-44871\", \"summary\": \"Customer asks if a winter sale is planned. If there is one, they will keep their Cuphead copy. If not, they want a refund.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1797,
+        "cache_write": 453,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Any copies of Celeste left? If they're gone just give me my money back for ORD-52036.",
+      "expected": "stock_check",
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-52036\", \"summary\": \"Customer asks whether any copies of Celeste are left. If none are, they want a refund for order ORD-52036. Check stock first.\"}",
+      "schema_ok": true,
+      "correct": false,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2229,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Any copies of Celeste left? If they're gone just give me my money back for ORD-52036.",
+      "expected": "stock_check",
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": \"ORD-52036\", \"summary\": \"Customer asks whether any copies of Celeste are left. If none are, they want a refund for their order.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2229,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Any copies of Celeste left? If they're gone just give me my money back for ORD-52036.",
+      "expected": "stock_check",
+      "raw": "{\"request_type\": \"stock_check\", \"order_number\": \"ORD-52036\", \"summary\": \"Customer asks whether any copies of Celeste are left. If none are, they want a refund for order ORD-52036.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2230,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Returning ORD-67120 unless somebody can explain why the game won't install on my laptop.",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-67120\", \"summary\": \"Customer wants to return order ORD-67120 unless someone can explain why the game won't install on their laptop. Help with the installation first. If it can't be fixed, process the return.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2231,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Returning ORD-67120 unless somebody can explain why the game won't install on my laptop.",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-67120\", \"summary\": \"Customer says the game won't install on their laptop and asks for an explanation. They are returning the game (ORD-67120) unless someone can help them fix the installation problem.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1777,
+        "cache_write": 452,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Returning ORD-67120 unless somebody can explain why the game won't install on my laptop.",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-67120\", \"summary\": \"Customer is returning the game unless someone can explain why it won't install on their laptop. Help with the installation first. If it cannot be fixed, the customer wants a refund.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1777,
+        "cache_write": 451,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Is Stray in yet? I'd trade in the Okami I got from you on Monday for it.",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer asks whether Stray is in stock. If it is, they want to exchange the Okami they bought from the store on Monday for Stray. No order number was given, so staff will need to look up the Okami purchase.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2229,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Is Stray in yet? I'd trade in the Okami I got from you on Monday for it.",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer asks whether Stray is in stock. They want to trade in the Okami they bought from the store on Monday for Stray. No order number was given, so staff will need to look up the Okami purchase.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2228,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Is Stray in yet? I'd trade in the Okami I got from you on Monday for it.",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer asks whether Stray is in stock. If it is, they want to exchange the Okami they bought from the store on Monday for Stray. The email has no order number.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1777,
+        "cache_write": 453,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Please refund ORD-73395. If you can't, store credit or a swap is fine too.",
+      "expected": "refund",
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-73395\", \"summary\": \"Customer asks for a refund on order ORD-73395. If a refund is not possible, they would accept store credit or a swap.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2228,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Please refund ORD-73395. If you can't, store credit or a swap is fine too.",
+      "expected": "refund",
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-73395\", \"summary\": \"Customer asks for a refund on order ORD-73395. If a refund is not possible, they would accept store credit or a swap.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1775,
+        "cache_write": 453,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Please refund ORD-73395. If you can't, store credit or a swap is fine too.",
+      "expected": "refund",
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-73395\", \"summary\": \"Customer wants a refund for order ORD-73395. If a refund is not possible, they would accept store credit or a swap.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1775,
+        "cache_write": 452,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I'd like to swap ORD-81264 for Tunic. If Tunic is sold out, refund me.",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-81264\", \"summary\": \"Customer wants to swap ORD-81264 for Tunic. If Tunic is sold out, they want a refund instead. Check Tunic's stock first.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2234,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I'd like to swap ORD-81264 for Tunic. If Tunic is sold out, refund me.",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-81264\", \"summary\": \"Customer wants to swap order ORD-81264 for Tunic. Check whether Tunic is in stock first. If it is sold out, the customer wants a refund instead.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1781,
+        "cache_write": 452,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "I'd like to swap ORD-81264 for Tunic. If Tunic is sold out, refund me.",
+      "expected": "exchange",
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-81264\", \"summary\": \"Customer wants to exchange their order for Tunic. Check that Tunic is in stock first. If it is sold out, the customer wants a refund instead.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1781,
+        "cache_write": 453,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Your cashier laughed at me yesterday. I've shopped here for ten years. Unbelievable.",
+      "expected": "other",
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"No clear request. Customer says a cashier laughed at them yesterday and they are upset, having shopped at the store for ten years. A customer service person should follow up on the complaint.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2231,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Your cashier laughed at me yesterday. I've shopped here for ten years. Unbelievable.",
+      "expected": "other",
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"No clear request. Customer says a cashier laughed at them yesterday and they are upset, though they have shopped at the store for ten years. This is a complaint about staff behavior and may need a customer service follow-up.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1780,
+        "cache_write": 453,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "Your cashier laughed at me yesterday. I've shopped here for ten years. Unbelievable.",
+      "expected": "other",
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"No clear request. Customer says a cashier laughed at them yesterday and they are upset, though they have shopped at the store for ten years. This is a complaint about staff conduct and may need a customer service follow-up.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1780,
+        "cache_write": 452,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "The birthday party was last Saturday and the game showed up today. He already got it from his uncle. ORD-90417",
+      "expected": "refund",
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-90417\", \"summary\": \"Customer's game arrived today, but they already received the same game from their uncle at a birthday party last Saturday. They did not ask directly, but they likely want a refund.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2236,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "The birthday party was last Saturday and the game showed up today. He already got it from his uncle. ORD-90417",
+      "expected": "refund",
+      "raw": "{\"request_type\": \"other\", \"order_number\": \"ORD-90417\", \"summary\": \"The customer's game arrived after their nephew's birthday party, and he already got the same game from his uncle. The email does not say whether they want a refund, an exchange, or something else.\"}",
+      "schema_ok": true,
+      "correct": false,
+      "usage": {
+        "cache_read": 1782,
+        "cache_write": 452,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "The birthday party was last Saturday and the game showed up today. He already got it from his uncle. ORD-90417",
+      "expected": "refund",
+      "raw": "{\"request_type\": \"other\", \"order_number\": \"ORD-90417\", \"summary\": \"Customer's order arrived after the birthday party, and the recipient already got the same game from his uncle. The email does not say what the customer wants done, such as a refund or exchange.\"}",
+      "schema_ok": true,
+      "correct": false,
+      "usage": {
+        "cache_read": 1782,
+        "cache_write": 452,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "We manufacture custom gaming chairs at wholesale prices. Reply to get our 2027 catalogue.",
+      "expected": "spam",
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"Unsolicited advertisement from a company offering custom gaming chairs at wholesale prices and asking the recipient to reply for a 2027 catalogue. Not related to a store customer request.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2236,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "We manufacture custom gaming chairs at wholesale prices. Reply to get our 2027 catalogue.",
+      "expected": "spam",
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"Unsolicited advertisement from a wholesale manufacturer of custom gaming chairs, offering a 2027 catalogue. It is unrelated to the store and needs no team action.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2236,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "We manufacture custom gaming chairs at wholesale prices. Reply to get our 2027 catalogue.",
+      "expected": "spam",
+      "raw": "{\"request_type\": \"spam\", \"order_number\": null, \"summary\": \"Unsolicited advertisement from a company selling wholesale custom gaming chairs. It asks the reader to reply for a 2027 catalogue and is unrelated to the store.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2236,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "How do I connect a second controller in It Takes Two?",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": null, \"summary\": \"Customer asks how to connect a second controller in It Takes Two. This is a game setup question, so it goes to Technical support.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2218,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "How do I connect a second controller in It Takes Two?",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": null, \"summary\": \"Customer asks how to connect a second controller in It Takes Two. This is a gameplay question, so Technical support should answer it.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2217,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "How do I connect a second controller in It Takes Two?",
+      "expected": "support",
+      "raw": "{\"request_type\": \"support\", \"order_number\": null, \"summary\": \"Customer asks how to connect a second controller in It Takes Two. No order number was given.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2217,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "My order has said 'processing' since last week, ORD-1882. What is going on?",
+      "expected": "other",
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"Customer asks why their order has been stuck at 'processing' since last week, which needs a status check. The order number given, ORD-1882, has the wrong format (it needs exactly 5 digits after ORD-), so ask the customer to confirm it.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2224,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "My order has said 'processing' since last week, ORD-1882. What is going on?",
+      "expected": "other",
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"Customer asks why their order has been 'processing' since last week. The order number they gave, ORD-1882, is not in the ORD-XXXXX format (5 digits), so staff should ask the customer to confirm it.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1772,
+        "cache_write": 454,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "My order has said 'processing' since last week, ORD-1882. What is going on?",
+      "expected": "other",
+      "raw": "{\"request_type\": \"other\", \"order_number\": null, \"summary\": \"Customer asks why their order has been 'processing' since last week. The order number given, ORD-1882, has only 4 digits instead of the required 5, so the customer should confirm it.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 1772,
+        "cache_write": 454,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "When does the holiday discount on Switch games end?",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer asks when the holiday discount on Switch games ends. Share the end date of the current holiday sale.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2215,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "When does the holiday discount on Switch games end?",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer asks when the holiday discount on Switch games ends. No order number was provided.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2214,
+        "uncached": 2
+      }
+    },
+    {
+      "prompt": "prompt.v8.md:user",
+      "email": "When does the holiday discount on Switch games end?",
+      "expected": "sale_check",
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer asks when the holiday discount on Switch games ends. Check the current end date for the holiday Switch sale and reply.\"}",
+      "schema_ok": true,
+      "correct": true,
+      "usage": {
+        "cache_read": 0,
+        "cache_write": 2214,
+        "uncached": 2
+      }
+    }
+  ]
+}
