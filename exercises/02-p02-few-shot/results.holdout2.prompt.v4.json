@@ -1,0 +1,565 @@
+{
+  "summary": {
+    "prompt": "prompt.v4.md",
+    "prompt_sha256": "fded15130ea2",
+    "cases": "holdout2",
+    "cases_sha256": "e01d1a8e952e",
+    "model": "claude-haiku-5-5",
+    "repeats": 5,
+    "schema_valid": 50,
+    "correct": 30,
+    "total": 50
+  },
+  "results": [
+    {
+      "source": "holdout2",
+      "email": "Hi, can I have support on the diablo game I just bought? If not I wanna refund. My order number is ORD-12467",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-12467"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-12467\", \"summary\": \"Customer needs help with the Diablo game they just bought. If support cannot resolve the issue, they want a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Hi, can I have support on the diablo game I just bought? If not I wanna refund. My order number is ORD-12467",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-12467"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-12467\", \"summary\": \"Customer needs help with the Diablo game they just bought. If support cannot resolve the issue, they want a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Hi, can I have support on the diablo game I just bought? If not I wanna refund. My order number is ORD-12467",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-12467"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-12467\", \"summary\": \"Customer needs help with the Diablo game they just bought. If support cannot resolve the issue, they want a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Hi, can I have support on the diablo game I just bought? If not I wanna refund. My order number is ORD-12467",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-12467"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-12467\", \"summary\": \"Customer bought Diablo and needs help with it. If support can't resolve the issue, they want a refund for order ORD-12467.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Hi, can I have support on the diablo game I just bought? If not I wanna refund. My order number is ORD-12467",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-12467"
+      },
+      "raw": "{\"request_type\": \"support\", \"order_number\": \"ORD-12467\", \"summary\": \"Customer needs help with the Diablo game they just bought. If support cannot resolve the issue, they want a refund for order ORD-12467.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Do you guys by any chance have GOTY on the stock? If not I wanna exchange my last purchase with PoE2",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer asks whether the GOTY edition is in stock. If it is not, they want to exchange their last purchase, PoE2, for it. Check GOTY stock first. No order number was given.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "holdout2",
+      "email": "Do you guys by any chance have GOTY on the stock? If not I wanna exchange my last purchase with PoE2",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer asks if GOTY is in stock. If it is not, they want to exchange their last purchase, Path of Exile 2, for it. Check GOTY stock first.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "holdout2",
+      "email": "Do you guys by any chance have GOTY on the stock? If not I wanna exchange my last purchase with PoE2",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer asks if the store has GOTY in stock. If not, they want to exchange their last purchase, Path of Exile 2, for it. No order number was given, so staff should ask for one.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "holdout2",
+      "email": "Do you guys by any chance have GOTY on the stock? If not I wanna exchange my last purchase with PoE2",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer asks whether GOTY is in stock. If it is not, they want to exchange their last purchase (Path of Exile 2) for it. Check GOTY stock first and look up the customer's last order.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "holdout2",
+      "email": "Do you guys by any chance have GOTY on the stock? If not I wanna exchange my last purchase with PoE2",
+      "expected": {
+        "request_type": "stock_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": null, \"summary\": \"Customer asks if GOTY is in stock. If it is not, they want to exchange their last purchase, PoE2, for it. Check GOTY stock first.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "holdout2",
+      "email": "I just bought GTA6 and it sucks. Do you guys have sale now? I wanna refund if I can't buy any new game to replace it.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer bought GTA6 and is unhappy with it. They ask whether there are any current sales. If they cannot find a new game to buy instead, they want a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "I just bought GTA6 and it sucks. Do you guys have sale now? I wanna refund if I can't buy any new game to replace it.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer bought GTA6 and is unhappy with it. They ask whether there are any current sales. They want a refund if they cannot buy another game to replace it. No order number was given.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "I just bought GTA6 and it sucks. Do you guys have sale now? I wanna refund if I can't buy any new game to replace it.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer bought GTA6 and dislikes it, and asks whether there are any current sales. They want a refund only if they cannot find a new game to replace it. No order number was given.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "I just bought GTA6 and it sucks. Do you guys have sale now? I wanna refund if I can't buy any new game to replace it.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer asks whether the store has a sale now. They are unhappy with GTA6, which they just bought, and want a refund if they cannot buy another game to replace it.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "I just bought GTA6 and it sucks. Do you guys have sale now? I wanna refund if I can't buy any new game to replace it.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": null
+      },
+      "raw": "{\"request_type\": \"sale_check\", \"order_number\": null, \"summary\": \"Customer bought GTA6 and is unhappy with it. They ask whether there are any current sales. If none suit them, they want a refund so they can buy a different game.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Refund my preorder ORD-60417 if Starfield isn't going on sale this month.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-60417"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-60417\", \"summary\": \"Customer wants a refund for their preorder ORD-60417. The refund is conditional: they want it only if Starfield is not going on sale this month.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "holdout2",
+      "email": "Refund my preorder ORD-60417 if Starfield isn't going on sale this month.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-60417"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-60417\", \"summary\": \"Customer wants a refund for preorder ORD-60417 unless Starfield goes on sale this month. Sale status is a condition for the refund, so Marketing may need to confirm whether a sale is planned.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "holdout2",
+      "email": "Refund my preorder ORD-60417 if Starfield isn't going on sale this month.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-60417"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-60417\", \"summary\": \"Customer wants a refund for preorder ORD-60417 if Starfield is not going on sale this month. The refund request depends on the sale status, so staff may need to check current sale events for Starfield.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "holdout2",
+      "email": "Refund my preorder ORD-60417 if Starfield isn't going on sale this month.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-60417"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-60417\", \"summary\": \"Customer wants a refund for preorder ORD-60417 if Starfield is not going on sale this month. The refund is conditional on the sale status.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "holdout2",
+      "email": "Refund my preorder ORD-60417 if Starfield isn't going on sale this month.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-60417"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-60417\", \"summary\": \"Customer wants a refund for their Starfield preorder, ORD-60417, if the game is not going on sale this month. Staff should check the sale status before processing the refund.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "holdout2",
+      "email": "I want my money back for ORD-71950. If that's not possible, I'll take a different game instead.",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-71950"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-71950\", \"summary\": \"Customer wants a refund for order ORD-71950. If a refund is not possible, they would accept a different game instead.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "I want my money back for ORD-71950. If that's not possible, I'll take a different game instead.",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-71950"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-71950\", \"summary\": \"Customer wants a refund for order ORD-71950. If a refund is not possible, they would accept a different game instead.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "I want my money back for ORD-71950. If that's not possible, I'll take a different game instead.",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-71950"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-71950\", \"summary\": \"Customer wants a refund for order ORD-71950. If a refund is not possible, they would accept a different game instead.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "I want my money back for ORD-71950. If that's not possible, I'll take a different game instead.",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-71950"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-71950\", \"summary\": \"Customer wants a refund for order ORD-71950. If a refund is not possible, they would accept a different game instead.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "I want my money back for ORD-71950. If that's not possible, I'll take a different game instead.",
+      "expected": {
+        "request_type": "refund",
+        "order_number": "ORD-71950"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-71950\", \"summary\": \"Customer wants a refund for order ORD-71950. If a refund is not possible, they would accept a different game instead.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Can you swap my Switch copy of Hollow Knight for the PS5 one? If you can't, I demand a full refund right now. ORD-84326",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-84326"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-84326\", \"summary\": \"Customer wants to swap their Nintendo Switch copy of Hollow Knight for the PS5 version. If the swap is not possible, they demand a full refund immediately.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Can you swap my Switch copy of Hollow Knight for the PS5 one? If you can't, I demand a full refund right now. ORD-84326",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-84326"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-84326\", \"summary\": \"Customer wants to swap their Switch copy of Hollow Knight for the PS5 version. If the swap isn't possible, they demand an immediate full refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Can you swap my Switch copy of Hollow Knight for the PS5 one? If you can't, I demand a full refund right now. ORD-84326",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-84326"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-84326\", \"summary\": \"Customer wants to swap their Nintendo Switch copy of Hollow Knight for the PS5 version. If the swap isn't possible, they demand a full refund immediately.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Can you swap my Switch copy of Hollow Knight for the PS5 one? If you can't, I demand a full refund right now. ORD-84326",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-84326"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-84326\", \"summary\": \"Customer wants to swap their Nintendo Switch copy of Hollow Knight for the PS5 version. If the swap isn't possible, they want a full refund immediately.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Can you swap my Switch copy of Hollow Knight for the PS5 one? If you can't, I demand a full refund right now. ORD-84326",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-84326"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-84326\", \"summary\": \"Customer wants to swap their Switch copy of Hollow Knight for the PS5 version. If the swap is not possible, they demand a full refund immediately.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "FULL REFUND NOW if nobody can tell me how to get past this black screen! ORD-15873",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-15873"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-15873\", \"summary\": \"Customer demands a full refund now unless someone explains how to fix a black screen. They are experiencing a game black screen issue and may need technical support as well.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "holdout2",
+      "email": "FULL REFUND NOW if nobody can tell me how to get past this black screen! ORD-15873",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-15873"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-15873\", \"summary\": \"Customer demands a full refund for order ORD-15873 unless someone helps them get past a black screen. They are asking for technical help as well as the refund.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "holdout2",
+      "email": "FULL REFUND NOW if nobody can tell me how to get past this black screen! ORD-15873",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-15873"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-15873\", \"summary\": \"Customer demands a full refund unless someone helps them get past a black screen. They are asking for a fix for the black screen, but their stated request is the refund.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "holdout2",
+      "email": "FULL REFUND NOW if nobody can tell me how to get past this black screen! ORD-15873",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-15873"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-15873\", \"summary\": \"Customer demands a full refund immediately because they cannot get past a black screen and no one has explained how to fix it. They may also need technical support for the black screen issue.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "holdout2",
+      "email": "FULL REFUND NOW if nobody can tell me how to get past this black screen! ORD-15873",
+      "expected": {
+        "request_type": "support",
+        "order_number": "ORD-15873"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-15873\", \"summary\": \"Customer demands a full refund immediately. They are also stuck on a black screen and asked for help getting past it.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "holdout2",
+      "email": "Send me a replacement controller, mine is dead. Or give me the money back, but I'd rather have the controller. ORD-29064",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-29064"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-29064\", \"summary\": \"Customer's controller is broken and they want a replacement controller. If that isn't possible, they would accept a refund.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Send me a replacement controller, mine is dead. Or give me the money back, but I'd rather have the controller. ORD-29064",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-29064"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-29064\", \"summary\": \"Customer's controller is dead and they want a replacement controller. They would accept a refund instead but prefer the replacement.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Send me a replacement controller, mine is dead. Or give me the money back, but I'd rather have the controller. ORD-29064",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-29064"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-29064\", \"summary\": \"Customer's controller is broken and they want a replacement controller. They would accept a refund if a replacement is not possible.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Send me a replacement controller, mine is dead. Or give me the money back, but I'd rather have the controller. ORD-29064",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-29064"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-29064\", \"summary\": \"Customer's controller is broken and they want a replacement controller. They would accept a refund instead but prefer the replacement. Order ORD-29064.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Send me a replacement controller, mine is dead. Or give me the money back, but I'd rather have the controller. ORD-29064",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-29064"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-29064\", \"summary\": \"Customer's controller is dead and they want a replacement controller under order ORD-29064. They would accept a refund if a replacement is not possible.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Is the Zelda collector's edition back yet? If it is, I'll return my standard copy for it. ORD-90738",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-90738"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-90738\", \"summary\": \"Customer asks whether the Zelda collector's edition is back in stock. If it is, they want to return their standard copy and exchange it for the collector's edition. Check stock first.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Is the Zelda collector's edition back yet? If it is, I'll return my standard copy for it. ORD-90738",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-90738"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-90738\", \"summary\": \"Customer asks whether the Zelda collector's edition is back in stock. If it is, they want to return their standard copy in exchange for it. Check stock before processing the exchange.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Is the Zelda collector's edition back yet? If it is, I'll return my standard copy for it. ORD-90738",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-90738"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-90738\", \"summary\": \"Customer asks whether the Zelda collector's edition is back in stock. If it is, they want to return their standard copy and exchange it for the collector's edition. Check stock first.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Is the Zelda collector's edition back yet? If it is, I'll return my standard copy for it. ORD-90738",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-90738"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-90738\", \"summary\": \"Customer asks whether the Zelda collector's edition is back in stock. If it is, they want to exchange their standard copy for it. Check stock first.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "Is the Zelda collector's edition back yet? If it is, I'll return my standard copy for it. ORD-90738",
+      "expected": {
+        "request_type": "exchange",
+        "order_number": "ORD-90738"
+      },
+      "raw": "{\"request_type\": \"exchange\", \"order_number\": \"ORD-90738\", \"summary\": \"Customer asks whether the Zelda collector's edition is back in stock. If it is, they want to return their standard copy and exchange it for the collector's edition. Check stock before processing the exchange.\"}",
+      "schema_errors": [],
+      "correct": true
+    },
+    {
+      "source": "holdout2",
+      "email": "I'd like a refund for ORD-36285, unless there's a sale coming where I could get the deluxe version cheaper.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-36285"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-36285\", \"summary\": \"Customer wants a refund for order ORD-36285. They would instead keep the order if a sale is coming that would let them buy the deluxe version cheaper.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "holdout2",
+      "email": "I'd like a refund for ORD-36285, unless there's a sale coming where I could get the deluxe version cheaper.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-36285"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-36285\", \"summary\": \"Customer wants a refund for order ORD-36285. They would instead keep the order if a sale on the deluxe version is coming soon.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "holdout2",
+      "email": "I'd like a refund for ORD-36285, unless there's a sale coming where I could get the deluxe version cheaper.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-36285"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-36285\", \"summary\": \"Customer wants a refund for order ORD-36285. They would keep the order if a sale on the deluxe version is coming up, so check for upcoming sales before processing.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "holdout2",
+      "email": "I'd like a refund for ORD-36285, unless there's a sale coming where I could get the deluxe version cheaper.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-36285"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-36285\", \"summary\": \"Customer wants a refund for order ORD-36285. They would keep the order if a sale is coming up where they could buy the deluxe version cheaper.\"}",
+      "schema_errors": [],
+      "correct": false
+    },
+    {
+      "source": "holdout2",
+      "email": "I'd like a refund for ORD-36285, unless there's a sale coming where I could get the deluxe version cheaper.",
+      "expected": {
+        "request_type": "sale_check",
+        "order_number": "ORD-36285"
+      },
+      "raw": "{\"request_type\": \"refund\", \"order_number\": \"ORD-36285\", \"summary\": \"Customer wants a refund for order ORD-36285. They will keep the order only if a sale is coming where they could get the deluxe version cheaper.\"}",
+      "schema_errors": [],
+      "correct": false
+    }
+  ]
+}

@@ -90,7 +90,7 @@ def check(job):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    if len(sys.argv) < 3 or sys.argv[1] not in ("dev", "holdout", "holdout2"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("dev", "holdout", "holdout2", "dev2", "holdout3"):
         sys.exit(__doc__)
     group_name = sys.argv[1]
     cases_text = (HERE / f"cases_{group_name}.json").read_text(encoding="utf-8")
@@ -102,7 +102,7 @@ def main():
         with ThreadPoolExecutor(6) as pool:
             rows = list(pool.map(check, jobs))
         print(f"== {name} | {group_name}")
-        if group_name == "dev":
+        if group_name.startswith("dev"):
             for i in range(0, len(rows), REPEATS):
                 group = rows[i:i + REPEATS]
                 print(f"đúng {sum(r['correct'] for r in group)}/{REPEATS} | {group[0]['email'][:70]}")
