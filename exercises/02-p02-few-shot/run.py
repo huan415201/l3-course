@@ -3,6 +3,7 @@
 Cách chạy: py run.py dev prompt.v2.md [prompt.v3.md ...]
            py run.py holdout prompt.v2.md [prompt.v3.md ...]
            py run.py holdout2 prompt.v2.md [prompt.v3.md ...]
+           Các bộ khác: dev2, holdout3
 
 Dev in ra từng lỗi để sửa prompt. Holdout chỉ in điểm; chi tiết nằm trong file kết quả,
 chỉ mở sau khi đã đo xong phiên bản cuối.
