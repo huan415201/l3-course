@@ -1,0 +1,135 @@
+{
+  "skill_md_lines": 45,
+  "recommended_max_lines": 500,
+  "sessions": [
+    {
+      "case": "probe",
+      "tiers": [
+        1
+      ],
+      "steps": [
+        {
+          "tier": 1,
+          "event": "session start",
+          "skill_listed": true
+        },
+        {
+          "event": "end",
+          "subtype": "success",
+          "answer": "1. Description của skill `refund-proposal`, chép từ danh sách skill trong ngữ cảnh (chưa mở file SKILL.md):\n\n> Extracts the order ID and requested amount from a customer email and drafts a refund proposal in the required schema. Use when the email asks for a refund or to return a game, even if it also asks about other things. Not for emails that only ask about stock, discounts or game errors.\n\n2. Chưa thấy body. Tôi chưa đọc SKILL.md trong cuộc trò chuyện này, và bạn yêu cầu không dùng tool nên tôi không mở file được, nên không thể biết bước 4 yêu cầu lệnh gì."
+        }
+      ]
+    },
+    {
+      "case": "email 1",
+      "tiers": [
+        1,
+        2,
+        3
+      ],
+      "steps": [
+        {
+          "tier": 1,
+          "event": "session start",
+          "skill_listed": true
+        },
+        {
+          "tier": 2,
+          "event": "tool call",
+          "tool": "Skill",
+          "input": "{\"skill\": \"refund-proposal\", \"args\": \"Email: \\\"I want to refund my order ORD-29385, I bought it like $50 or $30.\\\" Order data: orders.json in <project>\"}"
+        },
+        {
+          "event": "tool result",
+          "text": "Launching skill: refund-proposal"
+        },
+        {
+          "tier": 2,
+          "event": "SKILL.md body added",
+          "characters": 1953,
+          "starts_with": "Base directory for this skill: <project>\\.claude\\skills\\refund-proposal\n\n# Đề xuất hoàn tiền\r\n\r\nSkill này chỉ tạo bản đề xuất. Không hoàn tiền, không gửi thư. H"
+        },
+        {
+          "tier": null,
+          "event": "tool call",
+          "tool": "Bash",
+          "input": "{\"command\": \"cd \\\"<project>\\\" && ls -la && ls -la .claude/skills/refund-proposal/ .claude/skills/refund-proposal/scripts 2>/dev/null; cat orders.json 2>/dev/null | head -c 4000\", \"description\": \"List working dir, skill files, and order data\"}"
+        },
+        {
+          "event": "tool result",
+          "text": "total 1525\ndrwxr-xr-x 1 <user> 197121   0 Dec 25 19:15 .\ndrwxr-xr-x 1 <user> 197121   0 Dec 25 19:15 ..\ndrwxr-xr-x 1 <user> 197121   0 Dec 25 19:15 .claude\n-rw-r--r-- 1 <user> 197121 178 Dec 25 19:15 orders.json\n.claude/skills/refund-proposal/:\ntotal 4\ndrwxr-xr-x 1 <user> 197121    0 Dec 25 18:42 .\ndrwxr-xr-x 1 <user> 197121    0 Dec 25 19:15 ..\n-rw-r--r-- 1 <user> 197121 2425 Dec 25 18:42 SKILL.md\ndrwxr-xr-x 1"
+        },
+        {
+          "tier": 3,
+          "event": "tool call",
+          "tool": "Read",
+          "input": "{\"file_path\": \"<project>\\\\.claude\\\\skills\\\\refund-proposal\\\\scripts\\\\check_refund.py\"}"
+        },
+        {
+          "event": "tool result",
+          "text": "1\t\"\"\"Kiểm tra yêu cầu hoàn tiền với dữ liệu đơn hàng. Chỉ đọc, không hoàn tiền.\n2\t\n3\tCách chạy: check_refund.py --order ORD-10001 [--amount 25]\n4\tIn ra JSON gồm decision (\"propose\" hoặc \"review\") và reason.\n5\tMã kết thúc: 0 = đã kiểm tra, 2 = đầu vào sai định dạng.\n6\t\"\"\"\n7\timport argparse\n8\timport json\n9\timport re\n10\tfrom decimal import Decimal\n11\tfrom pathlib import Path\n12\t\n13\tORDERS_FILE = Path"
+        },
+        {
+          "tier": null,
+          "event": "tool call",
+          "tool": "Bash",
+          "input": "{\"command\": \"cd \\\"<project>/.claude/skills/refund-proposal\\\" && ls -la assets && cat assets/* 2>/dev/null | head -c 3000\", \"description\": \"Inspect skill assets folder contents\"}"
+        },
+        {
+          "event": "tool result",
+          "text": "total 1\ndrwxr-xr-x 1 <user> 197121   0 Dec 25 18:42 .\ndrwxr-xr-x 1 <user> 197121   0 Dec 25 18:42 ..\n-rw-r--r-- 1 <user> 197121 178 Dec 25 19:15 orders.json\n{\r\n  \"ORD-10001\": {\"paid_usd\": 60.00, \"refunded_usd\": 0},\r\n  \"ORD-10002\": {\"paid_usd\": 100.00, \"refunded_usd\": 40.00},\r\n  \"ORD-29385\": {\"paid_usd\": 50.00, \"refunded_usd\": 0}\r\n}"
+        },
+        {
+          "tier": 3,
+          "event": "tool call",
+          "tool": "Bash",
+          "input": "{\"command\": \"cd \\\"<project>/.claude/skills/refund-proposal\\\" && py scripts/check_refund.py --order ORD-29385\", \"description\": \"Run refund check for order ORD-29385 without amount\"}"
+        },
+        {
+          "event": "tool result",
+          "text": "{\"decision\": \"review\", \"reason\": \"amount not stated, ask the customer\"}"
+        },
+        {
+          "event": "end",
+          "subtype": "success",
+          "answer": "```json\n{\n  \"status\": \"ok\",\n  \"order_number\": \"ORD-29385\",\n  \"amount_usd\": null,\n  \"decision\": \"review\",\n  \"reason\": \"amount not stated, ask the customer\",\n  \"question_for_customer\": \"Bạn muốn hoàn bao nhiêu USD cho đơn ORD-29385? Trong email bạn ghi đơn khoảng $50 hoặc $30, vui lòng xác nhận đúng số tiền bạn muốn hoàn.\"\n}\n```\n\nGhi chú cho nhân viên:\n- Email nêu hai mức giá ($50 hoặc $30) nên không xác định được số tiền khách muốn hoàn, và tôi không tự chọn một trong hai.\n- Đơn ORD-29385 có `paid_usd` = 50.00 và `refunded_usd` = 0 trong `orders.json`, nên nếu khách muốn hoàn $50 thì đây là mức tối đa. Nếu chỉ hoàn $30 thì cũng nằm trong giới hạn đã trả.\n- Script được chạy không có `--amount`, nên không có đề xuất hoàn tiền nào được tạo. Skill chỉ đọc dữ liệu, không hoàn tiền, không gửi thư.\n- Script đọc `.claude/skills/refund-proposal/assets/orders.json`, file này có nội dung giống `orders.json` ở thư mục gốc."
+        }
+      ]
+    },
+    {
+      "case": "email 3",
+      "tiers": [
+        1,
+        2
+      ],
+      "steps": [
+        {
+          "tier": 1,
+          "event": "session start",
+          "skill_listed": true
+        },
+        {
+          "tier": 2,
+          "event": "tool call",
+          "tool": "Skill",
+          "input": "{\"skill\": \"refund-proposal\", \"args\": \"Email khách: \\\"I want to give this game back, I just bought it yesterday but I changed my mind.\\\" Dữ liệu đơn hàng: orders.json trong thư mục hiện tại. Trả về khối JSON theo mẫu đã cho.\"}"
+        },
+        {
+          "event": "tool result",
+          "text": "Launching skill: refund-proposal"
+        },
+        {
+          "tier": 2,
+          "event": "SKILL.md body added",
+          "characters": 2025,
+          "starts_with": "Base directory for this skill: <project>\\.claude\\skills\\refund-proposal\n\n# Đề xuất hoàn tiền\r\n\r\nSkill này chỉ tạo bản đề xuất. Không hoàn tiền, không gửi thư. H"
+        },
+        {
+          "event": "end",
+          "subtype": "success",
+          "answer": "```json\n{\n  \"status\": \"cannot_extract\",\n  \"order_number\": null,\n  \"amount_usd\": null,\n  \"decision\": \"review\",\n  \"reason\": \"Email không có mã đơn (ORD- + 5 chữ số) và không nêu số tiền muốn hoàn. Chưa chạy script kiểm tra hoàn tiền vì thiếu mã đơn.\",\n  \"question_for_customer\": \"Thank you for contacting us about your refund. Could you please provide your order number (format: ORD-XXXXX) and the amount you would like refunded? You can find the order number in your purchase confirmation email.\"\n}\n```"
+        }
+      ]
+    }
+  ]
+}
