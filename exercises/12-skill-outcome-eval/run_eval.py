@@ -4,6 +4,7 @@ Cách chạy: py -B -X utf8 run_eval.py
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -94,7 +95,10 @@ def main():
     jobs = [(arm, case, n) for n in range(1, RUNS + 1) for case in cases for arm in ARMS]
     with ThreadPoolExecutor(9) as pool:
         rows = list(pool.map(run_one, jobs))
-    (HERE / "results.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    text = json.dumps(rows, ensure_ascii=False, indent=1)
+    # Lệnh ls in ra tên người dùng của máy, nên phải che trước khi lưu
+    text = re.sub(rf"\b{re.escape(Path.home().name)}\b", "<user>", text, flags=re.I)
+    (HERE / "results.json").write_text(text + "\n", encoding="utf-8")
     for case in cases:
         cells = [f"{arm} {sum(r.get('pass', False) for r in rows if r['arm'] == arm and r['id'] == case['id'])}/{RUNS}" for arm in ARMS]
         print(f"Email {case['id']}: {' | '.join(cells)} | {case['kind']}")
