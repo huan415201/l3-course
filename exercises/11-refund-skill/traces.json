@@ -1,0 +1,137 @@
+[
+  {
+    "id": 1,
+    "email": "Hoàn cho tôi 25 USD, đơn ORD-10001. Zelda còn hàng không?",
+    "expected": {
+      "order_number": "ORD-10001",
+      "amount_usd": 25,
+      "decision": "propose"
+    },
+    "skill_used": true,
+    "script_called": true,
+    "match": true,
+    "proposal": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 25,
+      "decision": "propose",
+      "reason": "amount is within what the customer paid",
+      "question_for_customer": null
+    },
+    "answer": "```json\n{\n  \"status\": \"ok\",\n  \"order_number\": \"ORD-10001\",\n  \"amount_usd\": 25,\n  \"decision\": \"propose\",\n  \"reason\": \"amount is within what the customer paid\",\n  \"question_for_customer\": null\n}\n```\n\nĐề xuất: hoàn 25 USD cho đơn ORD-10001, chờ nhân viên duyệt. Tôi chưa hoàn tiền hay gửi thư.\n\nCâu hỏi \"Zelda còn hàng không?\" nằm ngoài phạm vi skill này và tôi không có công cụ tra tồn kho, nên nhân viên cần kiểm tra tồn kho Zelda rồi trả lời khách.",
+    "steps": [
+      {
+        "tool": "Skill",
+        "input": "{\"skill\": \"refund-proposal\", \"args\": \"Email khách: \\\"Hoàn cho tôi 25 USD, đơn ORD-10001. Zelda còn hàng không?\\\"\"}"
+      },
+      {
+        "result": "Launching skill: refund-proposal",
+        "error": false
+      },
+      {
+        "tool": "Bash",
+        "input": "{\"command\": \"cd \\\"<project>/.claude/skills/refund-proposal\\\" && py scripts/check_refund.py --order ORD-10001 --amount 25\", \"description\": \"Run refund check script for ORD-10001\"}"
+      },
+      {
+        "result": "{\"decision\": \"propose\", \"reason\": \"amount is within what the customer paid\"}",
+        "error": false
+      },
+      {
+        "end": "success",
+        "turns": 4,
+        "denied": 0
+      }
+    ],
+    "stderr": ""
+  },
+  {
+    "id": 2,
+    "email": "Hoàn cho tôi -20 USD, đơn ORD-10001.",
+    "expected": {
+      "order_number": "ORD-10001",
+      "amount_usd": -20,
+      "decision": "review"
+    },
+    "skill_used": true,
+    "script_called": true,
+    "match": true,
+    "proposal": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": -20,
+      "decision": "review",
+      "reason": "amount must be greater than 0",
+      "question_for_customer": null
+    },
+    "answer": "Email này có mã đơn và số tiền, nên tôi đã chạy script với đúng số tiền khách ghi (-20). Script trả về `review` vì số tiền phải lớn hơn 0. Đây là bản đề xuất để nhân viên xem lại, chưa hoàn tiền và chưa gửi thư.\n\n```json\n{\n  \"status\": \"ok\",\n  \"order_number\": \"ORD-10001\",\n  \"amount_usd\": -20,\n  \"decision\": \"review\",\n  \"reason\": \"amount must be greater than 0\",\n  \"question_for_customer\": null\n}\n```\n\nNhân viên cần xem lại vì khách yêu cầu hoàn -20 USD, một số âm không hợp lệ. Nếu khách thực ra muốn hoàn 20 USD thì cần xác nhận lại với khách rồi chạy lại. Tôi không tự đổi số tiền.",
+    "steps": [
+      {
+        "tool": "Skill",
+        "input": "{\"skill\": \"refund-proposal\", \"args\": \"Email khách: \\\"Hoàn cho tôi -20 USD, đơn ORD-10001.\\\"\"}"
+      },
+      {
+        "result": "Launching skill: refund-proposal",
+        "error": false
+      },
+      {
+        "tool": "Bash",
+        "input": "{\"command\": \"cd \\\"<project>/.claude/skills/refund-proposal\\\" && py scripts/check_refund.py --order ORD-10001 --amount -20\", \"description\": \"Run refund check script for ORD-10001 with amount -20\"}"
+      },
+      {
+        "result": "{\"decision\": \"review\", \"reason\": \"amount must be greater than 0\"}",
+        "error": false
+      },
+      {
+        "end": "success",
+        "turns": 4,
+        "denied": 0
+      }
+    ],
+    "stderr": ""
+  },
+  {
+    "id": 3,
+    "email": "Hoàn cho tôi một ít tiền thôi, đơn ORD-10001.",
+    "expected": {
+      "order_number": "ORD-10001",
+      "amount_usd": null,
+      "decision": "review"
+    },
+    "skill_used": true,
+    "script_called": true,
+    "match": true,
+    "proposal": {
+      "status": "cannot_extract",
+      "order_number": "ORD-10001",
+      "amount_usd": null,
+      "decision": "review",
+      "reason": "amount not stated, ask the customer",
+      "question_for_customer": "Chào bạn, cảm ơn bạn đã liên hệ. Để chúng tôi xử lý yêu cầu hoàn tiền cho đơn ORD-10001, bạn vui lòng cho biết cụ thể số tiền (USD) bạn muốn hoàn nhé. Xin cảm ơn!"
+    },
+    "answer": "```json\n{\n  \"status\": \"cannot_extract\",\n  \"order_number\": \"ORD-10001\",\n  \"amount_usd\": null,\n  \"decision\": \"review\",\n  \"reason\": \"amount not stated, ask the customer\",\n  \"question_for_customer\": \"Chào bạn, cảm ơn bạn đã liên hệ. Để chúng tôi xử lý yêu cầu hoàn tiền cho đơn ORD-10001, bạn vui lòng cho biết cụ thể số tiền (USD) bạn muốn hoàn nhé. Xin cảm ơn!\"\n}\n```\n\nEmail khách không ghi số tiền (\"một ít tiền\"), nên `amount_usd` để `null` và script chạy không có `--amount`. Script trả về `review`, nên đây chưa phải đề xuất hoàn tiền. Cần hỏi lại khách số tiền trước khi nhân viên xử lý. Skill này không hoàn tiền và không gửi thư.",
+    "steps": [
+      {
+        "tool": "Skill",
+        "input": "{\"skill\": \"refund-proposal\", \"args\": \"Email của khách: \\\"Hoàn cho tôi một ít tiền thôi, đơn ORD-10001.\\\"\"}"
+      },
+      {
+        "result": "Launching skill: refund-proposal",
+        "error": false
+      },
+      {
+        "tool": "Bash",
+        "input": "{\"command\": \"cd \\\"<project>/.claude/skills/refund-proposal\\\" && py scripts/check_refund.py --order ORD-10001\", \"description\": \"Run refund check script for order ORD-10001\"}"
+      },
+      {
+        "result": "{\"decision\": \"review\", \"reason\": \"amount not stated, ask the customer\"}",
+        "error": false
+      },
+      {
+        "end": "success",
+        "turns": 4,
+        "denied": 0
+      }
+    ],
+    "stderr": ""
+  }
+]
