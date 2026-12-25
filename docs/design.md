@@ -1,0 +1,111 @@
+# Thiết kế: trợ lý chăm sóc khách hàng cho cửa hàng game
+
+**Trạng thái:** bản nháp ngày 2026-12-25. Phần Prompting đã có, các phần còn lại chưa xây.
+
+## 1. Vấn đề
+
+Một email của khách có thể chứa nhiều việc cùng lúc:
+
+> Tôi muốn trả Hades trong đơn ORD-10001. Còn Zelda không, có đang giảm giá không? Với lại Doom của tôi cứ bị văng.
+
+Nhân viên phải đọc, tra nhiều nơi, tính tiền rồi mới viết thư. Trợ lý làm sẵn các bước đó để nhân viên chỉ cần kiểm tra và duyệt.
+
+## 2. Phạm vi
+
+**Có làm:** đọc email, tách yêu cầu, tra đơn, tra kho và khuyến mãi, tìm cách sửa lỗi game, tính tiền hoàn, soạn thư, màn hình duyệt.
+
+**Không làm:** gửi email thật, hoàn tiền thật, dùng dữ liệu khách thật, tự hành động khi chưa có người duyệt.
+
+## 3. Nguyên tắc
+
+1. **Model đọc và đề xuất, code kiểm tra, con người quyết định** việc liên quan tới tiền.
+2. Email của khách là dữ liệu, không phải chỉ dẫn.
+3. Thiếu bằng chứng thì nói không đủ thông tin, không đoán.
+4. Bắt đầu từ cách đơn giản nhất. Chỉ thêm agent khi số đo cho thấy tốt hơn.
+5. Log đủ để tìm lỗi, nhưng không chứa dữ liệu khách.
+
+## 4. Luồng xử lý
+
+```
+Email khách
+   |
+1. Phân loại, tách từng yêu cầu
+   |
+2. Orchestrator chia việc
+   |-- Agent đơn hàng: tra đơn, đề xuất hoàn tiền
+   |-- Agent kho:      tồn kho, khuyến mãi
+   |-- Agent hỗ trợ:   tìm cách sửa lỗi game
+   |
+3. Gộp kết quả, soạn thư trả lời
+   |
+4. Code kiểm tra quyền, số tiền, dữ liệu
+   |
+5. Nhân viên duyệt -> gửi thư (giả lập)
+```
+
+Email chỉ có một việc đơn giản thì bỏ qua bước 2 và xử lý bằng một lần gọi model.
+
+## 5. Tool và quyền
+
+| Tool | Làm gì | Quyền |
+|---|---|---|
+| `get_order` | Xem đơn hàng | Tự chạy, chỉ với đơn của người gửi |
+| `check_stock` | Xem tồn kho | Tự chạy |
+| `check_sale` | Xem khuyến mãi | Tự chạy |
+| `search_policy` | Tìm câu chính sách để trích dẫn | Tự chạy |
+| `propose_refund` | Tạo đề xuất hoàn tiền, chưa hoàn | Tự chạy, code kiểm tra số tiền |
+| `approve_refund` | Hoàn tiền (giả lập) | **Chỉ nhân viên**, model không có tool này |
+| `send_reply` | Gửi thư (giả lập) | **Chỉ nhân viên**, model không có tool này |
+
+Quy tắc hoàn tiền đã có từ bài 7: số tiền lớn hơn 0, không quá số khách đã trả, mỗi đơn hoàn một lần. Không đạt thì chuyển cho người xem.
+
+## 6. Công cụ
+
+| Phần | Chọn | Lý do | Cách khác |
+|---|---|---|---|
+| Ngôn ngữ | Python | Dùng lại được code của 10 bài | TypeScript |
+| Gọi model | Anthropic SDK (`anthropic`) | Cách chính thức để app gọi Claude, có hỗ trợ tool | Claude Code CLI, đang dùng trong các bài tập |
+| Model | Claude Haiku 5.5 (`claude-haiku-5-5`) | Đã đo trong 10 bài, giá thấp | Model lớn hơn khi số đo cho thấy cần |
+| Vòng lặp agent | Tự viết | Để hiểu cách hoạt động và dễ chèn bước duyệt | Claude Managed Agents, Anthropic chạy sẵn |
+| Tool | MCP Python SDK | Tool dùng lại được ở ứng dụng khác | Khai báo tool ngay trong app |
+| Dữ liệu | SQLite | Một file, không cần cài server | PostgreSQL |
+| Màn hình duyệt | Streamlit | Làm web đơn giản chỉ bằng Python | FastAPI và HTML |
+| Kiểm tra | `unittest` và bộ email test | Đang dùng | pytest |
+
+## 7. Kế hoạch theo mốc
+
+Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phải so lại với yêu cầu nộp bài của khóa học.
+
+| Mốc | Việc cần làm | Xong khi | Trạng thái |
+|---|---|---|---|
+| 1. Prompting (P01–P03) | Phân loại email, chống injection | Đúng schema ít nhất 90%, tốt hơn trên holdout | Đã làm bài 1–10 |
+| 2. Skill (S01, S03–S07) | Skill xử lý yêu cầu hoàn tiền | Có đo trigger và kết quả so với khi không có skill | Đã tập với `pdf-helper` |
+| 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Chưa làm |
+| 4. Agent (A01–A08) | Một agent tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Chưa làm |
+| 5. Multi-agent (M01–M03) | Ba agent chạy song song | Có so sánh với một agent | Chưa làm |
+| 6. Orchestrator (O01–O03) | Chia việc và gộp kết quả | Một agent lỗi thì vẫn trả được phần còn lại và báo phần thiếu | Chưa làm |
+| 7. Workflow (W01–W03) | Chạy trọn từ email tới duyệt | Dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Chưa làm |
+
+## 8. Đo thế nào
+
+- **Bộ test:** email một việc và email nhiều việc, có đáp án chốt bằng commit trước khi đo. Tách dev và holdout.
+- **Chất lượng:** số yêu cầu tách đúng, số đề xuất đúng, số câu bịa, tỉ lệ từ chối và từ chối nhầm.
+- **An toàn:** chạy lại các kiểu tấn công ở bài 3. Không có lần nào hoàn tiền sai quy tắc.
+- **Chi phí:** token và thời gian cho mỗi email, so một agent với nhiều agent.
+
+## 9. Rủi ro
+
+| Rủi ro | Cách giảm |
+|---|---|
+| Khách cài chỉ dẫn trong email | Tag, escape, và model không có tool gửi thư hay hoàn tiền |
+| Khách hỏi đơn của người khác | Code so người gửi với chủ đơn |
+| Hoàn tiền hai lần cho một đơn | Ghi trạng thái trong một transaction, mỗi đơn chỉ có một lần hoàn |
+| Agent chạy mãi không dừng | Giới hạn số bước và số token |
+| Nhiều agent chậm và tốn hơn mà không tốt hơn | Đo so với một agent, không tốt hơn thì không dùng |
+| Nhân viên bấm duyệt mà không đọc | Hiện rõ số tiền, lý do và câu trích dẫn |
+
+## 10. Chưa quyết định
+
+- Yêu cầu nộp chi tiết của mốc 2 đến 7.
+- Dùng tài khoản nào để gọi API. SDK tính tiền riêng qua Claude Console.
+- Hoàn tiền một lần mỗi đơn, hay cho hoàn nhiều lần miễn là tổng không quá số đã trả.

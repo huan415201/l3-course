@@ -1,0 +1,47 @@
+# Trợ lý chăm sóc khách hàng cho cửa hàng game
+
+Dự án học tập trong chương trình AI Augmented Engineer (L2c lên L3a). Trợ lý đọc email khách, tra cứu, soạn thư trả lời và đề xuất cách xử lý. Nhân viên duyệt trước khi có việc gì xảy ra.
+
+**Trạng thái:** đã xong 10 bài ôn mốc Prompting. Ứng dụng hoàn chỉnh chưa được xây. Thiết kế và kế hoạch nằm ở [docs/design.md](docs/design.md).
+
+Mọi email, đơn hàng và khách hàng trong repo đều là dữ liệu giả.
+
+## Có gì trong repo
+
+| Bài | Nội dung |
+|---|---|
+| [01](exercises/01-p01-prompt-design/summary.md) | Tách chỉ dẫn, ngữ cảnh và dữ liệu (P01) |
+| [02](exercises/02-p02-few-shot/summary.md) | Few-shot và holdout (P02) |
+| [03](exercises/03-p03-injection/summary.md) | Prompt injection và kiểm tra quyền bằng code (P03) |
+| [04](exercises/04-schema-validation/summary.md) | Kiểm tra output bằng schema |
+| [05](exercises/05-prompt-order/summary.md) | Thứ tự prompt và cache |
+| [06](exercises/06-clear-constraints/summary.md) | Quy tắc rõ ràng, có lý do |
+| [07](exercises/07-structured-outputs/summary.md) | Structured outputs, lối thoát, quy tắc hoàn tiền |
+| [08](exercises/08-reduce-hallucination/summary.md) | Giảm bịa thông tin |
+| [09](exercises/09-effort-sweep/summary.md) | Chọn mức suy nghĩ cho từng route |
+| [10](exercises/10-prompt-templates/summary.md) | Quản lý phiên bản prompt và ghi log |
+
+`pdf-helper/` là bài thực hành riêng cho mốc Skill. Kết quả đo nằm ở `trigger-report.md` và `outcome-report.md`.
+
+## Chạy test
+
+Cần Python 3 (đã chạy với 3.14 trên Windows). Các test dưới đây không gọi model và không cần cài thêm thư viện.
+
+```powershell
+py exercises/03-p03-injection/test_gate.py
+py exercises/04-schema-validation/test_pipeline.py
+py exercises/07-structured-outputs/test_extract.py
+py exercises/08-reduce-hallucination/test_check.py
+py exercises/09-effort-sweep/test_checks.py
+py exercises/10-prompt-templates/test_prompts.py
+```
+
+## Chạy phép đo với model thật
+
+Cần cài Claude Code và đăng nhập, vì các script gọi model qua lệnh `claude`. Mỗi lần chạy có dùng hạn mức của tài khoản. Ví dụ:
+
+```powershell
+py -X utf8 exercises/08-reduce-hallucination/run.py
+```
+
+Lệnh này ghi đè `results.json` của bài. File `summary.md` của từng bài ghi rõ script và kết quả.
