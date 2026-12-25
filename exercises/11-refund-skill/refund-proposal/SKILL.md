@@ -1,6 +1,9 @@
 ---
 name: refund-proposal
 description: Extracts the order ID and requested amount from a customer email and drafts a refund proposal in the required schema. Use when the customer wants to return a product or get money back now, even if they phrase it as a question such as asking whether they can return it, or also ask about other things. Not for checking the status of a refund they already requested, general questions about the return policy, or messages only about stock, discounts or game errors.
+metadata:
+  version: "1.0.0-rc.1"
+  owner: refund-team
 ---
 
 # Đề xuất hoàn tiền

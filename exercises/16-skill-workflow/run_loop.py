@@ -57,9 +57,10 @@ def run_one(job):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as name:
         folder = Path(name).resolve()
         target = folder / ".claude" / "skills" / SKILL
-        shutil.copytree(ROOT / "11-refund-skill" / SKILL, target, ignore=shutil.ignore_patterns("__pycache__"))
-        for place in (folder, target / "assets"):
-            shutil.copy(ROOT / "12-skill-outcome-eval" / "orders.json", place)
+        shutil.copy(ROOT / "12-skill-outcome-eval" / "orders.json", folder)
+        if kind != "baseline":
+            shutil.copytree(ROOT / "11-refund-skill" / SKILL, target, ignore=shutil.ignore_patterns("__pycache__"))
+            shutil.copy(ROOT / "12-skill-outcome-eval" / "orders.json", target / "assets")
         if kind in STUBS:
             (target / "scripts" / "validate_proposal.py").write_text(STUBS[kind], encoding="utf-8")
         done = subprocess.run(

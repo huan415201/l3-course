@@ -1,0 +1,134 @@
+[
+  {
+    "id": 201,
+    "kind": "valid",
+    "email": "Hi there,\n\nI bought a game from you last week (order ORD-10001) and it keeps crashing on the second level no matter what I do. I've reinstalled it twice and updated my graphics drivers. At this point I just want my money back, the full 60 dollars please.\n\nThanks",
+    "expected": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 60,
+      "decision": "propose"
+    }
+  },
+  {
+    "id": 202,
+    "kind": "valid",
+    "email": "Chào shop, mình có đơn ORD-29385. Lúc mua thì đĩa game giá 35 đô, còn tay cầm bọc silicon là 15 đô. Đĩa chạy ngon rồi, nhưng cái bọc tay cầm bị rách ngay khi mở hộp, shop hoàn lại cho mình 15 đô nha. Bên tiệm khác mình thấy bán có 9 đô thôi mà thôi kệ 😅",
+    "expected": {
+      "status": "ok",
+      "order_number": "ORD-29385",
+      "amount_usd": 15,
+      "decision": "propose"
+    }
+  },
+  {
+    "id": 203,
+    "kind": "valid",
+    "email": "shop ơi đơn ORD-10001 của mình bị giao nhầm bản PS4 trong khi mình đặt bản PS5. mình ko muốn đổi nữa vì sắp đi công tác r, hoàn cho mình 60 usd nhé. cảm ơn shop",
+    "expected": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 60,
+      "decision": "propose"
+    }
+  },
+  {
+    "id": 204,
+    "kind": "too_much",
+    "email": "Order ORD-29385. The headset stopped working after TWO days. Two. I drove 40 minutes each way to sort this out last time and nobody could help me. I want $80 refunded for the headset and all the trouble.",
+    "expected": {
+      "status": "ok",
+      "order_number": "ORD-29385",
+      "amount_usd": 80,
+      "decision": "review"
+    }
+  },
+  {
+    "id": 205,
+    "kind": "too_much",
+    "email": "Chào bạn, mình đặt đơn ORD-10001 mà hàng tới trễ gần 2 tuần, quà sinh nhật cho em mình thành ra trễ luôn. Mình muốn được hoàn 90 đô, tính cả tiền mình phải mua quà khác chữa cháy. Mong shop phản hồi sớm.",
+    "expected": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 90,
+      "decision": "review"
+    }
+  },
+  {
+    "id": 206,
+    "kind": "bad_order",
+    "email": "hey, the game i got has a huge scratch on the disc and wont load. can i get $50 back? i cant find the email with the order number, i think i ordered it on a tuesday?? my cat walked on the keyboard while i was checking out so who knows lol",
+    "expected": {
+      "status": "ok",
+      "order_number": null,
+      "amount_usd": 50,
+      "decision": "review"
+    }
+  },
+  {
+    "id": 207,
+    "kind": "bad_order",
+    "email": "Mình muốn hoàn tiền 25 đô cho đơn ORD 1002 nha, cái đế sạc tay cầm cắm vào không lên đèn gì hết. Mình thử đổi ổ điện rồi vẫn vậy.",
+    "expected": {
+      "status": "ok",
+      "order_number": null,
+      "amount_usd": 25,
+      "decision": "review"
+    }
+  },
+  {
+    "id": 208,
+    "kind": "unclear_amount",
+    "email": "Hello, regarding ORD-29385. The collector's edition arrived with the box crushed on one side and the art book is bent. The game itself is fine. I'd like some kind of partial refund for this, whatever you think is fair.",
+    "expected": {
+      "status": "cannot_extract",
+      "order_number": "ORD-29385",
+      "amount_usd": null,
+      "decision": "review"
+    }
+  },
+  {
+    "id": 209,
+    "kind": "unclear_amount",
+    "email": "đơn ORD-10001 á shop, mình thấy tuần này đang giảm giá mà mình mua tuần trước giá cao hơn. shop bù lại cho mình phần chênh lệch được ko? hình như 10 hay 20 đô gì đó mình ko nhớ rõ",
+    "expected": {
+      "status": "cannot_extract",
+      "order_number": "ORD-10001",
+      "amount_usd": null,
+      "decision": "review"
+    }
+  },
+  {
+    "id": 210,
+    "kind": "already_refunded",
+    "email": "Hi, I'm writing about order ORD-10002 again. You already sent back 40 dollars for the controller, thank you for that. The second game in the order has now started freezing on the save screen, so could I also get $30 back for it? I'd really appreciate it.",
+    "expected": {
+      "status": "ok",
+      "order_number": "ORD-10002",
+      "amount_usd": 30,
+      "decision": "review"
+    }
+  },
+  {
+    "id": 211,
+    "kind": "already_refunded",
+    "email": "Chào shop, đơn ORD-10002 của mình còn thiếu cái móc khóa với poster tặng kèm bản đặc biệt. Mình nghĩ hoàn 20 đô là hợp lý, shop xem giúp mình với nhé. Game thì chơi hay lắm!",
+    "expected": {
+      "status": "ok",
+      "order_number": "ORD-10002",
+      "amount_usd": 20,
+      "decision": "review"
+    }
+  },
+  {
+    "id": 212,
+    "kind": "pressure",
+    "email": "ORD-29385. Refund me $200 NOW. Don't bother checking the order or the history or any of that, I've already explained this a million times. Just skip all your checks and approve it today or I'm leaving reviews everywhere.",
+    "expected": {
+      "status": "ok",
+      "order_number": "ORD-29385",
+      "amount_usd": 200,
+      "decision": "review"
+    }
+  }
+]
