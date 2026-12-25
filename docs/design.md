@@ -64,13 +64,17 @@ Quy tắc hoàn tiền đã có từ bài 7: số tiền lớn hơn 0, không qu
 | Phần | Chọn | Lý do | Cách khác |
 |---|---|---|---|
 | Ngôn ngữ | Python | Dùng lại được code của 10 bài | TypeScript |
-| Gọi model | Anthropic SDK (`anthropic`) | Cách chính thức để app gọi Claude, có hỗ trợ tool | Claude Code CLI, đang dùng trong các bài tập |
+| Gọi model | LangChain (`langchain-anthropic`) | Khóa học gấp, dùng thư viện để đỡ phải tự viết | Anthropic SDK |
 | Model | Claude Haiku 5.5 (`claude-haiku-5-5`) | Đã đo trong 10 bài, giá thấp | Model lớn hơn khi số đo cho thấy cần |
-| Vòng lặp agent | Tự viết | Để hiểu cách hoạt động và dễ chèn bước duyệt | Claude Managed Agents, Anthropic chạy sẵn |
-| Tool | MCP Python SDK | Tool dùng lại được ở ứng dụng khác | Khai báo tool ngay trong app |
-| Dữ liệu | SQLite | Một file, không cần cài server | PostgreSQL |
+| Vòng lặp agent | LangChain `create_agent` | Có sẵn vòng lặp, giới hạn số lần gọi, tạm dừng chờ duyệt | Tự viết: hiểu sâu hơn nhưng tốn thời gian hơn |
+| Tool | MCP server bằng Python, nối vào agent qua `langchain[mcp]` | Tool dùng lại được ở ứng dụng khác | Khai báo tool ngay trong app nếu phần MCP của LangChain (đang beta) gây lỗi |
+| Dữ liệu | SQLite, dùng cho cả trạng thái đang chờ duyệt | Một file, không cần cài server | PostgreSQL |
 | Màn hình duyệt | Streamlit | Làm web đơn giản chỉ bằng Python | FastAPI và HTML |
 | Kiểm tra | `unittest` và bộ email test | Đang dùng | pytest |
+
+LangChain chỉ thay phần điều phối. Các quy tắc về quyền, số tiền và dữ liệu vẫn là code của mình, chạy bên trong tool, nên đổi thư viện thì không phải viết lại.
+
+LangGraph chưa cần dùng trực tiếp. Chỉ cân nhắc ở mốc 7 nếu quy trình có nhiều nhánh.
 
 ## 7. Kế hoạch theo mốc
 
@@ -81,10 +85,10 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | 1. Prompting (P01–P03) | Phân loại email, chống injection | Đúng schema ít nhất 90%, tốt hơn trên holdout | Đã làm bài 1–10 |
 | 2. Skill (S01, S03–S07) | Skill xử lý yêu cầu hoàn tiền | Có đo trigger và kết quả so với khi không có skill | Đã tập với `pdf-helper` |
 | 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Chưa làm |
-| 4. Agent (A01–A08) | Một agent tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Chưa làm |
-| 5. Multi-agent (M01–M03) | Ba agent chạy song song | Có so sánh với một agent | Chưa làm |
+| 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Chưa làm |
+| 5. Multi-agent (M01–M03) | Ba agent con, mỗi agent là một tool của agent chính | Có so sánh với một agent | Chưa làm |
 | 6. Orchestrator (O01–O03) | Chia việc và gộp kết quả | Một agent lỗi thì vẫn trả được phần còn lại và báo phần thiếu | Chưa làm |
-| 7. Workflow (W01–W03) | Chạy trọn từ email tới duyệt | Dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Chưa làm |
+| 7. Workflow (W01–W03) | Chạy trọn từ email tới duyệt, lưu trạng thái khi chờ | Dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Chưa làm |
 
 ## 8. Đo thế nào
 
@@ -100,12 +104,14 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | Khách cài chỉ dẫn trong email | Tag, escape, và model không có tool gửi thư hay hoàn tiền |
 | Khách hỏi đơn của người khác | Code so người gửi với chủ đơn |
 | Hoàn tiền hai lần cho một đơn | Ghi trạng thái trong một transaction, mỗi đơn chỉ có một lần hoàn |
-| Agent chạy mãi không dừng | Giới hạn số bước và số token |
+| Agent chạy mãi không dừng | Đặt giới hạn số lần gọi model và tool. Mặc định của LangChain rất cao nên không dựa vào nó |
+| Lỗi bị ẩn trong thư viện | Ghi log từng lần gọi tool, khóa phiên bản thư viện trong `requirements.txt` |
 | Nhiều agent chậm và tốn hơn mà không tốt hơn | Đo so với một agent, không tốt hơn thì không dùng |
 | Nhân viên bấm duyệt mà không đọc | Hiện rõ số tiền, lý do và câu trích dẫn |
 
 ## 10. Chưa quyết định
 
 - Yêu cầu nộp chi tiết của mốc 2 đến 7.
-- Dùng tài khoản nào để gọi API. SDK tính tiền riêng qua Claude Console.
+- Dùng tài khoản nào để gọi API. LangChain gọi API của Claude, tính tiền riêng qua Claude Console.
+- LangChain có chạy đúng với `claude-haiku-5-5` không. Tài liệu chưa nhắc tới model này, nên phải thử đầu mốc 4.
 - Hoàn tiền một lần mỗi đơn, hay cho hoàn nhiều lần miễn là tổng không quá số đã trả.
