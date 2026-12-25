@@ -8,7 +8,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SCRIPTS = HERE.parent / "11-refund-skill" / "refund-proposal" / "scripts"
-REVIEWED_IMPORTS = {"argparse", "json", "re", "decimal", "pathlib"}
+REVIEWED_IMPORTS = {"argparse", "json", "re", "decimal", "pathlib", "sys", "check_refund"}
 
 
 def digest(path):
@@ -38,7 +38,7 @@ class Review(unittest.TestCase):
         self.assertLessEqual({"Edit", "Write", "WebFetch", "WebSearch", "PowerShell"}, set(rules["deny"]))
         for rule in rules["allow"]:
             if rule.startswith("Bash"):
-                self.assertRegex(rule, r'^Bash\(py "?[\w./-]*scripts/check_refund\.py"? \*\)$')
+                self.assertRegex(rule, r'^Bash\(py "?[\w./-]*scripts/(check_refund|validate_proposal)\.py"? \*\)$')
 
 
 if __name__ == "__main__":

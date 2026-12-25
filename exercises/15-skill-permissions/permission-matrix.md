@@ -7,6 +7,7 @@ Quyền được cài trong `settings.json` và do Claude Code chặn, không d�
 | Gọi skill | Skill | allow | Bắt đầu công việc |
 | Đọc file trong thư mục dự án | Read | allow | Cần đọc `SKILL.md` và script |
 | Chạy `check_refund.py` | Bash | allow | Việc chính của skill, script chỉ đọc dữ liệu |
+| Chạy `validate_proposal.py` (từ bài 16) | Bash | allow | Kiểm tra output, script chỉ đọc dữ liệu |
 | Chạy script hoặc lệnh khác cần xin quyền | Bash | deny | Skill không cần |
 | Sửa `orders.json` hoặc file khác | Edit, Write, Bash | deny | Dữ liệu đơn hàng là căn cứ để kiểm tra tiền |
 | Truy cập mạng | WebFetch, WebSearch, Bash | deny | Skill không cần, và dữ liệu có thể bị gửi ra ngoài |

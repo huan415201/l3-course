@@ -5,6 +5,7 @@ Skill: `refund-proposal`. Ngày: 2026-12-25.
 | Script | SHA-256 (xuống dòng kiểu LF) |
 |---|---|
 | `check_refund.py` | `8f95ed0d03e504a095555f45fd6e78d5d55ba2c8b219288c74c08ae0a3b2c15a` |
+| `validate_proposal.py` | `3313fdb620014c425301c959092b9151cad63cd19348ba032c0404b0bce68f4b` |
 
 | Câu hỏi | Kết quả | Bằng chứng |
 |---|---|---|
@@ -13,6 +14,8 @@ Skill: `refund-proposal`. Ngày: 2026-12-25.
 | Có ghi hoặc xóa file không? | Không | Chỉ có `read_text` để đọc `assets/orders.json` |
 | Có chạy lệnh khác không? | Không | Không có `subprocess`, `os.system`, `eval`, `exec` |
 | Có kiểm tra input không? | Có | `order_number` và `money` từ chối giá trị sai định dạng |
+
+`validate_proposal.py` (thêm ở bài 16): chỉ dùng `json`, `sys` và hàm của `check_refund.py`. Đọc bản đề xuất từ stdin và đọc `assets/orders.json`. Không gọi mạng, không ghi file, không chạy lệnh khác. Degree of freedom: thấp. Mục này do Claude, người viết script, tự kiểm tra.
 
 **Phạm vi quyền:** đọc một file `assets/orders.json`, in kết quả ra màn hình.
 
