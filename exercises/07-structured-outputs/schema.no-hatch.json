@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "order_number": {"type": "string"},
+    "amount_usd": {"type": "number"}
+  },
+  "required": ["order_number", "amount_usd"],
+  "additionalProperties": false
+}
