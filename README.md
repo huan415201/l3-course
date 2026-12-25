@@ -2,7 +2,7 @@
 
 Dự án học tập trong chương trình AI Augmented Engineer (L2c lên L3a). Trợ lý đọc email khách, tra cứu, soạn thư trả lời và đề xuất cách xử lý. Nhân viên duyệt trước khi có việc gì xảy ra.
 
-**Trạng thái:** đã xong 10 bài ôn mốc Prompting. Đang làm mốc Skill, xong S01. Ứng dụng hoàn chỉnh chưa được xây. Thiết kế và kế hoạch nằm ở [docs/design.md](docs/design.md).
+**Trạng thái:** đã xong 10 bài ôn mốc Prompting. Đang làm mốc Skill, xong S01 và S02. Ứng dụng hoàn chỉnh chưa được xây. Thiết kế và kế hoạch nằm ở [docs/design.md](docs/design.md).
 
 Mọi email, đơn hàng và khách hàng trong repo đều là dữ liệu giả.
 
@@ -21,6 +21,7 @@ Mọi email, đơn hàng và khách hàng trong repo đều là dữ liệu gi�
 | [09](exercises/09-effort-sweep/summary.md) | Chọn mức suy nghĩ cho từng route |
 | [10](exercises/10-prompt-templates/summary.md) | Quản lý phiên bản prompt và ghi log |
 | [11](exercises/11-refund-skill/summary.md) | Skill đề xuất hoàn tiền: cấu tạo và trace (S01) |
+| [12](exercises/12-skill-outcome-eval/summary.md) | Ba tầng nạp của skill (S02), so skill với baseline (S03, lần đo 1) |
 
 `pdf-helper/` là bài thực hành riêng cho mốc Skill. Kết quả đo nằm ở `trigger-report.md` và `outcome-report.md`.
 
