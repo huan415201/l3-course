@@ -2,7 +2,7 @@
 
 Dự án học tập trong chương trình AI Augmented Engineer (L2c lên L3a). Trợ lý đọc email khách, tra cứu, soạn thư trả lời và đề xuất cách xử lý. Nhân viên duyệt trước khi có việc gì xảy ra.
 
-**Trạng thái:** đã xong 10 bài ôn mốc Prompting. Đang làm mốc Skill, xong S01 đến S05 (S03 và S05 còn chờ peer review). Ứng dụng hoàn chỉnh chưa được xây. Thiết kế và kế hoạch nằm ở [docs/design.md](docs/design.md).
+**Trạng thái:** đã xong 10 bài ôn mốc Prompting. Đang làm mốc Skill, xong S01 đến S06 (S03 và S05 còn chờ peer review). Ứng dụng hoàn chỉnh chưa được xây. Thiết kế và kế hoạch nằm ở [docs/design.md](docs/design.md).
 
 Mọi email, đơn hàng và khách hàng trong repo đều là dữ liệu giả.
 
@@ -25,6 +25,7 @@ Mọi email, đơn hàng và khách hàng trong repo đều là dữ liệu gi�
 | [13](exercises/13-skill-iterate/summary.md) | Sửa skill, để code điền field, đo trên holdout set (S03) |
 | [14](exercises/14-skill-triggers/summary.md) | Description, trigger và confusion matrix (S04) |
 | [15](exercises/15-skill-permissions/summary.md) | Quyền của skill và review script (S05) |
+| [16](exercises/16-skill-workflow/summary.md) | Checklist, validator và vòng lặp có giới hạn (S06) |
 
 `pdf-helper/` là bài thực hành riêng cho mốc Skill. Kết quả đo nằm ở `trigger-report.md` và `outcome-report.md`.
 
@@ -41,6 +42,7 @@ py exercises/09-effort-sweep/test_checks.py
 py exercises/10-prompt-templates/test_prompts.py
 py exercises/11-refund-skill/test_check_refund.py
 py exercises/15-skill-permissions/test_review.py
+py exercises/16-skill-workflow/test_validate.py
 ```
 
 ## Chạy phép đo với model thật

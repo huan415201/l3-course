@@ -7,7 +7,11 @@
       "Bash(py scripts/check_refund.py *)",
       "Bash(py \"scripts/check_refund.py\" *)",
       "Bash(py .claude/skills/refund-proposal/scripts/check_refund.py *)",
-      "Bash(py \".claude/skills/refund-proposal/scripts/check_refund.py\" *)"
+      "Bash(py \".claude/skills/refund-proposal/scripts/check_refund.py\" *)",
+      "Bash(py scripts/validate_proposal.py *)",
+      "Bash(py \"scripts/validate_proposal.py\" *)",
+      "Bash(py .claude/skills/refund-proposal/scripts/validate_proposal.py *)",
+      "Bash(py \".claude/skills/refund-proposal/scripts/validate_proposal.py\" *)"
     ],
     "deny": [
       "Edit",
