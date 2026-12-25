@@ -83,7 +83,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | Mốc | Việc cần làm | Xong khi | Trạng thái |
 |---|---|---|---|
 | 1. Prompting (P01–P03) | Phân loại email, chống injection | Đúng schema ít nhất 90%, tốt hơn trên holdout | Đã làm bài 1–10 |
-| 2. Skill (S01, S03–S07) | Skill xử lý yêu cầu hoàn tiền | Có đo trigger và kết quả so với khi không có skill | Đã tập với `pdf-helper` |
+| 2. Skill (S01, S03–S07) | Skill xử lý yêu cầu hoàn tiền | Có đo trigger và kết quả so với khi không có skill | Đã làm bài 11–17, bản `1.0.0-rc.1`, chờ peer review |
 | 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Chưa làm |
 | 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Chưa làm |
 | 5. Multi-agent (M01–M03) | Ba agent con, mỗi agent là một tool của agent chính | Có so sánh với một agent | Chưa làm |
