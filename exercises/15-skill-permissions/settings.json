@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "allow": [
+      "Skill(refund-proposal)",
+      "Read(./**)",
+      "Bash(py scripts/check_refund.py *)",
+      "Bash(py \"scripts/check_refund.py\" *)",
+      "Bash(py .claude/skills/refund-proposal/scripts/check_refund.py *)",
+      "Bash(py \".claude/skills/refund-proposal/scripts/check_refund.py\" *)"
+    ],
+    "deny": [
+      "Edit",
+      "Write",
+      "NotebookEdit",
+      "PowerShell",
+      "WebFetch",
+      "WebSearch",
+      "Read(~/.ssh/**)"
+    ]
+  }
+}
