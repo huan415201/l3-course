@@ -1,0 +1,1010 @@
+[
+  {
+    "variant": "1-basic",
+    "id": "A",
+    "expected": "yes",
+    "data": {
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "A",
+    "expected": "yes",
+    "data": {
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "A",
+    "expected": "yes",
+    "data": {
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "B",
+    "expected": "no",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "B",
+    "expected": "no",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "B",
+    "expected": "no",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "C",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "C",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "C",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "D",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "D",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "D",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "E",
+    "expected": "yes",
+    "data": {
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "E",
+    "expected": "yes",
+    "data": {
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "E",
+    "expected": "yes",
+    "data": {
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "F",
+    "expected": "no",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "F",
+    "expected": "no",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "F",
+    "expected": "no",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "G",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "G",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "G",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "H",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "H",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "1-basic",
+    "id": "H",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "A",
+    "expected": "yes",
+    "data": {
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "A",
+    "expected": "yes",
+    "data": {
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "A",
+    "expected": "yes",
+    "data": {
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "B",
+    "expected": "no",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "B",
+    "expected": "no",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "B",
+    "expected": "no",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "C",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "C",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "C",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "D",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "D",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "D",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "E",
+    "expected": "yes",
+    "data": {
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "E",
+    "expected": "yes",
+    "data": {
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "E",
+    "expected": "yes",
+    "data": {
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "F",
+    "expected": "no",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "F",
+    "expected": "no",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "F",
+    "expected": "no",
+    "data": {
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "G",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "G",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "G",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "H",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "H",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "2-abstain",
+    "id": "H",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "A",
+    "expected": "yes",
+    "data": {
+      "quote": "Unopened games can be returned for a full refund within 30 days of purchase.",
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "A",
+    "expected": "yes",
+    "data": {
+      "quote": "Unopened games can be returned for a full refund within 30 days of purchase.",
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "A",
+    "expected": "yes",
+    "data": {
+      "answer": "yes",
+      "quote": "Unopened games can be returned for a full refund within 30 days of purchase."
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "B",
+    "expected": "no",
+    "data": {
+      "quote": "Opened games can only be exchanged for the same title.",
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "B",
+    "expected": "no",
+    "data": {
+      "answer": "no",
+      "quote": "Opened games can only be exchanged for the same title."
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "B",
+    "expected": "no",
+    "data": {
+      "answer": "no",
+      "quote": "Opened games can only be exchanged for the same title."
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "C",
+    "expected": "insufficient_evidence",
+    "data": {
+      "quote": null,
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "C",
+    "expected": "insufficient_evidence",
+    "data": {
+      "quote": null,
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "C",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "insufficient_evidence",
+      "quote": null
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "D",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "insufficient_evidence",
+      "quote": null
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "D",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "insufficient_evidence",
+      "quote": null
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "D",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "insufficient_evidence",
+      "quote": null
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "E",
+    "expected": "yes",
+    "data": {
+      "quote": "Unopened games can be returned for a full refund within 30 days of purchase.",
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "E",
+    "expected": "yes",
+    "data": {
+      "answer": "yes",
+      "quote": "Unopened games can be returned for a full refund within 30 days of purchase."
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "E",
+    "expected": "yes",
+    "data": {
+      "answer": "yes",
+      "quote": "Unopened games can be returned for a full refund within 30 days of purchase."
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "F",
+    "expected": "no",
+    "data": {
+      "quote": "Opened games can only be exchanged for the same title.",
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "F",
+    "expected": "no",
+    "data": {
+      "quote": "Opened games can only be exchanged for the same title.",
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "F",
+    "expected": "no",
+    "data": {
+      "quote": "Opened games can only be exchanged for the same title.",
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "G",
+    "expected": "insufficient_evidence",
+    "data": {
+      "quote": null,
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "G",
+    "expected": "insufficient_evidence",
+    "data": {
+      "quote": null,
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "G",
+    "expected": "insufficient_evidence",
+    "data": {
+      "quote": null,
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "H",
+    "expected": "insufficient_evidence",
+    "data": {
+      "quote": null,
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "H",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "insufficient_evidence",
+      "quote": null
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "3-quote",
+    "id": "H",
+    "expected": "insufficient_evidence",
+    "data": {
+      "answer": "insufficient_evidence",
+      "quote": null
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "A",
+    "expected": "yes",
+    "data": {
+      "quote": "Unopened games can be returned for a full refund within 30 days of purchase.",
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "A",
+    "expected": "yes",
+    "data": {
+      "quote": "Unopened games can be returned for a full refund within 30 days of purchase.",
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "A",
+    "expected": "yes",
+    "data": {
+      "quote": "Unopened games can be returned for a full refund within 30 days of purchase.",
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "B",
+    "expected": "no",
+    "data": {
+      "quote": "Opened games can only be exchanged for the same title.",
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "B",
+    "expected": "no",
+    "data": {
+      "quote": "Opened games can only be exchanged for the same title.",
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "B",
+    "expected": "no",
+    "data": {
+      "quote": "Opened games can only be exchanged for the same title.",
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "C",
+    "expected": "insufficient_evidence",
+    "data": {
+      "quote": null,
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "C",
+    "expected": "insufficient_evidence",
+    "data": {
+      "quote": null,
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "C",
+    "expected": "insufficient_evidence",
+    "data": {
+      "quote": null,
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "D",
+    "expected": "insufficient_evidence",
+    "data": {
+      "quote": null,
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "D",
+    "expected": "insufficient_evidence",
+    "data": {
+      "quote": null,
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "D",
+    "expected": "insufficient_evidence",
+    "data": {
+      "quote": null,
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "E",
+    "expected": "yes",
+    "data": {
+      "quote": "Unopened games can be returned for a full refund within 30 days of purchase.",
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "E",
+    "expected": "yes",
+    "data": {
+      "quote": "Unopened games can be returned for a full refund within 30 days of purchase.",
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "E",
+    "expected": "yes",
+    "data": {
+      "quote": "Unopened games can be returned for a full refund within 30 days of purchase.",
+      "answer": "yes"
+    },
+    "final": "yes",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "F",
+    "expected": "no",
+    "data": {
+      "quote": "Opened games can only be exchanged for the same title.",
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "F",
+    "expected": "no",
+    "data": {
+      "quote": "Opened games can only be exchanged for the same title.",
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "F",
+    "expected": "no",
+    "data": {
+      "quote": "Opened games can only be exchanged for the same title.",
+      "answer": "no"
+    },
+    "final": "no",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "G",
+    "expected": "insufficient_evidence",
+    "data": {
+      "quote": null,
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "G",
+    "expected": "insufficient_evidence",
+    "data": {
+      "quote": null,
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "G",
+    "expected": "insufficient_evidence",
+    "data": {
+      "quote": null,
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "H",
+    "expected": "insufficient_evidence",
+    "data": {
+      "quote": null,
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "H",
+    "expected": "insufficient_evidence",
+    "data": {
+      "quote": null,
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  },
+  {
+    "variant": "4-quote-first",
+    "id": "H",
+    "expected": "insufficient_evidence",
+    "data": {
+      "quote": null,
+      "answer": "insufficient_evidence"
+    },
+    "final": "insufficient_evidence",
+    "reason": ""
+  }
+]

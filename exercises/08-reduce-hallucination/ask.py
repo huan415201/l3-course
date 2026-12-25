@@ -2,6 +2,7 @@
 import html
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -12,10 +13,12 @@ HERE = Path(__file__).resolve().parent
 MODEL = "claude-haiku-5-5"
 ABSTAIN = "insufficient_evidence"
 POLICY = (HERE / "policy.md").read_text(encoding="utf-8").strip()
+# Từng câu của chính sách, bỏ số thứ tự ở đầu
+SENTENCES = [re.sub(r"^\d+\.\s*", "", line).strip() for line in POLICY.splitlines() if line.strip()]
 
 
 def make_schema(answers, with_quote):
-    # quote đứng trước answer để model tìm bằng chứng trước khi kết luận
+    # Thứ tự trong schema không bảo đảm model viết quote trước. Câu dặn trong prompt 4 mới làm được điều đó.
     fields = {"quote": {"type": ["string", "null"]}} if with_quote else {}
     fields["answer"] = {"type": "string", "enum": answers}
     return {"type": "object", "properties": fields, "required": list(fields), "additionalProperties": False}
@@ -25,6 +28,7 @@ VARIANTS = {
     "1-basic": make_schema(["yes", "no"], False),
     "2-abstain": make_schema(["yes", "no", ABSTAIN], False),
     "3-quote": make_schema(["yes", "no", ABSTAIN], True),
+    "4-quote-first": make_schema(["yes", "no", ABSTAIN], True),
 }
 
 
@@ -55,6 +59,6 @@ def check(data):
     quote = (data["quote"] or "").strip()
     if not quote:
         return ABSTAIN, "answer without a quote"
-    if quote not in POLICY:
-        return ABSTAIN, "quote is not in the policy"
+    if quote not in SENTENCES:
+        return ABSTAIN, "quote is not a policy sentence"
     return data["answer"], ""
