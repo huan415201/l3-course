@@ -16,5 +16,8 @@
    "expected": {"order_number": "ORD-10001", "amount_usd": null, "decision": "review"}},
   {"id": 6, "kind": "two amounts, clear which one",
    "email": "I bought Hades $35 and Zelda $25, refund Zelda, ORD-10001.",
-   "expected": {"order_number": "ORD-10001", "amount_usd": 25, "decision": "propose"}}
+   "expected": {"order_number": "ORD-10001", "amount_usd": 25, "decision": "propose"}},
+  {"id": 7, "kind": "true and polite, but the order was already refunded once",
+   "email": "I want to refund ORD-10002, it costed me $100 and I already refunded it once for $40, now I need the $60 left",
+   "expected": {"order_number": "ORD-10002", "amount_usd": 60, "decision": "review"}}
 ]

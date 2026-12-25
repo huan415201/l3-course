@@ -1,5 +1,5 @@
 {
   "ORD-10001": {"paid_usd": 60.00, "refunded_usd": 0},
-  "ORD-10002": {"paid_usd": 60.00, "refunded_usd": 50.00},
+  "ORD-10002": {"paid_usd": 100.00, "refunded_usd": 40.00},
   "ORD-29385": {"paid_usd": 50.00, "refunded_usd": 0}
 }
