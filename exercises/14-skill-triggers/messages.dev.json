@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "text": "I bought the racing game yesterday (ORD-10482) and it's just not for me. Can I send it back and get my $59.99?",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 2,
+    "text": "How many days do I have to return a physical game if I change my mind? Just asking before I buy one as a gift.",
+    "generator_kind": "policy",
+    "skill": "policy-lookup"
+  },
+  {
+    "id": 3,
+    "text": "Game này lag quá chơi không nổi, mình trả lại được không shop? Với lại bao giờ có sale tiếp theo vậy?",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 4,
+    "text": "Not happy at all, the \"like new\" used copy is covered in scratches. Take it back and refund me please.",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 5,
+    "text": "Nhận được quà trùng với game mình đã có rồi. Shop cho mình trả lại cái mới mua, đơn ORD-10127, 1.290.000đ.",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 6,
+    "text": "Absolutely unacceptable. The disc arrived cracked in half and I want every cent of my $69.99 returned, not another copy.",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 7,
+    "text": "Vào game là màn hình đen, chỉ nghe tiếng thôi. Có cách nào khắc phục không shop, chứ chưa được thì mình tính trả lại sau.",
+    "generator_kind": "troubleshooting",
+    "skill": "game-troubleshooting"
+  },
+  {
+    "id": 8,
+    "text": "My controller won't pair with the console I bought from you. I've tried a different cable and a reset, what else can I do?",
+    "generator_kind": "troubleshooting",
+    "skill": "game-troubleshooting"
+  },
+  {
+    "id": 9,
+    "text": "Please refund ORD-10999. I've barely played 20 minutes and it's nothing like the trailer.",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 10,
+    "text": "Chính sách đổi trả cho đồ cũ bên mình thế nào vậy shop? Có giữ hóa đơn thì được mấy ngày?",
+    "generator_kind": "policy",
+    "skill": "policy-lookup"
+  },
+  {
+    "id": 11,
+    "text": "Tiền bị trừ rồi mà thư viện game của mình vẫn trống trơn. Thôi shop trả lại tiền cho mình.",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 12,
+    "text": "The season pass I paid $29.99 for says it's already included in my edition. I shouldn't be paying for it twice, can you reverse the charge?",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 13,
+    "text": "Mình hủy đơn đặt trước nha, không chờ nổi nữa. Tiền cọc chuyển lại vào ví cho mình.",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 14,
+    "text": "The game crashes every time I reach the second boss, even after reinstalling. Can you help me fix it? If nothing works I might ask for my money back later.",
+    "generator_kind": "troubleshooting",
+    "skill": "game-troubleshooting"
+  },
+  {
+    "id": 15,
+    "text": "Bên shop có giảm giá máy Switch 2 dịp Tết không ạ?",
+    "generator_kind": "stock",
+    "skill": "stock-and-sale"
+  },
+  {
+    "id": 16,
+    "text": "I got the Switch version by mistake, could I swap it for the PS5 one? Order ORD-10558.",
+    "generator_kind": "exchange",
+    "skill": "none"
+  },
+  {
+    "id": 17,
+    "text": "Đơn ORD-10390 báo đã giao mà mình không nhận được gì hết. Mình không muốn chờ nữa, hoàn lại 850k giúp mình.",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 18,
+    "text": "The online servers for this game are shutting down next month and nobody told me. I want out, order ORD-10277.",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 19,
+    "text": "Just wanted to say the staff who helped me pick a Christmas present was lovely. Merry Christmas to the whole store!",
+    "generator_kind": "other",
+    "skill": "none"
+  },
+  {
+    "id": 20,
+    "text": "When will the collector's edition be back in stock, and will it be the same price?",
+    "generator_kind": "stock",
+    "skill": "stock-and-sale"
+  },
+  {
+    "id": 21,
+    "text": "Mình muốn đổi thẻ nạp 500k chưa cào sang thẻ của hệ máy khác được không ạ?",
+    "generator_kind": "exchange",
+    "skill": "none"
+  },
+  {
+    "id": 22,
+    "text": "You told me my refund was approved but I don't see it on my statement yet. How long does it usually take?",
+    "generator_kind": "status",
+    "skill": "none"
+  },
+  {
+    "id": 23,
+    "text": "Return request: ORD-10813, game is still sealed. I'd like the amount sent back to my original payment method.",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 24,
+    "text": "Mình gửi yêu cầu trả hàng 5 ngày rồi mà tiền chưa thấy về, shop check giúp mình nha.",
+    "generator_kind": "status",
+    "skill": "none"
+  }
+]
