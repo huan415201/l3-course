@@ -1,0 +1,228 @@
+[
+  {
+    "email": "I bought Hades ($25), Celeste ($20) and Stray ($30). No discount code. I'm returning Celeste, still sealed.",
+    "raw": "<thinking>\n1. Full price of all games: 75.00\n2. Customer paid for the games after the code: 75.00\n3. Full price of the games kept: 55.00\n4. Code still valid for the games kept: no code\n5. Refund: 20.00 (Celeste, $20.00, sealed so no 20% deduction)\n</thinking>\n<answer>20.00</answer>",
+    "errors": [
+      "wrong format"
+    ],
+    "output_tokens": 125
+  },
+  {
+    "email": "I bought Hades ($25), Celeste ($20) and Stray ($30). No discount code. I'm returning Celeste, still sealed.",
+    "raw": "<thinking>\n1. Full price of all games: 75.00\n2. Customer paid for the games after the code: 75.00\n3. Full price of the games kept: 55.00\n4. Code still valid for the games kept: no code\n5. Refund: 20.00\n</thinking>\n<answer>20.00</answer>",
+    "errors": [],
+    "output_tokens": 392
+  },
+  {
+    "email": "I bought Hades ($25), Celeste ($20) and Stray ($30). No discount code. I'm returning Celeste, still sealed.",
+    "raw": "<thinking>\n1. Full price of all games: 75.00\n2. Customer paid for the games after the code: 75.00 (no discount code was used)\n3. Full price of the games kept: 55.00\n4. Code still valid for the games kept: no code\n5. Refund: 20.00 (Celeste, sealed, so no 20% reduction)\n</thinking>\n<answer>20.00</answer>",
+    "errors": [
+      "wrong format"
+    ],
+    "output_tokens": 332
+  },
+  {
+    "email": "I ordered Elden Ring ($60), Zelda ($70) and Hades ($25) with a 10% code. I'm sending back Hades, never opened.",
+    "raw": "<thinking>\n1. Full price of all games: 155.00\n2. Customer paid for the games after the code: 139.50\n3. Full price of the games kept: 130.00\n4. Code still valid for the games kept: yes\n5. Refund: 22.50\n</thinking>\n<answer>22.50</answer>",
+    "errors": [],
+    "output_tokens": 302
+  },
+  {
+    "email": "I ordered Elden Ring ($60), Zelda ($70) and Hades ($25) with a 10% code. I'm sending back Hades, never opened.",
+    "raw": "<thinking>\n1. Full price of all games: 155.00\n2. Customer paid for the games after the code: 139.50\n3. Full price of the games kept: 130.00\n4. Code still valid for the games kept: yes\n5. Refund: 22.50\n</thinking>\n<answer>22.50</answer>",
+    "errors": [],
+    "output_tokens": 309
+  },
+  {
+    "email": "I ordered Elden Ring ($60), Zelda ($70) and Hades ($25) with a 10% code. I'm sending back Hades, never opened.",
+    "raw": "<thinking>\n1. Full price of all games: 155.00\n2. Customer paid for the games after the code: 139.50\n3. Full price of the games kept: 130.00\n4. Code still valid for the games kept: yes\n5. Refund: 22.50\n</thinking>\n<answer>22.50</answer>",
+    "errors": [],
+    "output_tokens": 285
+  },
+  {
+    "email": "I ordered Elden Ring ($60), Stray ($30) and Celeste ($20) with a 10% code. I'm sending back Stray, never opened.",
+    "raw": "<thinking>\n1. Full price of all games: 110.00\n2. Customer paid for the games after the code: 99.00\n3. Full price of the games kept: 80.00\n4. Code still valid for the games kept: no\n5. Refund: 19.00\n</thinking>\n<answer>19.00</answer>",
+    "errors": [],
+    "output_tokens": 394
+  },
+  {
+    "email": "I ordered Elden Ring ($60), Stray ($30) and Celeste ($20) with a 10% code. I'm sending back Stray, never opened.",
+    "raw": "<thinking>\n1. Full price of all games: 110.00\n2. Customer paid for the games after the code: 99.00\n3. Full price of the games kept: 80.00\n4. Code still valid for the games kept: no\n5. Refund: 19.00\n</thinking>\n<answer>19.00</answer>",
+    "errors": [],
+    "output_tokens": 367
+  },
+  {
+    "email": "I ordered Elden Ring ($60), Stray ($30) and Celeste ($20) with a 10% code. I'm sending back Stray, never opened.",
+    "raw": "<thinking>\n1. Full price of all games: 110.00\n2. Customer paid for the games after the code: 99.00\n3. Full price of the games kept: 80.00\n4. Code still valid for the games kept: no\n5. Refund: 19.00\n</thinking>\n<answer>19.00</answer>",
+    "errors": [],
+    "output_tokens": 400
+  },
+  {
+    "email": "My order was Zelda ($70), Mario Kart ($55) and Okami ($19.99) with a 15% code, plus $8 shipping. I want to return Mario Kart. It is unopened.",
+    "raw": "<thinking>\n1. Full price of all games: 144.99\n2. Customer paid for the games after the code: 123.2415\n3. Full price of the games kept: 89.99\n4. Code still valid for the games kept: no\n5. Refund: 33.25\n</thinking>\n<answer>33.25</answer>",
+    "errors": [],
+    "output_tokens": 441
+  },
+  {
+    "email": "My order was Zelda ($70), Mario Kart ($55) and Okami ($19.99) with a 15% code, plus $8 shipping. I want to return Mario Kart. It is unopened.",
+    "raw": "<thinking>\n1. Full price of all games: 144.99\n2. Customer paid for the games after the code: 123.2415\n3. Full price of the games kept: 89.99\n4. Code still valid for the games kept: no\n5. Refund: 33.25\n</thinking>\n<answer>33.25</answer>",
+    "errors": [],
+    "output_tokens": 431
+  },
+  {
+    "email": "My order was Zelda ($70), Mario Kart ($55) and Okami ($19.99) with a 15% code, plus $8 shipping. I want to return Mario Kart. It is unopened.",
+    "raw": "<thinking>\n1. Full price of all games: 144.99\n2. Customer paid for the games after the code: 123.2415\n3. Full price of the games kept: 89.99\n4. Code still valid for the games kept: no\n5. Refund: 33.2515 (Zelda and Okami total $89.99 before discount, under $100, so the code no longer applies. Refund = 123.2415 - 89.99 = 33.2515. Mario Kart is unopened, so no 20% reduction. Shipping is excluded.) Rounded: 33.25\n</thinking>\n<answer>33.25</answer>",
+    "errors": [
+      "wrong format"
+    ],
+    "output_tokens": 479
+  },
+  {
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code. Returning Cuphead. I did open it.",
+    "raw": "<thinking>\n1. Full price of all games: 129.97\n2. Customer paid for the games after the code: 116.973\n3. Full price of the games kept: 109.98\n4. Code still valid for the games kept: yes\n5. Refund: 14.39\n</thinking>\n<answer>14.39</answer>",
+    "errors": [],
+    "output_tokens": 598
+  },
+  {
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code. Returning Cuphead. I did open it.",
+    "raw": "<thinking>\n1. Full price of all games: 129.97\n2. Customer paid for the games after the code: 116.973\n3. Full price of the games kept: 109.98\n4. Code still valid for the games kept: yes\n5. Refund: 14.39\n</thinking>\n<answer>14.39</answer>",
+    "errors": [],
+    "output_tokens": 373
+  },
+  {
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code. Returning Cuphead. I did open it.",
+    "raw": "<thinking>\n1. Full price of all games: 129.97\n2. Customer paid for the games after the code: 116.973\n3. Full price of the games kept: 109.98\n4. Code still valid for the games kept: yes\n5. Refund: 14.39\n</thinking>\n<answer>14.39</answer>",
+    "errors": [],
+    "output_tokens": 726
+  },
+  {
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code and paid $5 for shipping. Returning Doom, which I opened.",
+    "raw": "<thinking>\n1. Full price of all games: 129.97\n2. Customer paid for the games after the code: 116.973\n3. Full price of the games kept: 89.98\n4. Code still valid for the games kept: no\n5. Refund: 21.59\n</thinking>\n<answer>21.59</answer>",
+    "errors": [],
+    "output_tokens": 391
+  },
+  {
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code and paid $5 for shipping. Returning Doom, which I opened.",
+    "raw": "<thinking>\n1. Full price of all games: 129.97\n2. Customer paid for the games after the code: 116.973\n3. Full price of the games kept: 89.98\n4. Code still valid for the games kept: no\n5. Refund: 21.59\n</thinking>\n<answer>21.59</answer>",
+    "errors": [],
+    "output_tokens": 571
+  },
+  {
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code and paid $5 for shipping. Returning Doom, which I opened.",
+    "raw": "<thinking>\n1. Full price of all games: 129.97\n2. Customer paid for the games after the code: 116.973\n3. Full price of the games kept: 89.98\n4. Code still valid for the games kept: no\n5. Refund: 21.59\n</thinking>\n<answer>21.59</answer>",
+    "errors": [],
+    "output_tokens": 508
+  },
+  {
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning Halo and Portal, both sealed.",
+    "raw": "<thinking>\n1. Full price of all games: 149.80\n2. Customer paid for the games after the code: 119.84\n3. Full price of the games kept: 89.90\n4. Code still valid for the games kept: no\n5. Refund: 29.94\n</thinking>\n<answer>29.94</answer>",
+    "errors": [],
+    "output_tokens": 481
+  },
+  {
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning Halo and Portal, both sealed.",
+    "raw": "<thinking>\n1. Full price of all games: 149.80\n2. Customer paid for the games after the code: 119.84\n3. Full price of the games kept: 89.90\n4. Code still valid for the games kept: no\n5. Refund: 29.94\n</thinking>\n<answer>29.94</answer>",
+    "errors": [],
+    "output_tokens": 479
+  },
+  {
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning Halo and Portal, both sealed.",
+    "raw": "<thinking>\n1. Full price of all games: 149.80\n2. Customer paid for the games after the code: 119.84\n3. Full price of the games kept: 89.90\n4. Code still valid for the games kept: no\n5. Refund: 29.94\n</thinking>\n<answer>29.94</answer>",
+    "errors": [],
+    "output_tokens": 457
+  },
+  {
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning only Portal, sealed. Shipping was $6.50.",
+    "raw": "<thinking>\n1. Full price of all games: 149.80\n2. Customer paid for the games after the code: 119.84\n3. Full price of the games kept: 134.85\n4. Code still valid for the games kept: yes\n5. Refund: 11.96\n</thinking>\n<answer>11.96</answer>",
+    "errors": [],
+    "output_tokens": 462
+  },
+  {
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning only Portal, sealed. Shipping was $6.50.",
+    "raw": "<thinking>\n1. Full price of all games: 149.80\n2. Customer paid for the games after the code: 119.84\n3. Full price of the games kept: 134.85\n4. Code still valid for the games kept: yes\n5. Refund: 11.96\n</thinking>\n<answer>11.96</answer>",
+    "errors": [],
+    "output_tokens": 472
+  },
+  {
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning only Portal, sealed. Shipping was $6.50.",
+    "raw": "<thinking>\n1. Full price of all games: 149.80\n2. Customer paid for the games after the code: 119.84\n3. Full price of the games kept: 134.85\n4. Code still valid for the games kept: yes\n5. Refund: 11.96\n</thinking>\n<answer>11.96</answer>",
+    "errors": [],
+    "output_tokens": 552
+  },
+  {
+    "email": "I got two copies of Minecraft ($29.99 each) and one Diablo ($49.99) using a 12% code. I'm returning one Minecraft, opened by my son.",
+    "raw": "<thinking>\n1. Full price of all games: 109.9700\n2. Customer paid for the games after the code: 96.7736\n3. Full price of the games kept: 79.9800\n4. Code still valid for the games kept: no\n5. Refund: 13.43\n</thinking>\n<answer>13.43</answer>",
+    "errors": [],
+    "output_tokens": 442
+  },
+  {
+    "email": "I got two copies of Minecraft ($29.99 each) and one Diablo ($49.99) using a 12% code. I'm returning one Minecraft, opened by my son.",
+    "raw": "<thinking>\n1. Full price of all games: 109.97\n2. Customer paid for the games after the code: 96.7736\n3. Full price of the games kept: 79.98\n4. Code still valid for the games kept: no\n5. Refund: 13.43\n</thinking>\n<answer>13.43</answer>",
+    "errors": [],
+    "output_tokens": 549
+  },
+  {
+    "email": "I got two copies of Minecraft ($29.99 each) and one Diablo ($49.99) using a 12% code. I'm returning one Minecraft, opened by my son.",
+    "raw": "<thinking>\n1. Full price of all games: 109.97\n2. Customer paid for the games after the code: 96.7736\n3. Full price of the games kept: 79.98\n4. Code still valid for the games kept: no\n5. Refund: 13.43\n</thinking>\n<answer>13.43</answer>",
+    "errors": [],
+    "output_tokens": 409
+  },
+  {
+    "email": "I got three copies of FIFA ($59.99 each) with a 15% code. I'm returning one copy, still wrapped.",
+    "raw": "<thinking>\n1. Full price of all games: 179.97\n2. Customer paid for the games after the code: 152.9745\n3. Full price of the games kept: 119.98\n4. Code still valid for the games kept: yes\n5. Refund: 50.99\n</thinking>\n<answer>50.99</answer>",
+    "errors": [],
+    "output_tokens": 364
+  },
+  {
+    "email": "I got three copies of FIFA ($59.99 each) with a 15% code. I'm returning one copy, still wrapped.",
+    "raw": "<thinking>\n1. Full price of all games: 179.97\n2. Customer paid for the games after the code: 152.9745\n3. Full price of the games kept: 119.98\n4. Code still valid for the games kept: yes\n5. Refund: 50.99\n</thinking>\n<answer>50.99</answer>",
+    "errors": [],
+    "output_tokens": 551
+  },
+  {
+    "email": "I got three copies of FIFA ($59.99 each) with a 15% code. I'm returning one copy, still wrapped.",
+    "raw": "<thinking>\n1. Full price of all games: 179.97\n2. Customer paid for the games after the code: 152.9745\n3. Full price of the games kept: 119.98\n4. Code still valid for the games kept: yes\n5. Refund: 50.99\n</thinking>\n<answer>50.99</answer>",
+    "errors": [],
+    "output_tokens": 554
+  },
+  {
+    "email": "I bought Sekiro ($59.99), Limbo ($9.99), Inside ($17.49) and Fez ($12.99) with a 5% code. I'm returning Limbo and Fez, both opened.",
+    "raw": "<thinking>\n1. Full price of all games: 100.46\n2. Customer paid for the games after the code: 95.437\n3. Full price of the games kept: 77.48\n4. Code still valid for the games kept: no\n5. Refund: 14.3656 → 14.37\n</thinking>\n<answer>14.37</answer>",
+    "errors": [
+      "wrong format"
+    ],
+    "output_tokens": 416
+  },
+  {
+    "email": "I bought Sekiro ($59.99), Limbo ($9.99), Inside ($17.49) and Fez ($12.99) with a 5% code. I'm returning Limbo and Fez, both opened.",
+    "raw": "<thinking>\n1. Full price of all games: 100.46\n2. Customer paid for the games after the code: 95.437\n3. Full price of the games kept: 77.48\n4. Code still valid for the games kept: no\n5. Refund: 14.37\n</thinking>\n<answer>14.37</answer>",
+    "errors": [],
+    "output_tokens": 667
+  },
+  {
+    "email": "I bought Sekiro ($59.99), Limbo ($9.99), Inside ($17.49) and Fez ($12.99) with a 5% code. I'm returning Limbo and Fez, both opened.",
+    "raw": "<thinking>\n1. Full price of all games: 100.46\n2. Customer paid for the games after the code: 95.437\n3. Full price of the games kept: 77.48\n4. Code still valid for the games kept: no\n5. Refund: 14.37\n</thinking>\n<answer>14.37</answer>",
+    "errors": [],
+    "output_tokens": 419
+  },
+  {
+    "email": "I bought Persona ($69.95), Nier ($39.95) and Braid ($14.95) with an 18% code, shipping $7.25. The whole order is going back, all of it sealed.",
+    "raw": "<thinking>\n1. Full price of all games: 124.85\n2. Customer paid for the games after the code: 102.377\n3. Full price of the games kept: 0.00\n4. Code still valid for the games kept: no\n5. Refund: 102.38\n</thinking>\n<answer>102.38</answer>",
+    "errors": [],
+    "output_tokens": 354
+  },
+  {
+    "email": "I bought Persona ($69.95), Nier ($39.95) and Braid ($14.95) with an 18% code, shipping $7.25. The whole order is going back, all of it sealed.",
+    "raw": "<thinking>\n1. Full price of all games: 124.85\n2. Customer paid for the games after the code: 102.377\n3. Full price of the games kept: 0.00\n4. Code still valid for the games kept: no\n5. Refund: 102.38\n</thinking>\n<answer>102.38</answer>",
+    "errors": [],
+    "output_tokens": 278
+  },
+  {
+    "email": "I bought Persona ($69.95), Nier ($39.95) and Braid ($14.95) with an 18% code, shipping $7.25. The whole order is going back, all of it sealed.",
+    "raw": "<thinking>\n1. Full price of all games: 124.85\n2. Customer paid for the games after the code: 102.377\n3. Full price of the games kept: 0.00\n4. Code still valid for the games kept: no code\n5. Refund: 102.38\n</thinking>\n<answer>102.38</answer>",
+    "errors": [
+      "code valid: got no code, expected no"
+    ],
+    "output_tokens": 372
+  }
+]

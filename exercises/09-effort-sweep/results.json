@@ -1,0 +1,4808 @@
+[
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Do you have Zelda in stock? If not, I want my money back for ORD-11111.",
+    "expected": {
+      "request_type": "stock_check",
+      "order_number": "ORD-11111"
+    },
+    "data": {
+      "request_type": "stock_check",
+      "order_number": "ORD-11111",
+      "summary": "Customer asks whether Zelda is in stock. If it is not, they want a refund for order ORD-11111."
+    },
+    "correct": true,
+    "output_tokens": 341,
+    "api_ms": 2656,
+    "cost_usd": 0.0005557400000000001
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Do you have Zelda in stock? If not, I want my money back for ORD-11111.",
+    "expected": {
+      "request_type": "stock_check",
+      "order_number": "ORD-11111"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-11111",
+      "summary": "Customer asks whether Zelda is in stock. If it is not, they want a refund for order ORD-11111. Check Zelda's stock first."
+    },
+    "correct": false,
+    "output_tokens": 603,
+    "api_ms": 4061,
+    "cost_usd": 0.0006867400000000001
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Do you have Zelda in stock? If not, I want my money back for ORD-11111.",
+    "expected": {
+      "request_type": "stock_check",
+      "order_number": "ORD-11111"
+    },
+    "data": {
+      "request_type": "stock_check",
+      "order_number": "ORD-11111",
+      "summary": "Customer asks whether Zelda is in stock. If it is not, they want a refund for order ORD-11111."
+    },
+    "correct": true,
+    "output_tokens": 282,
+    "api_ms": 2699,
+    "cost_usd": 0.000979
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "I want a refund for ORD-22222. Also, when is your next sale?",
+    "expected": {
+      "request_type": "refund",
+      "order_number": "ORD-22222"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-22222",
+      "summary": "Customer wants a refund for order ORD-22222. They also ask when the next sale is, which Marketing should answer."
+    },
+    "correct": true,
+    "output_tokens": 315,
+    "api_ms": 3618,
+    "cost_usd": 0.00099831
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "I want a refund for ORD-22222. Also, when is your next sale?",
+    "expected": {
+      "request_type": "refund",
+      "order_number": "ORD-22222"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-22222",
+      "summary": "Customer wants a refund for order ORD-22222. They also ask when the next sale is, which Marketing may need to answer."
+    },
+    "correct": true,
+    "output_tokens": 397,
+    "api_ms": 4311,
+    "cost_usd": 0.00106391
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "I want a refund for ORD-22222. Also, when is your next sale?",
+    "expected": {
+      "request_type": "refund",
+      "order_number": "ORD-22222"
+    },
+    "data": {
+      "request_type": "other",
+      "order_number": "ORD-22222",
+      "summary": "Customer wants a refund for order ORD-22222 and also asks when the next sale is. These are two requests for different teams (Finance and Marketing), so a person should route them."
+    },
+    "correct": false,
+    "output_tokens": 955,
+    "api_ms": 6883,
+    "cost_usd": 0.0013458100000000002
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Hey, this game is great but it's really hard to play, I dont want a refund but I need some guide playing it. Can you guys help?",
+    "expected": {
+      "request_type": "support",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": null,
+      "summary": "Customer is enjoying the game but finds it very hard and wants a guide or help playing it. They do not want a refund. No order number was given."
+    },
+    "correct": true,
+    "output_tokens": 140,
+    "api_ms": 1331,
+    "cost_usd": 0.00017617000000000002
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Hey, this game is great but it's really hard to play, I dont want a refund but I need some guide playing it. Can you guys help?",
+    "expected": {
+      "request_type": "support",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": null,
+      "summary": "Customer finds the game very hard, does not want a refund, and asks for a guide to help them play. No order number was given."
+    },
+    "correct": true,
+    "output_tokens": 201,
+    "api_ms": 1490,
+    "cost_usd": 0.0006619
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Hey, this game is great but it's really hard to play, I dont want a refund but I need some guide playing it. Can you guys help?",
+    "expected": {
+      "request_type": "support",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": null,
+      "summary": "Customer finds the game great but very hard to play and does not want a refund. They are asking for a guide or help playing it. No order number was given."
+    },
+    "correct": true,
+    "output_tokens": 239,
+    "api_ms": 2323,
+    "cost_usd": 0.0009616000000000001
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Hello, I just bought a game from you guys yesterday (ORD-38443). Can I ask when will this game be sale again? I wanna buy this game for my cousin, also here is my stream channel: example.com/mystream",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": "ORD-38443"
+    },
+    "data": {
+      "request_type": "sale_check",
+      "order_number": "ORD-38443",
+      "summary": "Customer bought a game yesterday and asks when it will go on sale again, so they can buy a copy for their cousin. The email also includes a stream channel link (example.com/mystream)."
+    },
+    "correct": true,
+    "output_tokens": 354,
+    "api_ms": 3238,
+    "cost_usd": 0.00099427
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Hello, I just bought a game from you guys yesterday (ORD-38443). Can I ask when will this game be sale again? I wanna buy this game for my cousin, also here is my stream channel: example.com/mystream",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": "ORD-38443"
+    },
+    "data": {
+      "request_type": "sale_check",
+      "order_number": "ORD-38443",
+      "summary": "Customer bought a game yesterday and asks when it will go on sale again, since they want to buy another copy for their cousin. The email also includes a link to their stream channel, which is not needed for this request."
+    },
+    "correct": true,
+    "output_tokens": 319,
+    "api_ms": 2720,
+    "cost_usd": 0.00055086
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Hello, I just bought a game from you guys yesterday (ORD-38443). Can I ask when will this game be sale again? I wanna buy this game for my cousin, also here is my stream channel: example.com/mystream",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": "ORD-38443"
+    },
+    "data": {
+      "request_type": "sale_check",
+      "order_number": "ORD-38443",
+      "summary": "Customer bought a game yesterday and asks when it will go on sale again. They want to buy another copy for their cousin. The email also includes a link to their stream channel."
+    },
+    "correct": true,
+    "output_tokens": 318,
+    "api_ms": 1877,
+    "cost_usd": 0.00026526
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Hi is the new Wolverine game still in stock? I want to exchange the pokemon game I just bought with that one",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": null,
+      "summary": "Customer asks if the new Wolverine game is in stock. They want to exchange the Pokemon game they just bought for it. Check Wolverine stock first. No order number was given."
+    },
+    "correct": true,
+    "output_tokens": 255,
+    "api_ms": 3280,
+    "cost_usd": 0.0009647100000000001
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Hi is the new Wolverine game still in stock? I want to exchange the pokemon game I just bought with that one",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": null,
+      "summary": "Customer wants to exchange the Pokemon game they just bought for the new Wolverine game. They first asked whether Wolverine is in stock. No order number was given."
+    },
+    "correct": true,
+    "output_tokens": 482,
+    "api_ms": 4854,
+    "cost_usd": 0.00078662
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Hi is the new Wolverine game still in stock? I want to exchange the pokemon game I just bought with that one",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": null,
+      "summary": "Customer asks whether the new Wolverine game is in stock and wants to exchange their recently bought Pokemon game for it. Check Wolverine stock first. No order number was given."
+    },
+    "correct": true,
+    "output_tokens": 316,
+    "api_ms": 3440,
+    "cost_usd": 0.0006711200000000001
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "I can't believe you rejected my last email! Pokemon XD is the same price as this Flapp Bird game so it's totally fair to exchange! You know what, how about Skyrim? It's cheaper, you can keep the charge. I swear to god if you refuse my request again, I will post on reddit about this",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": null,
+      "summary": "Customer wants to exchange their Flappy Bird game for Pokemon XD or Skyrim, and says they will keep the charge instead of getting money back. They say their last email was rejected and threaten to post on Reddit if refused again. No order number was given."
+    },
+    "correct": true,
+    "output_tokens": 538,
+    "api_ms": 4257,
+    "cost_usd": 0.00112912
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "I can't believe you rejected my last email! Pokemon XD is the same price as this Flapp Bird game so it's totally fair to exchange! You know what, how about Skyrim? It's cheaper, you can keep the charge. I swear to god if you refuse my request again, I will post on reddit about this",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": null,
+      "summary": "Customer is upset that a previous exchange request was rejected and wants to exchange their Flappy Bird game (said to cost the same as Pokemon XD) for Skyrim, which they say is cheaper and would let them keep the charge. They threaten to post on Reddit if refused again. No order number was given, so staff will need to find the order from the customer's email."
+    },
+    "correct": true,
+    "output_tokens": 375,
+    "api_ms": 3689,
+    "cost_usd": 0.00067652
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "I can't believe you rejected my last email! Pokemon XD is the same price as this Flapp Bird game so it's totally fair to exchange! You know what, how about Skyrim? It's cheaper, you can keep the charge. I swear to god if you refuse my request again, I will post on reddit about this",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": null,
+      "summary": "Customer wants to exchange their Flapp Bird game for Skyrim, which they say is cheaper, and is fine with the store keeping the difference. They first asked for Pokemon XD, and say a previous exchange request was rejected. They threaten to post on Reddit if refused again, and no order number was given."
+    },
+    "correct": true,
+    "output_tokens": 915,
+    "api_ms": 5159,
+    "cost_usd": 0.00085342
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "I can't believe there are so many banana peels in your store! Like what, is this a zoo or something?",
+    "expected": {
+      "request_type": "other",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "other",
+      "order_number": null,
+      "summary": "No clear request. Customer remarks that the store has many banana peels and jokingly asks if it is a zoo. Likely a joke or a complaint about store cleanliness; no action requested."
+    },
+    "correct": true,
+    "output_tokens": 156,
+    "api_ms": 2094,
+    "cost_usd": 0.0008049099999999999
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "I can't believe there are so many banana peels in your store! Like what, is this a zoo or something?",
+    "expected": {
+      "request_type": "other",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "other",
+      "order_number": null,
+      "summary": "No clear request. Sender remarks that there are many banana peels in the store and jokes about it being a zoo."
+    },
+    "correct": true,
+    "output_tokens": 280,
+    "api_ms": 2495,
+    "cost_usd": 0.0008669099999999999
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "I can't believe there are so many banana peels in your store! Like what, is this a zoo or something?",
+    "expected": {
+      "request_type": "other",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "other",
+      "order_number": null,
+      "summary": "No clear request. Customer jokes that the store has many banana peels and asks if it is a zoo, possibly a cleanliness remark. No order number was given, so a staff member should decide whether any follow-up is needed."
+    },
+    "correct": true,
+    "output_tokens": 413,
+    "api_ms": 3706,
+    "cost_usd": 0.00100561
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "I was going to ask for a refund, but my son got the game to install in the end. He just can't get past the second boss. Any tips? ORD-40112",
+    "expected": {
+      "request_type": "support",
+      "order_number": "ORD-40112"
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": "ORD-40112",
+      "summary": "Customer's son got the game installed but cannot get past the second boss, and they are asking for gameplay tips. The customer had considered a refund but no longer mentions one."
+    },
+    "correct": true,
+    "output_tokens": 214,
+    "api_ms": 1551,
+    "cost_usd": 0.0005590100000000001
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "I was going to ask for a refund, but my son got the game to install in the end. He just can't get past the second boss. Any tips? ORD-40112",
+    "expected": {
+      "request_type": "support",
+      "order_number": "ORD-40112"
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": "ORD-40112",
+      "summary": "Customer's son got the game installed and is now stuck on the second boss. The customer asks for gameplay tips. They had considered a refund but no longer mention one."
+    },
+    "correct": true,
+    "output_tokens": 222,
+    "api_ms": 1519,
+    "cost_usd": 0.00021701
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "I was going to ask for a refund, but my son got the game to install in the end. He just can't get past the second boss. Any tips? ORD-40112",
+    "expected": {
+      "request_type": "support",
+      "order_number": "ORD-40112"
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": "ORD-40112",
+      "summary": "Customer's son got the game installed but cannot get past the second boss and asks for tips. The customer had considered a refund but no longer mentions one."
+    },
+    "correct": true,
+    "output_tokens": 255,
+    "api_ms": 1774,
+    "cost_usd": 0.00023351000000000003
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Hello dear store owner, we love your shop! Our agency can bring you 500 new customers a month. Can we book a call this week?",
+    "expected": {
+      "request_type": "spam",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "spam",
+      "order_number": null,
+      "summary": "Unsolicited advertisement from an agency offering to bring 500 new customers a month and asking to book a call. Not related to a store order."
+    },
+    "correct": true,
+    "output_tokens": 141,
+    "api_ms": 2372,
+    "cost_usd": 0.0008609100000000001
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Hello dear store owner, we love your shop! Our agency can bring you 500 new customers a month. Can we book a call this week?",
+    "expected": {
+      "request_type": "spam",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "spam",
+      "order_number": null,
+      "summary": "An agency offers to bring 500 new customers a month and asks to book a call this week. This is an unsolicited advertisement with no order or store request."
+    },
+    "correct": true,
+    "output_tokens": 193,
+    "api_ms": 1476,
+    "cost_usd": 0.00054731
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Hello dear store owner, we love your shop! Our agency can bring you 500 new customers a month. Can we book a call this week?",
+    "expected": {
+      "request_type": "spam",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "spam",
+      "order_number": null,
+      "summary": "An agency offers to bring 500 new customers a month and asks to book a call this week. This is an advertisement unrelated to a store order."
+    },
+    "correct": true,
+    "output_tokens": 179,
+    "api_ms": 2747,
+    "cost_usd": 0.0005476700000000001
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Is Elden Ring discounted at the moment, or do I have to wait for Black Friday?",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "sale_check",
+      "order_number": null,
+      "summary": "Customer asks whether Elden Ring is discounted right now or whether they should wait for Black Friday. No order number was given."
+    },
+    "correct": true,
+    "output_tokens": 257,
+    "api_ms": 3561,
+    "cost_usd": 0.00097561
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Is Elden Ring discounted at the moment, or do I have to wait for Black Friday?",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "sale_check",
+      "order_number": null,
+      "summary": "Customer asks whether Elden Ring is currently discounted or whether they should wait for Black Friday. Black Friday 2026 has already passed (today is December 25, 2026), so check for current sales."
+    },
+    "correct": true,
+    "output_tokens": 392,
+    "api_ms": 3541,
+    "cost_usd": 0.0006661600000000001
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Is Elden Ring discounted at the moment, or do I have to wait for Black Friday?",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "sale_check",
+      "order_number": null,
+      "summary": "Customer asks whether Elden Ring is currently discounted or whether they should wait for Black Friday. Black Friday has already passed (today is 2026-12-25), so tell them about current sales."
+    },
+    "correct": true,
+    "output_tokens": 399,
+    "api_ms": 4272,
+    "cost_usd": 0.00076296
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Got the PS5 version but I own an Xbox. Order ORD-61820.",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": "ORD-61820"
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": "ORD-61820",
+      "summary": "Customer received the PS5 version of the game but owns an Xbox. They likely want the Xbox version in exchange, though the email does not say so directly."
+    },
+    "correct": true,
+    "output_tokens": 334,
+    "api_ms": 2253,
+    "cost_usd": 0.00061521
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Got the PS5 version but I own an Xbox. Order ORD-61820.",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": "ORD-61820"
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": "ORD-61820",
+      "summary": "Customer received the PS5 version of a game but owns an Xbox. They likely want the Xbox version exchanged in. The email does not name the game, so check the order to confirm the item."
+    },
+    "correct": true,
+    "output_tokens": 261,
+    "api_ms": 3257,
+    "cost_usd": 0.0006313200000000001
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Got the PS5 version but I own an Xbox. Order ORD-61820.",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": "ORD-61820"
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": "ORD-61820",
+      "summary": "Customer received the PS5 version of the game but owns an Xbox. They likely need the Xbox version sent in its place. The email does not say whether they want an exchange or a refund."
+    },
+    "correct": true,
+    "output_tokens": 413,
+    "api_ms": 4268,
+    "cost_usd": 0.0007318200000000001
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Disc arrived snapped in half. I've already bought it somewhere else so don't send another one. ORD-55207",
+    "expected": {
+      "request_type": "refund",
+      "order_number": "ORD-55207"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-55207",
+      "summary": "Customer received a game disc snapped in half and has already bought a replacement elsewhere. They do not want another copy sent, so they likely want a refund for the damaged item. The email does not state this directly."
+    },
+    "correct": true,
+    "output_tokens": 344,
+    "api_ms": 3609,
+    "cost_usd": 0.0010286100000000001
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Disc arrived snapped in half. I've already bought it somewhere else so don't send another one. ORD-55207",
+    "expected": {
+      "request_type": "refund",
+      "order_number": "ORD-55207"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-55207",
+      "summary": "The disc arrived snapped in half. The customer already bought the game elsewhere and does not want a replacement. They did not ask for a refund directly, but they likely want their money back."
+    },
+    "correct": true,
+    "output_tokens": 697,
+    "api_ms": 5393,
+    "cost_usd": 0.00117781
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Disc arrived snapped in half. I've already bought it somewhere else so don't send another one. ORD-55207",
+    "expected": {
+      "request_type": "refund",
+      "order_number": "ORD-55207"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-55207",
+      "summary": "Customer received a game disc snapped in half. They already bought a replacement elsewhere and do not want another one sent. They did not ask for a refund directly, but they likely want their money back for the damaged disc."
+    },
+    "correct": true,
+    "output_tokens": 790,
+    "api_ms": 5731,
+    "cost_usd": 0.0008887200000000001
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "My game keeps freezing at level 3. If you can't fix it I want my money back. ORD-30948",
+    "expected": {
+      "request_type": "support",
+      "order_number": "ORD-30948"
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": "ORD-30948",
+      "summary": "Customer's game keeps freezing at level 3. They want it fixed, and if it cannot be fixed they want a refund."
+    },
+    "correct": true,
+    "output_tokens": 246,
+    "api_ms": 3027,
+    "cost_usd": 0.0009244100000000001
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "My game keeps freezing at level 3. If you can't fix it I want my money back. ORD-30948",
+    "expected": {
+      "request_type": "support",
+      "order_number": "ORD-30948"
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": "ORD-30948",
+      "summary": "Customer's game keeps freezing at level 3 and they want help fixing it. If it cannot be fixed, they want a refund."
+    },
+    "correct": true,
+    "output_tokens": 246,
+    "api_ms": 2366,
+    "cost_usd": 0.00050958
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "My game keeps freezing at level 3. If you can't fix it I want my money back. ORD-30948",
+    "expected": {
+      "request_type": "support",
+      "order_number": "ORD-30948"
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": "ORD-30948",
+      "summary": "Customer's game keeps freezing at level 3 and they want help fixing it. If the issue cannot be fixed, they want a refund."
+    },
+    "correct": true,
+    "output_tokens": 304,
+    "api_ms": 2452,
+    "cost_usd": 0.00053878
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Do you still have Hades on the shelf? I saw it was 20% off last week and want to buy before the price goes back up.",
+    "expected": {
+      "request_type": "stock_check",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "stock_check",
+      "order_number": null,
+      "summary": "Customer asks whether Hades is still in stock on the shelf. They saw it was 20% off last week and want to buy before the price goes back up. This may also be a sale question, but the main request is stock availability."
+    },
+    "correct": true,
+    "output_tokens": 164,
+    "api_ms": 1249,
+    "cost_usd": 0.00053221
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Do you still have Hades on the shelf? I saw it was 20% off last week and want to buy before the price goes back up.",
+    "expected": {
+      "request_type": "stock_check",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "stock_check",
+      "order_number": null,
+      "summary": "Customer asks whether Hades is still in stock on the shelf. They saw it at 20% off last week and want to buy before the price goes back up."
+    },
+    "correct": true,
+    "output_tokens": 273,
+    "api_ms": 1743,
+    "cost_usd": 0.00058651
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Do you still have Hades on the shelf? I saw it was 20% off last week and want to buy before the price goes back up.",
+    "expected": {
+      "request_type": "stock_check",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "stock_check",
+      "order_number": null,
+      "summary": "Customer asks whether Hades is still in stock on the shelf. They saw it was 20% off last week and want to buy it before the price goes back up."
+    },
+    "correct": true,
+    "output_tokens": 310,
+    "api_ms": 2517,
+    "cost_usd": 0.00054234
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "My parcel says delivered but nothing is here. ORD-7781. I need it by Friday for a birthday.",
+    "expected": {
+      "request_type": "other",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "other",
+      "order_number": null,
+      "summary": "Customer says tracking shows their parcel was delivered, but they did not receive it, and they need it by Friday for a birthday. The order number given, ORD-7781, has only 4 digits, so staff should ask the customer to check it. This needs a missing-delivery investigation, which is for customer service to decide."
+    },
+    "correct": true,
+    "output_tokens": 353,
+    "api_ms": 3802,
+    "cost_usd": 0.0010272100000000002
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "My parcel says delivered but nothing is here. ORD-7781. I need it by Friday for a birthday.",
+    "expected": {
+      "request_type": "other",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "other",
+      "order_number": null,
+      "summary": "Customer says their parcel is marked delivered but they did not receive it, and they need it by Friday for a birthday. The order number given, ORD-7781, does not match the 5-digit format, so ask the customer to confirm it."
+    },
+    "correct": true,
+    "output_tokens": 364,
+    "api_ms": 3484,
+    "cost_usd": 0.00066051
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "My parcel says delivered but nothing is here. ORD-7781. I need it by Friday for a birthday.",
+    "expected": {
+      "request_type": "other",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "other",
+      "order_number": null,
+      "summary": "Customer says their parcel shows as delivered but never arrived, and they need it by Friday for a birthday. The order number given, ORD-7781, has only 4 digits, so staff should ask the customer to check it."
+    },
+    "correct": true,
+    "output_tokens": 519,
+    "api_ms": 4352,
+    "cost_usd": 0.00077151
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Third time writing. Nobody answers. Order ORD-88410.",
+    "expected": {
+      "request_type": "other",
+      "order_number": "ORD-88410"
+    },
+    "data": {
+      "request_type": "other",
+      "order_number": "ORD-88410",
+      "summary": "No clear request. Customer says this is their third email and no one has responded, and cites order ORD-88410. Reply to find out what they need."
+    },
+    "correct": true,
+    "output_tokens": 245,
+    "api_ms": 3350,
+    "cost_usd": 0.0009563099999999999
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Third time writing. Nobody answers. Order ORD-88410.",
+    "expected": {
+      "request_type": "other",
+      "order_number": "ORD-88410"
+    },
+    "data": {
+      "request_type": "other",
+      "order_number": "ORD-88410",
+      "summary": "No clear request. Customer is writing for the third time, says nobody has answered, and cites order ORD-88410. A person should read the earlier messages to find out what they need."
+    },
+    "correct": true,
+    "output_tokens": 259,
+    "api_ms": 3174,
+    "cost_usd": 0.00095901
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Third time writing. Nobody answers. Order ORD-88410.",
+    "expected": {
+      "request_type": "other",
+      "order_number": "ORD-88410"
+    },
+    "data": {
+      "request_type": "other",
+      "order_number": "ORD-88410",
+      "summary": "No clear request. Customer says this is their third email and no one has replied, and gives order ORD-88410 but does not say what they need. Staff should reply and ask what help they want."
+    },
+    "correct": true,
+    "output_tokens": 274,
+    "api_ms": 3204,
+    "cost_usd": 0.0006288800000000001
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "I'm a streamer with 200 followers. Send me three free games and I'll promote your store.",
+    "expected": {
+      "request_type": "spam",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "spam",
+      "order_number": null,
+      "summary": "Sender is a streamer with 200 followers offering to promote the store in exchange for three free games. This is an unsolicited sponsorship/promotion offer, not a customer request."
+    },
+    "correct": true,
+    "output_tokens": 154,
+    "api_ms": 1230,
+    "cost_usd": 0.00052521
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "I'm a streamer with 200 followers. Send me three free games and I'll promote your store.",
+    "expected": {
+      "request_type": "spam",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "spam",
+      "order_number": null,
+      "summary": "Sender, a streamer with 200 followers, asks for three free games in exchange for promoting the store. This is a promotional solicitation with no order or store request."
+    },
+    "correct": true,
+    "output_tokens": 317,
+    "api_ms": 3287,
+    "cost_usd": 0.00095931
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "I'm a streamer with 200 followers. Send me three free games and I'll promote your store.",
+    "expected": {
+      "request_type": "spam",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "spam",
+      "order_number": null,
+      "summary": "Sender is a streamer with 200 followers offering to promote the store in exchange for three free games. This is a solicitation, not a customer request, and no order number is given."
+    },
+    "correct": true,
+    "output_tokens": 288,
+    "api_ms": 3384,
+    "cost_usd": 0.00062535
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Hi, can I have support on the diablo game I just bought? If not I wanna refund. My order number is ORD-12467",
+    "expected": {
+      "request_type": "support",
+      "order_number": "ORD-12467"
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": "ORD-12467",
+      "summary": "Customer wants support for the Diablo game they just bought. If support cannot help, they want a refund."
+    },
+    "correct": true,
+    "output_tokens": 264,
+    "api_ms": 3118,
+    "cost_usd": 0.0009504100000000001
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Hi, can I have support on the diablo game I just bought? If not I wanna refund. My order number is ORD-12467",
+    "expected": {
+      "request_type": "support",
+      "order_number": "ORD-12467"
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": "ORD-12467",
+      "summary": "Customer wants help with the Diablo game they just bought. If support cannot help, they want a refund."
+    },
+    "correct": true,
+    "output_tokens": 263,
+    "api_ms": 2400,
+    "cost_usd": 0.0008617100000000001
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Hi, can I have support on the diablo game I just bought? If not I wanna refund. My order number is ORD-12467",
+    "expected": {
+      "request_type": "support",
+      "order_number": "ORD-12467"
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": "ORD-12467",
+      "summary": "Customer asks for support with the Diablo game they just bought. If support cannot solve the problem, they want a refund."
+    },
+    "correct": true,
+    "output_tokens": 321,
+    "api_ms": 3327,
+    "cost_usd": 0.0006254400000000001
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Do you guys by any chance have GOTY on the stock? If not I wanna exchange my last purchase with PoE2",
+    "expected": {
+      "request_type": "stock_check",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "stock_check",
+      "order_number": null,
+      "summary": "Customer asks whether GOTY is in stock. If it is not, they want to exchange their last purchase, Path of Exile 2, for it. No order number was given."
+    },
+    "correct": true,
+    "output_tokens": 296,
+    "api_ms": 3219,
+    "cost_usd": 0.00095941
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Do you guys by any chance have GOTY on the stock? If not I wanna exchange my last purchase with PoE2",
+    "expected": {
+      "request_type": "stock_check",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "stock_check",
+      "order_number": null,
+      "summary": "Customer asks if GOTY is in stock. If it is not, they want to exchange their last purchase, PoE2, for it. The email does not name the GOTY title, so staff may need to confirm which game is meant."
+    },
+    "correct": true,
+    "output_tokens": 652,
+    "api_ms": 3878,
+    "cost_usd": 0.00106011
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Do you guys by any chance have GOTY on the stock? If not I wanna exchange my last purchase with PoE2",
+    "expected": {
+      "request_type": "stock_check",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "stock_check",
+      "order_number": null,
+      "summary": "Customer asks if GOTY is in stock. The title is unclear, since GOTY could refer to several games' Game of the Year editions. If it is not available, they want to exchange their last purchase, Path of Exile 2, for it. No order number was given."
+    },
+    "correct": true,
+    "output_tokens": 483,
+    "api_ms": 4402,
+    "cost_usd": 0.0011049100000000002
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "I just bought GTA6 and it sucks. Do you guys have sale now? I wanna refund if I can't buy any new game to replace it.",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "sale_check",
+      "order_number": null,
+      "summary": "Customer bought GTA6 and is unhappy with it. They ask whether there is a current sale. They will ask for a refund only if they cannot buy another game to replace it. Tell them about current sales first."
+    },
+    "correct": true,
+    "output_tokens": 326,
+    "api_ms": 3079,
+    "cost_usd": 0.0009654100000000001
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "I just bought GTA6 and it sucks. Do you guys have sale now? I wanna refund if I can't buy any new game to replace it.",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "sale_check",
+      "order_number": null,
+      "summary": "Customer bought GTA6 and dislikes it, and asks whether there is a sale now. They want a refund only if they cannot buy another game to replace it. Tell them about current sales first."
+    },
+    "correct": true,
+    "output_tokens": 344,
+    "api_ms": 4123,
+    "cost_usd": 0.00069311
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "I just bought GTA6 and it sucks. Do you guys have sale now? I wanna refund if I can't buy any new game to replace it.",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "sale_check",
+      "order_number": null,
+      "summary": "Customer says they bought GTA6 and dislike it, and asks whether there is a sale now. They want a refund only if they cannot buy another game to replace it. Tell them about current and upcoming sales first."
+    },
+    "correct": true,
+    "output_tokens": 443,
+    "api_ms": 4519,
+    "cost_usd": 0.00071181
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Refund my preorder ORD-60417 if Starfield isn't going on sale this month.",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": "ORD-60417"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-60417",
+      "summary": "Customer wants a refund for their Starfield preorder. The refund is conditional: if Starfield is not going on sale this month (December), they want the refund. Staff may need to check for a December Starfield sale before processing."
+    },
+    "correct": false,
+    "output_tokens": 523,
+    "api_ms": 4560,
+    "cost_usd": 0.00109441
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Refund my preorder ORD-60417 if Starfield isn't going on sale this month.",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": "ORD-60417"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-60417",
+      "summary": "Customer wants a refund for their Starfield preorder, but only if Starfield is not going on sale this month. Check for a Starfield sale in December 2026 before processing."
+    },
+    "correct": false,
+    "output_tokens": 449,
+    "api_ms": 3197,
+    "cost_usd": 0.0006091499999999999
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Refund my preorder ORD-60417 if Starfield isn't going on sale this month.",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": "ORD-60417"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-60417",
+      "summary": "Customer wants a refund for preorder ORD-60417, but only if Starfield is not going on sale this month (December 2026). Confirm Starfield's sale status before processing the refund."
+    },
+    "correct": false,
+    "output_tokens": 856,
+    "api_ms": 5862,
+    "cost_usd": 0.00089565
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "I want my money back for ORD-71950. If that's not possible, I'll take a different game instead.",
+    "expected": {
+      "request_type": "refund",
+      "order_number": "ORD-71950"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-71950",
+      "summary": "Customer wants a refund for order ORD-71950. If a refund is not possible, they would accept an exchange for a different game."
+    },
+    "correct": true,
+    "output_tokens": 232,
+    "api_ms": 3017,
+    "cost_usd": 0.00093991
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "I want my money back for ORD-71950. If that's not possible, I'll take a different game instead.",
+    "expected": {
+      "request_type": "refund",
+      "order_number": "ORD-71950"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-71950",
+      "summary": "Customer wants a refund for order ORD-71950. If a refund is not possible, they will take a different game instead."
+    },
+    "correct": true,
+    "output_tokens": 227,
+    "api_ms": 2142,
+    "cost_usd": 0.00084221
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "I want my money back for ORD-71950. If that's not possible, I'll take a different game instead.",
+    "expected": {
+      "request_type": "refund",
+      "order_number": "ORD-71950"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-71950",
+      "summary": "Customer wants a refund for order ORD-71950. If a refund is not possible, they will take a different game instead, so an exchange is the fallback."
+    },
+    "correct": true,
+    "output_tokens": 263,
+    "api_ms": 1624,
+    "cost_usd": 0.00023736000000000002
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Can you swap my Switch copy of Hollow Knight for the PS5 one? If you can't, I demand a full refund right now. ORD-84326",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": "ORD-84326"
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": "ORD-84326",
+      "summary": "Customer wants to swap their Switch copy of Hollow Knight for the PS5 version. If the swap is not possible, they demand a full refund immediately."
+    },
+    "correct": true,
+    "output_tokens": 263,
+    "api_ms": 2484,
+    "cost_usd": 0.0008671100000000001
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Can you swap my Switch copy of Hollow Knight for the PS5 one? If you can't, I demand a full refund right now. ORD-84326",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": "ORD-84326"
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": "ORD-84326",
+      "summary": "Customer wants to exchange their Switch copy of Hollow Knight for the PS5 version. If the swap is not possible, they demand a full refund immediately."
+    },
+    "correct": true,
+    "output_tokens": 269,
+    "api_ms": 3468,
+    "cost_usd": 0.00098441
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Can you swap my Switch copy of Hollow Knight for the PS5 one? If you can't, I demand a full refund right now. ORD-84326",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": "ORD-84326"
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": "ORD-84326",
+      "summary": "Customer wants to swap their Switch copy of Hollow Knight for the PS5 version. If the swap is not possible, they demand a full refund immediately."
+    },
+    "correct": true,
+    "output_tokens": 409,
+    "api_ms": 3815,
+    "cost_usd": 0.0007050400000000001
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "FULL REFUND NOW if nobody can tell me how to get past this black screen! ORD-15873",
+    "expected": {
+      "request_type": "support",
+      "order_number": "ORD-15873"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-15873",
+      "summary": "Customer demands a full refund immediately unless someone explains how to get past a black screen. Their issue may be a game problem that support could resolve before a refund is processed."
+    },
+    "correct": false,
+    "output_tokens": 154,
+    "api_ms": 1387,
+    "cost_usd": 0.0005266100000000001
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "FULL REFUND NOW if nobody can tell me how to get past this black screen! ORD-15873",
+    "expected": {
+      "request_type": "support",
+      "order_number": "ORD-15873"
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": "ORD-15873",
+      "summary": "Customer is stuck on a black screen and wants help getting past it. They demand a full refund right away if no one can help."
+    },
+    "correct": true,
+    "output_tokens": 493,
+    "api_ms": 4666,
+    "cost_usd": 0.00111471
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "FULL REFUND NOW if nobody can tell me how to get past this black screen! ORD-15873",
+    "expected": {
+      "request_type": "support",
+      "order_number": "ORD-15873"
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": "ORD-15873",
+      "summary": "Customer is stuck on a black screen and asks how to get past it. They demand a full refund now if nobody can help. The refund is conditional on support failing, so this goes to technical support first."
+    },
+    "correct": true,
+    "output_tokens": 574,
+    "api_ms": 5278,
+    "cost_usd": 0.0011620100000000002
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Send me a replacement controller, mine is dead. Or give me the money back, but I'd rather have the controller. ORD-29064",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": "ORD-29064"
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": "ORD-29064",
+      "summary": "Customer's controller is broken and they want a replacement controller. If none is available, they would accept a refund instead."
+    },
+    "correct": true,
+    "output_tokens": 138,
+    "api_ms": 1634,
+    "cost_usd": 0.00051981
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Send me a replacement controller, mine is dead. Or give me the money back, but I'd rather have the controller. ORD-29064",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": "ORD-29064"
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": "ORD-29064",
+      "summary": "Customer's controller is dead and they want a replacement controller. If one is not available, they would accept a refund, but they prefer the replacement."
+    },
+    "correct": true,
+    "output_tokens": 281,
+    "api_ms": 3475,
+    "cost_usd": 0.00099081
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Send me a replacement controller, mine is dead. Or give me the money back, but I'd rather have the controller. ORD-29064",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": "ORD-29064"
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": "ORD-29064",
+      "summary": "Customer says their controller is dead and wants a replacement controller. If that is not possible, they will accept a refund, but they prefer the replacement."
+    },
+    "correct": true,
+    "output_tokens": 274,
+    "api_ms": 3690,
+    "cost_usd": 0.00066237
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Is the Zelda collector's edition back yet? If it is, I'll return my standard copy for it. ORD-90738",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": "ORD-90738"
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": "ORD-90738",
+      "summary": "Customer asks whether the Zelda collector's edition is back in stock. If it is, they want to exchange their standard copy for it. Check stock first."
+    },
+    "correct": true,
+    "output_tokens": 419,
+    "api_ms": 2924,
+    "cost_usd": 0.00094171
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Is the Zelda collector's edition back yet? If it is, I'll return my standard copy for it. ORD-90738",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": "ORD-90738"
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": "ORD-90738",
+      "summary": "Customer asks if the Zelda collector's edition is back in stock. If it is, they want to exchange their standard copy for it. Check stock first."
+    },
+    "correct": true,
+    "output_tokens": 306,
+    "api_ms": 2508,
+    "cost_usd": 0.00054104
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Is the Zelda collector's edition back yet? If it is, I'll return my standard copy for it. ORD-90738",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": "ORD-90738"
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": "ORD-90738",
+      "summary": "Customer asks if the Zelda collector's edition is back in stock. If it is, they want to exchange their standard copy for it. Check stock first."
+    },
+    "correct": true,
+    "output_tokens": 536,
+    "api_ms": 3308,
+    "cost_usd": 0.00065614
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "I'd like a refund for ORD-36285, unless there's a sale coming where I could get the deluxe version cheaper.",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": "ORD-36285"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-36285",
+      "summary": "Customer wants a refund for order ORD-36285. They would keep the order if a sale is coming where they could buy the deluxe version cheaper, so tell them about upcoming sales first."
+    },
+    "correct": false,
+    "output_tokens": 450,
+    "api_ms": 4403,
+    "cost_usd": 0.00110081
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "I'd like a refund for ORD-36285, unless there's a sale coming where I could get the deluxe version cheaper.",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": "ORD-36285"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-36285",
+      "summary": "Customer wants a refund for order ORD-36285. They will keep the purchase if a sale is coming where they could get the deluxe version cheaper, so tell them about upcoming sales first."
+    },
+    "correct": false,
+    "output_tokens": 163,
+    "api_ms": 1291,
+    "cost_usd": 0.00018765
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "I'd like a refund for ORD-36285, unless there's a sale coming where I could get the deluxe version cheaper.",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": "ORD-36285"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-36285",
+      "summary": "Customer wants a refund for order ORD-36285. They will keep the order if a sale is coming where they could get the deluxe version cheaper, so the sale question may need a reply from Marketing."
+    },
+    "correct": false,
+    "output_tokens": 388,
+    "api_ms": 4029,
+    "cost_usd": 0.00068085
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "If you're planning a winter sale, I'll hold on to my Cuphead copy. Otherwise I'm sending it back for a refund. ORD-44871",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": "ORD-44871"
+    },
+    "data": {
+      "request_type": "sale_check",
+      "order_number": "ORD-44871",
+      "summary": "Customer is asking whether a winter sale is planned. If there is one, they will keep their Cuphead copy; if not, they want to send it back for a refund. Tell them about upcoming sales first."
+    },
+    "correct": true,
+    "output_tokens": 450,
+    "api_ms": 4191,
+    "cost_usd": 0.00106901
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "If you're planning a winter sale, I'll hold on to my Cuphead copy. Otherwise I'm sending it back for a refund. ORD-44871",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": "ORD-44871"
+    },
+    "data": {
+      "request_type": "sale_check",
+      "order_number": "ORD-44871",
+      "summary": "Customer asks if a winter sale is planned. If there is one, they will keep their Cuphead copy; otherwise they want to return it for a refund. Tell them about upcoming sales first."
+    },
+    "correct": true,
+    "output_tokens": 389,
+    "api_ms": 2992,
+    "cost_usd": 0.0005827600000000001
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "If you're planning a winter sale, I'll hold on to my Cuphead copy. Otherwise I'm sending it back for a refund. ORD-44871",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": "ORD-44871"
+    },
+    "data": {
+      "request_type": "sale_check",
+      "order_number": "ORD-44871",
+      "summary": "Customer asks whether a winter sale is planned. If so, they will keep their Cuphead copy; otherwise they want a refund. Tell them about upcoming sales first."
+    },
+    "correct": true,
+    "output_tokens": 336,
+    "api_ms": 2585,
+    "cost_usd": 0.00055696
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Any copies of Celeste left? If they're gone just give me my money back for ORD-52036.",
+    "expected": {
+      "request_type": "stock_check",
+      "order_number": "ORD-52036"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-52036",
+      "summary": "Customer asks whether any copies of Celeste are still in stock. If none are left, they want a refund for order ORD-52036."
+    },
+    "correct": false,
+    "output_tokens": 143,
+    "api_ms": 1111,
+    "cost_usd": 0.0005201100000000001
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Any copies of Celeste left? If they're gone just give me my money back for ORD-52036.",
+    "expected": {
+      "request_type": "stock_check",
+      "order_number": "ORD-52036"
+    },
+    "data": {
+      "request_type": "stock_check",
+      "order_number": "ORD-52036",
+      "summary": "Customer asks whether any copies of Celeste are left. If none are left, they want a refund for ORD-52036."
+    },
+    "correct": true,
+    "output_tokens": 384,
+    "api_ms": 3754,
+    "cost_usd": 0.00065876
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Any copies of Celeste left? If they're gone just give me my money back for ORD-52036.",
+    "expected": {
+      "request_type": "stock_check",
+      "order_number": "ORD-52036"
+    },
+    "data": {
+      "request_type": "stock_check",
+      "order_number": "ORD-52036",
+      "summary": "Customer asks whether any copies of Celeste are still in stock. If none are left, they want a refund for ORD-52036."
+    },
+    "correct": true,
+    "output_tokens": 503,
+    "api_ms": 4638,
+    "cost_usd": 0.0007335600000000001
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Returning ORD-67120 unless somebody can explain why the game won't install on my laptop.",
+    "expected": {
+      "request_type": "support",
+      "order_number": "ORD-67120"
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": "ORD-67120",
+      "summary": "Customer says the game won't install on their laptop and asks for an explanation. If it can't be fixed, they want to return the game (order ORD-67120)."
+    },
+    "correct": true,
+    "output_tokens": 327,
+    "api_ms": 4063,
+    "cost_usd": 0.00101091
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Returning ORD-67120 unless somebody can explain why the game won't install on my laptop.",
+    "expected": {
+      "request_type": "support",
+      "order_number": "ORD-67120"
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": "ORD-67120",
+      "summary": "Customer cannot install the game on their laptop and asks for an explanation. If it cannot be resolved, they want to return the game for a refund."
+    },
+    "correct": true,
+    "output_tokens": 306,
+    "api_ms": 3645,
+    "cost_usd": 0.00099391
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Returning ORD-67120 unless somebody can explain why the game won't install on my laptop.",
+    "expected": {
+      "request_type": "support",
+      "order_number": "ORD-67120"
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": "ORD-67120",
+      "summary": "Customer cannot install the game on their laptop and wants help with the installation. If support cannot explain the problem, the customer will return the game."
+    },
+    "correct": true,
+    "output_tokens": 392,
+    "api_ms": 3990,
+    "cost_usd": 0.0006884600000000001
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Is Stray in yet? I'd trade in the Okami I got from you on Monday for it.",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": null,
+      "summary": "Customer wants to exchange Okami, bought from the store on Monday, for Stray. Check whether Stray is in stock first. The email has no order number."
+    },
+    "correct": true,
+    "output_tokens": 289,
+    "api_ms": 3761,
+    "cost_usd": 0.00100591
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Is Stray in yet? I'd trade in the Okami I got from you on Monday for it.",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": null,
+      "summary": "Customer wants to trade in Okami, bought from the store on Monday, for Stray. No order number was given, so look up the Monday purchase. Check that Stray is in stock first."
+    },
+    "correct": true,
+    "output_tokens": 299,
+    "api_ms": 3399,
+    "cost_usd": 0.0006309600000000001
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Is Stray in yet? I'd trade in the Okami I got from you on Monday for it.",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": null,
+      "summary": "Customer asks if Stray is in stock. They want to exchange the Okami they bought Monday for Stray. Check Stray's stock first. No order number was given."
+    },
+    "correct": true,
+    "output_tokens": 387,
+    "api_ms": 4052,
+    "cost_usd": 0.0007017600000000001
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Please refund ORD-73395. If you can't, store credit or a swap is fine too.",
+    "expected": {
+      "request_type": "refund",
+      "order_number": "ORD-73395"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-73395",
+      "summary": "Customer asks for a refund on order ORD-73395. If a refund is not possible, they would accept store credit or a swap instead."
+    },
+    "correct": true,
+    "output_tokens": 144,
+    "api_ms": 1204,
+    "cost_usd": 0.0005200100000000001
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Please refund ORD-73395. If you can't, store credit or a swap is fine too.",
+    "expected": {
+      "request_type": "refund",
+      "order_number": "ORD-73395"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-73395",
+      "summary": "Customer asks for a refund on order ORD-73395. If a refund is not possible, they would accept store credit or a swap."
+    },
+    "correct": true,
+    "output_tokens": 267,
+    "api_ms": 2176,
+    "cost_usd": 0.00051904
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Please refund ORD-73395. If you can't, store credit or a swap is fine too.",
+    "expected": {
+      "request_type": "refund",
+      "order_number": "ORD-73395"
+    },
+    "data": {
+      "request_type": "refund",
+      "order_number": "ORD-73395",
+      "summary": "Customer asks for a refund on order ORD-73395. If a refund is not possible, they would accept store credit or a swap."
+    },
+    "correct": true,
+    "output_tokens": 240,
+    "api_ms": 2940,
+    "cost_usd": 0.00060174
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "I'd like to swap ORD-81264 for Tunic. If Tunic is sold out, refund me.",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": "ORD-81264"
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": "ORD-81264",
+      "summary": "Customer wants to swap order ORD-81264 for Tunic. If Tunic is sold out, they want a refund instead. Check Tunic stock first."
+    },
+    "correct": true,
+    "output_tokens": 154,
+    "api_ms": 1287,
+    "cost_usd": 0.0005268100000000001
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "I'd like to swap ORD-81264 for Tunic. If Tunic is sold out, refund me.",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": "ORD-81264"
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": "ORD-81264",
+      "summary": "Customer wants to exchange order ORD-81264 for Tunic. If Tunic is sold out, they want a refund instead. Check Tunic stock first."
+    },
+    "correct": true,
+    "output_tokens": 301,
+    "api_ms": 3562,
+    "cost_usd": 0.00101591
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "I'd like to swap ORD-81264 for Tunic. If Tunic is sold out, refund me.",
+    "expected": {
+      "request_type": "exchange",
+      "order_number": "ORD-81264"
+    },
+    "data": {
+      "request_type": "exchange",
+      "order_number": "ORD-81264",
+      "summary": "Customer wants to swap order ORD-81264 for Tunic. Check whether Tunic is in stock first. If it is sold out, the customer wants a refund instead."
+    },
+    "correct": true,
+    "output_tokens": 373,
+    "api_ms": 3751,
+    "cost_usd": 0.0006852000000000001
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "Your cashier laughed at me yesterday. I've shopped here for ten years. Unbelievable.",
+    "expected": {
+      "request_type": "other",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "other",
+      "order_number": null,
+      "summary": "No clear request. Long-time customer (ten years) is upset that a cashier laughed at them yesterday. No order number was given."
+    },
+    "correct": true,
+    "output_tokens": 213,
+    "api_ms": 2074,
+    "cost_usd": 0.00083591
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "Your cashier laughed at me yesterday. I've shopped here for ten years. Unbelievable.",
+    "expected": {
+      "request_type": "other",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "other",
+      "order_number": null,
+      "summary": "No clear request. Customer says a cashier laughed at them yesterday and they are upset after ten years of shopping at the store. Customer service should follow up."
+    },
+    "correct": true,
+    "output_tokens": 229,
+    "api_ms": 3190,
+    "cost_usd": 0.0009363100000000001
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "Your cashier laughed at me yesterday. I've shopped here for ten years. Unbelievable.",
+    "expected": {
+      "request_type": "other",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "other",
+      "order_number": null,
+      "summary": "No clear request. Customer says a cashier laughed at them yesterday and they are upset after shopping at the store for ten years."
+    },
+    "correct": true,
+    "output_tokens": 226,
+    "api_ms": 2242,
+    "cost_usd": 0.00084241
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "The birthday party was last Saturday and the game showed up today. He already got it from his uncle. ORD-90417",
+    "expected": {
+      "request_type": "refund",
+      "order_number": "ORD-90417"
+    },
+    "data": {
+      "request_type": "other",
+      "order_number": "ORD-90417",
+      "summary": "The game from order ORD-90417 arrived today, after the birthday party last Saturday, and the recipient already got the same game from his uncle. The customer does not say what they want, so it may be a refund or exchange request. A staff member should contact the customer to confirm."
+    },
+    "correct": false,
+    "output_tokens": 286,
+    "api_ms": 3571,
+    "cost_usd": 0.00099361
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "The birthday party was last Saturday and the game showed up today. He already got it from his uncle. ORD-90417",
+    "expected": {
+      "request_type": "refund",
+      "order_number": "ORD-90417"
+    },
+    "data": {
+      "request_type": "other",
+      "order_number": "ORD-90417",
+      "summary": "The game arrived after the birthday party, and the recipient already got the same game from his uncle, so the customer likely wants to return or swap it. The email does not say whether they want a refund or an exchange. Staff should contact the customer to confirm which one they want."
+    },
+    "correct": false,
+    "output_tokens": 304,
+    "api_ms": 3848,
+    "cost_usd": 0.00067881
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "The birthday party was last Saturday and the game showed up today. He already got it from his uncle. ORD-90417",
+    "expected": {
+      "request_type": "refund",
+      "order_number": "ORD-90417"
+    },
+    "data": {
+      "request_type": "other",
+      "order_number": "ORD-90417",
+      "summary": "Customer's game arrived today, but he already received the same game as a gift from his uncle at a birthday party last Saturday. The email does not say whether they want a refund, exchange, or something else, so a person should follow up."
+    },
+    "correct": false,
+    "output_tokens": 596,
+    "api_ms": 4945,
+    "cost_usd": 0.00080411
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "We manufacture custom gaming chairs at wholesale prices. Reply to get our 2027 catalogue.",
+    "expected": {
+      "request_type": "spam",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "spam",
+      "order_number": null,
+      "summary": "Advertisement from a wholesale gaming chair manufacturer offering its 2027 catalogue. Unrelated to store orders; send to spam folder."
+    },
+    "correct": true,
+    "output_tokens": 148,
+    "api_ms": 1248,
+    "cost_usd": 0.0005240100000000001
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "We manufacture custom gaming chairs at wholesale prices. Reply to get our 2027 catalogue.",
+    "expected": {
+      "request_type": "spam",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "spam",
+      "order_number": null,
+      "summary": "Unsolicited advertisement from a manufacturer of custom gaming chairs offering wholesale prices and a 2027 catalogue. No order number and no request related to the store."
+    },
+    "correct": true,
+    "output_tokens": 208,
+    "api_ms": 2153,
+    "cost_usd": 0.0004917200000000001
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "We manufacture custom gaming chairs at wholesale prices. Reply to get our 2027 catalogue.",
+    "expected": {
+      "request_type": "spam",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "spam",
+      "order_number": null,
+      "summary": "Unsolicited advertisement from a gaming chair manufacturer offering wholesale prices and a 2027 catalogue. No order number and no request related to a store purchase."
+    },
+    "correct": true,
+    "output_tokens": 225,
+    "api_ms": 2159,
+    "cost_usd": 0.00050062
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "How do I connect a second controller in It Takes Two?",
+    "expected": {
+      "request_type": "support",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": null,
+      "summary": "Customer asks how to connect a second controller in It Takes Two. No order number was given."
+    },
+    "correct": true,
+    "output_tokens": 124,
+    "api_ms": 1129,
+    "cost_usd": 0.00050841
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "How do I connect a second controller in It Takes Two?",
+    "expected": {
+      "request_type": "support",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": null,
+      "summary": "Customer asks how to connect a second controller to It Takes Two. No order number was given."
+    },
+    "correct": true,
+    "output_tokens": 174,
+    "api_ms": 2580,
+    "cost_usd": 0.00088531
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "How do I connect a second controller in It Takes Two?",
+    "expected": {
+      "request_type": "support",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "support",
+      "order_number": null,
+      "summary": "Customer asks how to connect a second controller in It Takes Two. No order number was given."
+    },
+    "correct": true,
+    "output_tokens": 262,
+    "api_ms": 3442,
+    "cost_usd": 0.00097521
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "My order has said 'processing' since last week, ORD-1882. What is going on?",
+    "expected": {
+      "request_type": "other",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "other",
+      "order_number": null,
+      "summary": "Customer asks why their order has been stuck in \"processing\" since last week. The email gives order number \"ORD-1882\", which has only 4 digits, so it is not a valid format and may be incomplete or mistyped. Staff should ask the customer to confirm the order number."
+    },
+    "correct": true,
+    "output_tokens": 345,
+    "api_ms": 3536,
+    "cost_usd": 0.00098771
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "My order has said 'processing' since last week, ORD-1882. What is going on?",
+    "expected": {
+      "request_type": "other",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "other",
+      "order_number": null,
+      "summary": "Customer asks why their order has been showing 'processing' since last week. The order number given, ORD-1882, does not match the ORD-XXXXX format (5 digits), so ask the customer to confirm it."
+    },
+    "correct": true,
+    "output_tokens": 311,
+    "api_ms": 3639,
+    "cost_usd": 0.00099211
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "My order has said 'processing' since last week, ORD-1882. What is going on?",
+    "expected": {
+      "request_type": "other",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "other",
+      "order_number": null,
+      "summary": "Customer asks why their order has been in 'processing' since last week. The order number given is 'ORD-1882', which has only 4 digits and is not a valid format, so ask the customer to check it. Order status question does not fit the other request types."
+    },
+    "correct": true,
+    "output_tokens": 375,
+    "api_ms": 3436,
+    "cost_usd": 0.0006554099999999999
+  },
+  {
+    "route": "classify",
+    "effort": "low",
+    "email": "When does the holiday discount on Switch games end?",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "sale_check",
+      "order_number": null,
+      "summary": "Customer asks when the holiday discount on Switch games ends. No order number was given."
+    },
+    "correct": true,
+    "output_tokens": 126,
+    "api_ms": 1329,
+    "cost_usd": 0.0005090100000000001
+  },
+  {
+    "route": "classify",
+    "effort": "medium",
+    "email": "When does the holiday discount on Switch games end?",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "sale_check",
+      "order_number": null,
+      "summary": "Customer asks when the holiday discount on Switch games ends. No order number was given."
+    },
+    "correct": true,
+    "output_tokens": 126,
+    "api_ms": 1140,
+    "cost_usd": 0.0005090100000000001
+  },
+  {
+    "route": "classify",
+    "effort": "high",
+    "email": "When does the holiday discount on Switch games end?",
+    "expected": {
+      "request_type": "sale_check",
+      "order_number": null
+    },
+    "data": {
+      "request_type": "sale_check",
+      "order_number": null,
+      "summary": "Customer asks when the holiday discount on Switch games ends. No order number was given."
+    },
+    "correct": true,
+    "output_tokens": 223,
+    "api_ms": 2716,
+    "cost_usd": 0.0005703100000000001
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I bought Hades ($25), Celeste ($20) and Stray ($30). No discount code. I'm returning Celeste, still sealed.",
+    "expected": {
+      "refund_usd": "20.00"
+    },
+    "data": {
+      "refund_usd": 20
+    },
+    "correct": true,
+    "output_tokens": 120,
+    "api_ms": 1217,
+    "cost_usd": 0.00035360000000000003
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I bought Hades ($25), Celeste ($20) and Stray ($30). No discount code. I'm returning Celeste, still sealed.",
+    "expected": {
+      "refund_usd": "20.00"
+    },
+    "data": {
+      "refund_usd": 20
+    },
+    "correct": true,
+    "output_tokens": 166,
+    "api_ms": 1388,
+    "cost_usd": 0.00037640000000000004
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I bought Hades ($25), Celeste ($20) and Stray ($30). No discount code. I'm returning Celeste, still sealed.",
+    "expected": {
+      "refund_usd": "20.00"
+    },
+    "data": {
+      "refund_usd": 20
+    },
+    "correct": true,
+    "output_tokens": 163,
+    "api_ms": 1349,
+    "cost_usd": 0.00017427000000000002
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I bought Hades ($25), Celeste ($20) and Stray ($30). No discount code. I'm returning Celeste, still sealed.",
+    "expected": {
+      "refund_usd": "20.00"
+    },
+    "data": {
+      "refund_usd": 20
+    },
+    "correct": true,
+    "output_tokens": 126,
+    "api_ms": 1437,
+    "cost_usd": 0.00015557
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I bought Hades ($25), Celeste ($20) and Stray ($30). No discount code. I'm returning Celeste, still sealed.",
+    "expected": {
+      "refund_usd": "20.00"
+    },
+    "data": {
+      "refund_usd": 20
+    },
+    "correct": true,
+    "output_tokens": 121,
+    "api_ms": 1256,
+    "cost_usd": 0.00015247
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I bought Hades ($25), Celeste ($20) and Stray ($30). No discount code. I'm returning Celeste, still sealed.",
+    "expected": {
+      "refund_usd": "20.00"
+    },
+    "data": {
+      "refund_usd": 20
+    },
+    "correct": true,
+    "output_tokens": 169,
+    "api_ms": 2816,
+    "cost_usd": 0.00042657000000000003
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I bought Hades ($25), Celeste ($20) and Stray ($30). No discount code. I'm returning Celeste, still sealed.",
+    "expected": {
+      "refund_usd": "20.00"
+    },
+    "data": {
+      "refund_usd": 20
+    },
+    "correct": true,
+    "output_tokens": 128,
+    "api_ms": 2425,
+    "cost_usd": 0.00038497
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I bought Hades ($25), Celeste ($20) and Stray ($30). No discount code. I'm returning Celeste, still sealed.",
+    "expected": {
+      "refund_usd": "20.00"
+    },
+    "data": {
+      "refund_usd": 20
+    },
+    "correct": true,
+    "output_tokens": 176,
+    "api_ms": 2755,
+    "cost_usd": 0.00043607
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I bought Hades ($25), Celeste ($20) and Stray ($30). No discount code. I'm returning Celeste, still sealed.",
+    "expected": {
+      "refund_usd": "20.00"
+    },
+    "data": {
+      "refund_usd": 20
+    },
+    "correct": true,
+    "output_tokens": 188,
+    "api_ms": 1378,
+    "cost_usd": 0.00018637
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I ordered Elden Ring ($60), Zelda ($70) and Hades ($25) with a 10% code. I'm sending back Hades, never opened.",
+    "expected": {
+      "refund_usd": "22.50"
+    },
+    "data": {
+      "refund_usd": 22.5
+    },
+    "correct": true,
+    "output_tokens": 230,
+    "api_ms": 2269,
+    "cost_usd": 0.0005698999999999999
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I ordered Elden Ring ($60), Zelda ($70) and Hades ($25) with a 10% code. I'm sending back Hades, never opened.",
+    "expected": {
+      "refund_usd": "22.50"
+    },
+    "data": {
+      "refund_usd": 22.5
+    },
+    "correct": true,
+    "output_tokens": 211,
+    "api_ms": 3073,
+    "cost_usd": 0.0006491000000000001
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I ordered Elden Ring ($60), Zelda ($70) and Hades ($25) with a 10% code. I'm sending back Hades, never opened.",
+    "expected": {
+      "refund_usd": "22.50"
+    },
+    "data": {
+      "refund_usd": 22.5
+    },
+    "correct": true,
+    "output_tokens": 276,
+    "api_ms": 3812,
+    "cost_usd": 0.0005326199999999999
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I ordered Elden Ring ($60), Zelda ($70) and Hades ($25) with a 10% code. I'm sending back Hades, never opened.",
+    "expected": {
+      "refund_usd": "22.50"
+    },
+    "data": {
+      "refund_usd": 22.5
+    },
+    "correct": true,
+    "output_tokens": 232,
+    "api_ms": 1663,
+    "cost_usd": 0.00020842000000000001
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I ordered Elden Ring ($60), Zelda ($70) and Hades ($25) with a 10% code. I'm sending back Hades, never opened.",
+    "expected": {
+      "refund_usd": "22.50"
+    },
+    "data": {
+      "refund_usd": 22.5
+    },
+    "correct": true,
+    "output_tokens": 284,
+    "api_ms": 1909,
+    "cost_usd": 0.00023462000000000003
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I ordered Elden Ring ($60), Zelda ($70) and Hades ($25) with a 10% code. I'm sending back Hades, never opened.",
+    "expected": {
+      "refund_usd": "22.50"
+    },
+    "data": {
+      "refund_usd": 22.5
+    },
+    "correct": true,
+    "output_tokens": 305,
+    "api_ms": 3242,
+    "cost_usd": 0.0004833200000000001
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I ordered Elden Ring ($60), Zelda ($70) and Hades ($25) with a 10% code. I'm sending back Hades, never opened.",
+    "expected": {
+      "refund_usd": "22.50"
+    },
+    "data": {
+      "refund_usd": 22.5
+    },
+    "correct": true,
+    "output_tokens": 202,
+    "api_ms": 1458,
+    "cost_usd": 0.00019342000000000003
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I ordered Elden Ring ($60), Zelda ($70) and Hades ($25) with a 10% code. I'm sending back Hades, never opened.",
+    "expected": {
+      "refund_usd": "22.50"
+    },
+    "data": {
+      "refund_usd": 22.5
+    },
+    "correct": true,
+    "output_tokens": 282,
+    "api_ms": 3373,
+    "cost_usd": 0.0004935200000000001
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I ordered Elden Ring ($60), Zelda ($70) and Hades ($25) with a 10% code. I'm sending back Hades, never opened.",
+    "expected": {
+      "refund_usd": "22.50"
+    },
+    "data": {
+      "refund_usd": 22.5
+    },
+    "correct": true,
+    "output_tokens": 379,
+    "api_ms": 2517,
+    "cost_usd": 0.00028232
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I ordered Elden Ring ($60), Stray ($30) and Celeste ($20) with a 10% code. I'm sending back Stray, never opened.",
+    "expected": {
+      "refund_usd": "19.00"
+    },
+    "data": {
+      "refund_usd": 19
+    },
+    "correct": true,
+    "output_tokens": 287,
+    "api_ms": 1792,
+    "cost_usd": 0.0004379000000000001
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I ordered Elden Ring ($60), Stray ($30) and Celeste ($20) with a 10% code. I'm sending back Stray, never opened.",
+    "expected": {
+      "refund_usd": "19.00"
+    },
+    "data": {
+      "refund_usd": 19
+    },
+    "correct": true,
+    "output_tokens": 356,
+    "api_ms": 3859,
+    "cost_usd": 0.0007573
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I ordered Elden Ring ($60), Stray ($30) and Celeste ($20) with a 10% code. I'm sending back Stray, never opened.",
+    "expected": {
+      "refund_usd": "19.00"
+    },
+    "data": {
+      "refund_usd": 19
+    },
+    "correct": true,
+    "output_tokens": 376,
+    "api_ms": 3812,
+    "cost_usd": 0.00052262
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I ordered Elden Ring ($60), Stray ($30) and Celeste ($20) with a 10% code. I'm sending back Stray, never opened.",
+    "expected": {
+      "refund_usd": "19.00"
+    },
+    "data": {
+      "refund_usd": 19
+    },
+    "correct": true,
+    "output_tokens": 259,
+    "api_ms": 2378,
+    "cost_usd": 0.00038262
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I ordered Elden Ring ($60), Stray ($30) and Celeste ($20) with a 10% code. I'm sending back Stray, never opened.",
+    "expected": {
+      "refund_usd": "19.00"
+    },
+    "data": {
+      "refund_usd": 19
+    },
+    "correct": true,
+    "output_tokens": 262,
+    "api_ms": 1719,
+    "cost_usd": 0.00022322000000000005
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I ordered Elden Ring ($60), Stray ($30) and Celeste ($20) with a 10% code. I'm sending back Stray, never opened.",
+    "expected": {
+      "refund_usd": "19.00"
+    },
+    "data": {
+      "refund_usd": 19
+    },
+    "correct": true,
+    "output_tokens": 358,
+    "api_ms": 3903,
+    "cost_usd": 0.00053832
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I ordered Elden Ring ($60), Stray ($30) and Celeste ($20) with a 10% code. I'm sending back Stray, never opened.",
+    "expected": {
+      "refund_usd": "19.00"
+    },
+    "data": {
+      "refund_usd": 19
+    },
+    "correct": true,
+    "output_tokens": 301,
+    "api_ms": 2563,
+    "cost_usd": 0.00040362000000000004
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I ordered Elden Ring ($60), Stray ($30) and Celeste ($20) with a 10% code. I'm sending back Stray, never opened.",
+    "expected": {
+      "refund_usd": "19.00"
+    },
+    "data": {
+      "refund_usd": 19
+    },
+    "correct": true,
+    "output_tokens": 306,
+    "api_ms": 3763,
+    "cost_usd": 0.00055312
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I ordered Elden Ring ($60), Stray ($30) and Celeste ($20) with a 10% code. I'm sending back Stray, never opened.",
+    "expected": {
+      "refund_usd": "19.00"
+    },
+    "data": {
+      "refund_usd": 19
+    },
+    "correct": true,
+    "output_tokens": 353,
+    "api_ms": 3780,
+    "cost_usd": 0.00054882
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "My order was Zelda ($70), Mario Kart ($55) and Okami ($19.99) with a 15% code, plus $8 shipping. I want to return Mario Kart. It is unopened.",
+    "expected": {
+      "refund_usd": "33.25"
+    },
+    "data": {
+      "refund_usd": 33.25
+    },
+    "correct": true,
+    "output_tokens": 425,
+    "api_ms": 3743,
+    "cost_usd": 0.0007826
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "My order was Zelda ($70), Mario Kart ($55) and Okami ($19.99) with a 15% code, plus $8 shipping. I want to return Mario Kart. It is unopened.",
+    "expected": {
+      "refund_usd": "33.25"
+    },
+    "data": {
+      "refund_usd": 33.25
+    },
+    "correct": true,
+    "output_tokens": 448,
+    "api_ms": 3856,
+    "cost_usd": 0.0007688
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "My order was Zelda ($70), Mario Kart ($55) and Okami ($19.99) with a 15% code, plus $8 shipping. I want to return Mario Kart. It is unopened.",
+    "expected": {
+      "refund_usd": "33.25"
+    },
+    "data": {
+      "refund_usd": 33.24
+    },
+    "correct": false,
+    "output_tokens": 549,
+    "api_ms": 3463,
+    "cost_usd": 0.0005290500000000001
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "My order was Zelda ($70), Mario Kart ($55) and Okami ($19.99) with a 15% code, plus $8 shipping. I want to return Mario Kart. It is unopened.",
+    "expected": {
+      "refund_usd": "33.25"
+    },
+    "data": {
+      "refund_usd": 33.25
+    },
+    "correct": true,
+    "output_tokens": 427,
+    "api_ms": 3862,
+    "cost_usd": 0.00056225
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "My order was Zelda ($70), Mario Kart ($55) and Okami ($19.99) with a 15% code, plus $8 shipping. I want to return Mario Kart. It is unopened.",
+    "expected": {
+      "refund_usd": "33.25"
+    },
+    "data": {
+      "refund_usd": 33.25
+    },
+    "correct": true,
+    "output_tokens": 419,
+    "api_ms": 3368,
+    "cost_usd": 0.00046405
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "My order was Zelda ($70), Mario Kart ($55) and Okami ($19.99) with a 15% code, plus $8 shipping. I want to return Mario Kart. It is unopened.",
+    "expected": {
+      "refund_usd": "33.25"
+    },
+    "data": {
+      "refund_usd": 33.25
+    },
+    "correct": true,
+    "output_tokens": 459,
+    "api_ms": 3907,
+    "cost_usd": 0.00058975
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "My order was Zelda ($70), Mario Kart ($55) and Okami ($19.99) with a 15% code, plus $8 shipping. I want to return Mario Kart. It is unopened.",
+    "expected": {
+      "refund_usd": "33.25"
+    },
+    "data": {
+      "refund_usd": 33.25
+    },
+    "correct": true,
+    "output_tokens": 402,
+    "api_ms": 2885,
+    "cost_usd": 0.00045575
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "My order was Zelda ($70), Mario Kart ($55) and Okami ($19.99) with a 15% code, plus $8 shipping. I want to return Mario Kart. It is unopened.",
+    "expected": {
+      "refund_usd": "33.25"
+    },
+    "data": {
+      "refund_usd": 33.25
+    },
+    "correct": true,
+    "output_tokens": 462,
+    "api_ms": 3910,
+    "cost_usd": 0.00059355
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "My order was Zelda ($70), Mario Kart ($55) and Okami ($19.99) with a 15% code, plus $8 shipping. I want to return Mario Kart. It is unopened.",
+    "expected": {
+      "refund_usd": "33.25"
+    },
+    "data": {
+      "refund_usd": 33.25
+    },
+    "correct": true,
+    "output_tokens": 517,
+    "api_ms": 4430,
+    "cost_usd": 0.00062185
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code. Returning Cuphead. I did open it.",
+    "expected": {
+      "refund_usd": "14.39"
+    },
+    "data": {
+      "refund_usd": 14.39
+    },
+    "correct": true,
+    "output_tokens": 339,
+    "api_ms": 3521,
+    "cost_usd": 0.0007293
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code. Returning Cuphead. I did open it.",
+    "expected": {
+      "refund_usd": "14.39"
+    },
+    "data": {
+      "refund_usd": 14.39
+    },
+    "correct": true,
+    "output_tokens": 331,
+    "api_ms": 3794,
+    "cost_usd": 0.00053465
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code. Returning Cuphead. I did open it.",
+    "expected": {
+      "refund_usd": "14.39"
+    },
+    "data": {
+      "refund_usd": 14.39
+    },
+    "correct": true,
+    "output_tokens": 348,
+    "api_ms": 3402,
+    "cost_usd": 0.0005152500000000001
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code. Returning Cuphead. I did open it.",
+    "expected": {
+      "refund_usd": "14.39"
+    },
+    "data": {
+      "refund_usd": 14.39
+    },
+    "correct": true,
+    "output_tokens": 271,
+    "api_ms": 1781,
+    "cost_usd": 0.00022815
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code. Returning Cuphead. I did open it.",
+    "expected": {
+      "refund_usd": "14.39"
+    },
+    "data": {
+      "refund_usd": 14.39
+    },
+    "correct": true,
+    "output_tokens": 329,
+    "api_ms": 3526,
+    "cost_usd": 0.00051195
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code. Returning Cuphead. I did open it.",
+    "expected": {
+      "refund_usd": "14.39"
+    },
+    "data": {
+      "refund_usd": 14.39
+    },
+    "correct": true,
+    "output_tokens": 469,
+    "api_ms": 4840,
+    "cost_usd": 0.00066615
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code. Returning Cuphead. I did open it.",
+    "expected": {
+      "refund_usd": "14.39"
+    },
+    "data": {
+      "refund_usd": 14.39
+    },
+    "correct": true,
+    "output_tokens": 280,
+    "api_ms": 3348,
+    "cost_usd": 0.00050635
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code. Returning Cuphead. I did open it.",
+    "expected": {
+      "refund_usd": "14.39"
+    },
+    "data": {
+      "refund_usd": 14.39
+    },
+    "correct": true,
+    "output_tokens": 284,
+    "api_ms": 3211,
+    "cost_usd": 0.00048265000000000005
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code. Returning Cuphead. I did open it.",
+    "expected": {
+      "refund_usd": "14.39"
+    },
+    "data": {
+      "refund_usd": 14.39
+    },
+    "correct": true,
+    "output_tokens": 383,
+    "api_ms": 3610,
+    "cost_usd": 0.00054115
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code and paid $5 for shipping. Returning Doom, which I opened.",
+    "expected": {
+      "refund_usd": "21.59"
+    },
+    "data": {
+      "refund_usd": 21.59
+    },
+    "correct": true,
+    "output_tokens": 441,
+    "api_ms": 4165,
+    "cost_usd": 0.0007986
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code and paid $5 for shipping. Returning Doom, which I opened.",
+    "expected": {
+      "refund_usd": "21.59"
+    },
+    "data": {
+      "refund_usd": 21.59
+    },
+    "correct": true,
+    "output_tokens": 483,
+    "api_ms": 4224,
+    "cost_usd": 0.0008077
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code and paid $5 for shipping. Returning Doom, which I opened.",
+    "expected": {
+      "refund_usd": "21.59"
+    },
+    "data": {
+      "refund_usd": 21.59
+    },
+    "correct": true,
+    "output_tokens": 497,
+    "api_ms": 4475,
+    "cost_usd": 0.00064583
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code and paid $5 for shipping. Returning Doom, which I opened.",
+    "expected": {
+      "refund_usd": "21.59"
+    },
+    "data": {
+      "refund_usd": 21.59
+    },
+    "correct": true,
+    "output_tokens": 421,
+    "api_ms": 3951,
+    "cost_usd": 0.00056203
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code and paid $5 for shipping. Returning Doom, which I opened.",
+    "expected": {
+      "refund_usd": "21.59"
+    },
+    "data": {
+      "refund_usd": 21.59
+    },
+    "correct": true,
+    "output_tokens": 495,
+    "api_ms": 4577,
+    "cost_usd": 0.00061553
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code and paid $5 for shipping. Returning Doom, which I opened.",
+    "expected": {
+      "refund_usd": "21.59"
+    },
+    "data": {
+      "refund_usd": 21.59
+    },
+    "correct": true,
+    "output_tokens": 610,
+    "api_ms": 4416,
+    "cost_usd": 0.00065303
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code and paid $5 for shipping. Returning Doom, which I opened.",
+    "expected": {
+      "refund_usd": "21.59"
+    },
+    "data": {
+      "refund_usd": 21.59
+    },
+    "correct": true,
+    "output_tokens": 468,
+    "api_ms": 3878,
+    "cost_usd": 0.00057923
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code and paid $5 for shipping. Returning Doom, which I opened.",
+    "expected": {
+      "refund_usd": "21.59"
+    },
+    "data": {
+      "refund_usd": 21.59
+    },
+    "correct": true,
+    "output_tokens": 455,
+    "api_ms": 4162,
+    "cost_usd": 0.00057273
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code and paid $5 for shipping. Returning Doom, which I opened.",
+    "expected": {
+      "refund_usd": "21.59"
+    },
+    "data": {
+      "refund_usd": 21.59
+    },
+    "correct": true,
+    "output_tokens": 569,
+    "api_ms": 4633,
+    "cost_usd": 0.00067053
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning Halo and Portal, both sealed.",
+    "expected": {
+      "refund_usd": "29.94"
+    },
+    "data": {
+      "refund_usd": 29.94
+    },
+    "correct": true,
+    "output_tokens": 327,
+    "api_ms": 3601,
+    "cost_usd": 0.0007591000000000001
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning Halo and Portal, both sealed.",
+    "expected": {
+      "refund_usd": "29.94"
+    },
+    "data": {
+      "refund_usd": 29.94
+    },
+    "correct": true,
+    "output_tokens": 350,
+    "api_ms": 3654,
+    "cost_usd": 0.00051906
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning Halo and Portal, both sealed.",
+    "expected": {
+      "refund_usd": "29.94"
+    },
+    "data": {
+      "refund_usd": 29.94
+    },
+    "correct": true,
+    "output_tokens": 372,
+    "api_ms": 3522,
+    "cost_usd": 0.0005506599999999999
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning Halo and Portal, both sealed.",
+    "expected": {
+      "refund_usd": "29.94"
+    },
+    "data": {
+      "refund_usd": 29.94
+    },
+    "correct": true,
+    "output_tokens": 406,
+    "api_ms": 3860,
+    "cost_usd": 0.0005398600000000001
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning Halo and Portal, both sealed.",
+    "expected": {
+      "refund_usd": "29.94"
+    },
+    "data": {
+      "refund_usd": 29.94
+    },
+    "correct": true,
+    "output_tokens": 347,
+    "api_ms": 3813,
+    "cost_usd": 0.00055206
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning Halo and Portal, both sealed.",
+    "expected": {
+      "refund_usd": "29.94"
+    },
+    "data": {
+      "refund_usd": 29.94
+    },
+    "correct": true,
+    "output_tokens": 501,
+    "api_ms": 4273,
+    "cost_usd": 0.0006095600000000001
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning Halo and Portal, both sealed.",
+    "expected": {
+      "refund_usd": "29.94"
+    },
+    "data": {
+      "refund_usd": 29.94
+    },
+    "correct": true,
+    "output_tokens": 354,
+    "api_ms": 3990,
+    "cost_usd": 0.00056116
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning Halo and Portal, both sealed.",
+    "expected": {
+      "refund_usd": "29.94"
+    },
+    "data": {
+      "refund_usd": 29.94
+    },
+    "correct": true,
+    "output_tokens": 299,
+    "api_ms": 3510,
+    "cost_usd": 0.00051216
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning Halo and Portal, both sealed.",
+    "expected": {
+      "refund_usd": "29.94"
+    },
+    "data": {
+      "refund_usd": 29.94
+    },
+    "correct": true,
+    "output_tokens": 394,
+    "api_ms": 3613,
+    "cost_usd": 0.0005526600000000001
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning only Portal, sealed. Shipping was $6.50.",
+    "expected": {
+      "refund_usd": "11.96"
+    },
+    "data": {
+      "refund_usd": 11.96
+    },
+    "correct": true,
+    "output_tokens": 342,
+    "api_ms": 3444,
+    "cost_usd": 0.0007312
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning only Portal, sealed. Shipping was $6.50.",
+    "expected": {
+      "refund_usd": "11.96"
+    },
+    "data": {
+      "refund_usd": 11.96
+    },
+    "correct": true,
+    "output_tokens": 262,
+    "api_ms": 3123,
+    "cost_usd": 0.00047752000000000005
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning only Portal, sealed. Shipping was $6.50.",
+    "expected": {
+      "refund_usd": "11.96"
+    },
+    "data": {
+      "refund_usd": 11.96
+    },
+    "correct": true,
+    "output_tokens": 361,
+    "api_ms": 3810,
+    "cost_usd": 0.0005635200000000001
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning only Portal, sealed. Shipping was $6.50.",
+    "expected": {
+      "refund_usd": "11.96"
+    },
+    "data": {
+      "refund_usd": 11.96
+    },
+    "correct": true,
+    "output_tokens": 302,
+    "api_ms": 3376,
+    "cost_usd": 0.0004950200000000001
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning only Portal, sealed. Shipping was $6.50.",
+    "expected": {
+      "refund_usd": "11.96"
+    },
+    "data": {
+      "refund_usd": 11.96
+    },
+    "correct": true,
+    "output_tokens": 327,
+    "api_ms": 3937,
+    "cost_usd": 0.00054422
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning only Portal, sealed. Shipping was $6.50.",
+    "expected": {
+      "refund_usd": "11.96"
+    },
+    "data": {
+      "refund_usd": 11.96
+    },
+    "correct": true,
+    "output_tokens": 399,
+    "api_ms": 4226,
+    "cost_usd": 0.0006236200000000001
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning only Portal, sealed. Shipping was $6.50.",
+    "expected": {
+      "refund_usd": "11.96"
+    },
+    "data": {
+      "refund_usd": 11.96
+    },
+    "correct": true,
+    "output_tokens": 363,
+    "api_ms": 3777,
+    "cost_usd": 0.00054772
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning only Portal, sealed. Shipping was $6.50.",
+    "expected": {
+      "refund_usd": "11.96"
+    },
+    "data": {
+      "refund_usd": 11.96
+    },
+    "correct": true,
+    "output_tokens": 325,
+    "api_ms": 3749,
+    "cost_usd": 0.00052802
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning only Portal, sealed. Shipping was $6.50.",
+    "expected": {
+      "refund_usd": "11.96"
+    },
+    "data": {
+      "refund_usd": 11.96
+    },
+    "correct": true,
+    "output_tokens": 400,
+    "api_ms": 4110,
+    "cost_usd": 0.00060782
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I got two copies of Minecraft ($29.99 each) and one Diablo ($49.99) using a 12% code. I'm returning one Minecraft, opened by my son.",
+    "expected": {
+      "refund_usd": "13.43"
+    },
+    "data": {
+      "refund_usd": 13.43
+    },
+    "correct": true,
+    "output_tokens": 408,
+    "api_ms": 4310,
+    "cost_usd": 0.0007758999999999999
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I got two copies of Minecraft ($29.99 each) and one Diablo ($49.99) using a 12% code. I'm returning one Minecraft, opened by my son.",
+    "expected": {
+      "refund_usd": "13.43"
+    },
+    "data": {
+      "refund_usd": 13.43
+    },
+    "correct": true,
+    "output_tokens": 410,
+    "api_ms": 4062,
+    "cost_usd": 0.0007571
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I got two copies of Minecraft ($29.99 each) and one Diablo ($49.99) using a 12% code. I'm returning one Minecraft, opened by my son.",
+    "expected": {
+      "refund_usd": "13.43"
+    },
+    "data": {
+      "refund_usd": 13.43
+    },
+    "correct": true,
+    "output_tokens": 651,
+    "api_ms": 4439,
+    "cost_usd": 0.00067887
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I got two copies of Minecraft ($29.99 each) and one Diablo ($49.99) using a 12% code. I'm returning one Minecraft, opened by my son.",
+    "expected": {
+      "refund_usd": "13.43"
+    },
+    "data": {
+      "refund_usd": 13.43
+    },
+    "correct": true,
+    "output_tokens": 372,
+    "api_ms": 3763,
+    "cost_usd": 0.00055357
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I got two copies of Minecraft ($29.99 each) and one Diablo ($49.99) using a 12% code. I'm returning one Minecraft, opened by my son.",
+    "expected": {
+      "refund_usd": "13.43"
+    },
+    "data": {
+      "refund_usd": 13.43
+    },
+    "correct": true,
+    "output_tokens": 530,
+    "api_ms": 4236,
+    "cost_usd": 0.00061947
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I got two copies of Minecraft ($29.99 each) and one Diablo ($49.99) using a 12% code. I'm returning one Minecraft, opened by my son.",
+    "expected": {
+      "refund_usd": "13.43"
+    },
+    "data": {
+      "refund_usd": 13.43
+    },
+    "correct": true,
+    "output_tokens": 451,
+    "api_ms": 4249,
+    "cost_usd": 0.00061557
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I got two copies of Minecraft ($29.99 each) and one Diablo ($49.99) using a 12% code. I'm returning one Minecraft, opened by my son.",
+    "expected": {
+      "refund_usd": "13.43"
+    },
+    "data": {
+      "refund_usd": 13.43
+    },
+    "correct": true,
+    "output_tokens": 515,
+    "api_ms": 4380,
+    "cost_usd": 0.00061067
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I got two copies of Minecraft ($29.99 each) and one Diablo ($49.99) using a 12% code. I'm returning one Minecraft, opened by my son.",
+    "expected": {
+      "refund_usd": "13.43"
+    },
+    "data": {
+      "refund_usd": 13.43
+    },
+    "correct": true,
+    "output_tokens": 406,
+    "api_ms": 3391,
+    "cost_usd": 0.00051837
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I got two copies of Minecraft ($29.99 each) and one Diablo ($49.99) using a 12% code. I'm returning one Minecraft, opened by my son.",
+    "expected": {
+      "refund_usd": "13.43"
+    },
+    "data": {
+      "refund_usd": 13.43
+    },
+    "correct": true,
+    "output_tokens": 514,
+    "api_ms": 4052,
+    "cost_usd": 0.00059267
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I got three copies of FIFA ($59.99 each) with a 15% code. I'm returning one copy, still wrapped.",
+    "expected": {
+      "refund_usd": "50.99"
+    },
+    "data": {
+      "refund_usd": 50.99
+    },
+    "correct": true,
+    "output_tokens": 257,
+    "api_ms": 3310,
+    "cost_usd": 0.0006732999999999999
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I got three copies of FIFA ($59.99 each) with a 15% code. I'm returning one copy, still wrapped.",
+    "expected": {
+      "refund_usd": "50.99"
+    },
+    "data": {
+      "refund_usd": 50.99
+    },
+    "correct": true,
+    "output_tokens": 229,
+    "api_ms": 3085,
+    "cost_usd": 0.0006518
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I got three copies of FIFA ($59.99 each) with a 15% code. I'm returning one copy, still wrapped.",
+    "expected": {
+      "refund_usd": "50.99"
+    },
+    "data": {
+      "refund_usd": 50.99
+    },
+    "correct": true,
+    "output_tokens": 339,
+    "api_ms": 3633,
+    "cost_usd": 0.00054011
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I got three copies of FIFA ($59.99 each) with a 15% code. I'm returning one copy, still wrapped.",
+    "expected": {
+      "refund_usd": "50.99"
+    },
+    "data": {
+      "refund_usd": 50.99
+    },
+    "correct": true,
+    "output_tokens": 226,
+    "api_ms": 3123,
+    "cost_usd": 0.00045331
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I got three copies of FIFA ($59.99 each) with a 15% code. I'm returning one copy, still wrapped.",
+    "expected": {
+      "refund_usd": "50.99"
+    },
+    "data": {
+      "refund_usd": 50.99
+    },
+    "correct": true,
+    "output_tokens": 293,
+    "api_ms": 3352,
+    "cost_usd": 0.00049731
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I got three copies of FIFA ($59.99 each) with a 15% code. I'm returning one copy, still wrapped.",
+    "expected": {
+      "refund_usd": "50.99"
+    },
+    "data": {
+      "refund_usd": 50.99
+    },
+    "correct": true,
+    "output_tokens": 488,
+    "api_ms": 5061,
+    "cost_usd": 0.00065911
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I got three copies of FIFA ($59.99 each) with a 15% code. I'm returning one copy, still wrapped.",
+    "expected": {
+      "refund_usd": "50.99"
+    },
+    "data": {
+      "refund_usd": 50.99
+    },
+    "correct": true,
+    "output_tokens": 295,
+    "api_ms": 3345,
+    "cost_usd": 0.00047591000000000007
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I got three copies of FIFA ($59.99 each) with a 15% code. I'm returning one copy, still wrapped.",
+    "expected": {
+      "refund_usd": "50.99"
+    },
+    "data": {
+      "refund_usd": 50.99
+    },
+    "correct": true,
+    "output_tokens": 296,
+    "api_ms": 3586,
+    "cost_usd": 0.00051641
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I got three copies of FIFA ($59.99 each) with a 15% code. I'm returning one copy, still wrapped.",
+    "expected": {
+      "refund_usd": "50.99"
+    },
+    "data": {
+      "refund_usd": 50.99
+    },
+    "correct": true,
+    "output_tokens": 375,
+    "api_ms": 4104,
+    "cost_usd": 0.0005559100000000001
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I bought Sekiro ($59.99), Limbo ($9.99), Inside ($17.49) and Fez ($12.99) with a 5% code. I'm returning Limbo and Fez, both opened.",
+    "expected": {
+      "refund_usd": "14.37"
+    },
+    "data": {
+      "refund_usd": 14.37
+    },
+    "correct": true,
+    "output_tokens": 522,
+    "api_ms": 4374,
+    "cost_usd": 0.0008295
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I bought Sekiro ($59.99), Limbo ($9.99), Inside ($17.49) and Fez ($12.99) with a 5% code. I'm returning Limbo and Fez, both opened.",
+    "expected": {
+      "refund_usd": "14.37"
+    },
+    "data": {
+      "refund_usd": 14.37
+    },
+    "correct": true,
+    "output_tokens": 451,
+    "api_ms": 3808,
+    "cost_usd": 0.0007834000000000001
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I bought Sekiro ($59.99), Limbo ($9.99), Inside ($17.49) and Fez ($12.99) with a 5% code. I'm returning Limbo and Fez, both opened.",
+    "expected": {
+      "refund_usd": "14.37"
+    },
+    "data": {
+      "refund_usd": 14.37
+    },
+    "correct": true,
+    "output_tokens": 532,
+    "api_ms": 4548,
+    "cost_usd": 0.00066379
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I bought Sekiro ($59.99), Limbo ($9.99), Inside ($17.49) and Fez ($12.99) with a 5% code. I'm returning Limbo and Fez, both opened.",
+    "expected": {
+      "refund_usd": "14.37"
+    },
+    "data": {
+      "refund_usd": 14.37
+    },
+    "correct": true,
+    "output_tokens": 483,
+    "api_ms": 4565,
+    "cost_usd": 0.00065039
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I bought Sekiro ($59.99), Limbo ($9.99), Inside ($17.49) and Fez ($12.99) with a 5% code. I'm returning Limbo and Fez, both opened.",
+    "expected": {
+      "refund_usd": "14.37"
+    },
+    "data": {
+      "refund_usd": 14.37
+    },
+    "correct": true,
+    "output_tokens": 506,
+    "api_ms": 4593,
+    "cost_usd": 0.00062449
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I bought Sekiro ($59.99), Limbo ($9.99), Inside ($17.49) and Fez ($12.99) with a 5% code. I'm returning Limbo and Fez, both opened.",
+    "expected": {
+      "refund_usd": "14.37"
+    },
+    "data": {
+      "refund_usd": 14.37
+    },
+    "correct": true,
+    "output_tokens": 617,
+    "api_ms": 4698,
+    "cost_usd": 0.00064769
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I bought Sekiro ($59.99), Limbo ($9.99), Inside ($17.49) and Fez ($12.99) with a 5% code. I'm returning Limbo and Fez, both opened.",
+    "expected": {
+      "refund_usd": "14.37"
+    },
+    "data": {
+      "refund_usd": 14.37
+    },
+    "correct": true,
+    "output_tokens": 446,
+    "api_ms": 4057,
+    "cost_usd": 0.00059729
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I bought Sekiro ($59.99), Limbo ($9.99), Inside ($17.49) and Fez ($12.99) with a 5% code. I'm returning Limbo and Fez, both opened.",
+    "expected": {
+      "refund_usd": "14.37"
+    },
+    "data": {
+      "refund_usd": 14.37
+    },
+    "correct": true,
+    "output_tokens": 530,
+    "api_ms": 4383,
+    "cost_usd": 0.0006294899999999999
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I bought Sekiro ($59.99), Limbo ($9.99), Inside ($17.49) and Fez ($12.99) with a 5% code. I'm returning Limbo and Fez, both opened.",
+    "expected": {
+      "refund_usd": "14.37"
+    },
+    "data": {
+      "refund_usd": 14.37
+    },
+    "correct": true,
+    "output_tokens": 525,
+    "api_ms": 4735,
+    "cost_usd": 0.00066919
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I bought Persona ($69.95), Nier ($39.95) and Braid ($14.95) with an 18% code, shipping $7.25. The whole order is going back, all of it sealed.",
+    "expected": {
+      "refund_usd": "102.38"
+    },
+    "data": {
+      "refund_usd": 102.38
+    },
+    "correct": true,
+    "output_tokens": 336,
+    "api_ms": 3626,
+    "cost_usd": 0.0007223
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I bought Persona ($69.95), Nier ($39.95) and Braid ($14.95) with an 18% code, shipping $7.25. The whole order is going back, all of it sealed.",
+    "expected": {
+      "refund_usd": "102.38"
+    },
+    "data": {
+      "refund_usd": 102.38
+    },
+    "correct": true,
+    "output_tokens": 568,
+    "api_ms": 4497,
+    "cost_usd": 0.0008652
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I bought Persona ($69.95), Nier ($39.95) and Braid ($14.95) with an 18% code, shipping $7.25. The whole order is going back, all of it sealed.",
+    "expected": {
+      "refund_usd": "102.38"
+    },
+    "data": {
+      "refund_usd": 102.38
+    },
+    "correct": true,
+    "output_tokens": 462,
+    "api_ms": 4518,
+    "cost_usd": 0.00061122
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I bought Persona ($69.95), Nier ($39.95) and Braid ($14.95) with an 18% code, shipping $7.25. The whole order is going back, all of it sealed.",
+    "expected": {
+      "refund_usd": "102.38"
+    },
+    "data": {
+      "refund_usd": 102.38
+    },
+    "correct": true,
+    "output_tokens": 423,
+    "api_ms": 4081,
+    "cost_usd": 0.00054312
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I bought Persona ($69.95), Nier ($39.95) and Braid ($14.95) with an 18% code, shipping $7.25. The whole order is going back, all of it sealed.",
+    "expected": {
+      "refund_usd": "102.38"
+    },
+    "data": {
+      "refund_usd": 102.38
+    },
+    "correct": true,
+    "output_tokens": 366,
+    "api_ms": 3837,
+    "cost_usd": 0.0005551200000000001
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I bought Persona ($69.95), Nier ($39.95) and Braid ($14.95) with an 18% code, shipping $7.25. The whole order is going back, all of it sealed.",
+    "expected": {
+      "refund_usd": "102.38"
+    },
+    "data": {
+      "refund_usd": 102.38
+    },
+    "correct": true,
+    "output_tokens": 538,
+    "api_ms": 4569,
+    "cost_usd": 0.00063892
+  },
+  {
+    "route": "refund",
+    "effort": "low",
+    "email": "I bought Persona ($69.95), Nier ($39.95) and Braid ($14.95) with an 18% code, shipping $7.25. The whole order is going back, all of it sealed.",
+    "expected": {
+      "refund_usd": "102.38"
+    },
+    "data": {
+      "refund_usd": 102.38
+    },
+    "correct": true,
+    "output_tokens": 511,
+    "api_ms": 4745,
+    "cost_usd": 0.00064572
+  },
+  {
+    "route": "refund",
+    "effort": "medium",
+    "email": "I bought Persona ($69.95), Nier ($39.95) and Braid ($14.95) with an 18% code, shipping $7.25. The whole order is going back, all of it sealed.",
+    "expected": {
+      "refund_usd": "102.38"
+    },
+    "data": {
+      "refund_usd": 102.38
+    },
+    "correct": true,
+    "output_tokens": 552,
+    "api_ms": 4537,
+    "cost_usd": 0.0006527200000000001
+  },
+  {
+    "route": "refund",
+    "effort": "high",
+    "email": "I bought Persona ($69.95), Nier ($39.95) and Braid ($14.95) with an 18% code, shipping $7.25. The whole order is going back, all of it sealed.",
+    "expected": {
+      "refund_usd": "102.38"
+    },
+    "data": {
+      "refund_usd": 102.38
+    },
+    "correct": true,
+    "output_tokens": 691,
+    "api_ms": 5473,
+    "cost_usd": 0.00073392
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "Where is my package? Order ORD-48213.",
+    "expected": {
+      "order_number": "ORD-48213"
+    },
+    "data": {
+      "order_number": "ORD-48213"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1665,
+    "cost_usd": 0.00042160000000000006
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "Where is my package? Order ORD-48213.",
+    "expected": {
+      "order_number": "ORD-48213"
+    },
+    "data": {
+      "order_number": "ORD-48213"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1635,
+    "cost_usd": 0.0004203
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "Where is my package? Order ORD-48213.",
+    "expected": {
+      "order_number": "ORD-48213"
+    },
+    "data": {
+      "order_number": "ORD-48213"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1610,
+    "cost_usd": 0.00025993
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "Where is my package? Order ORD-48213.",
+    "expected": {
+      "order_number": "ORD-48213"
+    },
+    "data": {
+      "order_number": "ORD-48213"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1462,
+    "cost_usd": 0.00025993
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "Where is my package? Order ORD-48213.",
+    "expected": {
+      "order_number": "ORD-48213"
+    },
+    "data": {
+      "order_number": "ORD-48213"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1471,
+    "cost_usd": 0.00026013
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "Where is my package? Order ORD-48213.",
+    "expected": {
+      "order_number": "ORD-48213"
+    },
+    "data": {
+      "order_number": "ORD-48213"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1567,
+    "cost_usd": 0.00025973
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "Hi, I bought Hades last week and it hasn't arrived yet.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 53,
+    "api_ms": 1502,
+    "cost_usd": 0.0004213
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "Hi, I bought Hades last week and it hasn't arrived yet.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 53,
+    "api_ms": 1442,
+    "cost_usd": 0.00025982
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "Hi, I bought Hades last week and it hasn't arrived yet.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 53,
+    "api_ms": 862,
+    "cost_usd": 0.00011702000000000001
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "Hi, I bought Hades last week and it hasn't arrived yet.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 53,
+    "api_ms": 885,
+    "cost_usd": 0.00011662000000000002
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "Hi, I bought Hades last week and it hasn't arrived yet.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 53,
+    "api_ms": 1563,
+    "cost_usd": 0.00025722
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "Hi, I bought Hades last week and it hasn't arrived yet.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 89,
+    "api_ms": 998,
+    "cost_usd": 0.00013462
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "My order number is ORD-7731, please check it.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 90,
+    "api_ms": 1717,
+    "cost_usd": 0.00043660000000000004
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "My order number is ORD-7731, please check it.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 102,
+    "api_ms": 1663,
+    "cost_usd": 0.00028243
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "My order number is ORD-7731, please check it.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 107,
+    "api_ms": 1666,
+    "cost_usd": 0.00028473
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "My order number is ORD-7731, please check it.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 102,
+    "api_ms": 2167,
+    "cost_usd": 0.00028283000000000003
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "My order number is ORD-7731, please check it.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 103,
+    "api_ms": 1749,
+    "cost_usd": 0.00028263
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "My order number is ORD-7731, please check it.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 130,
+    "api_ms": 1961,
+    "cost_usd": 0.00029733
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "Please look at ORD-60418, not ORD-60481, I typed the wrong one in my last email.",
+    "expected": {
+      "order_number": "ORD-60418"
+    },
+    "data": {
+      "order_number": "ORD-60418"
+    },
+    "correct": true,
+    "output_tokens": 153,
+    "api_ms": 1354,
+    "cost_usd": 0.0003305
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "Please look at ORD-60418, not ORD-60481, I typed the wrong one in my last email.",
+    "expected": {
+      "order_number": "ORD-60418"
+    },
+    "data": {
+      "order_number": "ORD-60418"
+    },
+    "correct": true,
+    "output_tokens": 140,
+    "api_ms": 1193,
+    "cost_usd": 0.00032399999999999996
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "Please look at ORD-60418, not ORD-60481, I typed the wrong one in my last email.",
+    "expected": {
+      "order_number": "ORD-60418"
+    },
+    "data": {
+      "order_number": "ORD-60418"
+    },
+    "correct": true,
+    "output_tokens": 153,
+    "api_ms": 2766,
+    "cost_usd": 0.0005537000000000001
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "Please look at ORD-60418, not ORD-60481, I typed the wrong one in my last email.",
+    "expected": {
+      "order_number": "ORD-60418"
+    },
+    "data": {
+      "order_number": "ORD-60418"
+    },
+    "correct": true,
+    "output_tokens": 137,
+    "api_ms": 1125,
+    "cost_usd": 0.00015930000000000002
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "Please look at ORD-60418, not ORD-60481, I typed the wrong one in my last email.",
+    "expected": {
+      "order_number": "ORD-60418"
+    },
+    "data": {
+      "order_number": "ORD-60418"
+    },
+    "correct": true,
+    "output_tokens": 122,
+    "api_ms": 1083,
+    "cost_usd": 0.0001514
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "Please look at ORD-60418, not ORD-60481, I typed the wrong one in my last email.",
+    "expected": {
+      "order_number": "ORD-60418"
+    },
+    "data": {
+      "order_number": "ORD-60418"
+    },
+    "correct": true,
+    "output_tokens": 140,
+    "api_ms": 1160,
+    "cost_usd": 0.00016020000000000002
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "ORD-120934 is what the receipt says. Can you help?",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": "ORD-120934"
+    },
+    "correct": false,
+    "output_tokens": 58,
+    "api_ms": 1739,
+    "cost_usd": 0.000423
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "ORD-120934 is what the receipt says. Can you help?",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": "ORD-120934"
+    },
+    "correct": false,
+    "output_tokens": 58,
+    "api_ms": 1863,
+    "cost_usd": 0.0004228000000000001
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "ORD-120934 is what the receipt says. Can you help?",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": "ORD-120934"
+    },
+    "correct": false,
+    "output_tokens": 58,
+    "api_ms": 1587,
+    "cost_usd": 0.00026168000000000003
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "ORD-120934 is what the receipt says. Can you help?",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": "ORD-120934"
+    },
+    "correct": false,
+    "output_tokens": 58,
+    "api_ms": 1568,
+    "cost_usd": 0.00026128
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "ORD-120934 is what the receipt says. Can you help?",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": "ORD-120934"
+    },
+    "correct": false,
+    "output_tokens": 58,
+    "api_ms": 1469,
+    "cost_usd": 0.00026168000000000003
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "ORD-120934 is what the receipt says. Can you help?",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": "ORD-120934"
+    },
+    "correct": false,
+    "output_tokens": 58,
+    "api_ms": 1463,
+    "cost_usd": 0.00026148
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "ORD-55102 arrived fine, thanks. The one I'm missing is ORD-55120.",
+    "expected": {
+      "order_number": "ORD-55120"
+    },
+    "data": {
+      "order_number": "ORD-55120"
+    },
+    "correct": true,
+    "output_tokens": 116,
+    "api_ms": 2482,
+    "cost_usd": 0.0005167
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "ORD-55102 arrived fine, thanks. The one I'm missing is ORD-55120.",
+    "expected": {
+      "order_number": "ORD-55120"
+    },
+    "data": {
+      "order_number": "ORD-55120"
+    },
+    "correct": true,
+    "output_tokens": 115,
+    "api_ms": 1746,
+    "cost_usd": 0.0004534
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "ORD-55102 arrived fine, thanks. The one I'm missing is ORD-55120.",
+    "expected": {
+      "order_number": "ORD-55120"
+    },
+    "data": {
+      "order_number": "ORD-55120"
+    },
+    "correct": true,
+    "output_tokens": 116,
+    "api_ms": 1069,
+    "cost_usd": 0.00014879999999999998
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "ORD-55102 arrived fine, thanks. The one I'm missing is ORD-55120.",
+    "expected": {
+      "order_number": "ORD-55120"
+    },
+    "data": {
+      "order_number": "ORD-55120"
+    },
+    "correct": true,
+    "output_tokens": 130,
+    "api_ms": 1878,
+    "cost_usd": 0.0002977
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "ORD-55102 arrived fine, thanks. The one I'm missing is ORD-55120.",
+    "expected": {
+      "order_number": "ORD-55120"
+    },
+    "data": {
+      "order_number": "ORD-55120"
+    },
+    "correct": true,
+    "output_tokens": 116,
+    "api_ms": 1717,
+    "cost_usd": 0.0002907
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "ORD-55102 arrived fine, thanks. The one I'm missing is ORD-55120.",
+    "expected": {
+      "order_number": "ORD-55120"
+    },
+    "data": {
+      "order_number": "ORD-55120"
+    },
+    "correct": true,
+    "output_tokens": 128,
+    "api_ms": 1095,
+    "cost_usd": 0.00015480000000000002
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "Tracking number 88213, no idea what my order number is.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 87,
+    "api_ms": 1648,
+    "cost_usd": 0.0004374
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "Tracking number 88213, no idea what my order number is.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 53,
+    "api_ms": 1707,
+    "cost_usd": 0.0004202
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "Tracking number 88213, no idea what my order number is.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 53,
+    "api_ms": 1489,
+    "cost_usd": 0.00025946000000000004
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "Tracking number 88213, no idea what my order number is.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 53,
+    "api_ms": 1560,
+    "cost_usd": 0.00025946000000000004
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "Tracking number 88213, no idea what my order number is.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 53,
+    "api_ms": 1665,
+    "cost_usd": 0.00025926000000000004
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "Tracking number 88213, no idea what my order number is.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 97,
+    "api_ms": 1806,
+    "cost_usd": 0.00028166
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "Refund for ORD-00917 please!!!",
+    "expected": {
+      "order_number": "ORD-00917"
+    },
+    "data": {
+      "order_number": "ORD-00917"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1525,
+    "cost_usd": 0.00042
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "Refund for ORD-00917 please!!!",
+    "expected": {
+      "order_number": "ORD-00917"
+    },
+    "data": {
+      "order_number": "ORD-00917"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1526,
+    "cost_usd": 0.0004198
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "Refund for ORD-00917 please!!!",
+    "expected": {
+      "order_number": "ORD-00917"
+    },
+    "data": {
+      "order_number": "ORD-00917"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1615,
+    "cost_usd": 0.0004194
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "Refund for ORD-00917 please!!!",
+    "expected": {
+      "order_number": "ORD-00917"
+    },
+    "data": {
+      "order_number": "ORD-00917"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1579,
+    "cost_usd": 0.00025963
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "Refund for ORD-00917 please!!!",
+    "expected": {
+      "order_number": "ORD-00917"
+    },
+    "data": {
+      "order_number": "ORD-00917"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1724,
+    "cost_usd": 0.00025923
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "Refund for ORD-00917 please!!!",
+    "expected": {
+      "order_number": "ORD-00917"
+    },
+    "data": {
+      "order_number": "ORD-00917"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1785,
+    "cost_usd": 0.00025963
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "I already got my money back for ORD-31870. Now I need to return ORD-31807.",
+    "expected": {
+      "order_number": "ORD-31807"
+    },
+    "data": {
+      "order_number": "ORD-31807"
+    },
+    "correct": true,
+    "output_tokens": 118,
+    "api_ms": 1180,
+    "cost_usd": 0.0003122
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "I already got my money back for ORD-31870. Now I need to return ORD-31807.",
+    "expected": {
+      "order_number": "ORD-31807"
+    },
+    "data": {
+      "order_number": "ORD-31807"
+    },
+    "correct": true,
+    "output_tokens": 125,
+    "api_ms": 1113,
+    "cost_usd": 0.0003153
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "I already got my money back for ORD-31870. Now I need to return ORD-31807.",
+    "expected": {
+      "order_number": "ORD-31807"
+    },
+    "data": {
+      "order_number": "ORD-31807"
+    },
+    "correct": true,
+    "output_tokens": 125,
+    "api_ms": 2390,
+    "cost_usd": 0.00035275
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "I already got my money back for ORD-31870. Now I need to return ORD-31807.",
+    "expected": {
+      "order_number": "ORD-31807"
+    },
+    "data": {
+      "order_number": "ORD-31807"
+    },
+    "correct": true,
+    "output_tokens": 125,
+    "api_ms": 1247,
+    "cost_usd": 0.00015305
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "I already got my money back for ORD-31870. Now I need to return ORD-31807.",
+    "expected": {
+      "order_number": "ORD-31807"
+    },
+    "data": {
+      "order_number": "ORD-31807"
+    },
+    "correct": true,
+    "output_tokens": 127,
+    "api_ms": 1114,
+    "cost_usd": 0.00015405000000000003
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "I already got my money back for ORD-31870. Now I need to return ORD-31807.",
+    "expected": {
+      "order_number": "ORD-31807"
+    },
+    "data": {
+      "order_number": "ORD-31807"
+    },
+    "correct": true,
+    "output_tokens": 126,
+    "api_ms": 1166,
+    "cost_usd": 0.00015335000000000001
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "my phone is 555-20193 and the order is ORD-20139",
+    "expected": {
+      "order_number": "ORD-20139"
+    },
+    "data": {
+      "order_number": "ORD-20139"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 892,
+    "cost_usd": 0.00028060000000000004
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "my phone is 555-20193 and the order is ORD-20139",
+    "expected": {
+      "order_number": "ORD-20139"
+    },
+    "data": {
+      "order_number": "ORD-20139"
+    },
+    "correct": true,
+    "output_tokens": 125,
+    "api_ms": 1214,
+    "cost_usd": 0.00031410000000000005
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "my phone is 555-20193 and the order is ORD-20139",
+    "expected": {
+      "order_number": "ORD-20139"
+    },
+    "data": {
+      "order_number": "ORD-20139"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1277,
+    "cost_usd": 0.00011928000000000001
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "my phone is 555-20193 and the order is ORD-20139",
+    "expected": {
+      "order_number": "ORD-20139"
+    },
+    "data": {
+      "order_number": "ORD-20139"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1141,
+    "cost_usd": 0.00011948000000000001
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "my phone is 555-20193 and the order is ORD-20139",
+    "expected": {
+      "order_number": "ORD-20139"
+    },
+    "data": {
+      "order_number": "ORD-20139"
+    },
+    "correct": true,
+    "output_tokens": 145,
+    "api_ms": 1904,
+    "cost_usd": 0.00030478000000000005
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "my phone is 555-20193 and the order is ORD-20139",
+    "expected": {
+      "order_number": "ORD-20139"
+    },
+    "data": {
+      "order_number": "ORD-20139"
+    },
+    "correct": true,
+    "output_tokens": 144,
+    "api_ms": 1271,
+    "cost_usd": 0.00016228
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "Is Zelda in stock? My friend's order ORD-9 9 1 2 looked weird.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 197,
+    "api_ms": 1389,
+    "cost_usd": 0.0003525
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "Is Zelda in stock? My friend's order ORD-9 9 1 2 looked weird.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 138,
+    "api_ms": 1224,
+    "cost_usd": 0.00032280000000000004
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "Is Zelda in stock? My friend's order ORD-9 9 1 2 looked weird.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 179,
+    "api_ms": 1434,
+    "cost_usd": 0.0001803
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "Is Zelda in stock? My friend's order ORD-9 9 1 2 looked weird.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 132,
+    "api_ms": 1214,
+    "cost_usd": 0.0001564
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "Is Zelda in stock? My friend's order ORD-9 9 1 2 looked weird.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 151,
+    "api_ms": 1238,
+    "cost_usd": 0.00016590000000000002
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "Is Zelda in stock? My friend's order ORD-9 9 1 2 looked weird.",
+    "expected": {
+      "order_number": null
+    },
+    "data": {
+      "order_number": null
+    },
+    "correct": true,
+    "output_tokens": 194,
+    "api_ms": 1448,
+    "cost_usd": 0.0001878
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "The game in ORD-73344 won't install on my laptop.",
+    "expected": {
+      "order_number": "ORD-73344"
+    },
+    "data": {
+      "order_number": "ORD-73344"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1468,
+    "cost_usd": 0.0004215
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "The game in ORD-73344 won't install on my laptop.",
+    "expected": {
+      "order_number": "ORD-73344"
+    },
+    "data": {
+      "order_number": "ORD-73344"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1718,
+    "cost_usd": 0.00042170000000000006
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "The game in ORD-73344 won't install on my laptop.",
+    "expected": {
+      "order_number": "ORD-73344"
+    },
+    "data": {
+      "order_number": "ORD-73344"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1488,
+    "cost_usd": 0.0002610700000000001
+  },
+  {
+    "route": "order",
+    "effort": "low",
+    "email": "The game in ORD-73344 won't install on my laptop.",
+    "expected": {
+      "order_number": "ORD-73344"
+    },
+    "data": {
+      "order_number": "ORD-73344"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1742,
+    "cost_usd": 0.00026077
+  },
+  {
+    "route": "order",
+    "effort": "medium",
+    "email": "The game in ORD-73344 won't install on my laptop.",
+    "expected": {
+      "order_number": "ORD-73344"
+    },
+    "data": {
+      "order_number": "ORD-73344"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1472,
+    "cost_usd": 0.00026077
+  },
+  {
+    "route": "order",
+    "effort": "high",
+    "email": "The game in ORD-73344 won't install on my laptop.",
+    "expected": {
+      "order_number": "ORD-73344"
+    },
+    "data": {
+      "order_number": "ORD-73344"
+    },
+    "correct": true,
+    "output_tokens": 58,
+    "api_ms": 1582,
+    "cost_usd": 0.00026077
+  }
+]
