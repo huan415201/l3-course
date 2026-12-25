@@ -1,0 +1,14 @@
+[
+  {"email": "I bought Hades ($25), Celeste ($20) and Stray ($30). No discount code. I'm returning Celeste, still sealed.", "prices": [25, 20, 30], "back": [1], "code": 0, "opened": false},
+  {"email": "I ordered Elden Ring ($60), Zelda ($70) and Hades ($25) with a 10% code. I'm sending back Hades, never opened.", "prices": [60, 70, 25], "back": [2], "code": 10, "opened": false},
+  {"email": "I ordered Elden Ring ($60), Stray ($30) and Celeste ($20) with a 10% code. I'm sending back Stray, never opened.", "prices": [60, 30, 20], "back": [1], "code": 10, "opened": false},
+  {"email": "My order was Zelda ($70), Mario Kart ($55) and Okami ($19.99) with a 15% code, plus $8 shipping. I want to return Mario Kart. It is unopened.", "prices": [70, 55, 19.99], "back": [1], "code": 15, "opened": false},
+  {"email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code. Returning Cuphead. I did open it.", "prices": [69.99, 39.99, 19.99], "back": [2], "code": 10, "opened": true},
+  {"email": "I bought GTA ($69.99), Doom ($39.99) and Cuphead ($19.99) with a 10% code and paid $5 for shipping. Returning Doom, which I opened.", "prices": [69.99, 39.99, 19.99], "back": [1], "code": 10, "opened": true},
+  {"email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning Halo and Portal, both sealed.", "prices": [64.95, 44.95, 14.95, 24.95], "back": [1, 2], "code": 20, "opened": false},
+  {"email": "Order: Starfield ($64.95), Halo ($44.95), Portal ($14.95), Tetris ($24.95), 20% code used. I'm returning only Portal, sealed. Shipping was $6.50.", "prices": [64.95, 44.95, 14.95, 24.95], "back": [2], "code": 20, "opened": false},
+  {"email": "I got two copies of Minecraft ($29.99 each) and one Diablo ($49.99) using a 12% code. I'm returning one Minecraft, opened by my son.", "prices": [29.99, 29.99, 49.99], "back": [0], "code": 12, "opened": true},
+  {"email": "I got three copies of FIFA ($59.99 each) with a 15% code. I'm returning one copy, still wrapped.", "prices": [59.99, 59.99, 59.99], "back": [0], "code": 15, "opened": false},
+  {"email": "I bought Sekiro ($59.99), Limbo ($9.99), Inside ($17.49) and Fez ($12.99) with a 5% code. I'm returning Limbo and Fez, both opened.", "prices": [59.99, 9.99, 17.49, 12.99], "back": [1, 3], "code": 5, "opened": true},
+  {"email": "I bought Persona ($69.95), Nier ($39.95) and Braid ($14.95) with an 18% code, shipping $7.25. The whole order is going back, all of it sealed.", "prices": [69.95, 39.95, 14.95], "back": [0, 1, 2], "code": 18, "opened": false}
+]
