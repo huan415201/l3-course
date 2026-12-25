@@ -16,7 +16,10 @@ class CheckRefund(unittest.TestCase):
     def expect(self, decision, reason, *args):
         done = run(*args)
         self.assertEqual(done.returncode, 0, done.stderr)
-        self.assertEqual(json.loads(done.stdout), {"decision": decision, "reason": reason})
+        data = json.loads(done.stdout)
+        self.assertEqual((data["decision"], data["reason"]), (decision, reason))
+        self.assertEqual(data["status"], "cannot_extract" if data["amount_usd"] is None else "ok")
+        return data
 
     def test_valid(self):
         self.expect("propose", "amount is within what the customer paid", "--order", "ORD-10001", "--amount", "25")
@@ -40,8 +43,18 @@ class CheckRefund(unittest.TestCase):
     def test_unknown_order(self):
         self.expect("review", "order not found", "--order", "ORD-99999", "--amount", "5")
 
+    def test_missing_order(self):
+        reason = "order number not stated, ask the customer"
+        self.assertEqual(self.expect("review", reason, "--amount", "100")["amount_usd"], 100)
+        self.assertIsNone(self.expect("review", reason)["amount_usd"])
+
+    def test_full_output(self):
+        data = self.expect("propose", "amount is within what the customer paid", "--order", "ORD-10001", "--amount", "25.50")
+        self.assertEqual(data, {"status": "ok", "order_number": "ORD-10001", "amount_usd": 25.5, "decision": "propose",
+                                "reason": "amount is within what the customer paid"})
+
     def test_bad_input(self):
-        for args in (["--order", "10001"], ["--order", "ORD-10001", "--amount", "NaN"], ["--amount", "5"]):
+        for args in (["--order", "10001"], ["--order", "ORD-10001", "--amount", "NaN"], ["--amount", "maybe 50"]):
             self.assertEqual(run(*args).returncode, 2)
 
 

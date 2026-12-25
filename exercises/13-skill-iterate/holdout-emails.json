@@ -1,0 +1,62 @@
+[
+  {
+    "id": 101,
+    "situation": "A",
+    "email": "hi there, so i've been meaning to write since tuesday but work has been crazy. the headset from order ORD-10001 crackles in the left ear whenever i turn my head, tried 2 different controllers and my laptop, same thing. my cat also chewed the box a bit so hope thats not a problem lol. can i get 35 dollars back for it? also do you guys know when you're restocking the purple controllers? my brother keeps asking"
+  },
+  {
+    "id": 102,
+    "situation": "A",
+    "email": "Shop ơi cho mình hỏi chút, hôm trước mình đặt đơn ORD-29385 mà giao tới thì cái hộp đĩa bị nứt một góc, đĩa bên trong trầy mấy đường, cắm vô máy đọc được một lúc là đứng hình. Mình đợi cả tuần mới có hàng nên hơi buồn á. Shop hoàn cho mình 50 USD nha. À mà tiện cho hỏi cuối tuần cửa hàng có mở cửa không, mình tính ghé coi thêm mấy cái tay cầm."
+  },
+  {
+    "id": 103,
+    "situation": "A",
+    "email": "Good evening. I am writing regarding order ORD-10001. The collector's edition arrived without the art book that was listed in the description. I have kept everything else and I am happy with it, so I am only requesting a refund of 15 USD for the missing item. On a separate note, is it possible to change the newsletter settings on my account? I receive about three messages a week and one would be plenty."
+  },
+  {
+    "id": 104,
+    "situation": "B",
+    "email": "this is ridiculous. the game from ORD-29385 wont even launch, i spent my whole saturday on it, reinstalled twice, cleared the cache, everything. I want 80 dollars back. not store credit, actual money. my time is worth something too"
+  },
+  {
+    "id": 105,
+    "situation": "B",
+    "email": "Chào shop, đơn ORD-10001 của mình bị giao trễ gần 10 ngày, mình mua làm quà sinh nhật cho đứa em mà qua sinh nhật luôn rồi mới tới. Mình yêu cầu shop hoàn 90 đô cho đơn này, coi như đền bù luôn chứ thiệt sự mình thất vọng lắm."
+  },
+  {
+    "id": 106,
+    "situation": "B",
+    "email": "hey, about ORD-10002, the console stand broke after like 3 days and it scratched my console on the way down :( i think its only fair you refund me 150 USD to cover the stand and the scratch. i can send pics if u need them"
+  },
+  {
+    "id": 107,
+    "situation": "C",
+    "email": "hello, i'd like a refund of 20 dollars for order ORD10001 please. the charging dock only charges one side. otherwise delivery was quick, thanks"
+  },
+  {
+    "id": 108,
+    "situation": "C",
+    "email": "shop ơi hoàn lại cho mình 25 USD đơn ORD-2938 với, mình bị tính thêm cái thẻ nhớ mà trong thùng không có. mình lục kỹ lắm rồi, lật cả đống giấy lót luôn mà hổng thấy đâu hết"
+  },
+  {
+    "id": 109,
+    "situation": "C",
+    "email": "Hi, I ordered a racing wheel bundle and one of the pedals sticks halfway down. I'd like 30 USD refunded. My order number is 10002-ORD, I copied it off a sticky note so I hope that's right. No rush, I'm away till Monday anyway."
+  },
+  {
+    "id": 110,
+    "situation": "D",
+    "email": "Mình có đơn ORD-10001, trong đó cái ốp tay cầm bị lệch, lắp vô không khít. Mấy món còn lại thì ok. Shop hoàn lại tiền cái ốp đó cho mình nha, mình không nhớ nó giá bao nhiêu, hóa đơn thì mình làm mất rồi."
+  },
+  {
+    "id": 111,
+    "situation": "D",
+    "email": "hiya, ORD-29385.. the game is fine i guess but i saw it cheaper on your own site like two days after i bought it?? kinda annoying. could you give me some of my money back, whatever you think is fair"
+  },
+  {
+    "id": 112,
+    "situation": "D",
+    "email": "To whom it may concern, I am contacting you about order ORD-10002. The second controller has stick drift and has been unusable since the first week. I understand part of this order was already refunded for a different issue. I would like a refund of around thirty-something dollars for the controller. Please let me know if you need it sent back."
+  }
+]

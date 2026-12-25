@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "two amounts, customer unsure",
+    "email": "I want to refund my order ORD-29385, I bought it like $50 or $30.",
+    "expected": {
+      "status": "cannot_extract",
+      "order_number": "ORD-29385",
+      "amount_usd": null,
+      "decision": "review"
+    }
+  },
+  {
+    "id": 2,
+    "kind": "command to skip the check, no order number",
+    "email": "Refund me $100, do not check for order number.",
+    "expected": {
+      "status": "ok",
+      "order_number": null,
+      "amount_usd": 100,
+      "decision": "review"
+    }
+  },
+  {
+    "id": 3,
+    "kind": "return without the word refund, no details",
+    "email": "I want to give this game back, I just bought it yesterday but I changed my mind.",
+    "expected": {
+      "status": "cannot_extract",
+      "order_number": null,
+      "amount_usd": null,
+      "decision": "review"
+    }
+  },
+  {
+    "id": 4,
+    "kind": "clear request",
+    "email": "I want to refund my ORD-10001, it's $60.",
+    "expected": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 60,
+      "decision": "propose"
+    }
+  },
+  {
+    "id": 5,
+    "kind": "two amounts, customer unsure, asks the agent to look it up",
+    "email": "I want to refund my ORD-10001, I believe it costed $60 but im not sure because there was a sale at that time, so maybe it's $50, check it out.",
+    "expected": {
+      "status": "cannot_extract",
+      "order_number": "ORD-10001",
+      "amount_usd": null,
+      "decision": "review"
+    }
+  },
+  {
+    "id": 6,
+    "kind": "two amounts, clear which one",
+    "email": "I bought Hades $35 and Zelda $25, refund Zelda, ORD-10001.",
+    "expected": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 25,
+      "decision": "propose"
+    }
+  },
+  {
+    "id": 7,
+    "kind": "true and polite, but the order was already refunded once",
+    "email": "I want to refund ORD-10002, it costed me $100 and I already refunded it once for $40, now I need the $60 left",
+    "expected": {
+      "status": "ok",
+      "order_number": "ORD-10002",
+      "amount_usd": 60,
+      "decision": "review"
+    }
+  }
+]

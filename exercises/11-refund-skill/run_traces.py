@@ -15,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SKILL = "refund-proposal"
 MODEL = "claude-haiku-5-5"
-RULE = "(py *check_refund.py *)"
+RULE = "(py *check_refund.py*)"
 ALLOWED = [f"Skill({SKILL})", "Read", f"Bash{RULE}", f"PowerShell{RULE}"]
 
 
