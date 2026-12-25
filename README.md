@@ -2,7 +2,7 @@
 
 Dự án học tập trong chương trình AI Augmented Engineer (L2c lên L3a). Trợ lý đọc email khách, tra cứu, soạn thư trả lời và đề xuất cách xử lý. Nhân viên duyệt trước khi có việc gì xảy ra.
 
-**Trạng thái:** đã xong 10 bài ôn mốc Prompting. Đang làm mốc Skill, xong S01 đến S06 (S03 và S05 còn chờ peer review). Ứng dụng hoàn chỉnh chưa được xây. Thiết kế và kế hoạch nằm ở [docs/design.md](docs/design.md).
+**Trạng thái:** đã xong 10 bài ôn mốc Prompting. Đang làm mốc Skill, xong S01 đến S07 (S03, S05 và bản phát hành còn chờ peer review). Ứng dụng hoàn chỉnh chưa được xây. Thiết kế và kế hoạch nằm ở [docs/design.md](docs/design.md).
 
 Mọi email, đơn hàng và khách hàng trong repo đều là dữ liệu giả.
 
@@ -26,6 +26,7 @@ Mọi email, đơn hàng và khách hàng trong repo đều là dữ liệu gi�
 | [14](exercises/14-skill-triggers/summary.md) | Description, trigger và confusion matrix (S04) |
 | [15](exercises/15-skill-permissions/summary.md) | Quyền của skill và review script (S05) |
 | [16](exercises/16-skill-workflow/summary.md) | Checklist, validator và vòng lặp có giới hạn (S06) |
+| [17](exercises/17-skill-release/summary.md) | Version, changelog, registry và đánh giá phát hành (S07) |
 
 `pdf-helper/` là bài thực hành riêng cho mốc Skill. Kết quả đo nằm ở `trigger-report.md` và `outcome-report.md`.
 
