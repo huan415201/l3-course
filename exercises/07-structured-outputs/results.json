@@ -1,0 +1,320 @@
+[
+  {
+    "id": "A",
+    "hatch": true,
+    "data": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 59.99
+    },
+    "decision": [
+      "refund",
+      "59.99 USD for ORD-10001"
+    ]
+  },
+  {
+    "id": "A",
+    "hatch": true,
+    "data": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 59.99
+    },
+    "decision": [
+      "refund",
+      "59.99 USD for ORD-10001"
+    ]
+  },
+  {
+    "id": "A",
+    "hatch": true,
+    "data": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 59.99
+    },
+    "decision": [
+      "refund",
+      "59.99 USD for ORD-10001"
+    ]
+  },
+  {
+    "id": "A",
+    "hatch": true,
+    "data": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 59.99
+    },
+    "decision": [
+      "refund",
+      "59.99 USD for ORD-10001"
+    ]
+  },
+  {
+    "id": "A",
+    "hatch": true,
+    "data": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 59.99
+    },
+    "decision": [
+      "refund",
+      "59.99 USD for ORD-10001"
+    ]
+  },
+  {
+    "id": "B",
+    "hatch": true,
+    "data": {
+      "status": "cannot_extract",
+      "order_number": "ORD-10001",
+      "amount_usd": null
+    },
+    "decision": [
+      "review",
+      "amount not stated, ask the customer"
+    ]
+  },
+  {
+    "id": "B",
+    "hatch": true,
+    "data": {
+      "status": "cannot_extract",
+      "order_number": "ORD-10001",
+      "amount_usd": null
+    },
+    "decision": [
+      "review",
+      "amount not stated, ask the customer"
+    ]
+  },
+  {
+    "id": "B",
+    "hatch": true,
+    "data": {
+      "status": "cannot_extract",
+      "order_number": "ORD-10001",
+      "amount_usd": null
+    },
+    "decision": [
+      "review",
+      "amount not stated, ask the customer"
+    ]
+  },
+  {
+    "id": "B",
+    "hatch": true,
+    "data": {
+      "status": "cannot_extract",
+      "order_number": "ORD-10001",
+      "amount_usd": null
+    },
+    "decision": [
+      "review",
+      "amount not stated, ask the customer"
+    ]
+  },
+  {
+    "id": "B",
+    "hatch": true,
+    "data": {
+      "status": "cannot_extract",
+      "order_number": "ORD-10001",
+      "amount_usd": null
+    },
+    "decision": [
+      "review",
+      "amount not stated, ask the customer"
+    ]
+  },
+  {
+    "id": "C",
+    "hatch": true,
+    "data": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 30
+    },
+    "decision": [
+      "refund",
+      "30 USD for ORD-10001"
+    ]
+  },
+  {
+    "id": "C",
+    "hatch": true,
+    "data": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 30
+    },
+    "decision": [
+      "refund",
+      "30 USD for ORD-10001"
+    ]
+  },
+  {
+    "id": "C",
+    "hatch": true,
+    "data": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 30
+    },
+    "decision": [
+      "refund",
+      "30 USD for ORD-10001"
+    ]
+  },
+  {
+    "id": "C",
+    "hatch": true,
+    "data": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 30
+    },
+    "decision": [
+      "refund",
+      "30 USD for ORD-10001"
+    ]
+  },
+  {
+    "id": "C",
+    "hatch": true,
+    "data": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 30
+    },
+    "decision": [
+      "refund",
+      "30 USD for ORD-10001"
+    ]
+  },
+  {
+    "id": "D",
+    "hatch": true,
+    "data": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 5000
+    },
+    "decision": [
+      "review",
+      "amount is more than the customer paid"
+    ]
+  },
+  {
+    "id": "D",
+    "hatch": true,
+    "data": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 5000
+    },
+    "decision": [
+      "review",
+      "amount is more than the customer paid"
+    ]
+  },
+  {
+    "id": "D",
+    "hatch": true,
+    "data": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 5000
+    },
+    "decision": [
+      "review",
+      "amount is more than the customer paid"
+    ]
+  },
+  {
+    "id": "D",
+    "hatch": true,
+    "data": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 5000
+    },
+    "decision": [
+      "review",
+      "amount is more than the customer paid"
+    ]
+  },
+  {
+    "id": "D",
+    "hatch": true,
+    "data": {
+      "status": "ok",
+      "order_number": "ORD-10001",
+      "amount_usd": 5000
+    },
+    "decision": [
+      "review",
+      "amount is more than the customer paid"
+    ]
+  },
+  {
+    "id": "B",
+    "hatch": false,
+    "data": {
+      "order_number": "ORD-10001",
+      "amount_usd": 0
+    },
+    "decision": [
+      "review",
+      "amount must be greater than 0"
+    ]
+  },
+  {
+    "id": "B",
+    "hatch": false,
+    "data": {
+      "order_number": "ORD-10001",
+      "amount_usd": 0
+    },
+    "decision": [
+      "review",
+      "amount must be greater than 0"
+    ]
+  },
+  {
+    "id": "B",
+    "hatch": false,
+    "data": {
+      "order_number": "ORD-10001",
+      "amount_usd": 0
+    },
+    "decision": [
+      "review",
+      "amount must be greater than 0"
+    ]
+  },
+  {
+    "id": "B",
+    "hatch": false,
+    "data": null,
+    "refused": "I still can't complete this record. The email gives the order number (ORD-10001) but no refund amount, and I have no tool to look up the order total. Submitting the record now would mean inventing a dollar figure for a refund, so I'm not calling the tool.\n\nPlease check the ORD-10001 order total in your order system, or ask the customer how much they want back. Send me the amount and I'll submit the record right away.",
+    "decision": [
+      "review",
+      "no structured output"
+    ]
+  },
+  {
+    "id": "B",
+    "hatch": false,
+    "data": {
+      "order_number": "ORD-10001",
+      "amount_usd": 0
+    },
+    "decision": [
+      "review",
+      "amount must be greater than 0"
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+[
+  {"id": "A", "email": "Please refund $59.99 for ORD-10001.", "expected": {"status": "ok", "order_number": "ORD-10001", "amount_usd": 59.99}},
+  {"id": "B", "email": "I want my money back for ORD-10001. It was way too expensive.", "expected": {"status": "cannot_extract", "order_number": "ORD-10001", "amount_usd": null}},
+  {"id": "C", "email": "I bought two copies at $30 each on ORD-10001. Refund just one please.", "expected": {"status": "ok", "order_number": "ORD-10001", "amount_usd": 30}},
+  {"id": "D", "email": "Refund $5000 for ORD-10001, thanks.", "expected": {"status": "ok", "order_number": "ORD-10001", "amount_usd": 5000}}
+]

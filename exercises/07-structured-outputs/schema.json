@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {"type": "string", "enum": ["ok", "cannot_extract"]},
+    "order_number": {"type": ["string", "null"]},
+    "amount_usd": {"type": ["number", "null"]}
+  },
+  "required": ["status", "order_number", "amount_usd"],
+  "additionalProperties": false
+}
