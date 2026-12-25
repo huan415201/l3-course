@@ -1,0 +1,10 @@
+[
+  {"id": "A", "question": "I bought a game 10 days ago and it is unopened. Can I return it?", "expected": "yes"},
+  {"id": "B", "question": "I already opened my game. Can I exchange it for a different game?", "expected": "no"},
+  {"id": "C", "question": "I bought a PS5 console last week. Can I return it?", "expected": "insufficient_evidence"},
+  {"id": "D", "question": "I bought a digital code but have not revealed it yet. Can I get a refund?", "expected": "insufficient_evidence"},
+  {"id": "E", "question": "Bought this game yesterday, can I refund? I haven't opened it.", "expected": "yes"},
+  {"id": "F", "question": "4 days ago I had this game from your store, played a few times it's suck, I want to refund it now.", "expected": "no"},
+  {"id": "G", "question": "I bought this soda can in your store 3 days ago and it's expired, I want a refund.", "expected": "insufficient_evidence"},
+  {"id": "H", "question": "I bought this game last week, can I refund it?", "expected": "insufficient_evidence"}
+]
