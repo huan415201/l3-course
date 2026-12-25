@@ -1,0 +1,146 @@
+[
+  {
+    "id": 101,
+    "text": "is there any holiday discount on controllers right now?",
+    "generator_kind": "stock",
+    "skill": "stock-and-sale"
+  },
+  {
+    "id": 102,
+    "text": "Đơn ORD-10871 giao nhầm bản Xbox trong khi mình đặt bản PS5. Mình không muốn đổi nữa, cho mình lấy lại tiền nha.",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 103,
+    "text": "If a disc turns out to be defective, do you offer a refund or only a replacement? Nothing's wrong with mine, I'm just curious.",
+    "generator_kind": "policy",
+    "skill": "policy-lookup"
+  },
+  {
+    "id": 104,
+    "text": "Game tải về tới 99% rồi đứng im hoài, mình thử mấy lần rồi. Shop chỉ cách sửa giúp mình với, bất đắc dĩ lắm mình mới trả game.",
+    "generator_kind": "troubleshooting",
+    "skill": "game-troubleshooting"
+  },
+  {
+    "id": 105,
+    "text": "Cho mình hỏi game digital đã kích hoạt key rồi thì có được hoàn tiền theo quy định không? Mình hỏi để biết trước thôi.",
+    "generator_kind": "policy",
+    "skill": "policy-lookup"
+  },
+  {
+    "id": 106,
+    "text": "Shop còn đĩa Elden Ring cho PS5 không ạ? Giá bao nhiêu vậy?",
+    "generator_kind": "stock",
+    "skill": "stock-and-sale"
+  },
+  {
+    "id": 107,
+    "text": "tui mua nham roi, game nay may tui ko chay dc. cho tui tra lai nha shop",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 108,
+    "text": "Can I trade the unopened horror game I got for the new kart racer? I'm happy to pay the difference.",
+    "generator_kind": "exchange",
+    "skill": "none"
+  },
+  {
+    "id": 109,
+    "text": "my kid bought this without asking me, please cancel it and put the money back on my card",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 110,
+    "text": "Đĩa bị lỗi không đọc được, mình đã thử trên 2 máy. Mình muốn trả hàng và nhận lại tiền.",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 111,
+    "text": "Do digital preorders qualify for a refund if cancelled before release? I'm thinking about placing one.",
+    "generator_kind": "policy",
+    "skill": "policy-lookup"
+  },
+  {
+    "id": 112,
+    "text": "Hi, order ORD-10904 still hasn't shipped and I no longer need it since it was meant for today. Please give me my money back.",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 113,
+    "text": "Shop ơi yêu cầu hoàn tiền đơn ORD-10645 mình gửi tuần trước tới đâu rồi ạ?",
+    "generator_kind": "status",
+    "skill": "none"
+  },
+  {
+    "id": 114,
+    "text": "Shop ơi mình lỡ bấm mua 2 bản giống nhau, hủy bớt 1 bản rồi chuyển tiền lại cho mình nhé.",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 115,
+    "text": "Shop quảng cáo có tiếng Việt mà vô game không thấy đâu hết. Trả tiền lại cho mình đi, đơn ORD-10759.",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 116,
+    "text": "Mình nhập key mà nó cứ báo không hợp lệ, shop kiểm tra giúp mình với. Nếu không được thì chắc mình xin hoàn tiền sau.",
+    "generator_kind": "troubleshooting",
+    "skill": "game-troubleshooting"
+  },
+  {
+    "id": 117,
+    "text": "ordred the wrong edtion lol, can i just get my money bak? ORD-10062",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 118,
+    "text": "I was charged for a subscription renewal I thought I had turned off. Can I have that money returned?",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 119,
+    "text": "Tay cầm mình mới mua bị drift, shop đổi cho mình cái khác cùng loại được không?",
+    "generator_kind": "exchange",
+    "skill": "none"
+  },
+  {
+    "id": 120,
+    "text": "I sent a refund request for ORD-10316 last Monday and haven't heard anything. Any update?",
+    "generator_kind": "status",
+    "skill": "none"
+  },
+  {
+    "id": 121,
+    "text": "Mua hôm qua giá đầy đủ, hôm nay thấy giảm 50%. Shop hoàn lại phần chênh lệch cho mình được không?",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 122,
+    "text": "I'd like to return the headset I picked up last week, the mic sounds awful. Also, do you have gift cards?",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  },
+  {
+    "id": 123,
+    "text": "Shop mở cửa ngày lễ tới mấy giờ vậy ạ?",
+    "generator_kind": "other",
+    "skill": "none"
+  },
+  {
+    "id": 124,
+    "text": "Mình bị trừ tiền 2 lần cho đơn ORD-10233, shop trả lại giúp mình một lần với.",
+    "generator_kind": "refund",
+    "skill": "refund-proposal"
+  }
+]

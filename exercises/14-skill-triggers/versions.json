@@ -1,0 +1,14 @@
+{
+  "v1": {
+    "refund-proposal": "Extracts the order ID and requested amount from a customer email and drafts a refund proposal in the required schema. Use when the email asks for a refund or to return a game, even if it also asks about other things. Not for emails that only ask about stock, discounts or game errors.",
+    "policy-lookup": "Looks up and quotes store policies such as return windows, delivery and warranty. Use when a customer asks what the rules are."
+  },
+  "v2": {
+    "refund-proposal": "Extracts the order ID and requested amount from a customer email and drafts a refund proposal in the required schema. Use when the customer wants to return a product or get money back now, even if they phrase it as a question such as asking whether they can return it, or also ask about other things. Not for checking the status of a refund they already requested, general questions about the return policy, or messages only about stock, discounts or game errors.",
+    "policy-lookup": "Looks up and quotes store policies such as return windows, delivery and warranty. Use when a customer asks what the rules are."
+  },
+  "v3": {
+    "refund-proposal": "Extracts the order ID and requested amount from a customer email and drafts a refund proposal in the required schema. Use when the customer wants to return a product or get money back now, even if they phrase it as a question such as asking whether they can return it, or also ask about other things. Not for checking the status of a refund they already requested, general questions about the return policy, or messages only about stock, discounts or game errors.",
+    "policy-lookup": "Looks up and quotes store policies such as return windows, delivery and warranty. Use when a customer asks what the rules are. Not for customers who want to return something they already bought or get their money back."
+  }
+}
