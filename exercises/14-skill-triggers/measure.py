@@ -20,11 +20,17 @@ MODEL = "claude-haiku-5-5"
 SKILLS = [TARGET, *sorted(p.name for p in (HERE / "siblings").iterdir())]
 
 
-def install(folder):
+def install(folder, version):
+    """Cài 4 skill, dùng description của phiên bản cần đo trong versions.json."""
     skills = folder / ".claude" / "skills"
     shutil.copytree(TARGET_DIR, skills / TARGET, ignore=shutil.ignore_patterns("__pycache__"))
     for sibling in (HERE / "siblings").iterdir():
         shutil.copytree(sibling, skills / sibling.name)
+    for name, text in json.loads((HERE / "versions.json").read_text(encoding="utf-8"))[version].items():
+        path = skills / name / "SKILL.md"
+        lines = path.read_text(encoding="utf-8").splitlines()
+        lines[2] = f"description: {text}"
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def run_one(job):
@@ -73,7 +79,7 @@ def main():
     runs = int(sys.argv[3]) if len(sys.argv) > 3 else 3
     cases = json.loads((HERE / f"messages.{name}.json").read_text(encoding="utf-8"))
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
-        install(Path(temp))
+        install(Path(temp), version)
         with ThreadPoolExecutor(9) as pool:
             rows = list(pool.map(run_one, [(c, n, temp) for n in range(1, runs + 1) for c in cases]))
     good = [r for r in rows if not r["error"]]
