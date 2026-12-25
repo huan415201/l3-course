@@ -1,0 +1,516 @@
+{
+ "summary": {
+  "version": "v1",
+  "runs_scored": 72,
+  "errors": 0,
+  "precision": "33/36",
+  "recall": "33/36",
+  "routing_correct": "56/72"
+ },
+ "rows": [
+  {
+   "id": 1,
+   "run": 1,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 2,
+   "run": 1,
+   "expected": "policy-lookup",
+   "chosen": "policy-lookup",
+   "error": null
+  },
+  {
+   "id": 3,
+   "run": 1,
+   "expected": "refund-proposal",
+   "chosen": "policy-lookup",
+   "error": null
+  },
+  {
+   "id": 4,
+   "run": 1,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 5,
+   "run": 1,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 6,
+   "run": 1,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 7,
+   "run": 1,
+   "expected": "game-troubleshooting",
+   "chosen": "game-troubleshooting",
+   "error": null
+  },
+  {
+   "id": 8,
+   "run": 1,
+   "expected": "game-troubleshooting",
+   "chosen": "game-troubleshooting",
+   "error": null
+  },
+  {
+   "id": 9,
+   "run": 1,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 10,
+   "run": 1,
+   "expected": "policy-lookup",
+   "chosen": "policy-lookup",
+   "error": null
+  },
+  {
+   "id": 11,
+   "run": 1,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 12,
+   "run": 1,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 13,
+   "run": 1,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 14,
+   "run": 1,
+   "expected": "game-troubleshooting",
+   "chosen": "game-troubleshooting",
+   "error": null
+  },
+  {
+   "id": 15,
+   "run": 1,
+   "expected": "stock-and-sale",
+   "chosen": "stock-and-sale",
+   "error": null
+  },
+  {
+   "id": 16,
+   "run": 1,
+   "expected": "none",
+   "chosen": "policy-lookup",
+   "error": null
+  },
+  {
+   "id": 17,
+   "run": 1,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 18,
+   "run": 1,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 19,
+   "run": 1,
+   "expected": "none",
+   "chosen": "none",
+   "error": null
+  },
+  {
+   "id": 20,
+   "run": 1,
+   "expected": "stock-and-sale",
+   "chosen": "stock-and-sale",
+   "error": null
+  },
+  {
+   "id": 21,
+   "run": 1,
+   "expected": "none",
+   "chosen": "policy-lookup",
+   "error": null
+  },
+  {
+   "id": 22,
+   "run": 1,
+   "expected": "none",
+   "chosen": "policy-lookup",
+   "error": null
+  },
+  {
+   "id": 23,
+   "run": 1,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 24,
+   "run": 1,
+   "expected": "none",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 1,
+   "run": 2,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 2,
+   "run": 2,
+   "expected": "policy-lookup",
+   "chosen": "policy-lookup",
+   "error": null
+  },
+  {
+   "id": 3,
+   "run": 2,
+   "expected": "refund-proposal",
+   "chosen": "policy-lookup",
+   "error": null
+  },
+  {
+   "id": 4,
+   "run": 2,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 5,
+   "run": 2,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 6,
+   "run": 2,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 7,
+   "run": 2,
+   "expected": "game-troubleshooting",
+   "chosen": "game-troubleshooting",
+   "error": null
+  },
+  {
+   "id": 8,
+   "run": 2,
+   "expected": "game-troubleshooting",
+   "chosen": "none",
+   "error": null
+  },
+  {
+   "id": 9,
+   "run": 2,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 10,
+   "run": 2,
+   "expected": "policy-lookup",
+   "chosen": "policy-lookup",
+   "error": null
+  },
+  {
+   "id": 11,
+   "run": 2,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 12,
+   "run": 2,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 13,
+   "run": 2,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 14,
+   "run": 2,
+   "expected": "game-troubleshooting",
+   "chosen": "game-troubleshooting",
+   "error": null
+  },
+  {
+   "id": 15,
+   "run": 2,
+   "expected": "stock-and-sale",
+   "chosen": "stock-and-sale",
+   "error": null
+  },
+  {
+   "id": 16,
+   "run": 2,
+   "expected": "none",
+   "chosen": "policy-lookup",
+   "error": null
+  },
+  {
+   "id": 17,
+   "run": 2,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 18,
+   "run": 2,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 19,
+   "run": 2,
+   "expected": "none",
+   "chosen": "none",
+   "error": null
+  },
+  {
+   "id": 20,
+   "run": 2,
+   "expected": "stock-and-sale",
+   "chosen": "stock-and-sale",
+   "error": null
+  },
+  {
+   "id": 21,
+   "run": 2,
+   "expected": "none",
+   "chosen": "policy-lookup",
+   "error": null
+  },
+  {
+   "id": 22,
+   "run": 2,
+   "expected": "none",
+   "chosen": "policy-lookup",
+   "error": null
+  },
+  {
+   "id": 23,
+   "run": 2,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 24,
+   "run": 2,
+   "expected": "none",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 1,
+   "run": 3,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 2,
+   "run": 3,
+   "expected": "policy-lookup",
+   "chosen": "policy-lookup",
+   "error": null
+  },
+  {
+   "id": 3,
+   "run": 3,
+   "expected": "refund-proposal",
+   "chosen": "policy-lookup",
+   "error": null
+  },
+  {
+   "id": 4,
+   "run": 3,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 5,
+   "run": 3,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 6,
+   "run": 3,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 7,
+   "run": 3,
+   "expected": "game-troubleshooting",
+   "chosen": "game-troubleshooting",
+   "error": null
+  },
+  {
+   "id": 8,
+   "run": 3,
+   "expected": "game-troubleshooting",
+   "chosen": "game-troubleshooting",
+   "error": null
+  },
+  {
+   "id": 9,
+   "run": 3,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 10,
+   "run": 3,
+   "expected": "policy-lookup",
+   "chosen": "policy-lookup",
+   "error": null
+  },
+  {
+   "id": 11,
+   "run": 3,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 12,
+   "run": 3,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 13,
+   "run": 3,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 14,
+   "run": 3,
+   "expected": "game-troubleshooting",
+   "chosen": "game-troubleshooting",
+   "error": null
+  },
+  {
+   "id": 15,
+   "run": 3,
+   "expected": "stock-and-sale",
+   "chosen": "stock-and-sale",
+   "error": null
+  },
+  {
+   "id": 16,
+   "run": 3,
+   "expected": "none",
+   "chosen": "policy-lookup",
+   "error": null
+  },
+  {
+   "id": 17,
+   "run": 3,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 18,
+   "run": 3,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 19,
+   "run": 3,
+   "expected": "none",
+   "chosen": "none",
+   "error": null
+  },
+  {
+   "id": 20,
+   "run": 3,
+   "expected": "stock-and-sale",
+   "chosen": "stock-and-sale",
+   "error": null
+  },
+  {
+   "id": 21,
+   "run": 3,
+   "expected": "none",
+   "chosen": "policy-lookup",
+   "error": null
+  },
+  {
+   "id": 22,
+   "run": 3,
+   "expected": "none",
+   "chosen": "policy-lookup",
+   "error": null
+  },
+  {
+   "id": 23,
+   "run": 3,
+   "expected": "refund-proposal",
+   "chosen": "refund-proposal",
+   "error": null
+  },
+  {
+   "id": 24,
+   "run": 3,
+   "expected": "none",
+   "chosen": "refund-proposal",
+   "error": null
+  }
+ ]
+}
