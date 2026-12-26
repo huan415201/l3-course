@@ -62,6 +62,7 @@ Confusion matrix của v3 trên holdout set. Hàng là skill đúng, cột là s
 
 - `boundary.md`, `criteria.md`: quy tắc label và cách chấm.
 - `messages.dev.json`, `messages.holdout.json`, `prompt-generator.md`: câu thử, label và đề bài tạo câu.
+- `trigger-table.md`: từng câu đã thử và số lượt skill được gọi.
 - `descriptions.md`, `versions.json`: các phiên bản description.
 - `siblings/`: ba skill mẫu.
 - `measure.py`, `results.*.json`: script đo và kết quả.
