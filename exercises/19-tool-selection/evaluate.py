@@ -24,7 +24,7 @@ def main():
         case, number = job
         log, result = run({**case, "expected_tools": [], "expected_proposal": None}, number, client, definitions)
         calls = [{k: e[k] for k in ("name", "input", "is_error")} for e in log if e["event"] == "tool"]
-        return {"id": result["id"], "group": case["group"], **score(case["expected"], calls, result["proposal"]), "calls": calls,
+        return {"id": result["id"], "group": case["group"], **score(case["expected"], calls, result["proposal"], case.get("optional", [])), "calls": calls,
                 **{k: result[k] for k in ("proposal", "answer", "needs_staff", "input_tokens", "output_tokens")}}
 
     with ThreadPoolExecutor(9) as pool:

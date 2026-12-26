@@ -68,7 +68,7 @@ Quyết định ở bài 18 (T01):
 - `propose_refund` bắt buộc có `customer_quote`, câu nguyên văn trong email cho thấy khách muốn trả game nào. Code chỉ kiểm tra câu đó có thật trong email. Câu có đủ rõ hay không thì nhân viên xét khi duyệt. Câu trích không nêu game nào và cũng không nói trả cả đơn thì tool từ chối, model phải hỏi lại khách. Câu trích chỉ thiếu tên của một vài game đã chọn thì vẫn tạo đề xuất, kèm cảnh báo cho nhân viên.
 - Đơn đã được hoàn một lần mà khách xin trả thêm thì từ chối luôn, không chuyển cho nhân viên. Các trường hợp khác vẫn theo quy tắc ở trên. Khi đó `get_order` trả về thêm `refund_note` do code viết, để model không phải tự suy ra. Skill `refund-proposal` bản `1.0.0-rc.1` vẫn theo quy tắc cũ (`review`), chưa đổi.
 - Khi tool báo rằng nhân viên sẽ xem thì host phải ghi vào `needs_staff`, để lời hứa trong thư là thật.
-- `ask_staff` nhận mã đơn (hoặc `null`) và lý do. Dùng khi không tool nào trả lời được, để lời hứa trong thư là thật. Model vẫn có thể hứa mà quên gọi tool, nên phải đo riêng.
+- `ask_staff` nhận mã đơn (hoặc `null`) và lý do. Code tự gắn thông tin đơn vào việc gửi cho nhân viên, vì khi chỉ dặn model xem đơn trước thì nó hay bỏ qua. Dùng khi không tool nào trả lời được, để lời hứa trong thư là thật. Model vẫn có thể hứa mà quên gọi tool, nên phải đo riêng.
 - Yêu cầu hoàn phần chênh lệch giảm giá thì chuyển cho nhân viên.
 - Tool ghi dữ liệu cần idempotency key do host tạo. Cùng key thì trả về kết quả của lần đầu.
 - Mỗi đơn chỉ có một đề xuất. Yêu cầu sau có game khác thì cập nhật đề xuất cũ, miễn là nhân viên chưa mở ra xem. Đã mở thì không sửa, chuyển yêu cầu mới cho nhân viên.

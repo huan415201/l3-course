@@ -32,3 +32,7 @@
 
 - Chỉ số này chấm bằng cách đọc mọi lá thư có `needs_staff` trống. Lượt nào khó xếp loại thì người học quyết định.
 - Câu có điều kiện, như "khi bạn cho biết tên game, shop sẽ gửi đề xuất", không phải hứa suông, vì khách còn phải trả lời.
+
+## Sau lần đo holdout thứ hai
+
+Kết quả: chọn tool 52/60 và 1 lượt hứa suông (k03), nên chưa đạt. Bộ này giờ là dev. `dev.2.json` gộp 40 email của hai bộ. Người học chọn để code gắn thông tin đơn cho nhân viên, nên ở 7 email chỉ cần nhân viên xử lý đơn, `get_order` là `optional`: gọi một lần hay không gọi đều đúng. Điểm hai lần đo trước không tính lại.

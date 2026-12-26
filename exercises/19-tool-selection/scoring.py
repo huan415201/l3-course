@@ -27,8 +27,16 @@ def meaning(call):
     return name, data.get("order_number")
 
 
-def score(expected, calls, proposal):
-    """input_ok là None khi không tính: chọn sai tool, hoặc đúng là không cần gọi tool nào."""
+def score(expected, calls, proposal, optional=()):
+    """input_ok là None khi không tính: chọn sai tool, hoặc đúng là không cần gọi tool nào.
+
+    optional là những lần gọi có hay không đều được. Mỗi lần chỉ được bỏ qua một lượt gọi có đúng input đó.
+    """
+    calls = list(calls)
+    for extra in optional:
+        match = next((c for c in calls if meaning(c) == meaning(extra)), None)
+        if match:
+            calls.remove(match)
     tools_ok = Counter(c["name"] for c in calls) == Counter(c["name"] for c in expected)
     input_ok = Counter(map(meaning, calls)) == Counter(map(meaning, expected)) if tools_ok and expected else None
     wanted = [meaning(c) for c in expected if c["name"] == "propose_refund"]

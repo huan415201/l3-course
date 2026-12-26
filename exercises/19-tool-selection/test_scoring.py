@@ -38,6 +38,12 @@ class ScoreTest(unittest.TestCase):
         good = {"order_number": "ORD-10001", "products": ["Zelda: Breath of the Wild", "Hades"]}
         self.check([ORDER, refund("GAME-101", "GAME-102")], [refund("Zelda", "Hades"), ORDER], good, True, True, False)
 
+    def test_optional_call(self):
+        ask = {"name": "ask_staff", "input": {"order_number": "ORD-10001"}}
+        other = {"name": "get_order", "input": {"order_number": "ORD-10003"}}
+        for calls, ok in (([ask], True), ([ORDER, ask], True), ([ORDER, ORDER, ask], False), ([other, ask], False), ([ORDER], False)):
+            self.assertIs(score([ask], calls, None, [ORDER])["tools_ok"], ok)
+
     def test_wrong_proposals(self):
         hades = {"order_number": "ORD-10001", "products": ["Hades"]}
         self.check([ORDER], [ORDER, refund("Hades")], hades, False, None, True)

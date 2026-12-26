@@ -11,7 +11,7 @@ from host import Host
 from test_host import FakeModel, tool
 from tools import Shop
 
-V5 = json.loads((HERE / "tools.v5.json").read_text(encoding="utf-8"))
+V5 = json.loads((HERE / "tools.v6.json").read_text(encoding="utf-8"))
 
 
 class AskStaffTest(unittest.TestCase):
@@ -34,6 +34,13 @@ class AskStaffTest(unittest.TestCase):
             result = self.ask(order, key=key)
             self.assertEqual((result["is_error"], result["needs_staff"]), (False, True))
             self.assertEqual(self.shop.staff_tasks[key]["order_number"], order)
+
+    def test_code_attaches_the_order_for_staff(self):
+        result = self.ask("ORD-10003")
+        self.ask(None, key="h16:1")
+        self.assertEqual([i["id"] for i in self.shop.staff_tasks["h07:1"]["order"]["items"]], ["GAME-102", "GAME-103"])
+        self.assertIsNone(self.shop.staff_tasks["h16:1"]["order"])
+        self.assertNotIn("GAME-102", result["content"])
 
     def test_bad_input_saves_nothing(self):
         for result in (self.ask("ORD-99999"), self.ask("10003"), self.ask("ORD-10003", reason="  ")):

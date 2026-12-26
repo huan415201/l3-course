@@ -143,14 +143,14 @@ class Shop:
 
     def ask_staff(self, order_number, reason, key):
         """Ghi một việc vào danh sách chờ của nhân viên. Không gửi gì cho khách."""
-        if order_number is not None:
-            self._order(order_number)
+        # Code gắn thông tin đơn cho nhân viên, nên không phụ thuộc vào việc model có nhớ gọi get_order hay không.
+        order = None if order_number is None else self.get_order(order_number)
         if not reason.strip():
             raise ToolError("Chưa chuyển cho nhân viên vì reason đang trống. Hãy ghi khách cần gì và phần nào chưa kiểm tra được.")
         with self._lock:
             # Cùng key là host đang thử lại cùng một tool_use, nên không ghi thêm việc mới. key bắt đầu bằng mã email.
             task = self.staff_tasks.setdefault(key, {"task_id": f"S-{len(self.staff_tasks) + 1:03d}", "status": "waiting_for_staff",
-                                                     "key": key, "order_number": order_number, "reason": reason})
+                                                     "key": key, "order_number": order_number, "order": order, "reason": reason})
         return {"task_id": task["task_id"], "status": task["status"]}
 
     def propose_refund(self, order_number, products, pending_proposal_id, customer_quote, key, email):
