@@ -1,9 +1,11 @@
 """Chạy host với Claude thật và so với đáp án trong emails.json. Có tốn tiền API.
 
-Cách chạy: py -B -X utf8 run.py [id email ...]
+Cách chạy: py -B -X utf8 run.py [--runs 6] [id email ...]
+Mỗi email chạy nhiều lượt, vì model có thể trả lời khác nhau.
 Cần: py -m pip install -r requirements.txt, và API key trong environment variable L3_COURSE_API_KEY.
 Mọi email và đơn hàng ở đây đều là dữ liệu giả, nên lưu được cả thư trả lời vào results.json.
 """
+import argparse
 import json
 import os
 import sys
@@ -17,7 +19,6 @@ from tools import Shop
 
 HERE = Path(__file__).resolve().parent
 LOG = HERE / "tool-log.jsonl"
-RUNS = 3  # số lần chạy mỗi email, vì model có thể trả lời khác nhau
 
 
 def run(case, number, client):
@@ -37,15 +38,19 @@ def run(case, number, client):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("ids", nargs="*")
+    parser.add_argument("--runs", type=int, default=3)
+    args = parser.parse_args()
     key = os.environ.get("L3_COURSE_API_KEY")
     if not key:
         sys.exit("Chưa có L3_COURSE_API_KEY. Hãy lưu key rồi mở lại terminal hoặc ứng dụng.")
     # SDK tự thử lại lỗi tạm thời của API (429, 5xx, timeout) và làm theo retry-after
     client = anthropic.Anthropic(api_key=key, max_retries=MAX_RETRIES, timeout=60)
     cases = json.loads((HERE / "emails.json").read_text(encoding="utf-8"))
-    cases = [c for c in cases if not sys.argv[1:] or c["id"] in sys.argv[1:]]
+    cases = [c for c in cases if not args.ids or c["id"] in args.ids]
     with ThreadPoolExecutor(5) as pool:
-        done = list(pool.map(lambda job: run(*job, client), [(c, n) for c in cases for n in range(1, RUNS + 1)]))
+        done = list(pool.map(lambda job: run(*job, client), [(c, n) for c in cases for n in range(1, args.runs + 1)]))
     LOG.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for log, _ in done for e in log), encoding="utf-8", newline="\n")
     results = [r for _, r in done]
     (HERE / "results.json").write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")

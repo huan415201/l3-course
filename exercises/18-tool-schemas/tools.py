@@ -2,9 +2,11 @@
 
 Quy tắc nằm trong code ở đây (hard limit), không dựa vào lời dặn trong description.
 """
+import html
 import json
 import re
 import threading
+import unicodedata
 from decimal import Decimal
 from pathlib import Path
 
@@ -51,6 +53,11 @@ def schema_errors(schema, value):
 
 def normalize(text):
     return " ".join(re.findall(r"\w+", text.casefold()))
+
+
+def plain(text):
+    """Bỏ khác biệt về khoảng trắng, chữ hoa, cách mã hóa dấu tiếng Việt và ký tự HTML đã escape."""
+    return " ".join(unicodedata.normalize("NFC", html.unescape(text)).casefold().split())
 
 
 def find(text, products):
@@ -114,23 +121,26 @@ class Shop:
         with self._lock:
             self.proposals[order_number]["status"] = "in_review"
 
-    def propose_refund(self, order_number, products, pending_proposal_id, key):
+    def propose_refund(self, order_number, products, pending_proposal_id, customer_quote, key, email):
         with self._lock:  # hai lần gọi cùng lúc không thể cùng tạo đề xuất
-            request = (order_number, products, pending_proposal_id)
+            request = (order_number, products, pending_proposal_id, customer_quote)
             if key in self.answered:
                 old_request, result = self.answered[key]
                 if old_request != request:
                     raise ToolError("Chưa tạo đề xuất mới vì mã yêu cầu này đã dùng cho nội dung khác. Hãy báo khách rằng nhân viên sẽ xem.",
                                     needs_staff=True)
                 return result
-            action, proposal = self._save_proposal(order_number, products, pending_proposal_id)
-            result = {"action": action, **proposal}  # bản sao, nên lần cập nhật sau không làm đổi kết quả đã trả
+            action, proposal = self._save_proposal(order_number, products, pending_proposal_id, customer_quote, email)
+            result = {"action": action, **{k: v for k, v in proposal.items() if k != "customer_quotes"}}  # bản sao, nên lần cập nhật sau không làm đổi kết quả đã trả
             self.answered[key] = (request, result)
             return result
 
-    def _save_proposal(self, order_number, products, pending_id):
+    def _save_proposal(self, order_number, products, pending_id, quote, email):
         """Trả về (action, đề xuất). action là created, updated hoặc unchanged."""
         amount, names = self._refund_amount(order_number, products)
+        if not quote or not plain(quote) or plain(quote) not in plain(email):
+            raise ToolError("Chưa thay đổi gì vì customer_quote không phải câu nguyên văn trong email. Hãy chép đúng câu khách nói muốn "
+                            "trả game nào. Nếu email không có câu như vậy, đừng gọi lại mà hãy hỏi khách muốn trả game nào.")
         pending = self.proposals.get(order_number)
         if pending is None:
             if pending_id is not None:
@@ -138,7 +148,8 @@ class Shop:
                                 "là null. Hãy xem lại đơn bằng get_order.")
             self.proposals[order_number] = {
                 "proposal_id": f"P-{len(self.proposals) + 1:03d}", "status": "waiting_for_staff",
-                "order_number": order_number, "products": names, "amount_usd": amount}
+                "order_number": order_number, "products": names, "amount_usd": amount,
+                "customer_quotes": [quote]}  # cho nhân viên đọc khi duyệt
             return "created", self.proposals[order_number]
         if set(names) == set(pending["products"]):
             return "unchanged", pending
@@ -151,6 +162,7 @@ class Shop:
                             "Nếu khách muốn đổi, chỉ gửi game mới. Ghi mã đề xuất đó vào pending_proposal_id. "
                             "Nếu không rõ khách muốn thêm hay đổi, hãy hỏi lại khách.")
         pending.update(products=names, amount_usd=amount)
+        pending["customer_quotes"].append(quote)
         return "updated", pending
 
     def _refund_amount(self, order_number, products):
@@ -174,8 +186,8 @@ class Shop:
             chosen[found[0]["id"]] = found[0]["name"]  # khách ghi trùng một game thì chỉ tính một lần
         return sum(paid[i] for i in chosen), list(chosen.values())
 
-    def run(self, name, arguments, key=None):
-        """Cửa duy nhất để chạy tool. key do host tạo, không phải do model. Trả về {"content", "is_error", "needs_staff"}."""
+    def run(self, name, arguments, key=None, email=""):
+        """Cửa duy nhất để chạy tool. key và email do host truyền, không phải do model. Trả về {"content", "is_error", "needs_staff"}."""
         try:
             if name not in SCHEMAS:
                 raise ToolError(f"Không có tool tên '{name}'. Chỉ dùng: {', '.join(SCHEMAS)}.")
@@ -187,7 +199,7 @@ class Shop:
             if name == "propose_refund":
                 if not key:
                     raise ValueError("host phải truyền idempotency key cho tool ghi dữ liệu")
-                arguments = {**arguments, "key": key}
+                arguments = {**arguments, "key": key, "email": email}
             result = getattr(self, name)(**arguments)
         except ToolError as error:
             return {"content": str(error), "is_error": True, "needs_staff": error.needs_staff}

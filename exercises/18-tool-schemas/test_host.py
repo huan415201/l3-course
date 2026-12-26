@@ -55,7 +55,7 @@ class HostTest(unittest.TestCase):
 
     def test_sample_email_uses_four_tools(self):
         model = FakeModel([tool("get_order", order_number="ORD-10001"), tool("check_stock", product="Zelda"), tool("check_sale", product="Zelda")],
-                          [tool("propose_refund", order_number="ORD-10001", products=["Hades"], pending_proposal_id=None)], "Thư")
+                          [tool("propose_refund", order_number="ORD-10001", products=["Hades"], pending_proposal_id=None, customer_quote="Xin chào")], "Thư")
         self.assertEqual(self.handle(model), {"answer": "Thư", "needs_staff": [], "tool_uses": 4})
         self.assertEqual([r["tool_use_id"] for r in model.results(1)], ["toolu_1_0", "toolu_1_1", "toolu_1_2"])
 
@@ -107,8 +107,8 @@ class HostTest(unittest.TestCase):
 
     def test_staff_is_told_when_tool_promises_staff(self):
         shop = Shop()
-        call = {"order_number": "ORD-10001", "pending_proposal_id": None}
-        shop.run("propose_refund", {**call, "products": ["Hades"]}, "k0")
+        call = {"order_number": "ORD-10001", "pending_proposal_id": None, "customer_quote": "xin chào"}
+        shop.run("propose_refund", {**call, "products": ["Hades"]}, "k0", "xin chào")
         shop.start_review("ORD-10001")
         model = FakeModel([tool("propose_refund", **call, products=["Zelda"])], "Thư")
         self.assertIn("P-001", self.handle(model, shop)["needs_staff"][0])
@@ -128,7 +128,8 @@ class HostTest(unittest.TestCase):
     def test_log_has_tool_uses_but_no_email_or_answer(self):
         with tempfile.TemporaryDirectory() as folder:
             log = Path(folder) / "log.jsonl"
-            self.handle(FakeModel([tool("check_stock", product="Hades")], "Bí mật"), log=log)
+            self.handle(FakeModel([tool("propose_refund", order_number="ORD-10001", products=["Hades"], pending_proposal_id=None,
+                                        customer_quote="xin chào")], "Bí mật"), log=log)
             text = log.read_text(encoding="utf-8")
         self.assertEqual([json.loads(line)["event"] for line in text.splitlines()], ["response", "tool", "response", "end"])
         self.assertNotIn("xin chào", text)

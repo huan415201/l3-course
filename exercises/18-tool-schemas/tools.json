@@ -54,9 +54,13 @@
         "pending_proposal_id": {
           "type": ["string", "null"],
           "description": "Mã đề xuất đang chờ của đơn này, lấy từ get_order. Dùng null nếu get_order cho thấy đơn chưa có đề xuất nào. Không tự đoán mã."
+        },
+        "customer_quote": {
+          "type": ["string", "null"],
+          "description": "Câu trong email cho thấy khách muốn trả những game này, chép nguyên văn từng chữ. Nhân viên sẽ đọc câu này khi duyệt. Dùng null nếu trong email không có câu nào nói rõ khách muốn trả game nào."
         }
       },
-      "required": ["order_number", "products", "pending_proposal_id"],
+      "required": ["order_number", "products", "pending_proposal_id", "customer_quote"],
       "additionalProperties": false
     }
   }

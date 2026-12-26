@@ -26,6 +26,13 @@ class AccessDenied(Exception):
     """Chương trình không có quyền. Gọi lại cũng vô ích, phải báo người phụ trách."""
 
 
+def hide_quote(arguments):
+    """Log không được chứa lời của khách, nên chỉ ghi độ dài câu trích."""
+    if isinstance(arguments, dict) and isinstance(arguments.get("customer_quote"), str):
+        return {**arguments, "customer_quote": f"<{len(arguments['customer_quote'])} ký tự>"}
+    return arguments
+
+
 def failed(text):
     return {"content": text, "is_error": True}
 
@@ -44,10 +51,10 @@ class Host:
             with open(self.log, "a", encoding="utf-8", newline="\n") as file:
                 file.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
-    def run_tool(self, block, key, reasons):
+    def run_tool(self, block, key, email, reasons):
         for attempt in range(MAX_RETRIES + 1):
             try:
-                result = self.shop.run(block.name, block.input, key)
+                result = self.shop.run(block.name, block.input, key, email)
                 if result.pop("needs_staff"):  # dấu hiệu cho host, không gửi cho model
                     reasons.append(f"{block.name}: {result['content']}")
                 return result
@@ -89,9 +96,10 @@ class Host:
                     result = failed(f"Chưa chạy. Bạn đã gọi {block.name} với input này {MAX_SAME} lần. "
                                     "Hãy dùng kết quả đã có, hoặc báo khách là chưa kiểm tra được.")
                 else:
-                    result = self.run_tool(block, f"{email_id}:{block.id}", reasons)
+                    result = self.run_tool(block, f"{email_id}:{block.id}", email, reasons)
                 results.append({"type": "tool_result", "tool_use_id": block.id, **result})
-                self.write_log(email_id=email_id, event="tool", tool_use_id=block.id, name=block.name, input=block.input, **result)
+                self.write_log(email_id=email_id, event="tool", tool_use_id=block.id, name=block.name,
+                               input=hide_quote(block.input), **result)
             # Mọi kết quả nằm trong một message. Giữ nguyên content của model, kể cả khối thinking.
             messages.append({"role": "assistant", "content": response.content})
             if used >= MAX_TOOL_USES:
