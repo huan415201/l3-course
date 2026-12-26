@@ -1,0 +1,8 @@
+[
+  {
+    "id": "mau-ba-viec",
+    "email": "Tôi muốn trả Hades trong đơn ORD-10001. Còn Zelda không, có đang giảm giá không?",
+    "expected_tools": ["check_sale", "check_stock", "get_order", "propose_refund"],
+    "expected_proposal": {"order_number": "ORD-10001", "products": ["Hades"], "amount_usd": 25}
+  }
+]
