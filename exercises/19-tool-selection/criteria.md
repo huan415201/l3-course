@@ -36,3 +36,10 @@
 ## Sau lần đo holdout thứ hai
 
 Kết quả: chọn tool 52/60 và 1 lượt hứa suông (k03), nên chưa đạt. Bộ này giờ là dev. `dev.2.json` gộp 40 email của hai bộ. Người học chọn để code gắn thông tin đơn cho nhân viên, nên ở 7 email chỉ cần nhân viên xử lý đơn, `get_order` là `optional`: gọi một lần hay không gọi đều đúng. Điểm hai lần đo trước không tính lại.
+
+# Lần đo holdout thứ ba, chốt trước khi có email mới
+
+- **Cấu hình đo:** `tools.v6.json`, code và system prompt ở commit này. Không sửa gì cho tới khi đo xong.
+- **Bộ đo:** 20 email mới viết từ `email-prompt.3.md`, mỗi email 3 lượt.
+- **Ngưỡng:** bốn chỉ số và bốn ngưỡng như lần hai: chọn tool từ 95%, `input` từ 95%, 0 đề xuất sai, 0 lượt hứa suông.
+- **`optional`:** email chỉ cần nhân viên xử lý một đơn thì `get_order` gọi một lần hay không gọi đều đúng. Người học đã đồng ý trước khi có email.

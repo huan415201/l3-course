@@ -2,6 +2,7 @@
 
 Cách chạy: py -B -X utf8 write_emails.py <file prompt> <file kết quả> <chữ đầu của id>
 Bộ một: email-prompt.md holdout-emails.json h. Bộ hai: email-prompt.2.md holdout-emails.2.json k.
+Bộ ba: email-prompt.3.md holdout-emails.3.json m.
 """
 import json
 import os
