@@ -75,6 +75,7 @@ Quyết định ở bài 18 (T01):
 - `products` luôn là danh sách đầy đủ. Muốn cập nhật, model phải ghi đúng `pending_proposal_id`, mã chỉ có trong kết quả của `get_order` hoặc trong lời báo lỗi. Thiếu hoặc sai mã thì tool không sửa gì.
 - Mỗi email được tối đa 10 `tool_use`, vì email mẫu ba việc cần 4. Cùng tool và cùng input thì tối đa 2 lần. Chạm giới hạn thì gọi model lần cuối với `tool_choice: none` và báo nhân viên.
 - Lỗi tạm thời thì host thử lại tối đa 3 lần. Lỗi quyền thì không thử lại, báo người phụ trách.
+- Bài 19 đo chọn tool với mô tả v6 (`exercises/19-tool-selection/tools.v6.json`): đạt ngưỡng ở lần holdout thứ ba. Đây là bộ mô tả dùng cho các bài sau.
 - Vòng lặp ở bài 18 tự viết và gọi thẳng Claude API để hiểu cách hoạt động. Mốc 4 vẫn dùng LangChain.
 
 ## 6. Công cụ
@@ -102,7 +103,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 |---|---|---|---|
 | 1. Prompting (P01–P03) | Phân loại email, chống injection | Đúng schema ít nhất 90%, tốt hơn trên holdout | Đã làm bài 1–10 |
 | 2. Skill (S01, S03–S07) | Skill xử lý yêu cầu hoàn tiền | Có đo trigger và kết quả so với khi không có skill | Đã làm bài 11–17, bản `1.0.0-rc.1`, chờ peer review |
-| 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Đang làm: xong T01 ở bài 18 |
+| 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Đang làm: xong T01 ở bài 18 và 19 |
 | 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Chưa làm |
 | 5. Multi-agent (M01–M03) | Ba agent con, mỗi agent là một tool của agent chính | Có so sánh với một agent | Chưa làm |
 | 6. Orchestrator (O01–O03) | Chia việc và gộp kết quả | Một agent lỗi thì vẫn trả được phần còn lại và báo phần thiếu | Chưa làm |

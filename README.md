@@ -28,6 +28,7 @@ Mọi email, đơn hàng và khách hàng trong repo đều là dữ liệu gi�
 | [16](exercises/16-skill-workflow/summary.md) | Checklist, validator và vòng lặp có giới hạn (S06) |
 | [17](exercises/17-skill-release/summary.md) | Version, changelog, registry và đánh giá phát hành (S07) |
 | [18](exercises/18-tool-schemas/summary.md) | Tool schema, host và log gọi tool (T01) |
+| [19](exercises/19-tool-selection/summary.md) | Đo tỉ lệ chọn đúng tool trên ba bộ holdout (T01) |
 
 `pdf-helper/` là bài thực hành riêng cho mốc Skill. Kết quả đo nằm ở `trigger-report.md` và `outcome-report.md`.
 
@@ -47,6 +48,8 @@ py exercises/15-skill-permissions/test_review.py
 py exercises/16-skill-workflow/test_validate.py
 py exercises/18-tool-schemas/test_tools.py
 py exercises/18-tool-schemas/test_host.py
+py exercises/19-tool-selection/test_scoring.py
+py exercises/19-tool-selection/test_ask_staff.py
 ```
 
 ## Chạy phép đo với model thật
@@ -59,4 +62,4 @@ py -X utf8 exercises/08-reduce-hallucination/run.py
 
 Lệnh này ghi đè `results.json` của bài. File `summary.md` của từng bài ghi rõ script và kết quả.
 
-Riêng bài 18 gọi thẳng Claude API nên tính tiền riêng. Cách chạy ghi ở đầu file `exercises/18-tool-schemas/run.py`.
+Riêng bài 18 và 19 gọi thẳng Claude API nên tính tiền riêng. Cách chạy ghi ở đầu file `exercises/18-tool-schemas/run.py` và `exercises/19-tool-selection/evaluate.py`.
