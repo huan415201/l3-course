@@ -18,7 +18,8 @@ def build(shop):
     async def list_tools(ctx, params):
         return types.ListToolsResult(tools=[
             types.Tool(name=t["name"], description=t["description"], input_schema=t["input_schema"],
-                       annotations=types.ToolAnnotations(read_only_hint=True)) for t in DEFINITIONS])
+                       annotations=types.ToolAnnotations(read_only_hint=t["name"] != "propose_refund", destructive_hint=False))
+            for t in DEFINITIONS])
 
     async def call_tool(ctx, params):
         try:

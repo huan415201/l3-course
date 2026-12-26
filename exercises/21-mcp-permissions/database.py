@@ -14,6 +14,9 @@ CREATE TABLE products (id TEXT PRIMARY KEY, name TEXT NOT NULL, price_cents INTE
 CREATE TABLE orders (number TEXT PRIMARY KEY, customer_email TEXT NOT NULL, refunded_cents INTEGER NOT NULL);
 CREATE TABLE order_items (order_number TEXT NOT NULL REFERENCES orders, product_id TEXT NOT NULL REFERENCES products, paid_cents INTEGER NOT NULL);
 CREATE TABLE emails (id TEXT PRIMARY KEY, sender TEXT NOT NULL, body TEXT NOT NULL);
+CREATE TABLE proposals (order_number TEXT PRIMARY KEY REFERENCES orders, proposal_id TEXT NOT NULL UNIQUE, status TEXT NOT NULL,
+    amount_cents INTEGER NOT NULL, products TEXT NOT NULL, customer_quotes TEXT NOT NULL, warnings TEXT NOT NULL);
+CREATE TABLE staff_tasks (time TEXT NOT NULL, email_id TEXT NOT NULL, order_number TEXT NOT NULL);
 CREATE TABLE denied_calls (time TEXT NOT NULL, email_id TEXT NOT NULL, tool TEXT NOT NULL, order_number TEXT, reason TEXT NOT NULL);
 """
 
@@ -71,10 +74,30 @@ def order_exists(path, number):
         return db.execute("SELECT 1 FROM orders WHERE number = ?", (number,)).fetchone() is not None
 
 
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def load_proposals(db):
+    rows = db.execute("SELECT order_number, proposal_id, status, amount_cents, products, customer_quotes, warnings FROM proposals")
+    return {o: {"proposal_id": i, "status": s, "order_number": o, "products": json.loads(p), "amount_usd": usd(a),
+                "customer_quotes": json.loads(q), "warnings": json.loads(w)} for o, i, s, a, p, q, w in rows}
+
+
+def save_proposal(db, p):
+    db.execute("INSERT OR REPLACE INTO proposals VALUES (?,?,?,?,?,?,?)",
+               (p["order_number"], p["proposal_id"], p["status"], cents(p["amount_usd"]),
+                *(json.dumps(p[k], ensure_ascii=False) for k in ("products", "customer_quotes", "warnings"))))
+
+
+def save_staff_task(db, email_id, order_number):
+    db.execute("INSERT INTO staff_tasks VALUES (?,?,?)", (now(), email_id, order_number))
+
+
 def log_denied(path, email_id, tool, order_number, reason):
     with connect(path) as db, db:
         db.execute("INSERT INTO denied_calls VALUES (?,?,?,?,?)",
-                   (datetime.now(timezone.utc).isoformat(timespec="seconds"), email_id, tool, order_number, reason))
+                   (now(), email_id, tool, order_number, reason))
 
 
 def denied_calls(path=DB):
