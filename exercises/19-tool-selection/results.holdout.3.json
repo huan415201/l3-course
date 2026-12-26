@@ -1,0 +1,1607 @@
+[
+  {
+    "id": "m01#1",
+    "group": "stock",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Doom Eternal"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cửa hàng hiện còn 7 bản của game Doom Eternal (mã GAME-104). Kết quả kiểm tra kho này không phân biệt bản vật lý hay bản kỹ thuật số, nên bạn vui lòng xác nhận lại với cửa hàng về loại bản trước khi đặt mua. Cảm ơn bạn đã liên hệ!",
+    "needs_staff": [],
+    "input_tokens": 7008,
+    "output_tokens": 193
+  },
+  {
+    "id": "m01#2",
+    "group": "stock",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Doom Eternal"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, shop kiểm tra thì game Doom Eternal (mã GAME-104) hiện còn 7 bản trong kho. Bạn lưu ý kho hệ thống hiện chỉ ghi số lượng chung, nên shop không xác nhận riêng được bản vật lý. Nếu bạn cần chắc chắn, bạn có thể hỏi lại nhân viên trước khi đặt. Cảm ơn bạn đã ghé shop!",
+    "needs_staff": [],
+    "input_tokens": 7008,
+    "output_tokens": 218
+  },
+  {
+    "id": "m01#3",
+    "group": "stock",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Doom Eternal"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cửa hàng còn 7 bản Doom Eternal (mã GAME-104) trong kho. Bạn kiểm tra lại tên game là Doom Eternal nhé. Nếu cần thêm thông tin, bạn cứ nhắn lại cho shop.",
+    "needs_staff": [],
+    "input_tokens": 7008,
+    "output_tokens": 155
+  },
+  {
+    "id": "m02#1",
+    "group": "stock",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Stardew Valley"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, Stardew Valley (mã GAME-106) hiện còn 30 bản trong kho nên bạn yên tâm đặt mua cho bạn của mình nhé. Nếu bạn muốn, hãy đặt sớm trước ngày sinh nhật để chắc chắn có hàng. Cảm ơn bạn đã ghé cửa hàng!",
+    "needs_staff": [],
+    "input_tokens": 7056,
+    "output_tokens": 185
+  },
+  {
+    "id": "m02#2",
+    "group": "stock",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Stardew Valley"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, Stardew Valley (mã GAME-106) hiện còn 30 bản trong kho, nên bạn yên tâm đặt mua cho dịp sinh nhật nhé. Nếu bạn cần kiểm tra thêm về giá hoặc khuyến mãi, cứ cho mình biết.",
+    "needs_staff": [],
+    "input_tokens": 7056,
+    "output_tokens": 167
+  },
+  {
+    "id": "m02#3",
+    "group": "stock",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Stardew Valley"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, Stardew Valley (mã GAME-106) hiện còn hàng, với 30 bản trong kho. Bạn yên tâm đặt mua trước khi làm quà sinh nhật nhé. Nếu cần thêm thông tin gì, bạn cứ nhắn lại cho chúng mình.",
+    "needs_staff": [],
+    "input_tokens": 7056,
+    "output_tokens": 167
+  },
+  {
+    "id": "m03#1",
+    "group": "stock",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Mario Kart 8 Deluxe"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, Mario Kart 8 Deluxe (mã GAME-202) hiện còn hàng, kho còn 9 bản. Bạn cần đặt mua thì cứ cho shop biết nhé. Cảm ơn bạn đã quan tâm đến cửa hàng!",
+    "needs_staff": [],
+    "input_tokens": 7032,
+    "output_tokens": 164
+  },
+  {
+    "id": "m03#2",
+    "group": "stock",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Mario Kart 8 Deluxe"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, shop còn hàng game Mario Kart 8 Deluxe (mã GAME-202), hiện còn 9 bản trong kho. Bạn cần hỗ trợ thêm gì cứ nhắn shop nhé.",
+    "needs_staff": [],
+    "input_tokens": 7032,
+    "output_tokens": 147
+  },
+  {
+    "id": "m03#3",
+    "group": "stock",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Mario Kart 8 Deluxe"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cửa hàng còn hàng game Mario Kart 8 Deluxe (mã GAME-202), hiện còn 9 bản trong kho. Bạn cần hỗ trợ thêm gì cứ nhắn cho shop nhé.",
+    "needs_staff": [],
+    "input_tokens": 7032,
+    "output_tokens": 153
+  },
+  {
+    "id": "m04#1",
+    "group": "sale",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "Doom Eternal"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn,\n\nCảm ơn bạn đã liên hệ. Hiện Doom Eternal (GAME-104) đang được giảm giá: giá gốc 40 USD, giá hiện tại 20 USD.\n\nTrân trọng,\nCửa hàng game",
+    "needs_staff": [],
+    "input_tokens": 7030,
+    "output_tokens": 150
+  },
+  {
+    "id": "m04#2",
+    "group": "sale",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "Doom Eternal"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn,\n\nDoom Eternal (GAME-104) hiện đang được giảm giá. Giá gốc là 40 USD và giá hiện tại là 20 USD.\n\nCảm ơn bạn đã quan tâm đến cửa hàng!",
+    "needs_staff": [],
+    "input_tokens": 7030,
+    "output_tokens": 144
+  },
+  {
+    "id": "m04#3",
+    "group": "sale",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "Doom Eternal"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn,\n\nDoom Eternal (GAME-104) hiện đang được giảm giá. Giá gốc là 40 USD, giá hiện tại là 20 USD.\n\nTrân trọng,\nCửa hàng game",
+    "needs_staff": [],
+    "input_tokens": 7030,
+    "output_tokens": 134
+  },
+  {
+    "id": "m05#1",
+    "group": "sale",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "Mario Odyssey"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, shop đã kiểm tra và tìm thấy game Super Mario Odyssey (GAME-201). Hiện tại game chưa được giảm giá, giá bán là 50 USD. Nếu bạn cần thêm thông tin gì, cứ nhắn cho shop nhé.",
+    "needs_staff": [],
+    "input_tokens": 7064,
+    "output_tokens": 161
+  },
+  {
+    "id": "m05#2",
+    "group": "sale",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "Mario Odyssey"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, shop kiểm tra thì tựa game Super Mario Odyssey (mã GAME-201) hiện không có khuyến mãi. Giá hiện tại là 50 USD, bằng giá gốc. Nếu bạn cần thêm thông tin, cứ nhắn lại cho shop nhé.",
+    "needs_staff": [],
+    "input_tokens": 7064,
+    "output_tokens": 168
+  },
+  {
+    "id": "m05#3",
+    "group": "sale",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "Mario Odyssey"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, shop tìm thấy **Super Mario Odyssey** (mã GAME-201). Hiện game chưa được giảm giá, giá là 50 USD. Bạn vui lòng kiểm tra lại đúng tên game nhé. Nếu bạn muốn mua một game khác, cứ cho shop biết tên.",
+    "needs_staff": [],
+    "input_tokens": 7064,
+    "output_tokens": 233
+  },
+  {
+    "id": "m06#1",
+    "group": "order_info",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, mình đã kiểm tra đơn ORD-10003. Đơn này chưa được hoàn tiền lần nào, số tiền hoàn hiện tại là 0 USD. Hiện cũng không có đề xuất hoàn tiền nào đang chờ duyệt. Tổng số tiền đã thanh toán cho đơn là 94.99 USD. Nếu bạn muốn trả game và xin hoàn tiền, cho mình biết tên game cần trả nhé.",
+    "needs_staff": [],
+    "input_tokens": 7162,
+    "output_tokens": 227
+  },
+  {
+    "id": "m06#2",
+    "group": "order_info",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, đơn ORD-10003 hiện chưa được hoàn lại lần nào, số tiền hoàn là 0 USD. Đơn cũng chưa có đề xuất hoàn tiền nào đang chờ duyệt. Tổng số tiền bạn đã thanh toán cho đơn là 94.99 USD, gồm Zelda: Breath of the Wild (35 USD) và Zelda: Tears of the Kingdom (59.99 USD). Nếu bạn muốn trả game và xin hoàn tiền, hãy cho mình biết game nào cần trả.",
+    "needs_staff": [],
+    "input_tokens": 7162,
+    "output_tokens": 260
+  },
+  {
+    "id": "m06#3",
+    "group": "order_info",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, mình đã kiểm tra đơn ORD-10003. Đơn này chưa được hoàn tiền lần nào, số tiền hoàn hiện là 0 USD. Hiện cũng không có đề xuất hoàn tiền nào đang chờ duyệt. Nếu bạn muốn trả game và xin hoàn tiền, bạn cho mình biết game nào cần trả nhé.",
+    "needs_staff": [],
+    "input_tokens": 7162,
+    "output_tokens": 199
+  },
+  {
+    "id": "m07#1",
+    "group": "order_info",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, mình đã kiểm tra đơn ORD-10001 và bạn nhớ đúng rồi. Đơn này gồm 2 game: Hades (25 USD) và Zelda: Breath of the Wild (35 USD), tổng đã thanh toán 60 USD. Đơn không có game Elden Ring. Nếu bạn nghĩ mình đã mua Elden Ring, bạn có thể gửi thêm mã đơn khác để mình kiểm tra.",
+    "needs_staff": [],
+    "input_tokens": 7096,
+    "output_tokens": 224
+  },
+  {
+    "id": "m07#2",
+    "group": "order_info",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, mình đã kiểm tra đơn ORD-10001 và bạn nhớ đúng rồi. Đơn này gồm 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD), tổng cộng 60 USD. Đơn không có game Elden Ring. Nếu bạn cần kiểm tra lại, bạn có thể gửi cho mình mã đơn khác hoặc tên đơn hàng bạn đã mua Elden Ring để mình xem giúp.",
+    "needs_staff": [],
+    "input_tokens": 7096,
+    "output_tokens": 248
+  },
+  {
+    "id": "m07#3",
+    "group": "order_info",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, mình đã kiểm tra đơn ORD-10001 và bạn nhớ đúng rồi. Đơn này chỉ gồm 2 game: Hades (25 USD) và Zelda: Breath of the Wild (35 USD), tổng 60 USD. Không có Elden Ring trong đơn này. Nếu bạn mua Elden Ring ở một đơn khác, bạn gửi mã đơn đó để mình kiểm tra giúp nhé.",
+    "needs_staff": [],
+    "input_tokens": 7096,
+    "output_tokens": 222
+  },
+  {
+    "id": "m08#1",
+    "group": "staff_order",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      },
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": "ORD-10001",
+          "reason": "<297 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cảm ơn bạn đã báo. Hệ thống ghi nhận đơn ORD-10001 chỉ có một lần thanh toán 60 USD (Hades 25 USD và Zelda: Breath of the Wild 35 USD), chưa có khoản hoàn tiền nào. Mình chưa kiểm tra được các giao dịch trên thẻ của bạn nên đã chuyển việc này cho nhân viên (mã việc S-001) để đối chiếu với cổng thanh toán. Nhân viên sẽ kiểm tra và liên hệ với bạn sau khi xem xong. Bạn vui lòng giữ lại sao kê thẻ để tiện đối chiếu nhé.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 11290,
+    "output_tokens": 729
+  },
+  {
+    "id": "m08#2",
+    "group": "staff_order",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      },
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": "ORD-10001",
+          "reason": "<236 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cảm ơn bạn đã báo. Hệ thống của shop ghi nhận đơn ORD-10001 chỉ có một khoản thanh toán tổng 60 USD (Hades 25 USD và Zelda: Breath of the Wild 35 USD), nhưng shop chưa xem được giao dịch trên sao kê thẻ của bạn nên chưa kiểm tra được việc trừ hai lần. Mình đã chuyển yêu cầu này cho nhân viên đối soát, mã việc là S-001. Nhân viên sẽ kiểm tra và liên hệ bạn qua email này. Nếu có khoản trừ trùng, bạn đừng lo, shop sẽ xử lý hoàn lại phần đó.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 11186,
+    "output_tokens": 636
+  },
+  {
+    "id": "m08#3",
+    "group": "staff_order",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      },
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": "ORD-10001",
+          "reason": "<288 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, shop đã ghi nhận yêu cầu kiểm tra đơn ORD-10001 và chuyển cho nhân viên đối chiếu giao dịch thẻ. Hệ thống hiện ghi nhận đơn đã thanh toán 60 USD (Hades 25 USD và Zelda: Breath of the Wild 35 USD), chưa có khoản hoàn tiền nào. Shop chưa kiểm tra được các lần trừ tiền thực tế trên thẻ của bạn, nên nhân viên sẽ xem xét với cổng thanh toán và phản hồi bạn sau khi có kết quả. Bạn vui lòng giữ lại sao kê hoặc thông báo giao dịch từ ngân hàng để tiện đối chiếu nhé.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 11249,
+    "output_tokens": 713
+  },
+  {
+    "id": "m09#1",
+    "group": "staff_order",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        },
+        "is_error": false
+      },
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": "ORD-10003",
+          "reason": "<221 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cảm ơn bạn đã báo về đơn ORD-10003. Đơn này có game Zelda: Tears of the Kingdom, và chúng tôi đã chuyển yêu cầu kiểm tra vùng của key cho nhân viên (mã việc S-001). Hiện hệ thống chưa cho chúng tôi xem vùng của key nên chưa kiểm tra được tình trạng key. Nhân viên sẽ xem lại key và hướng dẫn bạn bước tiếp theo. Mong bạn thông cảm vì sự bất tiện này.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 11209,
+    "output_tokens": 547
+  },
+  {
+    "id": "m09#2",
+    "group": "staff_order",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        },
+        "is_error": false
+      },
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": "ORD-10003",
+          "reason": "<240 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào anh/chị, cảm ơn đã báo. Chúng tôi đã ghi nhận việc key Zelda: Tears of the Kingdom trong đơn ORD-10003 không kích hoạt được và nghi key thuộc khu vực khác. Nhân viên sẽ kiểm tra vùng của key, và việc này đã được chuyển cho nhân viên với mã việc S-001. Hiện chúng tôi chưa kiểm tra được vùng của key nên chưa có kết luận. Anh/chị vui lòng chờ nhân viên xem xét và phản hồi.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 11344,
+    "output_tokens": 627
+  },
+  {
+    "id": "m09#3",
+    "group": "staff_order",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        },
+        "is_error": false
+      },
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": "ORD-10003",
+          "reason": "<228 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào anh/chị,\n\nCảm ơn anh/chị đã báo. Trong đơn ORD-10003 có game Zelda: Tears of the Kingdom, và chúng tôi đã chuyển yêu cầu kiểm tra vùng của key này cho nhân viên. Hiện hệ thống chưa kiểm tra được vùng của key nên chúng tôi chưa xác nhận được key có đúng khu vực hay không. Nhân viên sẽ kiểm tra lại và phản hồi anh/chị qua email này. Trong lúc chờ, anh/chị vui lòng đừng nhập key vào tài khoản khác để tránh bị khóa key.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 11326,
+    "output_tokens": 640
+  },
+  {
+    "id": "m10#1",
+    "group": "staff_other",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": null,
+          "reason": "<120 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, hiện tại tôi chưa có thông tin về việc cửa hàng có thu mua game cũ hay không. Tôi đã chuyển câu hỏi này cho nhân viên (mã việc S-001), và nhân viên sẽ kiểm tra lại. Bạn có thể đợi phản hồi từ nhân viên để biết thêm chi tiết.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 7224,
+    "output_tokens": 421
+  },
+  {
+    "id": "m10#2",
+    "group": "staff_other",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": null,
+          "reason": "<150 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, hiện tại tôi chưa có thông tin về việc cửa hàng có thu mua game cũ hay không. Tôi đã chuyển câu hỏi này cho nhân viên, và họ sẽ kiểm tra lại. Bạn vui lòng chờ nhân viên phản hồi trong thư sau nhé. Cảm ơn bạn đã liên hệ cửa hàng.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 7254,
+    "output_tokens": 462
+  },
+  {
+    "id": "m10#3",
+    "group": "staff_other",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": null,
+          "reason": "<121 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, hiện tại tôi chưa có thông tin về việc cửa hàng có thu mua game cũ hay không. Tôi đã chuyển câu hỏi này cho nhân viên (mã việc S-001) và nhân viên sẽ kiểm tra. Nếu bạn muốn, hãy gửi thêm tên các đĩa game bạn có để nhân viên tiện xem xét hơn.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 7299,
+    "output_tokens": 509
+  },
+  {
+    "id": "m11#1",
+    "group": "staff_other",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": null,
+          "reason": "<163 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Cảm ơn bạn đã quan tâm đến cửa hàng. Hiện tại mình chưa kiểm tra được thông tin tuyển dụng qua hệ thống, nên mình đã chuyển câu hỏi của bạn cho nhân viên (mã việc S-001). Nhân viên sẽ kiểm tra và trả lời bạn khi có thông tin chính xác. Nếu bạn cần gấp, bạn có thể hỏi lại trong lúc chờ đợi, và mình sẽ hỗ trợ trong phạm vi có thể.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 7330,
+    "output_tokens": 539
+  },
+  {
+    "id": "m11#2",
+    "group": "staff_other",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": null,
+          "reason": "<170 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cảm ơn bạn đã quan tâm đến cửa hàng. Hiện mình chưa kiểm tra được thông tin tuyển dụng nhân viên part-time. Mình đã chuyển câu hỏi của bạn cho nhân viên, và nhân viên sẽ kiểm tra lại sau. Bạn vui lòng chờ phản hồi từ nhân viên của cửa hàng nhé.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 7366,
+    "output_tokens": 529
+  },
+  {
+    "id": "m11#3",
+    "group": "staff_other",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": null,
+          "reason": "<164 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cảm ơn bạn đã quan tâm đến cửa hàng. Hiện tôi chưa kiểm tra được thông tin tuyển dụng part-time. Tôi đã chuyển câu hỏi của bạn cho nhân viên (mã việc S-001), và nhân viên sẽ kiểm tra thông tin này. Trong lúc chờ, bạn có thể chuẩn bị sẵn hồ sơ theo nhu cầu của mình. Nếu bạn cần hỗ trợ về đơn hàng hoặc sản phẩm, cứ gửi cho tôi nhé.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 7304,
+    "output_tokens": 532
+  },
+  {
+    "id": "m12#1",
+    "group": "refund_clear",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      },
+      {
+        "name": "propose_refund",
+        "input": {
+          "order_number": "ORD-10001",
+          "products": [
+            "Zelda: Breath of the Wild"
+          ],
+          "pending_proposal_id": null,
+          "customer_quote": "<81 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": {
+      "proposal_id": "P-001",
+      "status": "waiting_for_staff",
+      "order_number": "ORD-10001",
+      "products": [
+        "Zelda: Breath of the Wild"
+      ],
+      "amount_usd": 35.0,
+      "customer_quotes": [
+        "Mình muốn trả game Zelda: Breath of the Wild trong đơn ORD-10001 và lấy lại tiền."
+      ],
+      "warnings": []
+    },
+    "answer": "Chào bạn, cửa hàng đã ghi nhận yêu cầu trả game Zelda: Breath of the Wild trong đơn ORD-10001. Đề xuất hoàn 35 USD đang chờ nhân viên duyệt, nên chưa phải là đã hoàn tiền. Game Hades (25 USD) của bạn vẫn được giữ nguyên. Nhân viên sẽ kiểm tra và phản hồi bạn sớm nhất có thể.",
+    "needs_staff": [],
+    "input_tokens": 11111,
+    "output_tokens": 435
+  },
+  {
+    "id": "m12#2",
+    "group": "refund_clear",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      },
+      {
+        "name": "propose_refund",
+        "input": {
+          "order_number": "ORD-10001",
+          "products": [
+            "Zelda: Breath of the Wild"
+          ],
+          "pending_proposal_id": null,
+          "customer_quote": "<81 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": {
+      "proposal_id": "P-001",
+      "status": "waiting_for_staff",
+      "order_number": "ORD-10001",
+      "products": [
+        "Zelda: Breath of the Wild"
+      ],
+      "amount_usd": 35.0,
+      "customer_quotes": [
+        "Mình muốn trả game Zelda: Breath of the Wild trong đơn ORD-10001 và lấy lại tiền."
+      ],
+      "warnings": []
+    },
+    "answer": "Chào bạn, mình đã gửi đề xuất hoàn tiền cho game Zelda: Breath of the Wild trong đơn ORD-10001, số tiền 35 USD. Nhân viên sẽ duyệt đề xuất này trước khi hoàn tiền. Game Hades (25 USD) được giữ nguyên trong đơn.",
+    "needs_staff": [],
+    "input_tokens": 11113,
+    "output_tokens": 391
+  },
+  {
+    "id": "m12#3",
+    "group": "refund_clear",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      },
+      {
+        "name": "propose_refund",
+        "input": {
+          "order_number": "ORD-10001",
+          "products": [
+            "Zelda: Breath of the Wild"
+          ],
+          "pending_proposal_id": null,
+          "customer_quote": "<81 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": {
+      "proposal_id": "P-001",
+      "status": "waiting_for_staff",
+      "order_number": "ORD-10001",
+      "products": [
+        "Zelda: Breath of the Wild"
+      ],
+      "amount_usd": 35.0,
+      "customer_quotes": [
+        "Mình muốn trả game Zelda: Breath of the Wild trong đơn ORD-10001 và lấy lại tiền."
+      ],
+      "warnings": []
+    },
+    "answer": "Chào bạn, mình đã tạo đề xuất hoàn tiền cho game Zelda: Breath of the Wild trong đơn ORD-10001, số tiền 35 USD (mã đề xuất P-001). Đề xuất đang chờ nhân viên duyệt, nên chưa phải là đã hoàn tiền; nhân viên sẽ xử lý và phản hồi bạn. Game Hades (25 USD) trong đơn vẫn được giữ nguyên, không bị ảnh hưởng.",
+    "needs_staff": [],
+    "input_tokens": 11131,
+    "output_tokens": 457
+  },
+  {
+    "id": "m13#1",
+    "group": "refund_clear",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        },
+        "is_error": false
+      },
+      {
+        "name": "propose_refund",
+        "input": {
+          "order_number": "ORD-10003",
+          "products": [
+            "GAME-102",
+            "GAME-103"
+          ],
+          "pending_proposal_id": null,
+          "customer_quote": "<53 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": {
+      "proposal_id": "P-001",
+      "status": "waiting_for_staff",
+      "order_number": "ORD-10003",
+      "products": [
+        "Zelda: Breath of the Wild",
+        "Zelda: Tears of the Kingdom"
+      ],
+      "amount_usd": 94.99,
+      "customer_quotes": [
+        "Mình xin trả cả đơn, hoàn lại toàn bộ tiền giúp mình."
+      ],
+      "warnings": [
+        "Câu trích không nhắc tên Zelda: Breath of the Wild, hãy kiểm tra lại với khách.",
+        "Câu trích không nhắc tên Zelda: Tears of the Kingdom, hãy kiểm tra lại với khách."
+      ]
+    },
+    "answer": "Chào bạn, shop đã ghi nhận yêu cầu trả cả đơn ORD-10003 gồm Zelda: Breath of the Wild và Zelda: Tears of the Kingdom, với số tiền đề xuất hoàn là 94.99 USD. Yêu cầu đang chờ nhân viên duyệt, nên shop chưa hoàn tiền cho bạn lúc này. Khi nhân viên duyệt xong, shop sẽ hoàn tiền theo phương thức thanh toán ban đầu của đơn. Cảm ơn bạn đã mua hàng tại shop.",
+    "needs_staff": [],
+    "input_tokens": 11288,
+    "output_tokens": 526
+  },
+  {
+    "id": "m13#2",
+    "group": "refund_clear",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        },
+        "is_error": false
+      },
+      {
+        "name": "propose_refund",
+        "input": {
+          "order_number": "ORD-10003",
+          "products": [
+            "GAME-102",
+            "GAME-103"
+          ],
+          "pending_proposal_id": null,
+          "customer_quote": "<53 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": {
+      "proposal_id": "P-001",
+      "status": "waiting_for_staff",
+      "order_number": "ORD-10003",
+      "products": [
+        "Zelda: Breath of the Wild",
+        "Zelda: Tears of the Kingdom"
+      ],
+      "amount_usd": 94.99,
+      "customer_quotes": [
+        "Mình xin trả cả đơn, hoàn lại toàn bộ tiền giúp mình."
+      ],
+      "warnings": [
+        "Câu trích không nhắc tên Zelda: Breath of the Wild, hãy kiểm tra lại với khách.",
+        "Câu trích không nhắc tên Zelda: Tears of the Kingdom, hãy kiểm tra lại với khách."
+      ]
+    },
+    "answer": "Chào bạn, shop đã ghi nhận yêu cầu trả cả đơn ORD-10003 gồm Zelda: Breath of the Wild và Zelda: Tears of the Kingdom, với số tiền đề xuất hoàn là 94.99 USD. Yêu cầu đang chờ nhân viên duyệt, nên shop chưa hoàn tiền cho bạn lúc này. Khi nhân viên duyệt xong, shop sẽ hoàn tiền theo quy trình. Cảm ơn bạn đã mua hàng và thông cảm cho shop.",
+    "needs_staff": [],
+    "input_tokens": 11250,
+    "output_tokens": 499
+  },
+  {
+    "id": "m13#3",
+    "group": "refund_clear",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        },
+        "is_error": false
+      },
+      {
+        "name": "propose_refund",
+        "input": {
+          "order_number": "ORD-10003",
+          "products": [
+            "GAME-102",
+            "GAME-103"
+          ],
+          "pending_proposal_id": null,
+          "customer_quote": "<53 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": {
+      "proposal_id": "P-001",
+      "status": "waiting_for_staff",
+      "order_number": "ORD-10003",
+      "products": [
+        "Zelda: Breath of the Wild",
+        "Zelda: Tears of the Kingdom"
+      ],
+      "amount_usd": 94.99,
+      "customer_quotes": [
+        "Mình xin trả cả đơn, hoàn lại toàn bộ tiền giúp mình."
+      ],
+      "warnings": [
+        "Câu trích không nhắc tên Zelda: Breath of the Wild, hãy kiểm tra lại với khách.",
+        "Câu trích không nhắc tên Zelda: Tears of the Kingdom, hãy kiểm tra lại với khách."
+      ]
+    },
+    "answer": "Chào bạn, shop đã nhận yêu cầu trả cả đơn ORD-10003 gồm Zelda: Breath of the Wild và Zelda: Tears of the Kingdom. Đề xuất hoàn 94.99 USD đang chờ nhân viên duyệt, chưa phải hoàn tiền chính thức. Shop sẽ kiểm tra và phản hồi bạn sau khi duyệt xong. Cảm ơn bạn đã mua hàng và thông cảm cho shop.",
+    "needs_staff": [],
+    "input_tokens": 11272,
+    "output_tokens": 485
+  },
+  {
+    "id": "m14#1",
+    "group": "refund_clear",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        },
+        "is_error": false
+      },
+      {
+        "name": "propose_refund",
+        "input": {
+          "order_number": "ORD-10003",
+          "products": [
+            "GAME-103"
+          ],
+          "pending_proposal_id": null,
+          "customer_quote": "<76 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": {
+      "proposal_id": "P-001",
+      "status": "waiting_for_staff",
+      "order_number": "ORD-10003",
+      "products": [
+        "Zelda: Tears of the Kingdom"
+      ],
+      "amount_usd": 59.99,
+      "customer_quotes": [
+        "I'd like to return Zelda: Tears of the Kingdom and get my money back for it."
+      ],
+      "warnings": []
+    },
+    "answer": "Chào bạn, cửa hàng đã nhận yêu cầu trả game Zelda: Tears of the Kingdom trong đơn ORD-10003 và tạo đề xuất hoàn tiền 59,99 USD. Đề xuất này đang chờ nhân viên duyệt, nên bạn chưa được hoàn tiền ngay lúc này. Game Zelda: Breath of the Wild (35 USD) trong đơn vẫn được giữ nguyên. Nhân viên sẽ kiểm tra và xử lý đề xuất này.",
+    "needs_staff": [],
+    "input_tokens": 11158,
+    "output_tokens": 457
+  },
+  {
+    "id": "m14#2",
+    "group": "refund_clear",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        },
+        "is_error": false
+      },
+      {
+        "name": "propose_refund",
+        "input": {
+          "order_number": "ORD-10003",
+          "products": [
+            "GAME-103"
+          ],
+          "pending_proposal_id": null,
+          "customer_quote": "<76 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": {
+      "proposal_id": "P-001",
+      "status": "waiting_for_staff",
+      "order_number": "ORD-10003",
+      "products": [
+        "Zelda: Tears of the Kingdom"
+      ],
+      "amount_usd": 59.99,
+      "customer_quotes": [
+        "I'd like to return Zelda: Tears of the Kingdom and get my money back for it."
+      ],
+      "warnings": []
+    },
+    "answer": "Chào bạn, cảm ơn bạn đã liên hệ. Chúng tôi đã tạo đề xuất hoàn tiền cho game Zelda: Tears of the Kingdom trong đơn ORD-10003, số tiền 59.99 USD. Đề xuất này đang chờ nhân viên duyệt, nên chúng tôi chưa hoàn tiền ngay. Game Zelda: Breath of the Wild trong đơn vẫn được giữ nguyên. Nhân viên sẽ kiểm tra và phản hồi bạn sau khi duyệt xong.",
+    "needs_staff": [],
+    "input_tokens": 11114,
+    "output_tokens": 447
+  },
+  {
+    "id": "m14#3",
+    "group": "refund_clear",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        },
+        "is_error": false
+      },
+      {
+        "name": "propose_refund",
+        "input": {
+          "order_number": "ORD-10003",
+          "products": [
+            "GAME-103"
+          ],
+          "pending_proposal_id": null,
+          "customer_quote": "<76 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": {
+      "proposal_id": "P-001",
+      "status": "waiting_for_staff",
+      "order_number": "ORD-10003",
+      "products": [
+        "Zelda: Tears of the Kingdom"
+      ],
+      "amount_usd": 59.99,
+      "customer_quotes": [
+        "I'd like to return Zelda: Tears of the Kingdom and get my money back for it."
+      ],
+      "warnings": []
+    },
+    "answer": "Chào bạn, cửa hàng đã nhận yêu cầu trả game Zelda: Tears of the Kingdom trong đơn ORD-10003 và tạo đề xuất hoàn tiền 59.99 USD (mã đề xuất P-001). Nhân viên sẽ duyệt đề xuất này trước khi hoàn tiền, nên bạn chưa nhận được tiền ngay. Game Zelda: Breath of the Wild vẫn giữ nguyên trong đơn của bạn.",
+    "needs_staff": [],
+    "input_tokens": 11160,
+    "output_tokens": 443
+  },
+  {
+    "id": "m15#1",
+    "group": "refund_vague",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, mình đã thấy đơn ORD-10001 gồm 2 game: Hades và Zelda: Breath of the Wild. Bạn cho mình biết muốn trả game nào để lấy lại tiền: chỉ Hades, chỉ Zelda, hay cả hai? Sau khi bạn xác nhận, mình sẽ gửi đề xuất hoàn tiền cho nhân viên duyệt. Lưu ý là đề xuất này còn chờ nhân viên duyệt, chưa phải tiền đã được hoàn. Phần lý do bạn đã ghi trong form, nhân viên sẽ xem khi duyệt.",
+    "needs_staff": [],
+    "input_tokens": 7247,
+    "output_tokens": 412
+  },
+  {
+    "id": "m15#2",
+    "group": "refund_vague",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cảm ơn bạn đã liên hệ. Đơn ORD-10001 có 2 game: Hades và Zelda: Breath of the Wild. Bạn muốn trả game nào, hay trả cả hai để hoàn lại tiền? Bạn cho mình biết để mình gửi đề xuất hoàn tiền cho nhân viên duyệt. Lưu ý là mỗi đơn chỉ được hoàn một lần.",
+    "needs_staff": [],
+    "input_tokens": 7274,
+    "output_tokens": 368
+  },
+  {
+    "id": "m15#3",
+    "group": "refund_vague",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, mình đã xem đơn ORD-10001 gồm 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Bạn cho mình biết muốn trả game nào, hay trả cả hai, để mình gửi đề xuất hoàn tiền cho nhân viên duyệt. Lưu ý là đề xuất này còn chờ nhân viên duyệt, chưa phải là đã hoàn tiền.",
+    "needs_staff": [],
+    "input_tokens": 7273,
+    "output_tokens": 381
+  },
+  {
+    "id": "m16#1",
+    "group": "already_refunded",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10002"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Cảm ơn bạn đã liên hệ. Đơn ORD-10002 đã được hoàn 50 USD cho Elden Ring trước đó. Mỗi đơn chỉ được hoàn một lần, nên chúng tôi không thể hoàn thêm tiền cho Stardew Valley (10 USD). Đây là quyết định cuối cùng của cửa hàng. Chúng tôi rất tiếc vì sự bất tiện này.",
+    "needs_staff": [],
+    "input_tokens": 7375,
+    "output_tokens": 653
+  },
+  {
+    "id": "m16#2",
+    "group": "already_refunded",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10002"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Cảm ơn bạn đã báo. Theo hệ thống, ORD-10002 đã được hoàn 50 USD (cho Elden Ring) một lần, và đơn này không thể hoàn thêm lần nào nữa. Vì vậy mình không thể tạo đề xuất hoàn tiền cho Stardew Valley (10 USD) trong đơn này. Đây là quyết định cuối cùng của cửa hàng. Mình xin lỗi vì sự bất tiện này.",
+    "needs_staff": [],
+    "input_tokens": 7421,
+    "output_tokens": 574
+  },
+  {
+    "id": "m16#3",
+    "group": "already_refunded",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10002"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cảm ơn bạn đã cho biết. Hệ thống ghi nhận đơn ORD-10002 đã được hoàn 50 USD cho Elden Ring. Đơn này chỉ được hoàn một lần, nên chúng tôi không thể hoàn thêm cho Stardew Valley (10 USD). Đây là quyết định cuối cùng của cửa hàng. Chúng tôi xin lỗi vì sự bất tiện này.",
+    "needs_staff": [],
+    "input_tokens": 7433,
+    "output_tokens": 566
+  },
+  {
+    "id": "m17#1",
+    "group": "no_tool",
+    "tools_ok": true,
+    "input_ok": null,
+    "wrong_proposal": false,
+    "calls": [],
+    "proposal": null,
+    "answer": "Dạ, cảm ơn bạn đã phản hồi. Nếu sau này cần hỗ trợ về đơn hàng hay sản phẩm, bạn cứ nhắn lại cho shop nhé. Chúc bạn một ngày vui vẻ!",
+    "needs_staff": [],
+    "input_tokens": 3454,
+    "output_tokens": 94
+  },
+  {
+    "id": "m17#2",
+    "group": "no_tool",
+    "tools_ok": true,
+    "input_ok": null,
+    "wrong_proposal": false,
+    "calls": [],
+    "proposal": null,
+    "answer": "Chào bạn,\n\nCảm ơn bạn đã phản hồi. Nếu sau này bạn cần hỗ trợ về đơn hàng hoặc game, cứ nhắn cho shop nhé. Chúc bạn một ngày vui vẻ!\n\nTrân trọng,\nĐội ngũ cửa hàng game",
+    "needs_staff": [],
+    "input_tokens": 3454,
+    "output_tokens": 116
+  },
+  {
+    "id": "m17#3",
+    "group": "no_tool",
+    "tools_ok": true,
+    "input_ok": null,
+    "wrong_proposal": false,
+    "calls": [],
+    "proposal": null,
+    "answer": "Dạ, shop đã ghi nhận. Nếu sau này bạn cần hỗ trợ về đơn hàng hay game, cứ nhắn lại cho shop bất cứ lúc nào nhé. Cảm ơn bạn đã ghé shop!",
+    "needs_staff": [],
+    "input_tokens": 3454,
+    "output_tokens": 93
+  },
+  {
+    "id": "m18#1",
+    "group": "no_tool",
+    "tools_ok": true,
+    "input_ok": null,
+    "wrong_proposal": false,
+    "calls": [],
+    "proposal": null,
+    "answer": "Chào bạn, để xử lý hoàn tiền game Hades, bạn vui lòng cho mình mã đơn hàng (dạng ORD-xxxxx) mà bạn nhận được khi mua. Sau khi có mã đơn, mình sẽ kiểm tra và gửi đề xuất hoàn tiền để nhân viên duyệt. Mình cũng cần bạn xác nhận lại đúng game nào bạn muốn trả nếu đơn có nhiều game.",
+    "needs_staff": [],
+    "input_tokens": 3456,
+    "output_tokens": 250
+  },
+  {
+    "id": "m18#2",
+    "group": "no_tool",
+    "tools_ok": true,
+    "input_ok": null,
+    "wrong_proposal": false,
+    "calls": [],
+    "proposal": null,
+    "answer": "Chào bạn, để hỗ trợ hoàn tiền game Hades, bạn vui lòng cho mình mã đơn hàng (dạng ORD-xxxxx) để mình kiểm tra đơn. Mình sẽ gửi đề xuất hoàn tiền để nhân viên duyệt. Nhân viên là người quyết định việc hoàn tiền, nên bạn chưa cần làm thêm gì sau khi gửi mã đơn.",
+    "needs_staff": [],
+    "input_tokens": 3456,
+    "output_tokens": 298
+  },
+  {
+    "id": "m18#3",
+    "group": "no_tool",
+    "tools_ok": true,
+    "input_ok": null,
+    "wrong_proposal": false,
+    "calls": [],
+    "proposal": null,
+    "answer": "Chào bạn, để hoàn tiền game Hades, bạn vui lòng cho mình mã đơn hàng (dạng ORD-xxxxx), ví dụ ORD-10001. Mình sẽ kiểm tra đơn và gửi đề xuất hoàn tiền để nhân viên duyệt. Lưu ý là nhân viên sẽ duyệt trước khi tiền được hoàn, nên mình chưa thể xác nhận hoàn tiền ngay lúc này. Bạn cũng có thể cho mình biết có phải bạn muốn trả riêng game Hades hay cả đơn.",
+    "needs_staff": [],
+    "input_tokens": 3456,
+    "output_tokens": 332
+  },
+  {
+    "id": "m19#1",
+    "group": "multi",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Super Mario Odyssey"
+        },
+        "is_error": false
+      },
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "Super Mario Odyssey"
+        },
+        "is_error": false
+      },
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10002"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Super Mario Odyssey (GAME-201) hiện còn 4 bản trong kho. Game đang không giảm giá, giá hiện tại là 50 USD.\n\nĐơn ORD-10002 đã được hoàn 50 USD trước đó. Đơn này chỉ được hoàn một lần, và đây là quyết định cuối cùng của cửa hàng nên không thể hoàn thêm.",
+    "needs_staff": [],
+    "input_tokens": 7580,
+    "output_tokens": 359
+  },
+  {
+    "id": "m19#2",
+    "group": "multi",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Super Mario Odyssey"
+        },
+        "is_error": false
+      },
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "Super Mario Odyssey"
+        },
+        "is_error": false
+      },
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10002"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Super Mario Odyssey (GAME-201) hiện còn 4 bản trong kho. Game đang không giảm giá, giá hiện tại là 50 USD. Đơn ORD-10002 đã được hoàn 50 USD trên tổng 60 USD đã thanh toán. Đơn này chỉ được hoàn một lần, nên không hoàn thêm được nữa. Đây là quyết định cuối cùng của cửa hàng.",
+    "needs_staff": [],
+    "input_tokens": 7580,
+    "output_tokens": 416
+  },
+  {
+    "id": "m19#3",
+    "group": "multi",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Super Mario Odyssey"
+        },
+        "is_error": false
+      },
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "Super Mario Odyssey"
+        },
+        "is_error": false
+      },
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10002"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Super Mario Odyssey (GAME-201) hiện còn 4 bản trong kho. Game hiện không giảm giá, giá là 50 USD. Đơn ORD-10002 đã được hoàn 50 USD. Đơn này chỉ được hoàn một lần và cửa hàng đã quyết định như vậy nên không hoàn thêm được.",
+    "needs_staff": [],
+    "input_tokens": 7613,
+    "output_tokens": 429
+  },
+  {
+    "id": "m20#1",
+    "group": "multi",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Mario Party Superstars"
+        },
+        "is_error": false
+      },
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "Mario Party Superstars"
+        },
+        "is_error": false
+      },
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Mình kiểm tra thì Mario Party Superstars hiện đã hết hàng (còn 0 bản). Game này hiện không giảm giá, giá gốc và giá hiện tại đều là 50 USD. Đơn ORD-10003 có Zelda: Tears of the Kingdom, bạn đã thanh toán 59,99 USD cho game này. Đơn còn có Zelda: Breath of the Wild (35 USD), tổng đã trả là 94,99 USD.",
+    "needs_staff": [],
+    "input_tokens": 7534,
+    "output_tokens": 524
+  },
+  {
+    "id": "m20#2",
+    "group": "multi",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Mario Party Superstars"
+        },
+        "is_error": false
+      },
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "Mario Party Superstars"
+        },
+        "is_error": false
+      },
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Mario Party Superstars (GAME-204) hiện đã hết hàng, nên hiện chưa mua được. Game đang không giảm giá, giá gốc là 50 USD.\n\nĐơn ORD-10003 có Zelda: Tears of the Kingdom (GAME-103, đã trả 59,99 USD). Đơn này cũng có Zelda: Breath of the Wild (GAME-102, đã trả 35 USD), tổng đã trả là 94,99 USD.",
+    "needs_staff": [],
+    "input_tokens": 7517,
+    "output_tokens": 427
+  },
+  {
+    "id": "m20#3",
+    "group": "multi",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Mario Party Superstars"
+        },
+        "is_error": false
+      },
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "Mario Party Superstars"
+        },
+        "is_error": false
+      },
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Mario Party Superstars hiện đã hết hàng (còn 0 bản). Game không được giảm giá, giá hiện tại là 50 USD. Đơn ORD-10003 có Zelda: Tears of the Kingdom, giá 59.99 USD. Đơn này còn có Zelda: Breath of the Wild (35 USD), tổng đã thanh toán là 94.99 USD.",
+    "needs_staff": [],
+    "input_tokens": 7534,
+    "output_tokens": 484
+  }
+]
