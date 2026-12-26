@@ -117,6 +117,10 @@ class Refunds(ProposeTest):
             self.assertIn(part, message)
         self.assertEqual(self.shop.proposals, {})
 
+    def test_order_refunded_before_is_refused_without_staff(self):
+        result = self.shop.run("propose_refund", {"order_number": "ORD-10002", "products": ["Stardew Valley"], "pending_proposal_id": None}, "k1")
+        self.assertEqual((result["is_error"], result["needs_staff"]), (True, False))
+
     def test_same_key_returns_first_result(self):
         self.assertEqual(self.propose("ORD-10001", ["Hades"]), self.propose("ORD-10001", ["Hades"]))
 

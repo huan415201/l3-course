@@ -47,7 +47,10 @@ class Host:
     def run_tool(self, block, key, reasons):
         for attempt in range(MAX_RETRIES + 1):
             try:
-                return self.shop.run(block.name, block.input, key)
+                result = self.shop.run(block.name, block.input, key)
+                if result.pop("needs_staff"):  # dấu hiệu cho host, không gửi cho model
+                    reasons.append(f"{block.name}: {result['content']}")
+                return result
             except TransientError:
                 if attempt < MAX_RETRIES:
                     self.sleep(2 ** attempt + random.random())  # 1, 2, 4 giây cộng một chút ngẫu nhiên

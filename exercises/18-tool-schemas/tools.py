@@ -16,7 +16,14 @@ TYPES = {"string": str, "array": list, "null": type(None)}
 
 
 class ToolError(Exception):
-    """Lỗi model hiểu được: nói rõ việc đã xảy ra chưa, sai ở đâu và nên làm gì tiếp."""
+    """Lỗi model hiểu được: nói rõ việc đã xảy ra chưa, sai ở đâu và nên làm gì tiếp.
+
+    needs_staff=True thì host phải báo nhân viên, để câu "nhân viên sẽ xem" trong thư là sự thật.
+    """
+
+    def __init__(self, message, needs_staff=False):
+        super().__init__(message)
+        self.needs_staff = needs_staff
 
 
 def load_store():
@@ -113,7 +120,8 @@ class Shop:
             if key in self.answered:
                 old_request, result = self.answered[key]
                 if old_request != request:
-                    raise ToolError("Chưa tạo đề xuất mới vì mã yêu cầu này đã dùng cho nội dung khác. Hãy báo khách rằng nhân viên sẽ xem.")
+                    raise ToolError("Chưa tạo đề xuất mới vì mã yêu cầu này đã dùng cho nội dung khác. Hãy báo khách rằng nhân viên sẽ xem.",
+                                    needs_staff=True)
                 return result
             action, proposal = self._save_proposal(order_number, products, pending_proposal_id)
             result = {"action": action, **proposal}  # bản sao, nên lần cập nhật sau không làm đổi kết quả đã trả
@@ -136,7 +144,7 @@ class Shop:
             return "unchanged", pending
         if pending["status"] != "waiting_for_staff":
             raise ToolError(f"Chưa thay đổi gì. Nhân viên đang xem đề xuất {pending['proposal_id']} nên không sửa được nữa. "
-                            "Đừng gọi lại. Hãy báo khách rằng nhân viên sẽ xem thêm yêu cầu mới này.")
+                            "Đừng gọi lại. Hãy báo khách rằng nhân viên sẽ xem thêm yêu cầu mới này.", needs_staff=True)
         if pending_id != pending["proposal_id"]:  # model chưa xem đề xuất cũ, nên danh sách này có thể bị thiếu
             raise ToolError(f"Chưa thay đổi gì. Đơn {order_number} đã có đề xuất {pending['proposal_id']} đang chờ, gồm: "
                             f"{', '.join(pending['products'])}. Nếu khách muốn trả thêm, hãy gửi danh sách gồm cả game cũ và game mới. "
@@ -149,8 +157,8 @@ class Shop:
         """Kiểm tra yêu cầu và trả về (số tiền, tên các game)."""
         order = self._order(order_number)
         if order["refunded_usd"] > 0:
-            raise ToolError(f"Chưa tạo đề xuất. Đơn {order_number} đã được hoàn {order['refunded_usd']} USD trước đây, và mỗi đơn "
-                            "chỉ hoàn một lần. Đừng gọi lại. Hãy báo khách rằng nhân viên cần xem yêu cầu này.")
+            raise ToolError(f"Chưa tạo đề xuất. Đơn {order_number} đã được hoàn {order['refunded_usd']} USD trước đây. Cửa hàng chỉ "
+                            "hoàn một lần cho mỗi đơn, nên không hoàn thêm. Đừng gọi lại. Hãy báo khách như vậy, và đừng hứa nhân viên sẽ xem lại.")
         if not products:
             raise ToolError("Chưa tạo đề xuất vì khách chưa nói rõ muốn trả game nào. Hãy hỏi lại khách.")
         paid = {i["id"]: i["paid_usd"] for i in order["items"]}
@@ -167,7 +175,7 @@ class Shop:
         return sum(paid[i] for i in chosen), list(chosen.values())
 
     def run(self, name, arguments, key=None):
-        """Cửa duy nhất để chạy tool. key do host tạo, không phải do model. Luôn trả về {"content", "is_error"}."""
+        """Cửa duy nhất để chạy tool. key do host tạo, không phải do model. Trả về {"content", "is_error", "needs_staff"}."""
         try:
             if name not in SCHEMAS:
                 raise ToolError(f"Không có tool tên '{name}'. Chỉ dùng: {', '.join(SCHEMAS)}.")
@@ -182,5 +190,5 @@ class Shop:
                 arguments = {**arguments, "key": key}
             result = getattr(self, name)(**arguments)
         except ToolError as error:
-            return {"content": str(error), "is_error": True}
-        return {"content": json.dumps(result, ensure_ascii=False, default=float), "is_error": False}
+            return {"content": str(error), "is_error": True, "needs_staff": error.needs_staff}
+        return {"content": json.dumps(result, ensure_ascii=False, default=float), "is_error": False, "needs_staff": False}

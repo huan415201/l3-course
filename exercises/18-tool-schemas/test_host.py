@@ -105,6 +105,15 @@ class HostTest(unittest.TestCase):
         self.assertNotIn("abc", model.results()[0]["content"] + str(result))
         self.assertTrue(result["needs_staff"])
 
+    def test_staff_is_told_when_tool_promises_staff(self):
+        shop = Shop()
+        call = {"order_number": "ORD-10001", "pending_proposal_id": None}
+        shop.run("propose_refund", {**call, "products": ["Hades"]}, "k0")
+        shop.start_review("ORD-10001")
+        model = FakeModel([tool("propose_refund", **call, products=["Zelda"])], "Thư")
+        self.assertIn("P-001", self.handle(model, shop)["needs_staff"][0])
+        self.assertEqual(set(model.results()[0]), {"type", "tool_use_id", "content", "is_error"})
+
     def test_unexpected_error_is_not_silent(self):
         model = FakeModel([tool("check_stock", product="Hades")], "Thư")
         self.assertIn("KeyError", self.handle(model, BrokenShop(KeyError("x"), 99))["needs_staff"][0])
