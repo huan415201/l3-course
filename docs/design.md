@@ -65,7 +65,7 @@ Quyết định ở bài 18 (T01):
 - Khớp từ 1 đến 3 sản phẩm thì trả về tất cả. Nhiều hơn thì chỉ trả về số lượng và nhờ model hỏi lại khách.
 - `propose_refund` nhận mã đơn và tên game, không nhận số tiền. Code tính tiền từ giá khách đã trả. Khách không nói game nào thì field `products` là `null`, và tool không tạo đề xuất.
 - `propose_refund` bắt buộc có `customer_quote`, câu nguyên văn trong email cho thấy khách muốn trả game nào. Code chỉ kiểm tra câu đó có thật trong email. Câu có đủ rõ hay không thì nhân viên xét khi duyệt. Nếu câu trích không nhắc tên hay mã của một game, code vẫn tạo đề xuất nhưng gắn cảnh báo cho nhân viên.
-- Đơn đã được hoàn một lần mà khách xin trả thêm thì từ chối luôn, không chuyển cho nhân viên. Các trường hợp khác vẫn theo quy tắc ở trên. `get_order` trả về `can_refund` và `refund_note` do code tính, để model không phải tự suy ra. Skill `refund-proposal` bản `1.0.0-rc.1` vẫn theo quy tắc cũ (`review`), chưa đổi.
+- Đơn đã được hoàn một lần mà khách xin trả thêm thì từ chối luôn, không chuyển cho nhân viên. Các trường hợp khác vẫn theo quy tắc ở trên. Khi đó `get_order` trả về thêm `refund_note` do code viết, để model không phải tự suy ra. Skill `refund-proposal` bản `1.0.0-rc.1` vẫn theo quy tắc cũ (`review`), chưa đổi.
 - Khi tool báo rằng nhân viên sẽ xem thì host phải ghi vào `needs_staff`, để lời hứa trong thư là thật.
 - Yêu cầu hoàn phần chênh lệch giảm giá thì chuyển cho nhân viên.
 - Tool ghi dữ liệu cần idempotency key do host tạo. Cùng key thì trả về kết quả của lần đầu.

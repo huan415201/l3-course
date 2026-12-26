@@ -89,10 +89,9 @@ class Orders(ToolTest):
         data = self.ok("get_order", order_number="ORD-10001")
         self.assertEqual((data["paid_usd"], data["refunded_usd"]), (60, 0))
 
-    def test_order_says_whether_it_can_be_refunded(self):
+    def test_order_says_when_it_cannot_be_refunded(self):
         fresh, refunded = (self.ok("get_order", order_number=n) for n in ("ORD-10001", "ORD-10002"))
-        self.assertEqual((fresh["can_refund"], fresh["refund_note"]), (True, None))
-        self.assertIs(refunded["can_refund"], False)
+        self.assertNotIn("refund_note", fresh)  # không gợi ý "hoàn được", vì model dễ hiểu thành nên hoàn
         self.assertIn("không hoàn thêm", refunded["refund_note"])
 
     def test_missing_or_malformed_order(self):

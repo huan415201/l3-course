@@ -113,11 +113,10 @@ class Shop:
         with self._lock:
             pending = self.proposals.get(order_number)
             pending = pending and {k: pending[k] for k in ("proposal_id", "status", "products", "amount_usd")}
-        can_refund = order["refunded_usd"] == 0
         return {"order_number": order_number,
                 "items": [{"id": i["id"], "name": self.names[i["id"]], "paid_usd": i["paid_usd"]} for i in order["items"]],
                 "paid_usd": sum(i["paid_usd"] for i in order["items"]), "refunded_usd": order["refunded_usd"],
-                "can_refund": can_refund, "refund_note": None if can_refund else NO_REFUND, "pending_proposal": pending}
+                "pending_proposal": pending, **({"refund_note": NO_REFUND} if order["refunded_usd"] > 0 else {})}
 
     def check_stock(self, product):
         return self._search(product, lambda p: {"id": p["id"], "name": p["name"], "stock": p["stock"]})
