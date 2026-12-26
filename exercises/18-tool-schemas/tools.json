@@ -1,7 +1,7 @@
 [
   {
     "name": "get_order",
-    "description": "Xem một đơn hàng: các game trong đơn, số tiền đã trả và số tiền đã hoàn. Dùng khi khách hỏi về một đơn cụ thể và có ghi mã đơn. Không dùng để xem game còn hàng hay không (dùng check_stock) hoặc để đề xuất hoàn tiền (dùng propose_refund). Nếu khách chưa cho mã đơn, hãy hỏi lại khách.",
+    "description": "Xem một đơn hàng: các game trong đơn, số tiền đã trả, số tiền đã hoàn và đề xuất hoàn tiền đang chờ (nếu có). Dùng khi khách hỏi về một đơn cụ thể và có ghi mã đơn. Không dùng để xem game còn hàng hay không (dùng check_stock) hoặc để đề xuất hoàn tiền (dùng propose_refund). Nếu khách chưa cho mã đơn, hãy hỏi lại khách.",
     "strict": true,
     "input_schema": {
       "type": "object",
@@ -40,7 +40,7 @@
   },
   {
     "name": "propose_refund",
-    "description": "Tạo một đề xuất hoàn tiền để nhân viên duyệt. Tool này chưa hoàn tiền cho khách. Số tiền do hệ thống tính từ giá khách đã trả. Dùng khi khách muốn trả game và lấy lại tiền. Không dùng khi khách chỉ hỏi thông tin đơn (dùng get_order) hoặc xin hoàn phần chênh lệch giảm giá (việc này nhân viên xử lý).",
+    "description": "Tạo một đề xuất hoàn tiền để nhân viên duyệt. Tool này chưa hoàn tiền cho khách. Số tiền do hệ thống tính từ giá khách đã trả. Dùng khi khách muốn trả game và lấy lại tiền. Nếu đơn đã có đề xuất đang chờ (xem bằng get_order), tool cập nhật đề xuất đó thay vì tạo mới. Không dùng khi khách chỉ hỏi thông tin đơn (dùng get_order) hoặc xin hoàn phần chênh lệch giảm giá (việc này nhân viên xử lý).",
     "strict": true,
     "input_schema": {
       "type": "object",
@@ -49,10 +49,14 @@
         "products": {
           "type": ["array", "null"],
           "items": {"type": "string"},
-          "description": "Tên hoặc mã các game khách muốn trả, chép đúng như khách viết. Dùng null nếu khách không nói rõ game nào."
+          "description": "Danh sách ĐẦY ĐỦ tên hoặc mã các game khách muốn trả sau cùng, gồm cả game trong đề xuất đang chờ nếu khách vẫn muốn trả. Dùng null nếu khách không nói rõ game nào."
+        },
+        "pending_proposal_id": {
+          "type": ["string", "null"],
+          "description": "Mã đề xuất đang chờ của đơn này, lấy từ get_order. Dùng null nếu get_order cho thấy đơn chưa có đề xuất nào. Không tự đoán mã."
         }
       },
-      "required": ["order_number", "products"],
+      "required": ["order_number", "products", "pending_proposal_id"],
       "additionalProperties": false
     }
   }

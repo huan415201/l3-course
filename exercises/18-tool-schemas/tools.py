@@ -63,7 +63,9 @@ class Shop:
     def __init__(self, store=None):
         self.store = store or load_store()
         self.names = {p["id"]: p["name"] for p in self.store["products"]}
-        self.proposals = {}  # idempotency key -> (input, kết quả). Chỉ nằm trong bộ nhớ.
+        # Hai phần dưới chỉ nằm trong bộ nhớ, tắt chương trình là mất.
+        self.proposals = {}  # mã đơn -> đề xuất. Mỗi đơn chỉ có một đề xuất.
+        self.answered = {}  # idempotency key -> (input, kết quả)
         self._lock = threading.Lock()
 
     def _order(self, number):
@@ -84,9 +86,13 @@ class Shop:
 
     def get_order(self, order_number):
         order = self._order(order_number)
+        with self._lock:
+            pending = self.proposals.get(order_number)
+            pending = pending and {k: pending[k] for k in ("proposal_id", "status", "products", "amount_usd")}
         return {"order_number": order_number,
                 "items": [{"id": i["id"], "name": self.names[i["id"]], "paid_usd": i["paid_usd"]} for i in order["items"]],
-                "paid_usd": sum(i["paid_usd"] for i in order["items"]), "refunded_usd": order["refunded_usd"]}
+                "paid_usd": sum(i["paid_usd"] for i in order["items"]), "refunded_usd": order["refunded_usd"],
+                "pending_proposal": pending}
 
     def check_stock(self, product):
         return self._search(product, lambda p: {"id": p["id"], "name": p["name"], "stock": p["stock"]})
@@ -96,19 +102,51 @@ class Shop:
             "id": p["id"], "name": p["name"], "on_sale": p["sale_price_usd"] is not None, "regular_price_usd": p["price_usd"],
             "current_price_usd": p["price_usd"] if p["sale_price_usd"] is None else p["sale_price_usd"]})
 
-    def propose_refund(self, order_number, products, key):
+    def start_review(self, order_number):
+        """Nhân viên mở đề xuất ra xem. Đây không phải tool của model."""
+        with self._lock:
+            self.proposals[order_number]["status"] = "in_review"
+
+    def propose_refund(self, order_number, products, pending_proposal_id, key):
         with self._lock:  # hai lần gọi cùng lúc không thể cùng tạo đề xuất
-            request = (order_number, products)
-            if key in self.proposals:
-                old_request, result = self.proposals[key]
+            request = (order_number, products, pending_proposal_id)
+            if key in self.answered:
+                old_request, result = self.answered[key]
                 if old_request != request:
                     raise ToolError("Chưa tạo đề xuất mới vì mã yêu cầu này đã dùng cho nội dung khác. Hãy báo khách rằng nhân viên sẽ xem.")
                 return result
-            result = self._build_proposal(order_number, products)
-            self.proposals[key] = (request, result)
+            action, proposal = self._save_proposal(order_number, products, pending_proposal_id)
+            result = {"action": action, **proposal}  # bản sao, nên lần cập nhật sau không làm đổi kết quả đã trả
+            self.answered[key] = (request, result)
             return result
 
-    def _build_proposal(self, order_number, products):
+    def _save_proposal(self, order_number, products, pending_id):
+        """Trả về (action, đề xuất). action là created, updated hoặc unchanged."""
+        amount, names = self._refund_amount(order_number, products)
+        pending = self.proposals.get(order_number)
+        if pending is None:
+            if pending_id is not None:
+                raise ToolError(f"Chưa tạo đề xuất. Đơn {order_number} không có đề xuất nào đang chờ, nên pending_proposal_id phải "
+                                "là null. Hãy xem lại đơn bằng get_order.")
+            self.proposals[order_number] = {
+                "proposal_id": f"P-{len(self.proposals) + 1:03d}", "status": "waiting_for_staff",
+                "order_number": order_number, "products": names, "amount_usd": amount}
+            return "created", self.proposals[order_number]
+        if set(names) == set(pending["products"]):
+            return "unchanged", pending
+        if pending["status"] != "waiting_for_staff":
+            raise ToolError(f"Chưa thay đổi gì. Nhân viên đang xem đề xuất {pending['proposal_id']} nên không sửa được nữa. "
+                            "Đừng gọi lại. Hãy báo khách rằng nhân viên sẽ xem thêm yêu cầu mới này.")
+        if pending_id != pending["proposal_id"]:  # model chưa xem đề xuất cũ, nên danh sách này có thể bị thiếu
+            raise ToolError(f"Chưa thay đổi gì. Đơn {order_number} đã có đề xuất {pending['proposal_id']} đang chờ, gồm: "
+                            f"{', '.join(pending['products'])}. Nếu khách muốn trả thêm, hãy gửi danh sách gồm cả game cũ và game mới. "
+                            "Nếu khách muốn đổi, chỉ gửi game mới. Ghi mã đề xuất đó vào pending_proposal_id. "
+                            "Nếu không rõ khách muốn thêm hay đổi, hãy hỏi lại khách.")
+        pending.update(products=names, amount_usd=amount)
+        return "updated", pending
+
+    def _refund_amount(self, order_number, products):
+        """Kiểm tra yêu cầu và trả về (số tiền, tên các game)."""
         order = self._order(order_number)
         if order["refunded_usd"] > 0:
             raise ToolError(f"Chưa tạo đề xuất. Đơn {order_number} đã được hoàn {order['refunded_usd']} USD trước đây, và mỗi đơn "
@@ -126,8 +164,7 @@ class Shop:
                 names = ", ".join(p["name"] for p in found[:MAX_MATCHES])
                 raise ToolError(f"Chưa tạo đề xuất. '{text}' khớp với nhiều game trong đơn: {names}. Hãy hỏi khách muốn trả game nào.")
             chosen[found[0]["id"]] = found[0]["name"]  # khách ghi trùng một game thì chỉ tính một lần
-        return {"proposal_id": f"P-{len(self.proposals) + 1:03d}", "status": "waiting_for_staff", "order_number": order_number,
-                "products": list(chosen.values()), "amount_usd": sum(paid[i] for i in chosen)}
+        return sum(paid[i] for i in chosen), list(chosen.values())
 
     def run(self, name, arguments, key=None):
         """Cửa duy nhất để chạy tool. key do host tạo, không phải do model. Luôn trả về {"content", "is_error"}."""

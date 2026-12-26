@@ -45,16 +45,16 @@ class BadRequests(ToolTest):
 
     def test_wrong_type(self):
         self.error("get_order", order_number=10001)
-        self.error("propose_refund", "k1", order_number="ORD-10001", products="Hades")
-        self.error("propose_refund", "k1", order_number="ORD-10001", products=[1])
+        self.error("propose_refund", "k1", order_number="ORD-10001", products="Hades", pending_proposal_id=None)
+        self.error("propose_refund", "k1", order_number="ORD-10001", products=[1], pending_proposal_id=None)
 
     def test_extra_field(self):
-        self.assertIn("amount_usd", self.error("propose_refund", "k1", order_number="ORD-10001", products=["Hades"], amount_usd=500))
+        self.assertIn("amount_usd", self.error("propose_refund", "k1", order_number="ORD-10001", products=["Hades"], pending_proposal_id=None, amount_usd=500))
         self.assertEqual(self.shop.proposals, {})
 
     def test_model_cannot_supply_key(self):
-        result = self.shop.run("propose_refund", {"order_number": "ORD-10001", "products": ["Hades"], "key": "k2"}, "k1")
-        self.assertTrue(result["is_error"])
+        result = self.shop.run("propose_refund", {"order_number": "ORD-10001", "products": ["Hades"], "pending_proposal_id": None, "key": "k2"}, "k1")
+        self.assertIn("field key không có trong schema", result["content"])
 
 
 class Search(ToolTest):
@@ -91,46 +91,90 @@ class Orders(ToolTest):
         self.assertIn("sai định dạng", self.error("get_order", order_number="10001"))
 
 
-class Refunds(ToolTest):
+class ProposeTest(ToolTest):
+    def propose(self, order, products, pending=None, key="k1", fails=False):
+        run = self.error if fails else self.ok
+        return run("propose_refund", key, order_number=order, products=products, pending_proposal_id=pending)
+
+
+class Refunds(ProposeTest):
     def test_code_computes_amount(self):
-        data = self.ok("propose_refund", "k1", order_number="ORD-10001", products=["Hades"])
-        self.assertEqual((data["amount_usd"], data["status"]), (25, "waiting_for_staff"))
+        data = self.propose("ORD-10001", ["Hades"])
+        self.assertEqual((data["action"], data["amount_usd"], data["status"]), ("created", 25, "waiting_for_staff"))
 
     def test_uses_price_paid_not_current_price(self):
-        data = self.ok("propose_refund", "k1", order_number="ORD-10003", products=["GAME-103"])
-        self.assertEqual(data["amount_usd"], 59.99)
+        self.assertEqual(self.propose("ORD-10003", ["GAME-103"])["amount_usd"], 59.99)
 
     def test_same_game_twice_counts_once(self):
-        data = self.ok("propose_refund", "k1", order_number="ORD-10001", products=["Hades", "GAME-101"])
-        self.assertEqual(data["amount_usd"], 25)
+        self.assertEqual(self.propose("ORD-10001", ["Hades", "GAME-101"])["amount_usd"], 25)
 
     def test_rejections_create_nothing(self):
         for order, products, part in (("ORD-10001", None, "chưa nói rõ"), ("ORD-10001", [], "chưa nói rõ"),
                                       ("ORD-10001", ["Elden Ring"], "không có game"), ("ORD-10003", ["Zelda"], "nhiều game"),
                                       ("ORD-10002", ["Stardew Valley"], "đã được hoàn")):
-            message = self.error("propose_refund", "k1", order_number=order, products=products)
+            message = self.propose(order, products, fails=True)
             self.assertIn("Chưa tạo đề xuất", message)
             self.assertIn(part, message)
         self.assertEqual(self.shop.proposals, {})
 
     def test_same_key_returns_first_result(self):
-        call = {"order_number": "ORD-10001", "products": ["Hades"]}
-        self.assertEqual(self.ok("propose_refund", "k1", **call), self.ok("propose_refund", "k1", **call))
-        self.assertEqual(len(self.shop.proposals), 1)
+        self.assertEqual(self.propose("ORD-10001", ["Hades"]), self.propose("ORD-10001", ["Hades"]))
 
     def test_same_key_at_the_same_time(self):
-        call = {"order_number": "ORD-10001", "products": ["Hades"]}
         with ThreadPoolExecutor(8) as pool:
-            results = list(pool.map(lambda _: self.ok("propose_refund", "k1", **call), range(40)))
-        self.assertEqual({r["proposal_id"] for r in results}, {"P-001"})
+            results = list(pool.map(lambda _: self.propose("ORD-10001", ["Hades"]), range(40)))
+        self.assertEqual({(r["action"], r["proposal_id"]) for r in results}, {("created", "P-001")})
 
     def test_same_key_with_other_content(self):
-        self.ok("propose_refund", "k1", order_number="ORD-10001", products=["Hades"])
-        self.error("propose_refund", "k1", order_number="ORD-10003", products=["GAME-102"])
+        self.propose("ORD-10001", ["Hades"])
+        self.propose("ORD-10003", ["GAME-102"], fails=True)
 
     def test_host_must_supply_key(self):
         with self.assertRaises(ValueError):
-            self.shop.run("propose_refund", {"order_number": "ORD-10001", "products": ["Hades"]})
+            self.shop.run("propose_refund", {"order_number": "ORD-10001", "products": ["Hades"], "pending_proposal_id": None})
+
+
+class PendingProposals(ProposeTest):
+    """Email thứ hai cho một đơn đã có đề xuất P-001 gồm Hades."""
+
+    def setUp(self):
+        super().setUp()
+        self.propose("ORD-10001", ["Hades"], key="email-1")
+
+    def pending(self):
+        return self.ok("get_order", order_number="ORD-10001")["pending_proposal"]
+
+    def test_get_order_shows_pending_proposal(self):
+        self.assertEqual(self.pending(), {"proposal_id": "P-001", "status": "waiting_for_staff", "products": ["Hades"], "amount_usd": 25})
+        self.assertIsNone(self.ok("get_order", order_number="ORD-10003")["pending_proposal"])
+
+    def test_same_request_changes_nothing(self):
+        data = self.propose("ORD-10001", ["Hades"], key="email-2")
+        self.assertEqual((data["action"], data["proposal_id"]), ("unchanged", "P-001"))
+
+    def test_add_a_game(self):
+        data = self.propose("ORD-10001", ["Hades", "Zelda"], "P-001", key="email-2")
+        self.assertEqual((data["action"], data["proposal_id"], data["amount_usd"]), ("updated", "P-001", 60))
+
+    def test_replace_a_game(self):
+        data = self.propose("ORD-10001", ["Zelda"], "P-001", key="email-2")
+        self.assertEqual((data["products"], data["amount_usd"]), (["Zelda: Breath of the Wild"], 35))
+
+    def test_model_forgot_to_look(self):
+        message = self.propose("ORD-10001", ["Zelda"], None, key="email-2", fails=True)
+        self.assertIn("Chưa thay đổi gì", message)
+        self.assertIn("Hades", message)
+        self.assertEqual(self.pending()["products"], ["Hades"])
+
+    def test_model_invents_proposal_id(self):
+        self.propose("ORD-10001", ["Zelda"], "P-009", key="email-2", fails=True)
+        self.assertEqual(self.pending()["products"], ["Hades"])
+        self.propose("ORD-10003", ["GAME-102"], "P-001", key="email-3", fails=True)
+
+    def test_no_change_once_staff_is_reviewing(self):
+        self.shop.start_review("ORD-10001")
+        self.assertIn("Nhân viên đang xem", self.propose("ORD-10001", ["Zelda"], "P-001", key="email-2", fails=True))
+        self.assertEqual(self.pending()["products"], ["Hades"])
 
 
 if __name__ == "__main__":
