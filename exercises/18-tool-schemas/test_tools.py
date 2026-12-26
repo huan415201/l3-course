@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from tools import DEFINITIONS, Shop
 
-EMAIL = "Chào shop,\ntôi muốn trả lại game này. Cảm ơn!"
+EMAIL = "Chào shop,\ntôi muốn trả lại game này. Cảm ơn! Trả hades nhé. Trả thêm Zelda nữa. Mã là game-101."
 QUOTE = "Tôi muốn trả lại game này"
 
 
@@ -134,8 +134,24 @@ class Refunds(ProposeTest):
         self.propose("ORD-10001", ["Hades"], quote="chào shop, tôi muốn  trả lại game này.")
 
     def test_staff_sees_quote_but_result_does_not_repeat_it(self):
-        self.assertNotIn("customer_quotes", self.propose("ORD-10001", ["Hades"]))
+        result = self.propose("ORD-10001", ["Hades"])
+        self.assertFalse({"customer_quotes", "warnings"} & set(result))
         self.assertEqual(self.shop.proposals["ORD-10001"]["customer_quotes"], [QUOTE])
+
+    def test_warning_when_quote_does_not_name_the_game(self):
+        self.propose("ORD-10001", ["Hades", "Zelda"], quote="Trả hades nhé.")
+        warnings = self.shop.proposals["ORD-10001"]["warnings"]
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("Zelda", warnings[0])
+
+    def test_no_warning_when_quote_has_the_code(self):
+        self.propose("ORD-10001", ["Hades"], quote="Mã là game-101")
+        self.assertEqual(self.shop.proposals["ORD-10001"]["warnings"], [])
+
+    def test_warning_looks_at_every_quote_of_the_proposal(self):
+        self.propose("ORD-10001", ["Hades"], quote="Trả hades nhé")
+        self.propose("ORD-10001", ["Hades", "Zelda"], "P-001", key="k2", quote="Trả thêm Zelda nữa")
+        self.assertEqual(self.shop.proposals["ORD-10001"]["warnings"], [])
 
     def test_same_key_returns_first_result(self):
         self.assertEqual(self.propose("ORD-10001", ["Hades"]), self.propose("ORD-10001", ["Hades"]))

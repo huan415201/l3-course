@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 DEFINITIONS = json.loads((HERE / "tools.json").read_text(encoding="utf-8"))
 SCHEMAS = {tool["name"]: tool["input_schema"] for tool in DEFINITIONS}
 MAX_MATCHES = 3
+STAFF_ONLY = ("customer_quotes", "warnings")  # nhân viên thấy khi duyệt, không gửi cho model
 TYPES = {"string": str, "array": list, "null": type(None)}
 
 
@@ -58,6 +59,13 @@ def normalize(text):
 def plain(text):
     """Bỏ khác biệt về khoảng trắng, chữ hoa, cách mã hóa dấu tiếng Việt và ký tự HTML đã escape."""
     return " ".join(unicodedata.normalize("NFC", html.unescape(text)).casefold().split())
+
+
+def mentions(quotes, product):
+    """Có câu trích nào nhắc mã, hoặc một từ từ 4 chữ cái trở lên trong tên game không."""
+    text = plain(" ".join(quotes))
+    words = {w for w in normalize(product["name"]).split() if len(w) >= 4}
+    return product["id"].casefold() in text or bool(words & set(normalize(text).split()))
 
 
 def find(text, products):
@@ -131,7 +139,7 @@ class Shop:
                                     needs_staff=True)
                 return result
             action, proposal = self._save_proposal(order_number, products, pending_proposal_id, customer_quote, email)
-            result = {"action": action, **{k: v for k, v in proposal.items() if k != "customer_quotes"}}  # bản sao, nên lần cập nhật sau không làm đổi kết quả đã trả
+            result = {"action": action, **{k: v for k, v in proposal.items() if k not in STAFF_ONLY}}  # bản sao, nên lần cập nhật sau không làm đổi kết quả đã trả
             self.answered[key] = (request, result)
             return result
 
@@ -149,7 +157,7 @@ class Shop:
             self.proposals[order_number] = {
                 "proposal_id": f"P-{len(self.proposals) + 1:03d}", "status": "waiting_for_staff",
                 "order_number": order_number, "products": names, "amount_usd": amount,
-                "customer_quotes": [quote]}  # cho nhân viên đọc khi duyệt
+                "customer_quotes": [quote], "warnings": self._warnings(names, [quote])}
             return "created", self.proposals[order_number]
         if set(names) == set(pending["products"]):
             return "unchanged", pending
@@ -163,7 +171,13 @@ class Shop:
                             "Nếu không rõ khách muốn thêm hay đổi, hãy hỏi lại khách.")
         pending.update(products=names, amount_usd=amount)
         pending["customer_quotes"].append(quote)
+        pending["warnings"] = self._warnings(names, pending["customer_quotes"])
         return "updated", pending
+
+    def _warnings(self, names, quotes):
+        """Chỗ code không đủ chắc để từ chối thì chỉ ra cho nhân viên xem kỹ."""
+        chosen = [p for p in self.store["products"] if p["name"] in names]
+        return [f"Câu trích không nhắc tên {p['name']}, hãy kiểm tra lại với khách." for p in chosen if not mentions(quotes, p)]
 
     def _refund_amount(self, order_number, products):
         """Kiểm tra yêu cầu và trả về (số tiền, tên các game)."""

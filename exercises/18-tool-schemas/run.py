@@ -49,7 +49,7 @@ def main():
     client = anthropic.Anthropic(api_key=key, max_retries=MAX_RETRIES, timeout=60)
     cases = json.loads((HERE / "emails.json").read_text(encoding="utf-8"))
     cases = [c for c in cases if not args.ids or c["id"] in args.ids]
-    with ThreadPoolExecutor(5) as pool:
+    with ThreadPoolExecutor(9) as pool:
         done = list(pool.map(lambda job: run(*job, client), [(c, n) for c in cases for n in range(1, args.runs + 1)]))
     LOG.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for log, _ in done for e in log), encoding="utf-8", newline="\n")
     results = [r for _, r in done]
