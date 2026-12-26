@@ -22,6 +22,10 @@ async def main(log, mode):
                                 ("propose_refund", {"order_number": "ORD-10003"})):
             result = await client.call_tool(name, arguments)
             print(name, arguments, "| lỗi:", result.is_error, "|", result.content[0].text)
+        uri = (await client.list_resources()).resources[0].uri
+        print("Resource", uri, "|", (await client.read_resource(uri)).contents[0].text.splitlines()[0])
+        prompt = (await client.list_prompts()).prompts[0].name
+        print("Prompt", prompt, "|", (await client.get_prompt(prompt, {"order_number": "ORD-10003"})).messages[0].content.text.splitlines()[0])
 
 
 if __name__ == "__main__":
