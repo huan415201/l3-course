@@ -14,6 +14,8 @@ HERE = Path(__file__).resolve().parent
 DEFINITIONS = json.loads((HERE / "tools.json").read_text(encoding="utf-8"))
 SCHEMAS = {tool["name"]: tool["input_schema"] for tool in DEFINITIONS}
 MAX_MATCHES = 3
+NO_REFUND = ("Đơn này đã được hoàn một lần nên không hoàn thêm được nữa. Đây là quyết định cuối cùng của cửa hàng. "
+             "Hãy báo khách như vậy. Không hứa nhân viên sẽ xem lại, và không mời khách liên hệ nhân viên về việc này.")
 STAFF_ONLY = ("customer_quotes", "warnings")  # nhân viên thấy khi duyệt, không gửi cho model
 TYPES = {"string": str, "array": list, "null": type(None)}
 
@@ -111,10 +113,11 @@ class Shop:
         with self._lock:
             pending = self.proposals.get(order_number)
             pending = pending and {k: pending[k] for k in ("proposal_id", "status", "products", "amount_usd")}
+        can_refund = order["refunded_usd"] == 0
         return {"order_number": order_number,
                 "items": [{"id": i["id"], "name": self.names[i["id"]], "paid_usd": i["paid_usd"]} for i in order["items"]],
                 "paid_usd": sum(i["paid_usd"] for i in order["items"]), "refunded_usd": order["refunded_usd"],
-                "pending_proposal": pending}
+                "can_refund": can_refund, "refund_note": None if can_refund else NO_REFUND, "pending_proposal": pending}
 
     def check_stock(self, product):
         return self._search(product, lambda p: {"id": p["id"], "name": p["name"], "stock": p["stock"]})
