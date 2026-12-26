@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "game-shop": {
+      "command": "py",
+      "args": ["-B", "-X", "utf8", "exercises/20-mcp-server/server.py"]
+    }
+  }
+}
