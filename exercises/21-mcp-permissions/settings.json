@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__game-shop__get_order",
+      "mcp__game-shop__check_stock",
+      "mcp__game-shop__check_sale",
+      "mcp__game-shop__propose_refund"
+    ],
+    "deny": [
+      "mcp__game-shop__approve_refund"
+    ]
+  }
+}
