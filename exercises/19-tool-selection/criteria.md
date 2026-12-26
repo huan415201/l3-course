@@ -15,3 +15,7 @@
 - Ba ngưỡng do người học đặt. Đề của khóa học không cho con số.
 - 0 lượt sai trong 60 lượt không chứng minh được là không bao giờ sai.
 - Xem câu sai rồi sửa mô tả tool thì bộ này thành dev. Lần sau phải dùng email mới.
+
+## Sau lần đo holdout
+
+20 email trên giờ là dev. `dev.json` là bản sao có đáp án mới: h07, h08, h16, h18, h20 có thêm `ask_staff`, vì người học quyết định việc nào trợ lý không trả lời được thì chuyển cho nhân viên. `holdout.json` giữ nguyên đáp án đã dùng khi đo. Với `ask_staff`, chỉ chấm mã đơn, không chấm nội dung `reason`.
