@@ -11,19 +11,19 @@ from host import Host
 from test_host import FakeModel, tool
 from tools import Shop
 
-V4 = json.loads((HERE / "tools.v4.json").read_text(encoding="utf-8"))
+V5 = json.loads((HERE / "tools.v5.json").read_text(encoding="utf-8"))
 
 
 class AskStaffTest(unittest.TestCase):
     def setUp(self):
-        self.shop = Shop(definitions=V4)
+        self.shop = Shop(definitions=V5)
 
     def ask(self, order_number, reason="Khách hỏi vì sao chưa nhận được key.", key="h07:1"):
         return self.shop.run("ask_staff", {"order_number": order_number, "reason": reason}, key)
 
     def test_definitions(self):
-        self.assertEqual({t["name"] for t in V4}, {"get_order", "check_stock", "check_sale", "propose_refund", "ask_staff"})
-        for definition in V4:
+        self.assertEqual({t["name"] for t in V5}, {"get_order", "check_stock", "check_sale", "propose_refund", "ask_staff"})
+        for definition in V5:
             schema = definition["input_schema"]
             self.assertIs(definition["strict"], True)
             self.assertIs(schema["additionalProperties"], False)
@@ -56,7 +56,7 @@ class AskStaffTest(unittest.TestCase):
         model = FakeModel([tool("ask_staff", order_number="ORD-10003", reason="Chi tiết riêng của khách")], "Thư")
         with tempfile.TemporaryDirectory() as folder:
             log = Path(folder) / "log.jsonl"
-            result = Host(self.shop, model, log=log, definitions=V4).handle("h07", "xin chào")
+            result = Host(self.shop, model, log=log, definitions=V5).handle("h07", "xin chào")
             text = log.read_text(encoding="utf-8")
         self.assertIn("S-001", result["needs_staff"][0])
         self.assertNotIn("Chi tiết riêng", text)
