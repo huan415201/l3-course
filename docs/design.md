@@ -59,6 +59,22 @@ Email chỉ có một việc đơn giản thì bỏ qua bước 2 và xử lý b
 
 Quy tắc hoàn tiền đã có từ bài 7: số tiền lớn hơn 0, không quá số khách đã trả, mỗi đơn hoàn một lần. Không đạt thì chuyển cho người xem.
 
+Quyết định ở bài 18 (T01):
+
+- `check_stock` và `check_sale` nhận một field `product`, là tên hoặc mã sản phẩm chép đúng như khách viết, vì trang chi tiết sản phẩm có hiện mã.
+- Khớp từ 1 đến 3 sản phẩm thì trả về tất cả. Nhiều hơn thì chỉ trả về số lượng và nhờ model hỏi lại khách.
+- `propose_refund` nhận mã đơn và tên game, không nhận số tiền. Code tính tiền từ giá khách đã trả. Khách không nói game nào thì field `products` là `null`, và tool không tạo đề xuất.
+- `propose_refund` bắt buộc có `customer_quote`, câu nguyên văn trong email cho thấy khách muốn trả game nào. Code chỉ kiểm tra câu đó có thật trong email. Câu có đủ rõ hay không thì nhân viên xét khi duyệt. Nếu câu trích không nhắc tên hay mã của một game, code vẫn tạo đề xuất nhưng gắn cảnh báo cho nhân viên.
+- Đơn đã được hoàn một lần mà khách xin trả thêm thì từ chối luôn, không chuyển cho nhân viên. Các trường hợp khác vẫn theo quy tắc ở trên. Skill `refund-proposal` bản `1.0.0-rc.1` vẫn theo quy tắc cũ (`review`), chưa đổi.
+- Khi tool báo rằng nhân viên sẽ xem thì host phải ghi vào `needs_staff`, để lời hứa trong thư là thật.
+- Yêu cầu hoàn phần chênh lệch giảm giá thì chuyển cho nhân viên.
+- Tool ghi dữ liệu cần idempotency key do host tạo. Cùng key thì trả về kết quả của lần đầu.
+- Mỗi đơn chỉ có một đề xuất. Yêu cầu sau có game khác thì cập nhật đề xuất cũ, miễn là nhân viên chưa mở ra xem. Đã mở thì không sửa, chuyển yêu cầu mới cho nhân viên.
+- `products` luôn là danh sách đầy đủ. Muốn cập nhật, model phải ghi đúng `pending_proposal_id`, mã chỉ có trong kết quả của `get_order` hoặc trong lời báo lỗi. Thiếu hoặc sai mã thì tool không sửa gì.
+- Mỗi email được tối đa 10 `tool_use`, vì email mẫu ba việc cần 4. Cùng tool và cùng input thì tối đa 2 lần. Chạm giới hạn thì gọi model lần cuối với `tool_choice: none` và báo nhân viên.
+- Lỗi tạm thời thì host thử lại tối đa 3 lần. Lỗi quyền thì không thử lại, báo người phụ trách.
+- Vòng lặp ở bài 18 tự viết và gọi thẳng Claude API để hiểu cách hoạt động. Mốc 4 vẫn dùng LangChain.
+
 ## 6. Công cụ
 
 | Phần | Chọn | Lý do | Cách khác |
@@ -84,7 +100,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 |---|---|---|---|
 | 1. Prompting (P01–P03) | Phân loại email, chống injection | Đúng schema ít nhất 90%, tốt hơn trên holdout | Đã làm bài 1–10 |
 | 2. Skill (S01, S03–S07) | Skill xử lý yêu cầu hoàn tiền | Có đo trigger và kết quả so với khi không có skill | Đã làm bài 11–17, bản `1.0.0-rc.1`, chờ peer review |
-| 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Chưa làm |
+| 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Đang làm: xong T01 ở bài 18 |
 | 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Chưa làm |
 | 5. Multi-agent (M01–M03) | Ba agent con, mỗi agent là một tool của agent chính | Có so sánh với một agent | Chưa làm |
 | 6. Orchestrator (O01–O03) | Chia việc và gộp kết quả | Một agent lỗi thì vẫn trả được phần còn lại và báo phần thiếu | Chưa làm |
@@ -112,6 +128,5 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 ## 10. Chưa quyết định
 
 - Yêu cầu nộp chi tiết của mốc 2 đến 7.
-- Dùng tài khoản nào để gọi API. LangChain gọi API của Claude, tính tiền riêng qua Claude Console.
 - LangChain có chạy đúng với `claude-haiku-5-5` không. Tài liệu chưa nhắc tới model này, nên phải thử đầu mốc 4.
 - Hoàn tiền một lần mỗi đơn, hay cho hoàn nhiều lần miễn là tổng không quá số đã trả.

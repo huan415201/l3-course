@@ -1,0 +1,19 @@
+{
+  "products": [
+    {"id": "GAME-101", "name": "Hades", "price_usd": 25, "sale_price_usd": null, "stock": 12},
+    {"id": "GAME-102", "name": "Zelda: Breath of the Wild", "price_usd": 35, "sale_price_usd": null, "stock": 3},
+    {"id": "GAME-103", "name": "Zelda: Tears of the Kingdom", "price_usd": 60, "sale_price_usd": 45, "stock": 0},
+    {"id": "GAME-104", "name": "Doom Eternal", "price_usd": 40, "sale_price_usd": 20, "stock": 7},
+    {"id": "GAME-105", "name": "Elden Ring", "price_usd": 50, "sale_price_usd": null, "stock": 5},
+    {"id": "GAME-106", "name": "Stardew Valley", "price_usd": 10, "sale_price_usd": null, "stock": 30},
+    {"id": "GAME-201", "name": "Super Mario Odyssey", "price_usd": 50, "sale_price_usd": null, "stock": 4},
+    {"id": "GAME-202", "name": "Mario Kart 8 Deluxe", "price_usd": 55, "sale_price_usd": 44, "stock": 9},
+    {"id": "GAME-203", "name": "Super Mario Bros. Wonder", "price_usd": 55, "sale_price_usd": null, "stock": 2},
+    {"id": "GAME-204", "name": "Mario Party Superstars", "price_usd": 50, "sale_price_usd": null, "stock": 0}
+  ],
+  "orders": {
+    "ORD-10001": {"items": [{"id": "GAME-101", "paid_usd": 25}, {"id": "GAME-102", "paid_usd": 35}], "refunded_usd": 0},
+    "ORD-10002": {"items": [{"id": "GAME-105", "paid_usd": 50}, {"id": "GAME-106", "paid_usd": 10}], "refunded_usd": 50},
+    "ORD-10003": {"items": [{"id": "GAME-102", "paid_usd": 35}, {"id": "GAME-103", "paid_usd": 59.99}], "refunded_usd": 0}
+  }
+}
