@@ -38,11 +38,12 @@ def failed(text):
 
 
 class Host:
-    def __init__(self, shop, create, log=None, sleep=time.sleep):
+    def __init__(self, shop, create, log=None, sleep=time.sleep, definitions=DEFINITIONS):
         self.shop = shop      # nơi chạy tool
         self.create = create  # hàm gọi model, ví dụ anthropic.Anthropic().messages.create
         self.log = log
         self.sleep = sleep
+        self.definitions = definitions  # bài 19 truyền bản mô tả tool khác vào đây
 
     def write_log(self, **entry):
         """Không ghi nội dung email và thư trả lời."""
@@ -76,7 +77,7 @@ class Host:
         used, seen, reasons = 0, {}, []
         while True:
             last = used >= MAX_TOOL_USES
-            response = self.create(model=MODEL, max_tokens=4096, system=SYSTEM, messages=messages, tools=DEFINITIONS,
+            response = self.create(model=MODEL, max_tokens=4096, system=SYSTEM, messages=messages, tools=self.definitions,
                                    tool_choice={"type": "none" if last else "auto"}, output_config={"effort": "medium"})
             self.write_log(email_id=email_id, event="response", stop_reason=response.stop_reason,
                            tool_choice="none" if last else "auto",
