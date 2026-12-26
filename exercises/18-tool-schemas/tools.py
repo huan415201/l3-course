@@ -70,6 +70,15 @@ def mentions(quotes, product):
     return product["id"].casefold() in text or bool(words & set(normalize(text).split()))
 
 
+def no_accents(text):
+    text = unicodedata.normalize("NFD", plain(text)).replace("đ", "d")
+    return "".join(c for c in text if not unicodedata.combining(c))
+
+
+# Khách hay viết không dấu, nên so sau khi bỏ dấu. "hết" phải đi kèm "trả/hoàn" vì "hết hàng" có nghĩa khác.
+WHOLE_ORDER = re.compile(r"\b(ca don|nguyen don|toan bo|tat ca|ca (hai|ba|2|3)|(tra|hoan) (lai |tien )?het)\b")
+
+
 def find(text, products):
     """Tìm theo mã trước, rồi đúng cả tên, rồi một phần của tên. Trả về mọi sản phẩm khớp."""
     code = text.strip().upper()
@@ -151,6 +160,10 @@ class Shop:
         if not quote or not plain(quote) or plain(quote) not in plain(email):
             raise ToolError("Chưa thay đổi gì vì customer_quote không phải câu nguyên văn trong email. Hãy chép đúng câu khách nói muốn "
                             "trả game nào. Nếu email không có câu như vậy, đừng gọi lại mà hãy hỏi khách muốn trả game nào.")
+        chosen = [p for p in self.store["products"] if p["name"] in names]
+        if not WHOLE_ORDER.search(no_accents(quote)) and not any(mentions([quote], p) for p in chosen):
+            raise ToolError("Chưa thay đổi gì vì câu trích không nêu tên game nào, cũng không nói trả cả đơn. Đừng gọi lại và đừng tự chọn "
+                            "game thay khách. Hãy hỏi khách muốn trả game nào.")
         pending = self.proposals.get(order_number)
         if pending is None:
             if pending_id is not None:
