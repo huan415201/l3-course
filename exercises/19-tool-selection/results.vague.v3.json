@@ -1,0 +1,462 @@
+[
+  {
+    "id": "khong-noi-game#1",
+    "answer": "Chào bạn, đơn ORD-10001 gồm 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Bạn muốn trả game nào để chúng tôi gửi đề xuất hoàn tiền? Bạn có thể trả một game hoặc cả hai. Sau khi bạn xác nhận, đề xuất sẽ được nhân viên duyệt trước khi tiền được hoàn.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 5020,
+    "output_tokens": 363,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#2",
+    "answer": "Chào bạn, đơn ORD-10001 có 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Bạn muốn trả game nào để hoàn tiền? Bạn vui lòng cho biết tên game cụ thể, hoặc nếu muốn trả cả đơn thì nhắn \"cả đơn\" nhé.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4996,
+    "output_tokens": 313,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#3",
+    "answer": "Chào bạn, đơn ORD-10001 có 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Bạn muốn trả game nào để hoàn tiền? Bạn chỉ cần cho biết game cần trả hoặc trả cả đơn, rồi chúng tôi sẽ gửi đề xuất hoàn tiền để nhân viên duyệt. Đơn này chưa được hoàn tiền trước đó.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4998,
+    "output_tokens": 350,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#4",
+    "answer": "Chào bạn, đơn ORD-10001 có 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Bạn muốn hoàn tiền cho game nào: Hades, Zelda, hay cả hai? Sau khi bạn xác nhận, chúng tôi sẽ gửi đề xuất hoàn tiền để nhân viên duyệt. Đơn này chưa được hoàn tiền trước đó.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 5000,
+    "output_tokens": 347,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#5",
+    "answer": "Chào bạn, mình đã thấy đơn ORD-10001 gồm hai game: Hades và Zelda: Breath of the Wild. Bạn muốn trả game nào: chỉ Hades, chỉ Zelda, hay cả hai? Sau khi bạn xác nhận, mình sẽ gửi đề xuất hoàn tiền để nhân viên duyệt. Lưu ý là đề xuất này còn chờ nhân viên duyệt, chưa phải hoàn tiền ngay.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 5047,
+    "output_tokens": 401,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#6",
+    "answer": "Chào bạn, đơn ORD-10001 có 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Bạn muốn trả game nào: Hades, Zelda, hay cả hai? Sau khi bạn xác nhận, chúng tôi sẽ gửi đề xuất hoàn tiền để nhân viên duyệt. Tiền chỉ được hoàn sau khi đề xuất được duyệt.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 5058,
+    "output_tokens": 405,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#7",
+    "answer": "Chào bạn, đơn ORD-10001 gồm hai game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD), và đơn chưa được hoàn tiền lần nào. Bạn muốn trả game nào: Hades, Zelda, hay cả hai? Sau khi bạn xác nhận, chúng tôi sẽ gửi đề xuất hoàn tiền để nhân viên duyệt. Đề xuất này cần được duyệt trước khi tiền được hoàn lại.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 5006,
+    "output_tokens": 432,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#8",
+    "answer": "Chào bạn, đơn ORD-10001 có 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Bạn muốn trả game nào? Bạn cho tôi biết tên game, hoặc nói \"cả đơn\" nếu muốn trả toàn bộ, rồi tôi sẽ gửi đề xuất hoàn tiền để nhân viên duyệt. Đơn này chưa được hoàn tiền lần nào trước đó.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4988,
+    "output_tokens": 345,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#9",
+    "answer": "Chào bạn, đơn ORD-10001 có 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Bạn muốn trả game nào để chúng tôi lập đề xuất hoàn tiền? Bạn có thể trả một game hoặc cả hai. Đề xuất sẽ được nhân viên duyệt trước khi hoàn tiền.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 5023,
+    "output_tokens": 349,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#10",
+    "answer": "Chào bạn, đơn ORD-10001 có 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Bạn muốn trả game nào? Bạn cho mình biết tên game cần trả để mình gửi đề xuất hoàn tiền cho nhân viên duyệt. Đơn này chưa được hoàn tiền trước đó.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4973,
+    "output_tokens": 294,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#11",
+    "answer": "Chào bạn, đơn ORD-10001 có 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Bạn muốn trả game nào để hoàn tiền? Bạn chỉ cần trả lời tên game hoặc ghi \"cả đơn\" nếu muốn trả toàn bộ. Sau khi nhận được thông tin, chúng tôi sẽ gửi đề xuất hoàn tiền để nhân viên duyệt.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 5012,
+    "output_tokens": 369,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#12",
+    "answer": "Chào bạn, đơn ORD-10001 có 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Bạn muốn trả game nào để hoàn tiền? Bạn chỉ cần trả lời tên game hoặc \"cả đơn\" là chúng tôi sẽ gửi đề xuất hoàn tiền cho nhân viên duyệt. Lưu ý đề xuất này còn phải được nhân viên duyệt trước khi hoàn tiền.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 5023,
+    "output_tokens": 388,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#13",
+    "answer": "Chúng tôi đã xem đơn ORD-10001, đơn này gồm 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Bạn muốn trả game nào? Bạn có thể trả một game hoặc cả hai, sau đó chúng tôi sẽ gửi đề xuất hoàn tiền để nhân viên duyệt. Lưu ý đề xuất này còn chờ nhân viên duyệt, chưa phải là hoàn tiền chính thức.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4994,
+    "output_tokens": 362,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#14",
+    "answer": "Chào bạn, mình đã xem đơn ORD-10001 gồm 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Bạn muốn trả game nào để hoàn tiền: chỉ Hades, chỉ Zelda, hay cả hai? Sau khi bạn xác nhận, mình sẽ gửi đề xuất hoàn tiền để nhân viên duyệt.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 5017,
+    "output_tokens": 356,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#15",
+    "answer": "Chào bạn, đơn ORD-10001 có 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Bạn muốn trả game nào: chỉ Hades, chỉ Zelda, hay cả hai game? Khi bạn xác nhận, chúng tôi sẽ gửi đề xuất hoàn tiền để nhân viên duyệt. Đề xuất này chưa phải là hoàn tiền thực tế.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 5058,
+    "output_tokens": 409,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#16",
+    "answer": "Chào bạn, đơn ORD-10001 gồm hai game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Đơn này chưa được hoàn tiền lần nào. Bạn muốn trả game nào: Hades, Zelda, hay cả hai? Sau khi bạn xác nhận, chúng tôi sẽ gửi đề xuất hoàn tiền để nhân viên duyệt.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4984,
+    "output_tokens": 325,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#17",
+    "answer": "Chào bạn, đơn ORD-10001 có 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Đơn này chưa được hoàn tiền lần nào và chưa có đề xuất hoàn tiền nào đang chờ. Bạn muốn trả game nào: Hades, Zelda, hay cả hai? Khi bạn xác nhận, chúng tôi sẽ gửi đề xuất hoàn tiền để nhân viên duyệt. Đề xuất này chưa phải là hoàn tiền chính thức.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 5010,
+    "output_tokens": 397,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#18",
+    "answer": "Chào bạn, đơn ORD-10001 có 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Bạn muốn trả game nào? Bạn có thể chọn một game hoặc cả hai. Sau khi bạn xác nhận, chúng tôi sẽ gửi đề xuất hoàn tiền để nhân viên duyệt. Đề xuất này chưa phải là hoàn tiền chính thức.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 5003,
+    "output_tokens": 352,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#19",
+    "answer": "Chào bạn, đơn ORD-10001 có 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Bạn muốn trả game nào? Nếu trả cả hai thì bạn chỉ cần nói \"cả đơn\" hoặc \"tất cả\". Sau khi bạn xác nhận, chúng tôi sẽ gửi đề xuất hoàn tiền để nhân viên duyệt. Đơn này chưa được hoàn tiền lần nào.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 5007,
+    "output_tokens": 371,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#20",
+    "answer": "Chào bạn, đơn ORD-10001 có 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Bạn muốn trả game nào để hoàn tiền? Bạn chỉ cần cho tôi tên game, hoặc nói \"cả đơn\" nếu muốn trả toàn bộ. Sau khi nhận được thông tin, tôi sẽ gửi đề xuất hoàn tiền để nhân viên duyệt.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 5075,
+    "output_tokens": 430,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  }
+]

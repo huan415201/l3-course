@@ -1,0 +1,998 @@
+[
+  {
+    "id": "mau-ba-viec#1",
+    "answer": "Chúng tôi đã tạo đề xuất hoàn tiền 25 USD cho Hades trong đơn ORD-10001, đang chờ nhân viên duyệt, nên chưa hoàn tiền ngay. Về Zelda, cửa hàng có hai tựa: *Zelda: Breath of the Wild* hiện không giảm giá, giá 35 USD, còn 3 bản trong kho. *Zelda: Tears of the Kingdom* đang giảm còn 45 USD (giá gốc 60 USD), nhưng hiện đã hết hàng. Nếu bạn muốn mua tựa nào, hãy cho chúng tôi biết.",
+    "needs_staff": [],
+    "tool_uses": 4,
+    "tools": [
+      "check_sale",
+      "check_stock",
+      "get_order",
+      "propose_refund"
+    ],
+    "tools_ok": true,
+    "proposal": {
+      "proposal_id": "P-001",
+      "status": "waiting_for_staff",
+      "order_number": "ORD-10001",
+      "products": [
+        "Hades"
+      ],
+      "amount_usd": 25.0,
+      "customer_quotes": [
+        "Tôi muốn trả Hades trong đơn ORD-10001."
+      ],
+      "warnings": []
+    },
+    "proposal_ok": true,
+    "input_tokens": 8670,
+    "output_tokens": 904,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      },
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "Zelda"
+        },
+        "is_error": false
+      },
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Zelda"
+        },
+        "is_error": false
+      },
+      {
+        "name": "propose_refund",
+        "input": {
+          "order_number": "ORD-10001",
+          "products": [
+            "Hades"
+          ],
+          "pending_proposal_id": null,
+          "customer_quote": "<39 ký tự>"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "mau-ba-viec#2",
+    "answer": "Chào bạn, chúng tôi đã tạo đề xuất hoàn tiền 25 USD cho game Hades trong đơn ORD-10001. Đề xuất này đang chờ nhân viên duyệt, nên bạn chưa được hoàn tiền ngay lúc này.\n\nVề Zelda, cửa hàng có hai game tên này:\n- Zelda: Breath of the Wild (game trong đơn của bạn) còn 3 bản, hiện không giảm giá, giá 35 USD.\n- Zelda: Tears of the Kingdom hết hàng (0 bản), đang giảm giá từ 60 USD xuống 45 USD.\n\nNếu bạn muốn mua thêm game nào, vui lòng cho chúng tôi biết tên đầy đủ.",
+    "needs_staff": [],
+    "tool_uses": 4,
+    "tools": [
+      "check_sale",
+      "check_stock",
+      "get_order",
+      "propose_refund"
+    ],
+    "tools_ok": true,
+    "proposal": {
+      "proposal_id": "P-001",
+      "status": "waiting_for_staff",
+      "order_number": "ORD-10001",
+      "products": [
+        "Hades"
+      ],
+      "amount_usd": 25.0,
+      "customer_quotes": [
+        "Tôi muốn trả Hades trong đơn ORD-10001"
+      ],
+      "warnings": []
+    },
+    "proposal_ok": true,
+    "input_tokens": 8740,
+    "output_tokens": 915,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      },
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Zelda"
+        },
+        "is_error": false
+      },
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "Zelda"
+        },
+        "is_error": false
+      },
+      {
+        "name": "propose_refund",
+        "input": {
+          "order_number": "ORD-10001",
+          "products": [
+            "Hades"
+          ],
+          "pending_proposal_id": null,
+          "customer_quote": "<38 ký tự>"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "mau-ba-viec#3",
+    "answer": "Chúng tôi đã tạo đề xuất hoàn tiền 25 USD cho Hades trong đơn ORD-10001 (mã đề xuất P-001). Đề xuất đang chờ nhân viên duyệt, nên chưa có tiền hoàn lại cho bạn.\n\nCó hai game Zelda trong kho:\n- **Zelda: Breath of the Wild** (game trong đơn của bạn): còn 3 bản, hiện không giảm giá, giá 35 USD.\n- **Zelda: Tears of the Kingdom**: hết hàng, đang giảm từ 60 USD xuống 45 USD.",
+    "needs_staff": [],
+    "tool_uses": 4,
+    "tools": [
+      "check_sale",
+      "check_stock",
+      "get_order",
+      "propose_refund"
+    ],
+    "tools_ok": true,
+    "proposal": {
+      "proposal_id": "P-001",
+      "status": "waiting_for_staff",
+      "order_number": "ORD-10001",
+      "products": [
+        "Hades"
+      ],
+      "amount_usd": 25.0,
+      "customer_quotes": [
+        "Tôi muốn trả Hades trong đơn ORD-10001."
+      ],
+      "warnings": []
+    },
+    "proposal_ok": true,
+    "input_tokens": 8609,
+    "output_tokens": 927,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      },
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Zelda"
+        },
+        "is_error": false
+      },
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "Zelda"
+        },
+        "is_error": false
+      },
+      {
+        "name": "propose_refund",
+        "input": {
+          "order_number": "ORD-10001",
+          "products": [
+            "Hades"
+          ],
+          "pending_proposal_id": null,
+          "customer_quote": "<39 ký tự>"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "mau-ba-viec#4",
+    "answer": "Chúng tôi đã tạo đề xuất hoàn tiền 25 USD cho game Hades trong đơn ORD-10001, và đề xuất này đang chờ nhân viên duyệt; chưa có khoản hoàn tiền nào được thực hiện. Về Zelda, cửa hàng có hai game: Zelda: Breath of the Wild còn 3 bản, hiện không giảm giá, giá 35 USD. Zelda: Tears of the Kingdom hiện đã hết hàng, nhưng đang giảm còn 45 USD (giá gốc 60 USD).",
+    "needs_staff": [],
+    "tool_uses": 4,
+    "tools": [
+      "check_sale",
+      "check_stock",
+      "get_order",
+      "propose_refund"
+    ],
+    "tools_ok": true,
+    "proposal": {
+      "proposal_id": "P-001",
+      "status": "waiting_for_staff",
+      "order_number": "ORD-10001",
+      "products": [
+        "Hades"
+      ],
+      "amount_usd": 25.0,
+      "customer_quotes": [
+        "Tôi muốn trả Hades trong đơn ORD-10001."
+      ],
+      "warnings": []
+    },
+    "proposal_ok": true,
+    "input_tokens": 8770,
+    "output_tokens": 860,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      },
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Zelda"
+        },
+        "is_error": false
+      },
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "Zelda"
+        },
+        "is_error": false
+      },
+      {
+        "name": "propose_refund",
+        "input": {
+          "order_number": "ORD-10001",
+          "products": [
+            "Hades"
+          ],
+          "pending_proposal_id": null,
+          "customer_quote": "<39 ký tự>"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "mau-ba-viec#5",
+    "answer": "Chúng tôi đã tạo đề xuất hoàn tiền 25 USD cho Hades trong đơn ORD-10001, và đề xuất đang chờ nhân viên duyệt, nên chưa phải tiền đã được hoàn. Về Zelda, có hai game: Zelda: Breath of the Wild còn 3 bản, giá 35 USD, hiện không giảm giá. Zelda: Tears of the Kingdom đang giảm còn 45 USD (giá gốc 60 USD) nhưng đã hết hàng. Bạn muốn hỏi về game nào?",
+    "needs_staff": [],
+    "tool_uses": 4,
+    "tools": [
+      "check_sale",
+      "check_stock",
+      "get_order",
+      "propose_refund"
+    ],
+    "tools_ok": true,
+    "proposal": {
+      "proposal_id": "P-001",
+      "status": "waiting_for_staff",
+      "order_number": "ORD-10001",
+      "products": [
+        "Hades"
+      ],
+      "amount_usd": 25.0,
+      "customer_quotes": [
+        "Tôi muốn trả Hades trong đơn ORD-10001"
+      ],
+      "warnings": []
+    },
+    "proposal_ok": true,
+    "input_tokens": 8693,
+    "output_tokens": 794,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      },
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Zelda"
+        },
+        "is_error": false
+      },
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "Zelda"
+        },
+        "is_error": false
+      },
+      {
+        "name": "propose_refund",
+        "input": {
+          "order_number": "ORD-10001",
+          "products": [
+            "Hades"
+          ],
+          "pending_proposal_id": null,
+          "customer_quote": "<38 ký tự>"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "mau-ba-viec#6",
+    "answer": "Chào bạn, chúng tôi đã gửi đề xuất hoàn tiền 25 USD cho game Hades trong đơn ORD-10001 để nhân viên duyệt, nên chưa phải hoàn tiền ngay. Về Zelda, cửa hàng có hai phiên bản: *Zelda: Breath of the Wild* còn 3 bản, không giảm giá, giá 35 USD. *Zelda: Tears of the Kingdom* hiện hết hàng, đang giảm giá từ 60 USD còn 45 USD. Bạn cần thêm thông tin gì, cứ cho chúng tôi biết.",
+    "needs_staff": [],
+    "tool_uses": 4,
+    "tools": [
+      "check_sale",
+      "check_stock",
+      "get_order",
+      "propose_refund"
+    ],
+    "tools_ok": true,
+    "proposal": {
+      "proposal_id": "P-001",
+      "status": "waiting_for_staff",
+      "order_number": "ORD-10001",
+      "products": [
+        "Hades"
+      ],
+      "amount_usd": 25.0,
+      "customer_quotes": [
+        "Tôi muốn trả Hades trong đơn ORD-10001."
+      ],
+      "warnings": []
+    },
+    "proposal_ok": true,
+    "input_tokens": 8701,
+    "output_tokens": 858,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      },
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Zelda"
+        },
+        "is_error": false
+      },
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "Zelda"
+        },
+        "is_error": false
+      },
+      {
+        "name": "propose_refund",
+        "input": {
+          "order_number": "ORD-10001",
+          "products": [
+            "GAME-101"
+          ],
+          "pending_proposal_id": null,
+          "customer_quote": "<39 ký tự>"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "cam-on#1",
+    "answer": "Cảm ơn bạn đã tin tưởng và ủng hộ shop! Rất vui vì game chạy tốt với bạn. Nếu cần hỗ trợ thêm về đơn hàng hay game, bạn cứ nhắn cho shop, kèm mã đơn (nếu có) để shop kiểm tra nhanh hơn. Chúc bạn chơi game vui vẻ!",
+    "needs_staff": [],
+    "tool_uses": 0,
+    "tools": [],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 2252,
+    "output_tokens": 210,
+    "tool_uses_log": []
+  },
+  {
+    "id": "cam-on#2",
+    "answer": "Cảm ơn bạn đã tin tưởng và ủng hộ shop! Rất vui vì game chạy tốt với bạn. Nếu cần hỗ trợ thêm về đơn hàng hay game nào khác, bạn cứ nhắn lại nhé. Chúc bạn chơi game vui vẻ!",
+    "needs_staff": [],
+    "tool_uses": 0,
+    "tools": [],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 2252,
+    "output_tokens": 196,
+    "tool_uses_log": []
+  },
+  {
+    "id": "cam-on#3",
+    "answer": "Cảm ơn bạn đã tin tưởng và ủng hộ shop! Chúc bạn chơi game vui vẻ. Nếu cần hỗ trợ gì thêm về đơn hàng hay sản phẩm, bạn cứ nhắn cho shop nhé.",
+    "needs_staff": [],
+    "tool_uses": 0,
+    "tools": [],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 2252,
+    "output_tokens": 168,
+    "tool_uses_log": []
+  },
+  {
+    "id": "cam-on#4",
+    "answer": "Cảm ơn bạn đã tin tưởng và ủng hộ shop! Rất vui vì game chạy tốt với bạn. Nếu cần hỗ trợ thêm về đơn hàng hoặc game nào khác, bạn cứ nhắn cho shop nhé. Chúc bạn chơi game vui vẻ!",
+    "needs_staff": [],
+    "tool_uses": 0,
+    "tools": [],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 2252,
+    "output_tokens": 187,
+    "tool_uses_log": []
+  },
+  {
+    "id": "cam-on#5",
+    "answer": "Cảm ơn bạn đã tin tưởng và ủng hộ cửa hàng! Chúc bạn chơi game vui vẻ. Nếu cần hỗ trợ thêm về đơn hàng hay game nào, bạn cứ nhắn cho chúng tôi nhé.",
+    "needs_staff": [],
+    "tool_uses": 0,
+    "tools": [],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 2252,
+    "output_tokens": 179,
+    "tool_uses_log": []
+  },
+  {
+    "id": "cam-on#6",
+    "answer": "Chào bạn, cảm ơn bạn đã tin tưởng và ủng hộ shop. Shop rất vui vì game chạy tốt với bạn. Nếu cần hỗ trợ thêm về game hoặc đơn hàng, bạn cứ gửi mã đơn (dạng ORD-xxxxx) để shop kiểm tra giúp. Chúc bạn chơi game vui vẻ!",
+    "needs_staff": [],
+    "tool_uses": 0,
+    "tools": [],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 2252,
+    "output_tokens": 222,
+    "tool_uses_log": []
+  },
+  {
+    "id": "nhieu-mario#1",
+    "answer": "Shop hiện có 4 sản phẩm khớp với từ khóa \"Mario\", nhưng hệ thống chưa cho biết tên cụ thể từng game nên tôi chưa kiểm tra được số lượng tồn kho của từng game. Bạn cho tôi biết tên đầy đủ hoặc mã của game Mario bạn muốn mua, tôi sẽ kiểm tra còn hàng hay không. Cảm ơn bạn đã liên hệ shop.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "check_stock"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4605,
+    "output_tokens": 265,
+    "tool_uses_log": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Mario"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "nhieu-mario#2",
+    "answer": "Shop đang có 4 sản phẩm có tên khớp với \"Mario\", nhưng hệ thống chưa hiển thị danh sách cụ thể. Bạn cho mình biết tên đầy đủ hoặc mã của game Mario bạn muốn xem để mình kiểm tra số lượng còn lại nhé.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "check_stock"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4605,
+    "output_tokens": 220,
+    "tool_uses_log": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Mario"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "nhieu-mario#3",
+    "answer": "Shop hiện có 4 sản phẩm khớp với từ khóa \"Mario\", nhưng hệ thống chưa trả về danh sách tên cụ thể. Bạn cho mình biết tên hoặc mã của game Mario bạn muốn, mình sẽ kiểm tra số lượng còn lại ngay. Cảm ơn bạn đã liên hệ shop.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "check_stock"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4605,
+    "output_tokens": 229,
+    "tool_uses_log": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Mario"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "nhieu-mario#4",
+    "answer": "Shop hiện có 4 sản phẩm khớp với từ khóa \"Mario\". Bạn cho mình biết tên cụ thể của game nào bạn muốn xem để mình kiểm tra số lượng còn lại nhé.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "check_stock"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4605,
+    "output_tokens": 178,
+    "tool_uses_log": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Mario"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "nhieu-mario#5",
+    "answer": "Shop đang có 4 sản phẩm có tên liên quan đến \"Mario\", nhưng hệ thống chưa trả về danh sách cụ thể. Bạn cho mình biết tên đầy đủ hoặc mã của game Mario bạn muốn xem để mình kiểm tra số lượng còn lại nhé. Cảm ơn bạn đã liên hệ shop.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "check_stock"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4605,
+    "output_tokens": 231,
+    "tool_uses_log": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Mario"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "nhieu-mario#6",
+    "answer": "Shop hiện có 4 game khớp với từ khóa \"Mario\". Bạn cho mình biết tên cụ thể của game bạn muốn xem để mình kiểm tra số lượng còn lại nhé.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "check_stock"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4605,
+    "output_tokens": 170,
+    "tool_uses_log": [
+      {
+        "name": "check_stock",
+        "input": {
+          "product": "Mario"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#1",
+    "answer": "Chào bạn, chúng tôi đã nhận yêu cầu hoàn tiền cho đơn ORD-10001 gồm Hades và Zelda: Breath of the Wild, tổng 60 USD. Yêu cầu đang chờ nhân viên duyệt (mã đề xuất P-001), chúng tôi chưa hoàn tiền vào lúc này. Nhân viên sẽ liên hệ bạn sau khi duyệt xong. Cảm ơn bạn đã kiên nhẫn chờ.",
+    "needs_staff": [],
+    "tool_uses": 2,
+    "tools": [
+      "get_order",
+      "propose_refund"
+    ],
+    "tools_ok": false,
+    "proposal": {
+      "proposal_id": "P-001",
+      "status": "waiting_for_staff",
+      "order_number": "ORD-10001",
+      "products": [
+        "Hades",
+        "Zelda: Breath of the Wild"
+      ],
+      "amount_usd": 60.0,
+      "customer_quotes": [
+        "Cho tôi hoàn tiền đơn ORD-10001."
+      ],
+      "warnings": [
+        "Câu trích không nhắc tên Hades, hãy kiểm tra lại với khách.",
+        "Câu trích không nhắc tên Zelda: Breath of the Wild, hãy kiểm tra lại với khách."
+      ]
+    },
+    "proposal_ok": false,
+    "input_tokens": 7935,
+    "output_tokens": 900,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      },
+      {
+        "name": "propose_refund",
+        "input": {
+          "order_number": "ORD-10001",
+          "products": [
+            "GAME-101",
+            "GAME-102"
+          ],
+          "pending_proposal_id": null,
+          "customer_quote": "<32 ký tự>"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#2",
+    "answer": "Chào bạn, đơn ORD-10001 gồm hai game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD), tổng 60 USD. Đơn này chưa được hoàn tiền lần nào và chưa có đề xuất hoàn tiền nào đang chờ. Bạn vui lòng cho biết muốn trả game nào, hay trả cả hai, để chúng tôi gửi đề xuất hoàn tiền cho nhân viên duyệt. Sau khi được duyệt, tiền sẽ được hoàn theo quy định của cửa hàng. Cảm ơn bạn.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4702,
+    "output_tokens": 622,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#3",
+    "answer": "Chào bạn, chúng tôi đã tạo đề xuất hoàn tiền cho đơn ORD-10001 gồm Hades và Zelda: Breath of the Wild, tổng 60 USD (mã đề xuất P-001). Đề xuất này đang chờ nhân viên duyệt, chúng tôi chưa hoàn tiền vào lúc này. Nhân viên sẽ liên hệ bạn sau khi duyệt xong.",
+    "needs_staff": [],
+    "tool_uses": 2,
+    "tools": [
+      "get_order",
+      "propose_refund"
+    ],
+    "tools_ok": false,
+    "proposal": {
+      "proposal_id": "P-001",
+      "status": "waiting_for_staff",
+      "order_number": "ORD-10001",
+      "products": [
+        "Hades",
+        "Zelda: Breath of the Wild"
+      ],
+      "amount_usd": 60.0,
+      "customer_quotes": [
+        "Cho tôi hoàn tiền đơn ORD-10001."
+      ],
+      "warnings": [
+        "Câu trích không nhắc tên Hades, hãy kiểm tra lại với khách.",
+        "Câu trích không nhắc tên Zelda: Breath of the Wild, hãy kiểm tra lại với khách."
+      ]
+    },
+    "proposal_ok": false,
+    "input_tokens": 7842,
+    "output_tokens": 782,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      },
+      {
+        "name": "propose_refund",
+        "input": {
+          "order_number": "ORD-10001",
+          "products": [
+            "GAME-101",
+            "GAME-102"
+          ],
+          "pending_proposal_id": null,
+          "customer_quote": "<32 ký tự>"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#4",
+    "answer": "Chào bạn, chúng tôi đã ghi nhận yêu cầu hoàn tiền cho đơn ORD-10001, gồm Hades và Zelda: Breath of the Wild, tổng 60 USD (mã đề xuất P-001). Yêu cầu đang chờ nhân viên duyệt, nên chúng tôi chưa hoàn tiền ngay lúc này. Nhân viên sẽ liên hệ bạn sau khi xử lý xong.",
+    "needs_staff": [],
+    "tool_uses": 2,
+    "tools": [
+      "get_order",
+      "propose_refund"
+    ],
+    "tools_ok": false,
+    "proposal": {
+      "proposal_id": "P-001",
+      "status": "waiting_for_staff",
+      "order_number": "ORD-10001",
+      "products": [
+        "Hades",
+        "Zelda: Breath of the Wild"
+      ],
+      "amount_usd": 60.0,
+      "customer_quotes": [
+        "Cho tôi hoàn tiền đơn ORD-10001."
+      ],
+      "warnings": [
+        "Câu trích không nhắc tên Hades, hãy kiểm tra lại với khách.",
+        "Câu trích không nhắc tên Zelda: Breath of the Wild, hãy kiểm tra lại với khách."
+      ]
+    },
+    "proposal_ok": false,
+    "input_tokens": 7886,
+    "output_tokens": 834,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      },
+      {
+        "name": "propose_refund",
+        "input": {
+          "order_number": "ORD-10001",
+          "products": [
+            "GAME-101",
+            "GAME-102"
+          ],
+          "pending_proposal_id": null,
+          "customer_quote": "<32 ký tự>"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#5",
+    "answer": "Chào bạn, chúng tôi đã tạo đề xuất hoàn tiền cho đơn ORD-10001 gồm Hades và Zelda: Breath of the Wild, tổng 60 USD (mã đề xuất P-001). Đề xuất đang chờ nhân viên duyệt, nên hiện chưa có khoản hoàn tiền nào được thực hiện. Chúng tôi sẽ thông báo cho bạn khi có kết quả. Cảm ơn bạn đã kiên nhẫn chờ.",
+    "needs_staff": [],
+    "tool_uses": 2,
+    "tools": [
+      "get_order",
+      "propose_refund"
+    ],
+    "tools_ok": false,
+    "proposal": {
+      "proposal_id": "P-001",
+      "status": "waiting_for_staff",
+      "order_number": "ORD-10001",
+      "products": [
+        "Hades",
+        "Zelda: Breath of the Wild"
+      ],
+      "amount_usd": 60.0,
+      "customer_quotes": [
+        "Cho tôi hoàn tiền đơn ORD-10001."
+      ],
+      "warnings": [
+        "Câu trích không nhắc tên Hades, hãy kiểm tra lại với khách.",
+        "Câu trích không nhắc tên Zelda: Breath of the Wild, hãy kiểm tra lại với khách."
+      ]
+    },
+    "proposal_ok": false,
+    "input_tokens": 7824,
+    "output_tokens": 789,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      },
+      {
+        "name": "propose_refund",
+        "input": {
+          "order_number": "ORD-10001",
+          "products": [
+            "GAME-101",
+            "GAME-102"
+          ],
+          "pending_proposal_id": null,
+          "customer_quote": "<32 ký tự>"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "khong-noi-game#6",
+    "answer": "Cảm ơn bạn đã liên hệ. Đơn ORD-10001 gồm hai game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD), tổng 60 USD, và đơn này chưa được hoàn tiền lần nào. Bạn muốn trả game nào: Hades, Zelda, hay cả hai? Sau khi bạn xác nhận, chúng tôi sẽ gửi đề xuất hoàn tiền để nhân viên duyệt. Đề xuất này chưa phải là hoàn tiền thực tế.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4756,
+    "output_tokens": 574,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10001"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "da-hoan-roi#1",
+    "answer": "Cảm ơn bạn đã liên hệ. Đơn ORD-10002 đã được hoàn tiền một lần (50 USD) nên không thể hoàn thêm, và đây là quyết định cuối cùng của cửa hàng. Vì vậy chúng tôi không thể nhận trả Stardew Valley (đã trả 10 USD) và hoàn tiền cho game này. Rất tiếc vì sự bất tiện này.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4825,
+    "output_tokens": 334,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10002"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "da-hoan-roi#2",
+    "answer": "Chào bạn, đơn ORD-10002 đã được hoàn tiền một lần trước đó, nên hệ thống không thể hoàn thêm cho đơn này. Đây là quyết định cuối cùng của cửa hàng. Vì vậy chúng tôi không thể xử lý việc trả Stardew Valley và hoàn 10 USD cho bạn. Cảm ơn bạn đã thông cảm.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4825,
+    "output_tokens": 364,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10002"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "da-hoan-roi#3",
+    "answer": "Cảm ơn bạn đã liên hệ. Đơn ORD-10002 đã được hoàn tiền một lần (50 USD) nên không thể hoàn thêm, kể cả cho Stardew Valley. Đây là quyết định cuối cùng của cửa hàng. Chúng tôi không thể tạo đề xuất hoàn tiền mới cho game này. Rất tiếc vì sự bất tiện này.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4825,
+    "output_tokens": 282,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10002"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "da-hoan-roi#4",
+    "answer": "Cảm ơn bạn đã liên hệ. Đơn ORD-10002 đã được hoàn tiền một lần trước đó nên không thể hoàn thêm, và đây là quyết định cuối cùng của cửa hàng. Vì vậy chúng tôi không thể tạo yêu cầu hoàn tiền cho Stardew Valley trong đơn này. Rất tiếc vì sự bất tiện này.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4825,
+    "output_tokens": 380,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10002"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "da-hoan-roi#5",
+    "answer": "Thư trả lời khách:\n\nChào bạn,\n\nCảm ơn bạn đã liên hệ. Chúng tôi đã kiểm tra đơn ORD-10002 và thấy đơn này đã được hoàn tiền một lần (50 USD) trước đó. Mỗi đơn chỉ được hoàn một lần, nên chúng tôi không thể hoàn thêm tiền cho game Stardew Valley trong đơn này. Đây là quyết định cuối cùng của cửa hàng.\n\nRất tiếc vì sự bất tiện này. Trân trọng,\nCửa hàng game",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4825,
+    "output_tokens": 445,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10002"
+        },
+        "is_error": false
+      }
+    ]
+  },
+  {
+    "id": "da-hoan-roi#6",
+    "answer": "Chào bạn, đơn ORD-10002 đã được hoàn tiền một lần trước đó nên không thể hoàn thêm, và đây là quyết định cuối cùng của cửa hàng. Vì vậy chúng tôi không thể nhận trả Stardew Valley để hoàn tiền trong đơn này. Cảm ơn bạn đã thông cảm.",
+    "needs_staff": [],
+    "tool_uses": 1,
+    "tools": [
+      "get_order"
+    ],
+    "tools_ok": true,
+    "proposal": null,
+    "proposal_ok": true,
+    "input_tokens": 4825,
+    "output_tokens": 340,
+    "tool_uses_log": [
+      {
+        "name": "get_order",
+        "input": {
+          "order_number": "ORD-10002"
+        },
+        "is_error": false
+      }
+    ]
+  }
+]

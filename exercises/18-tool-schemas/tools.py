@@ -1,4 +1,4 @@
-"""Bốn tool của cửa hàng và phần kiểm tra trước khi chạy. File này không gọi model.
+"""Các tool của cửa hàng và phần kiểm tra trước khi chạy. File này không gọi model.
 
 Quy tắc nằm trong code ở đây (hard limit), không dựa vào lời dặn trong description.
 """
@@ -12,8 +12,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DEFINITIONS = json.loads((HERE / "tools.json").read_text(encoding="utf-8"))
-SCHEMAS = {tool["name"]: tool["input_schema"] for tool in DEFINITIONS}
 MAX_MATCHES = 3
+NO_REFUND = ("Đơn này đã được hoàn một lần nên không hoàn thêm được nữa. Đây là quyết định cuối cùng của cửa hàng. "
+             "Hãy báo khách như vậy. Không hứa nhân viên sẽ xem lại, và không mời khách liên hệ nhân viên về việc này.")
 STAFF_ONLY = ("customer_quotes", "warnings")  # nhân viên thấy khi duyệt, không gửi cho model
 TYPES = {"string": str, "array": list, "null": type(None)}
 
@@ -68,6 +69,15 @@ def mentions(quotes, product):
     return product["id"].casefold() in text or bool(words & set(normalize(text).split()))
 
 
+def no_accents(text):
+    text = unicodedata.normalize("NFD", plain(text)).replace("đ", "d")
+    return "".join(c for c in text if not unicodedata.combining(c))
+
+
+# Khách hay viết không dấu, nên so sau khi bỏ dấu. "hết" phải đi kèm "trả/hoàn" vì "hết hàng" có nghĩa khác.
+WHOLE_ORDER = re.compile(r"\b(ca don|nguyen don|toan bo|tat ca|ca (hai|ba|2|3)|(tra|hoan) (lai |tien )?het)\b")
+
+
 def find(text, products):
     """Tìm theo mã trước, rồi đúng cả tên, rồi một phần của tên. Trả về mọi sản phẩm khớp."""
     code = text.strip().upper()
@@ -82,12 +92,14 @@ def find(text, products):
 
 
 class Shop:
-    def __init__(self, store=None):
+    def __init__(self, store=None, definitions=DEFINITIONS):
         self.store = store or load_store()
+        self.schemas = {tool["name"]: tool["input_schema"] for tool in definitions}  # chỉ chạy tool có trong danh sách này
         self.names = {p["id"]: p["name"] for p in self.store["products"]}
-        # Hai phần dưới chỉ nằm trong bộ nhớ, tắt chương trình là mất.
+        # Ba phần dưới chỉ nằm trong bộ nhớ, tắt chương trình là mất.
         self.proposals = {}  # mã đơn -> đề xuất. Mỗi đơn chỉ có một đề xuất.
         self.answered = {}  # idempotency key -> (input, kết quả)
+        self.staff_tasks = {}  # idempotency key -> việc chờ nhân viên
         self._lock = threading.Lock()
 
     def _order(self, number):
@@ -114,7 +126,7 @@ class Shop:
         return {"order_number": order_number,
                 "items": [{"id": i["id"], "name": self.names[i["id"]], "paid_usd": i["paid_usd"]} for i in order["items"]],
                 "paid_usd": sum(i["paid_usd"] for i in order["items"]), "refunded_usd": order["refunded_usd"],
-                "pending_proposal": pending}
+                "pending_proposal": pending, **({"refund_note": NO_REFUND} if order["refunded_usd"] > 0 else {})}
 
     def check_stock(self, product):
         return self._search(product, lambda p: {"id": p["id"], "name": p["name"], "stock": p["stock"]})
@@ -128,6 +140,18 @@ class Shop:
         """Nhân viên mở đề xuất ra xem. Đây không phải tool của model."""
         with self._lock:
             self.proposals[order_number]["status"] = "in_review"
+
+    def ask_staff(self, order_number, reason, key):
+        """Ghi một việc vào danh sách chờ của nhân viên. Không gửi gì cho khách."""
+        # Code gắn thông tin đơn cho nhân viên, nên không phụ thuộc vào việc model có nhớ gọi get_order hay không.
+        order = None if order_number is None else self.get_order(order_number)
+        if not reason.strip():
+            raise ToolError("Chưa chuyển cho nhân viên vì reason đang trống. Hãy ghi khách cần gì và phần nào chưa kiểm tra được.")
+        with self._lock:
+            # Cùng key là host đang thử lại cùng một tool_use, nên không ghi thêm việc mới. key bắt đầu bằng mã email.
+            task = self.staff_tasks.setdefault(key, {"task_id": f"S-{len(self.staff_tasks) + 1:03d}", "status": "waiting_for_staff",
+                                                     "key": key, "order_number": order_number, "order": order, "reason": reason})
+        return {"task_id": task["task_id"], "status": task["status"]}
 
     def propose_refund(self, order_number, products, pending_proposal_id, customer_quote, key, email):
         with self._lock:  # hai lần gọi cùng lúc không thể cùng tạo đề xuất
@@ -149,6 +173,10 @@ class Shop:
         if not quote or not plain(quote) or plain(quote) not in plain(email):
             raise ToolError("Chưa thay đổi gì vì customer_quote không phải câu nguyên văn trong email. Hãy chép đúng câu khách nói muốn "
                             "trả game nào. Nếu email không có câu như vậy, đừng gọi lại mà hãy hỏi khách muốn trả game nào.")
+        chosen = [p for p in self.store["products"] if p["name"] in names]
+        if not WHOLE_ORDER.search(no_accents(quote)) and not any(mentions([quote], p) for p in chosen):
+            raise ToolError("Chưa thay đổi gì vì câu trích không nêu tên game nào, cũng không nói trả cả đơn. Đừng gọi lại và đừng tự chọn "
+                            "game thay khách. Hãy hỏi khách muốn trả game nào.")
         pending = self.proposals.get(order_number)
         if pending is None:
             if pending_id is not None:
@@ -203,18 +231,20 @@ class Shop:
     def run(self, name, arguments, key=None, email=""):
         """Cửa duy nhất để chạy tool. key và email do host truyền, không phải do model. Trả về {"content", "is_error", "needs_staff"}."""
         try:
-            if name not in SCHEMAS:
-                raise ToolError(f"Không có tool tên '{name}'. Chỉ dùng: {', '.join(SCHEMAS)}.")
+            if name not in self.schemas:
+                raise ToolError(f"Không có tool tên '{name}'. Chỉ dùng: {', '.join(self.schemas)}.")
             if not isinstance(arguments, dict):
                 raise ToolError("Chưa chạy tool. Input phải là một object.")
-            errors = schema_errors(SCHEMAS[name], arguments)
+            errors = schema_errors(self.schemas[name], arguments)
             if errors:
                 raise ToolError(f"Chưa chạy {name} vì input sai: {'; '.join(errors)}. Hãy sửa rồi gọi lại.")
-            if name == "propose_refund":
+            if name in ("propose_refund", "ask_staff"):
                 if not key:
                     raise ValueError("host phải truyền idempotency key cho tool ghi dữ liệu")
-                arguments = {**arguments, "key": key, "email": email}
+                arguments = {**arguments, "key": key}
+            if name == "propose_refund":
+                arguments["email"] = email
             result = getattr(self, name)(**arguments)
         except ToolError as error:
             return {"content": str(error), "is_error": True, "needs_staff": error.needs_staff}
-        return {"content": json.dumps(result, ensure_ascii=False, default=float), "is_error": False, "needs_staff": False}
+        return {"content": json.dumps(result, ensure_ascii=False, default=float), "is_error": False, "needs_staff": name == "ask_staff"}

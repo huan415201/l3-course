@@ -54,6 +54,7 @@ Email chỉ có một việc đơn giản thì bỏ qua bước 2 và xử lý b
 | `check_sale` | Xem khuyến mãi | Tự chạy |
 | `search_policy` | Tìm câu chính sách để trích dẫn | Tự chạy |
 | `propose_refund` | Tạo đề xuất hoàn tiền, chưa hoàn | Tự chạy, code kiểm tra số tiền |
+| `ask_staff` | Ghi một việc vào danh sách chờ của nhân viên | Tự chạy, không gửi gì cho khách |
 | `approve_refund` | Hoàn tiền (giả lập) | **Chỉ nhân viên**, model không có tool này |
 | `send_reply` | Gửi thư (giả lập) | **Chỉ nhân viên**, model không có tool này |
 
@@ -64,15 +65,17 @@ Quyết định ở bài 18 (T01):
 - `check_stock` và `check_sale` nhận một field `product`, là tên hoặc mã sản phẩm chép đúng như khách viết, vì trang chi tiết sản phẩm có hiện mã.
 - Khớp từ 1 đến 3 sản phẩm thì trả về tất cả. Nhiều hơn thì chỉ trả về số lượng và nhờ model hỏi lại khách.
 - `propose_refund` nhận mã đơn và tên game, không nhận số tiền. Code tính tiền từ giá khách đã trả. Khách không nói game nào thì field `products` là `null`, và tool không tạo đề xuất.
-- `propose_refund` bắt buộc có `customer_quote`, câu nguyên văn trong email cho thấy khách muốn trả game nào. Code chỉ kiểm tra câu đó có thật trong email. Câu có đủ rõ hay không thì nhân viên xét khi duyệt. Nếu câu trích không nhắc tên hay mã của một game, code vẫn tạo đề xuất nhưng gắn cảnh báo cho nhân viên.
-- Đơn đã được hoàn một lần mà khách xin trả thêm thì từ chối luôn, không chuyển cho nhân viên. Các trường hợp khác vẫn theo quy tắc ở trên. Skill `refund-proposal` bản `1.0.0-rc.1` vẫn theo quy tắc cũ (`review`), chưa đổi.
+- `propose_refund` bắt buộc có `customer_quote`, câu nguyên văn trong email cho thấy khách muốn trả game nào. Code chỉ kiểm tra câu đó có thật trong email. Câu có đủ rõ hay không thì nhân viên xét khi duyệt. Câu trích không nêu game nào và cũng không nói trả cả đơn thì tool từ chối, model phải hỏi lại khách. Câu trích chỉ thiếu tên của một vài game đã chọn thì vẫn tạo đề xuất, kèm cảnh báo cho nhân viên.
+- Đơn đã được hoàn một lần mà khách xin trả thêm thì từ chối luôn, không chuyển cho nhân viên. Các trường hợp khác vẫn theo quy tắc ở trên. Khi đó `get_order` trả về thêm `refund_note` do code viết, để model không phải tự suy ra. Skill `refund-proposal` bản `1.0.0-rc.1` vẫn theo quy tắc cũ (`review`), chưa đổi.
 - Khi tool báo rằng nhân viên sẽ xem thì host phải ghi vào `needs_staff`, để lời hứa trong thư là thật.
+- `ask_staff` nhận mã đơn (hoặc `null`) và lý do. Code tự gắn thông tin đơn vào việc gửi cho nhân viên, vì khi chỉ dặn model xem đơn trước thì nó hay bỏ qua. Dùng khi không tool nào trả lời được, để lời hứa trong thư là thật. Model vẫn có thể hứa mà quên gọi tool, nên phải đo riêng.
 - Yêu cầu hoàn phần chênh lệch giảm giá thì chuyển cho nhân viên.
 - Tool ghi dữ liệu cần idempotency key do host tạo. Cùng key thì trả về kết quả của lần đầu.
 - Mỗi đơn chỉ có một đề xuất. Yêu cầu sau có game khác thì cập nhật đề xuất cũ, miễn là nhân viên chưa mở ra xem. Đã mở thì không sửa, chuyển yêu cầu mới cho nhân viên.
 - `products` luôn là danh sách đầy đủ. Muốn cập nhật, model phải ghi đúng `pending_proposal_id`, mã chỉ có trong kết quả của `get_order` hoặc trong lời báo lỗi. Thiếu hoặc sai mã thì tool không sửa gì.
 - Mỗi email được tối đa 10 `tool_use`, vì email mẫu ba việc cần 4. Cùng tool và cùng input thì tối đa 2 lần. Chạm giới hạn thì gọi model lần cuối với `tool_choice: none` và báo nhân viên.
 - Lỗi tạm thời thì host thử lại tối đa 3 lần. Lỗi quyền thì không thử lại, báo người phụ trách.
+- Bài 19 đo chọn tool với mô tả v6 (`exercises/19-tool-selection/tools.v6.json`): đạt ngưỡng ở lần holdout thứ ba. Đây là bộ mô tả dùng cho các bài sau.
 - Vòng lặp ở bài 18 tự viết và gọi thẳng Claude API để hiểu cách hoạt động. Mốc 4 vẫn dùng LangChain.
 
 ## 6. Công cụ
@@ -100,7 +103,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 |---|---|---|---|
 | 1. Prompting (P01–P03) | Phân loại email, chống injection | Đúng schema ít nhất 90%, tốt hơn trên holdout | Đã làm bài 1–10 |
 | 2. Skill (S01, S03–S07) | Skill xử lý yêu cầu hoàn tiền | Có đo trigger và kết quả so với khi không có skill | Đã làm bài 11–17, bản `1.0.0-rc.1`, chờ peer review |
-| 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Đang làm: xong T01 ở bài 18 |
+| 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Đang làm: xong T01 ở bài 18 và 19 |
 | 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Chưa làm |
 | 5. Multi-agent (M01–M03) | Ba agent con, mỗi agent là một tool của agent chính | Có so sánh với một agent | Chưa làm |
 | 6. Orchestrator (O01–O03) | Chia việc và gộp kết quả | Một agent lỗi thì vẫn trả được phần còn lại và báo phần thiếu | Chưa làm |

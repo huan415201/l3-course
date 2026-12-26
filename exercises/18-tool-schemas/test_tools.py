@@ -5,8 +5,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 from tools import DEFINITIONS, Shop
 
-EMAIL = "Chào shop,\ntôi muốn trả lại game này. Cảm ơn! Trả hades nhé. Trả thêm Zelda nữa. Mã là game-101."
-QUOTE = "Tôi muốn trả lại game này"
+EMAIL = "Chào shop,\ntôi muốn trả cả đơn này. Cảm ơn! Hoàn tiền đơn ORD-10001. TRA HET giup minh. Shop hết hàng à? Trả hades nhé. Trả thêm Zelda nữa. Mã là game-101."
+QUOTE = "Tôi muốn trả cả đơn này"
 
 
 class ToolTest(unittest.TestCase):
@@ -89,6 +89,11 @@ class Orders(ToolTest):
         data = self.ok("get_order", order_number="ORD-10001")
         self.assertEqual((data["paid_usd"], data["refunded_usd"]), (60, 0))
 
+    def test_order_says_when_it_cannot_be_refunded(self):
+        fresh, refunded = (self.ok("get_order", order_number=n) for n in ("ORD-10001", "ORD-10002"))
+        self.assertNotIn("refund_note", fresh)  # không gợi ý "hoàn được", vì model dễ hiểu thành nên hoàn
+        self.assertIn("không hoàn thêm", refunded["refund_note"])
+
     def test_missing_or_malformed_order(self):
         self.assertIn("Không có đơn", self.error("get_order", order_number="ORD-99999"))
         self.assertIn("sai định dạng", self.error("get_order", order_number="10001"))
@@ -131,12 +136,20 @@ class Refunds(ProposeTest):
         self.assertEqual(self.shop.proposals, {})
 
     def test_quote_ignores_line_breaks_and_case(self):
-        self.propose("ORD-10001", ["Hades"], quote="chào shop, tôi muốn  trả lại game này.")
+        self.propose("ORD-10001", ["Hades"], quote="chào shop, tôi muốn  trả cả đơn này.")
 
     def test_staff_sees_quote_but_result_does_not_repeat_it(self):
         result = self.propose("ORD-10001", ["Hades"])
         self.assertFalse({"customer_quotes", "warnings"} & set(result))
         self.assertEqual(self.shop.proposals["ORD-10001"]["customer_quotes"], [QUOTE])
+
+    def test_quote_without_any_game_is_refused(self):
+        for quote in ("Hoàn tiền đơn ORD-10001.", "Shop hết hàng à?"):
+            self.assertIn("hỏi khách", self.propose("ORD-10001", ["Hades", "Zelda"], fails=True, quote=quote))
+        self.assertEqual(self.shop.proposals, {})
+
+    def test_whole_order_without_accents_is_accepted(self):
+        self.assertEqual(self.propose("ORD-10001", ["Hades", "Zelda"], quote="TRA HET giup minh")["amount_usd"], 60)
 
     def test_warning_when_quote_does_not_name_the_game(self):
         self.propose("ORD-10001", ["Hades", "Zelda"], quote="Trả hades nhé.")

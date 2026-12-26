@@ -15,16 +15,16 @@ from pathlib import Path
 import anthropic
 
 from host import MAX_RETRIES, Host
-from tools import Shop
+from tools import DEFINITIONS, Shop
 
 HERE = Path(__file__).resolve().parent
 LOG = HERE / "tool-log.jsonl"
 
 
-def run(case, number, client):
-    shop = Shop()  # mỗi email bắt đầu từ cửa hàng mới, nên không ảnh hưởng nhau
+def run(case, number, client, definitions=DEFINITIONS):
+    shop = Shop(definitions=definitions)  # mỗi email bắt đầu từ cửa hàng mới, nên không ảnh hưởng nhau
     log = []
-    host = Host(shop, client.messages.create)
+    host = Host(shop, client.messages.create, definitions=definitions)
     host.write_log = lambda **entry: log.append(entry)
     result = host.handle(f"{case['id']}#{number}", case["email"])
     tools = sorted(e["name"] for e in log if e["event"] == "tool")

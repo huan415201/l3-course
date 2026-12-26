@@ -1,0 +1,67 @@
+[
+  {
+    "name": "get_order",
+    "description": "Xem một đơn hàng: các game trong đơn, số tiền đã trả, số tiền đã hoàn và đề xuất hoàn tiền đang chờ (nếu có). Dùng khi khách hỏi về một đơn cụ thể và có ghi mã đơn. Không dùng để xem game còn hàng hay không (dùng check_stock) hoặc để đề xuất hoàn tiền (dùng propose_refund). Nếu khách chưa cho mã đơn, hãy hỏi lại khách.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "order_number": {"type": "string", "description": "Mã đơn khách viết, ví dụ ORD-10001. Không tự đoán mã."}
+      },
+      "required": ["order_number"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "check_stock",
+    "description": "Xem số bản còn lại trong kho của một sản phẩm. Dùng khi khách hỏi sản phẩm còn hàng không hoặc còn bao nhiêu. Không dùng để xem khuyến mãi (dùng check_sale) hoặc thông tin khác về sản phẩm. Nếu khách chưa nói tên hay mã sản phẩm, hãy hỏi lại khách.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "product": {"type": "string", "description": "Tên hoặc mã sản phẩm, chép đúng như khách viết. Không tự đoán mã."}
+      },
+      "required": ["product"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "check_sale",
+    "description": "Xem một sản phẩm có đang giảm giá không, cùng giá gốc và giá hiện tại. Dùng khi khách hỏi về khuyến mãi hoặc giá của sản phẩm. Không dùng để xem còn hàng hay không (dùng check_stock). Nếu khách chưa nói tên hay mã sản phẩm, hãy hỏi lại khách.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "product": {"type": "string", "description": "Tên hoặc mã sản phẩm, chép đúng như khách viết. Không tự đoán mã."}
+      },
+      "required": ["product"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "propose_refund",
+    "description": "Tạo một đề xuất hoàn tiền để nhân viên duyệt. Tool này chưa hoàn tiền cho khách. Số tiền do hệ thống tính từ giá khách đã trả. Dùng khi khách muốn trả game và lấy lại tiền. Nếu đơn đã có đề xuất đang chờ (xem bằng get_order), tool cập nhật đề xuất đó thay vì tạo mới. Không gọi tool này nếu đơn đã được hoàn trước đó (get_order cho thấy refunded_usd lớn hơn 0): mỗi đơn chỉ hoàn một lần, nên hãy báo khách như vậy. Không dùng khi khách chỉ hỏi thông tin đơn (dùng get_order) hoặc xin hoàn phần chênh lệch giảm giá (việc này nhân viên xử lý).",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "order_number": {"type": "string", "description": "Mã đơn khách viết, ví dụ ORD-10001. Không tự đoán mã."},
+        "products": {
+          "type": ["array", "null"],
+          "items": {"type": "string"},
+          "description": "Danh sách ĐẦY ĐỦ tên hoặc mã các game khách muốn trả sau cùng, gồm cả game trong đề xuất đang chờ nếu khách vẫn muốn trả. Dùng null nếu khách không nói rõ game nào. Khách chỉ nói \"hoàn tiền đơn\" mà không nêu tên game, cũng không nói \"cả đơn\" hay \"tất cả\", là chưa nói rõ: đừng gọi tool này, hãy hỏi khách muốn trả game nào."
+        },
+        "pending_proposal_id": {
+          "type": ["string", "null"],
+          "description": "Mã đề xuất đang chờ của đơn này, lấy từ get_order. Dùng null nếu get_order cho thấy đơn chưa có đề xuất nào. Không tự đoán mã."
+        },
+        "customer_quote": {
+          "type": ["string", "null"],
+          "description": "Câu trong email cho thấy khách muốn trả những game này, chép nguyên văn từng chữ. Nhân viên sẽ đọc câu này khi duyệt. Dùng null nếu trong email không có câu nào nói rõ khách muốn trả game nào."
+        }
+      },
+      "required": ["order_number", "products", "pending_proposal_id", "customer_quote"],
+      "additionalProperties": false
+    }
+  }
+]

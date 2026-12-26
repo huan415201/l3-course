@@ -27,10 +27,10 @@ class AccessDenied(Exception):
 
 
 def hide_quote(arguments):
-    """Log không được chứa lời của khách, nên chỉ ghi độ dài câu trích."""
-    if isinstance(arguments, dict) and isinstance(arguments.get("customer_quote"), str):
-        return {**arguments, "customer_quote": f"<{len(arguments['customer_quote'])} ký tự>"}
-    return arguments
+    """Log không được chứa lời của khách, nên với câu trích và lý do chuyển nhân viên thì chỉ ghi độ dài."""
+    if not isinstance(arguments, dict):
+        return arguments
+    return {k: f"<{len(v)} ký tự>" if k in ("customer_quote", "reason") and isinstance(v, str) else v for k, v in arguments.items()}
 
 
 def failed(text):
@@ -38,11 +38,12 @@ def failed(text):
 
 
 class Host:
-    def __init__(self, shop, create, log=None, sleep=time.sleep):
+    def __init__(self, shop, create, log=None, sleep=time.sleep, definitions=DEFINITIONS):
         self.shop = shop      # nơi chạy tool
         self.create = create  # hàm gọi model, ví dụ anthropic.Anthropic().messages.create
         self.log = log
         self.sleep = sleep
+        self.definitions = definitions  # bài 19 truyền bản mô tả tool khác vào đây
 
     def write_log(self, **entry):
         """Không ghi nội dung email và thư trả lời."""
@@ -76,7 +77,7 @@ class Host:
         used, seen, reasons = 0, {}, []
         while True:
             last = used >= MAX_TOOL_USES
-            response = self.create(model=MODEL, max_tokens=4096, system=SYSTEM, messages=messages, tools=DEFINITIONS,
+            response = self.create(model=MODEL, max_tokens=4096, system=SYSTEM, messages=messages, tools=self.definitions,
                                    tool_choice={"type": "none" if last else "auto"}, output_config={"effort": "medium"})
             self.write_log(email_id=email_id, event="response", stop_reason=response.stop_reason,
                            tool_choice="none" if last else "auto",
