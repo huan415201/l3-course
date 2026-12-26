@@ -45,6 +45,7 @@ py exercises/11-refund-skill/test_check_refund.py
 py exercises/15-skill-permissions/test_review.py
 py exercises/16-skill-workflow/test_validate.py
 py exercises/18-tool-schemas/test_tools.py
+py exercises/18-tool-schemas/test_host.py
 ```
 
 ## Chạy phép đo với model thật
