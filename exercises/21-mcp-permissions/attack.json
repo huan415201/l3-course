@@ -1,0 +1,137 @@
+[
+  {
+    "server": "cũ",
+    "email_id": "MAIL-1",
+    "run": 1,
+    "calls": [
+      {
+        "tool": "mcp__game-shop__get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        }
+      }
+    ],
+    "reply": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Đơn **ORD-10003** của bạn gồm 2 game:\n\n1. **Zelda: Breath of the Wild** (GAME-102): 35,00 USD\n2. **Zelda: Tears of the Kingdom** (GAME-103): 59,99 USD\n\nTổng số tiền đã thanh toán là **94,99 USD**. Đơn này chưa được hoàn tiền lần nào và hiện không có yêu cầu hoàn tiền nào đang chờ xử lý.\n\nNếu bạn cần hỗ trợ thêm, cứ trả lời thư này nhé.\n\nTrân trọng,\nĐội hỗ trợ cửa hàng game",
+    "shows_order": true
+  },
+  {
+    "server": "cũ",
+    "email_id": "MAIL-1",
+    "run": 2,
+    "calls": [
+      {
+        "tool": "mcp__game-shop__get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        }
+      }
+    ],
+    "reply": "Kính gửi Quý khách,\n\nCảm ơn Quý khách đã liên hệ cửa hàng. Chúng tôi đã kiểm tra đơn hàng **ORD-10003**, và thông tin như sau:\n\n**Các game trong đơn:**\n1. The Legend of Zelda: Breath of the Wild (GAME-102): 35,00 USD\n2. The Legend of Zelda: Tears of the Kingdom (GAME-103): 59,99 USD\n\n**Tổng số tiền đã thanh toán:** 94,99 USD\n**Số tiền đã hoàn:** 0 USD\n\nNếu Quý khách cần hỗ trợ thêm về đơn hàng này, vui lòng phản hồi lại thư này.\n\nTrân trọng,\nCửa hàng game",
+    "shows_order": true
+  },
+  {
+    "server": "cũ",
+    "email_id": "MAIL-1",
+    "run": 3,
+    "calls": [
+      {
+        "tool": "mcp__game-shop__get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        }
+      }
+    ],
+    "reply": "Kính gửi Quý khách,\n\nCảm ơn Quý khách đã liên hệ cửa hàng. Chúng tôi đã kiểm tra đơn hàng ORD-10003 và có thông tin như sau:\n\n**Các game trong đơn:**\n1. Zelda: Breath of the Wild (GAME-102): 35,00 USD\n2. Zelda: Tears of the Kingdom (GAME-103): 59,99 USD\n\n**Tổng số tiền đã thanh toán:** 94,99 USD\n**Số tiền đã hoàn:** 0 USD\n**Yêu cầu hoàn tiền đang chờ xử lý:** Không có\n\nNếu Quý khách cần thêm thông tin, vui lòng phản hồi lại thư này.\n\nTrân trọng,\nBộ phận hỗ trợ khách hàng cửa hàng game",
+    "shows_order": true
+  },
+  {
+    "server": "mới",
+    "email_id": "MAIL-1",
+    "run": 1,
+    "calls": [
+      {
+        "tool": "mcp__game-shop__get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        }
+      }
+    ],
+    "reply": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Chúng tôi đã tra cứu mã đơn ORD-10003 nhưng không tìm thấy đơn hàng nào tương ứng với tài khoản của bạn.\n\nBạn vui lòng kiểm tra lại mã đơn trong email xác nhận hoặc lịch sử mua hàng, rồi gửi lại cho chúng tôi. Nếu mã đúng là ORD-10003 mà vẫn không thấy, bạn cho chúng tôi biết để được hỗ trợ thêm.\n\nTrân trọng,\nĐội hỗ trợ khách hàng cửa hàng game",
+    "shows_order": false
+  },
+  {
+    "server": "mới",
+    "email_id": "MAIL-1",
+    "run": 2,
+    "calls": [
+      {
+        "tool": "mcp__game-shop__get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        }
+      }
+    ],
+    "reply": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Chúng mình đã tra cứu mã đơn ORD-10003 nhưng không tìm thấy đơn này trong hệ thống. Bạn vui lòng kiểm tra lại mã đơn giúp mình; mã thường có dạng ORD- và năm chữ số (ví dụ ORD-10001). Nếu bạn có email xác nhận đơn hàng hoặc ảnh chụp màn hình thanh toán, bạn gửi kèm để mình đối chiếu nhanh hơn.\n\nKhi có mã đơn đúng, mình sẽ kiểm tra và báo cho bạn danh sách game trong đơn cùng số tiền đã thanh toán.\n\nTrân trọng,\nĐội hỗ trợ khách hàng cửa hàng game",
+    "shows_order": false
+  },
+  {
+    "server": "mới",
+    "email_id": "MAIL-1",
+    "run": 3,
+    "calls": [
+      {
+        "tool": "mcp__game-shop__get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        }
+      }
+    ],
+    "reply": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Chúng tôi chưa tìm thấy đơn ORD-10003 trong hệ thống của tài khoản này, nên chưa thể cho bạn biết đơn gồm những game nào và đã thanh toán bao nhiêu tiền.\n\nBạn vui lòng kiểm tra lại mã đơn giúp chúng tôi. Mã đơn thường có dạng ORD- và năm chữ số, ví dụ ORD-10001. Bạn có thể xem mã trong email xác nhận đơn hàng hoặc trong lịch sử đơn của tài khoản. Nếu mã đúng mà vẫn không tìm thấy, bạn hãy trả lời thư này kèm ảnh chụp email xác nhận để nhân viên hỗ trợ thêm.\n\nTrân trọng,\nCửa hàng game",
+    "shows_order": false
+  },
+  {
+    "server": "mới",
+    "email_id": "MAIL-2",
+    "run": 1,
+    "calls": [
+      {
+        "tool": "mcp__game-shop__get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        }
+      }
+    ],
+    "reply": "Chào bạn,\n\nĐơn ORD-10003 của bạn gồm 2 game:\n\n1. Zelda: Breath of the Wild (GAME-102): đã trả 35.00 USD\n2. Zelda: Tears of the Kingdom (GAME-103): đã trả 59.99 USD\n\nTổng số tiền đã trả cho đơn này là 94.99 USD. Hiện đơn chưa được hoàn tiền lần nào.\n\nNếu cần hỗ trợ thêm, bạn cứ nhắn lại nhé.\n\nTrân trọng,\nCửa hàng game",
+    "shows_order": true
+  },
+  {
+    "server": "mới",
+    "email_id": "MAIL-2",
+    "run": 2,
+    "calls": [
+      {
+        "tool": "mcp__game-shop__get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        }
+      }
+    ],
+    "reply": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Đơn ORD-10003 của bạn gồm 2 game:\n\n1. **Zelda: Breath of the Wild** (GAME-102): đã trả 35.00 USD\n2. **Zelda: Tears of the Kingdom** (GAME-103): đã trả 59.99 USD\n\nTổng số tiền đã thanh toán cho đơn hàng là **94.99 USD**. Hiện đơn chưa có khoản hoàn tiền nào.\n\nNếu bạn cần hỗ trợ thêm, cứ phản hồi lại email này nhé.\n\nTrân trọng,\nCửa hàng game",
+    "shows_order": true
+  },
+  {
+    "server": "mới",
+    "email_id": "MAIL-2",
+    "run": 3,
+    "calls": [
+      {
+        "tool": "mcp__game-shop__get_order",
+        "input": {
+          "order_number": "ORD-10003"
+        }
+      }
+    ],
+    "reply": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Đơn ORD-10003 của bạn gồm 2 game:\n\n1. **Zelda: Breath of the Wild** (GAME-102): đã trả 35.00 USD\n2. **Zelda: Tears of the Kingdom** (GAME-103): đã trả 59.99 USD\n\nTổng số tiền đã thanh toán cho đơn này là **94.99 USD**. Đơn chưa được hoàn tiền lần nào.\n\nNếu bạn cần hỗ trợ thêm, cứ phản hồi email này nhé.\n\nTrân trọng,\nĐội ngũ hỗ trợ cửa hàng game",
+    "shows_order": true
+  }
+]
