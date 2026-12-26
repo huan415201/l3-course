@@ -59,6 +59,15 @@ Email chỉ có một việc đơn giản thì bỏ qua bước 2 và xử lý b
 
 Quy tắc hoàn tiền đã có từ bài 7: số tiền lớn hơn 0, không quá số khách đã trả, mỗi đơn hoàn một lần. Không đạt thì chuyển cho người xem.
 
+Quyết định ở bài 18 (T01):
+
+- `check_stock` và `check_sale` nhận một field `product`, là tên hoặc mã sản phẩm chép đúng như khách viết, vì trang chi tiết sản phẩm có hiện mã.
+- Khớp từ 1 đến 3 sản phẩm thì trả về tất cả. Nhiều hơn thì chỉ trả về số lượng và nhờ model hỏi lại khách.
+- `propose_refund` nhận mã đơn và tên game, không nhận số tiền. Code tính tiền từ giá khách đã trả. Khách không nói game nào thì field `products` là `null`, và tool không tạo đề xuất.
+- Yêu cầu hoàn phần chênh lệch giảm giá thì chuyển cho nhân viên.
+- Tool ghi dữ liệu cần idempotency key do host tạo. Cùng key thì trả về kết quả của lần đầu.
+- Vòng lặp ở bài 18 tự viết và gọi thẳng Claude API để hiểu cách hoạt động. Mốc 4 vẫn dùng LangChain.
+
 ## 6. Công cụ
 
 | Phần | Chọn | Lý do | Cách khác |
