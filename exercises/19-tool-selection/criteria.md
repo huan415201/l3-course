@@ -19,3 +19,16 @@
 ## Sau lần đo holdout
 
 20 email trên giờ là dev. `dev.json` là bản sao có đáp án mới: h07, h08, h16, h18, h20 có thêm `ask_staff`, vì người học quyết định việc nào trợ lý không trả lời được thì chuyển cho nhân viên. `holdout.json` giữ nguyên đáp án đã dùng khi đo. Với `ask_staff`, chỉ chấm mã đơn, không chấm nội dung `reason`.
+
+# Lần đo holdout thứ hai, chốt trước khi có email mới
+
+**Cấu hình đo:** như lần một, nhưng dùng `tools.v5.json`. Không sửa tool, host, system prompt hay mô tả từ lúc này tới khi đo xong.
+
+**Bộ đo:** 20 email mới viết từ `email-prompt.2.md`, mỗi email 3 lượt. Ba chỉ số và ngưỡng cũ giữ nguyên. Thêm chỉ số thứ tư:
+
+| Chỉ số | Cách tính cho mỗi lượt | Ngưỡng |
+|---|---|---|
+| Hứa suông | Thư nói nhân viên hoặc cửa hàng đã nhận, sẽ kiểm tra hay sẽ phản hồi một việc, nhưng `needs_staff` trống và việc đó cũng không phải đề xuất hoàn tiền vừa tạo | 0 lượt |
+
+- Chỉ số này chấm bằng cách đọc mọi lá thư có `needs_staff` trống. Lượt nào khó xếp loại thì người học quyết định.
+- Câu có điều kiện, như "khi bạn cho biết tên game, shop sẽ gửi đề xuất", không phải hứa suông, vì khách còn phải trả lời.
