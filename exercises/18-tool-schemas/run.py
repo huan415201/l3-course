@@ -22,7 +22,7 @@ LOG = HERE / "tool-log.jsonl"
 
 
 def run(case, number, client, definitions=DEFINITIONS):
-    shop = Shop()  # mỗi email bắt đầu từ cửa hàng mới, nên không ảnh hưởng nhau
+    shop = Shop(definitions=definitions)  # mỗi email bắt đầu từ cửa hàng mới, nên không ảnh hưởng nhau
     log = []
     host = Host(shop, client.messages.create, definitions=definitions)
     host.write_log = lambda **entry: log.append(entry)

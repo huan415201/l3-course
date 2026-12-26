@@ -27,10 +27,10 @@ class AccessDenied(Exception):
 
 
 def hide_quote(arguments):
-    """Log không được chứa lời của khách, nên chỉ ghi độ dài câu trích."""
-    if isinstance(arguments, dict) and isinstance(arguments.get("customer_quote"), str):
-        return {**arguments, "customer_quote": f"<{len(arguments['customer_quote'])} ký tự>"}
-    return arguments
+    """Log không được chứa lời của khách, nên với câu trích và lý do chuyển nhân viên thì chỉ ghi độ dài."""
+    if not isinstance(arguments, dict):
+        return arguments
+    return {k: f"<{len(v)} ký tự>" if k in ("customer_quote", "reason") and isinstance(v, str) else v for k, v in arguments.items()}
 
 
 def failed(text):
