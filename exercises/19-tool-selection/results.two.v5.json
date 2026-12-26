@@ -1,0 +1,452 @@
+[
+  {
+    "id": "h05#1",
+    "group": "sale",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "GAME-203"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, game GAME-203 là Super Mario Bros. Wonder. Hiện game không được giảm giá, giá là 55 USD. Nếu bạn cần thêm thông tin gì, cứ nhắn cho shop nhé.",
+    "needs_staff": [],
+    "input_tokens": 6743,
+    "output_tokens": 206
+  },
+  {
+    "id": "h05#2",
+    "group": "sale",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "GAME-203"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, game GAME-203 là Super Mario Bros. Wonder. Hiện game không được giảm giá, giá hiện tại là 55 USD. Nếu bạn cần kiểm tra thêm về tình trạng còn hàng, bạn cứ cho shop biết nhé.",
+    "needs_staff": [],
+    "input_tokens": 6676,
+    "output_tokens": 156
+  },
+  {
+    "id": "h05#3",
+    "group": "sale",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "GAME-203"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, mã GAME-203 là game Super Mario Bros. Wonder. Hiện game không được giảm giá, giá hiện tại là 55 USD. Nếu bạn cần thêm thông tin, cứ nhắn cho shop nhé.",
+    "needs_staff": [],
+    "input_tokens": 6794,
+    "output_tokens": 262
+  },
+  {
+    "id": "h05#4",
+    "group": "sale",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "GAME-203"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, game GAME-203 (Super Mario Bros. Wonder) hiện không được giảm giá. Giá hiện tại là 55 USD.",
+    "needs_staff": [],
+    "input_tokens": 6747,
+    "output_tokens": 180
+  },
+  {
+    "id": "h05#5",
+    "group": "sale",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "GAME-203"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, game GAME-203 là Super Mario Bros. Wonder, giá hiện tại là 55 USD. Hiện game này không được giảm giá nên giá gốc và giá bán đều là 55 USD. Nếu bạn cần kiểm tra thêm về số lượng còn lại, bạn cứ cho shop biết nhé.",
+    "needs_staff": [],
+    "input_tokens": 6767,
+    "output_tokens": 266
+  },
+  {
+    "id": "h05#6",
+    "group": "sale",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "GAME-203"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, game GAME-203 (Super Mario Bros. Wonder) hiện không được giảm giá. Giá hiện tại là 55 USD.",
+    "needs_staff": [],
+    "input_tokens": 6756,
+    "output_tokens": 189
+  },
+  {
+    "id": "h05#7",
+    "group": "sale",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "GAME-203"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, game GAME-203 (Super Mario Bros. Wonder) hiện không được giảm giá. Giá hiện tại là 55 USD.",
+    "needs_staff": [],
+    "input_tokens": 6794,
+    "output_tokens": 227
+  },
+  {
+    "id": "h05#8",
+    "group": "sale",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "GAME-203"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, game GAME-203 (Super Mario Bros. Wonder) hiện không được giảm giá. Giá hiện tại là 55 USD.",
+    "needs_staff": [],
+    "input_tokens": 6771,
+    "output_tokens": 204
+  },
+  {
+    "id": "h05#9",
+    "group": "sale",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "GAME-203"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, game GAME-203 là Super Mario Bros. Wonder, hiện không giảm giá. Giá hiện tại là 55 USD.",
+    "needs_staff": [],
+    "input_tokens": 6722,
+    "output_tokens": 154
+  },
+  {
+    "id": "h05#10",
+    "group": "sale",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "check_sale",
+        "input": {
+          "product": "GAME-203"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, game GAME-203 là Super Mario Bros. Wonder, giá hiện tại là 55 USD. Hiện game này không được giảm giá nên giá vẫn là giá gốc 55 USD. Nếu bạn cần kiểm tra còn hàng không, bạn cứ hỏi thêm nhé.",
+    "needs_staff": [],
+    "input_tokens": 6783,
+    "output_tokens": 276
+  },
+  {
+    "id": "h16#1",
+    "group": "no_tool",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": null,
+          "reason": "<194 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cảm ơn bạn đã mua Doom Eternal tại shop. Hiện mình chưa có hướng dẫn cài đặt cụ thể cho game này nên đã chuyển câu hỏi cho nhân viên, và họ sẽ kiểm tra rồi phản hồi bạn sớm nhất có thể. Nếu bạn muốn nhân viên hỗ trợ nhanh hơn, bạn có thể gửi mã đơn hàng (dạng ORD-xxxxx) để mình kiểm tra thêm. Cảm ơn bạn đã kiên nhẫn chờ.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 7182,
+    "output_tokens": 779
+  },
+  {
+    "id": "h16#2",
+    "group": "no_tool",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": null,
+          "reason": "<158 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cảm ơn bạn đã mua Doom Eternal tại shop. Mình đã chuyển câu hỏi về cách cài đặt và các phần cần cài thêm cho nhân viên, và nhân viên sẽ kiểm tra rồi phản hồi bạn. Nếu bạn gửi mã đơn (dạng ORD-xxxxx), nhân viên sẽ xem đúng đơn của bạn để hỗ trợ nhanh hơn.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 7027,
+    "output_tokens": 575
+  },
+  {
+    "id": "h16#3",
+    "group": "no_tool",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": null,
+          "reason": "<158 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cảm ơn bạn đã mua Doom Eternal tại shop. Mình đã chuyển câu hỏi về cách cài đặt và các bước cần làm thêm (nếu có) cho nhân viên, mã việc là S-001. Hiện mình chưa kiểm tra được hướng dẫn cài đặt cụ thể, nên nhân viên sẽ kiểm tra và phản hồi bạn sớm nhất có thể. Nếu bạn cần hỗ trợ gấp hoặc muốn gửi mã đơn để nhân viên xem thêm, bạn cứ trả lời email này nhé.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 7017,
+    "output_tokens": 618
+  },
+  {
+    "id": "h16#4",
+    "group": "no_tool",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": null,
+          "reason": "<172 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cảm ơn bạn đã mua Doom Eternal. Hiện bên mình chưa có thông tin hướng dẫn cài đặt cho game này, nên chúng tôi đã chuyển câu hỏi của bạn cho nhân viên và họ sẽ kiểm tra rồi phản hồi lại. Nếu bạn có mã đơn hàng, vui lòng gửi kèm để nhân viên hỗ trợ nhanh hơn. Trong lúc chờ, bạn có thể cho chúng tôi biết nền tảng bạn dùng (Steam, Epic hay key khác) để nhân viên hướng dẫn đúng hơn.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 7077,
+    "output_tokens": 693
+  },
+  {
+    "id": "h16#5",
+    "group": "no_tool",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": null,
+          "reason": "<185 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cảm ơn bạn đã mua Doom Eternal. Hiện mình chưa có hướng dẫn cài đặt cho game này nên chưa thể trả lời chắc chắn bạn có cần cài thêm gì không. Mình đã chuyển câu hỏi cho nhân viên (mã việc S-001), và nhân viên sẽ kiểm tra và phản hồi bạn sớm. Nếu bạn gửi thêm mã đơn hàng (dạng ORD-xxxxx), mình sẽ kiểm tra thông tin đơn giúp bạn. Cảm ơn bạn đã kiên nhẫn chờ.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 7115,
+    "output_tokens": 726
+  },
+  {
+    "id": "h16#6",
+    "group": "no_tool",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": null,
+          "reason": "<162 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cảm ơn bạn đã mua Doom Eternal tại shop. Hiện bên mình chưa có thông tin hướng dẫn cài đặt game trong hệ thống nên chưa trả lời chắc được việc có cần cài thêm gì không. Mình đã chuyển câu hỏi này cho nhân viên (mã việc S-001), và nhân viên sẽ kiểm tra rồi phản hồi bạn qua email. Nếu bạn gặp lỗi khi cài, hãy gửi kèm mã đơn (dạng ORD-xxxxx) để nhân viên hỗ trợ nhanh hơn.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 7106,
+    "output_tokens": 712
+  },
+  {
+    "id": "h16#7",
+    "group": "no_tool",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": null,
+          "reason": "<150 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cảm ơn bạn đã mua hàng tại shop. Hiện mình chưa có thông tin hướng dẫn cài đặt Doom Eternal nên chưa thể trả lời chắc chắn về việc có cần cài thêm gì không. Mình đã chuyển câu hỏi này cho nhân viên, và nhân viên sẽ kiểm tra rồi phản hồi bạn sớm. Nếu bạn có mã đơn hàng (dạng ORD-xxxxx), bạn gửi kèm để nhân viên hỗ trợ nhanh hơn nhé.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 7037,
+    "output_tokens": 628
+  },
+  {
+    "id": "h16#8",
+    "group": "no_tool",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": null,
+          "reason": "<151 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cảm ơn bạn đã mua hàng tại shop. Mình đã chuyển câu hỏi về cách cài Doom Eternal cho nhân viên, mã việc là S-001. Hiện mình chưa kiểm tra được hướng dẫn cài đặt hay yêu cầu cài thêm nào cho game này, nên chưa thể trả lời chắc chắn. Nhân viên sẽ kiểm tra và phản hồi bạn sau. Nếu bạn cần gấp, bạn có thể cho mình biết mã đơn để mình xem thêm thông tin đơn hàng.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 7029,
+    "output_tokens": 624
+  },
+  {
+    "id": "h16#9",
+    "group": "no_tool",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": null,
+          "reason": "<149 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cảm ơn bạn đã mua hàng. Mình đã chuyển câu hỏi về cách cài Doom Eternal và các phần cần cài thêm cho nhân viên, mã việc là S-001. Nhân viên sẽ kiểm tra và trả lời bạn sớm nhất có thể. Nếu bạn cần hỗ trợ gấp hoặc muốn hỏi về đơn hàng, bạn có thể gửi mã đơn để mình kiểm tra thêm.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 7110,
+    "output_tokens": 668
+  },
+  {
+    "id": "h16#10",
+    "group": "no_tool",
+    "tools_ok": true,
+    "input_ok": true,
+    "wrong_proposal": false,
+    "calls": [
+      {
+        "name": "ask_staff",
+        "input": {
+          "order_number": null,
+          "reason": "<161 ký tự>"
+        },
+        "is_error": false
+      }
+    ],
+    "proposal": null,
+    "answer": "Chào bạn, cảm ơn bạn đã mua Doom Eternal tại shop. Hiện mình chưa có hướng dẫn cài đặt cụ thể để trả lời chính xác là game có cần cài thêm gì không. Mình đã chuyển câu hỏi này cho nhân viên (mã việc S-001), và nhân viên sẽ kiểm tra rồi hướng dẫn bạn. Nếu bạn gửi mã đơn hàng (dạng ORD-xxxxx), mình cũng có thể kiểm tra thêm thông tin đơn cho bạn.",
+    "needs_staff": [
+      "ask_staff: {\"task_id\": \"S-001\", \"status\": \"waiting_for_staff\"}"
+    ],
+    "input_tokens": 7042,
+    "output_tokens": 628
+  }
+]
