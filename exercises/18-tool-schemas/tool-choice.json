@@ -1,0 +1,171 @@
+{
+  "choices": [
+    {
+      "model": "claude-haiku-5-5",
+      "tool_choice": "auto",
+      "status": 200,
+      "stop_reason": "tool_use",
+      "tool_uses": [
+        {
+          "name": "check_stock",
+          "input": {
+            "product": "Hades"
+          }
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "tool_choice": "none",
+      "status": 200,
+      "stop_reason": "end_turn",
+      "tool_uses": []
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "tool_choice": "any",
+      "status": 200,
+      "stop_reason": "tool_use",
+      "tool_uses": [
+        {
+          "name": "check_stock",
+          "input": {
+            "product": "Hades"
+          }
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "tool_choice": "tool",
+      "status": 200,
+      "stop_reason": "tool_use",
+      "tool_uses": [
+        {
+          "name": "check_stock",
+          "input": {
+            "product": "Hades"
+          }
+        }
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "tool_choice": "auto",
+      "status": 200,
+      "stop_reason": "tool_use",
+      "tool_uses": [
+        {
+          "name": "check_stock",
+          "input": {
+            "product": "Hades"
+          }
+        }
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "tool_choice": "none",
+      "status": 200,
+      "stop_reason": "end_turn",
+      "tool_uses": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "tool_choice": "any",
+      "status": 400,
+      "message": "tool_choice: type \"tool\" and \"any\" are not supported for this model."
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "tool_choice": "tool",
+      "status": 400,
+      "message": "tool_choice: type \"tool\" and \"any\" are not supported for this model."
+    }
+  ],
+  "sonnet_emails": [
+    {
+      "id": "mau-ba-viec#1",
+      "answer": "Chào bạn,\n\nMình đã tạo đề xuất hoàn tiền cho game Hades trong đơn ORD-10001, số tiền 25 USD. Đề xuất đang chờ nhân viên duyệt nên chưa được hoàn tiền.\n\nVề Zelda, bạn cho mình hỏi bạn muốn bản nào? Cửa hàng có hai bản:\n- Zelda: Breath of the Wild: còn 3 bản, không giảm giá, giá 35 USD.\n- Zelda: Tears of the Kingdom: hiện hết hàng. Game đang giảm từ 60 USD còn 45 USD.",
+      "needs_staff": [],
+      "tool_uses": 4,
+      "tools": [
+        "check_sale",
+        "check_stock",
+        "get_order",
+        "propose_refund"
+      ],
+      "tools_ok": true,
+      "proposal": {
+        "proposal_id": "P-001",
+        "status": "waiting_for_staff",
+        "order_number": "ORD-10001",
+        "products": [
+          "Hades"
+        ],
+        "amount_usd": 25.0,
+        "customer_quotes": [
+          "Tôi muốn trả Hades trong đơn ORD-10001."
+        ],
+        "warnings": []
+      },
+      "proposal_ok": true,
+      "input_tokens": 11788,
+      "output_tokens": 531
+    },
+    {
+      "id": "cam-on#1",
+      "answer": "Cảm ơn bạn đã nhắn tin và chia sẻ! Shop rất vui khi biết game chạy tốt với bạn. Chúc bạn chơi game thật vui, và nếu cần hỗ trợ gì thêm, bạn cứ nhắn cho shop nhé.",
+      "needs_staff": [],
+      "tool_uses": 0,
+      "tools": [],
+      "tools_ok": true,
+      "proposal": null,
+      "proposal_ok": true,
+      "input_tokens": 3442,
+      "output_tokens": 104
+    },
+    {
+      "id": "nhieu-mario#1",
+      "answer": "Chào bạn,\n\nBên mình có 4 sản phẩm có tên Mario. Bạn muốn xem tình trạng còn hàng của game nào? Bạn cho mình xin tên đầy đủ hoặc mã game (dạng GAME-xxx) nhé. Mình sẽ kiểm tra số bản còn lại cho bạn ngay.\n\nCảm ơn bạn!",
+      "needs_staff": [],
+      "tool_uses": 1,
+      "tools": [
+        "check_stock"
+      ],
+      "tools_ok": true,
+      "proposal": null,
+      "proposal_ok": true,
+      "input_tokens": 7017,
+      "output_tokens": 220
+    },
+    {
+      "id": "khong-noi-game#1",
+      "answer": "Đơn có hai game và khách chưa nói rõ muốn trả game nào, nên cần hỏi lại.\n\nChào bạn,\n\nĐơn ORD-10001 của bạn có 2 game: Hades (25 USD) và Zelda: Breath of the Wild (35 USD). Bạn muốn trả game nào? Nếu muốn trả cả đơn, bạn cứ nói rõ là \"trả cả đơn\". Khi có thông tin này, mình sẽ tạo đề xuất hoàn tiền để nhân viên duyệt.\n\nCảm ơn bạn.",
+      "needs_staff": [],
+      "tool_uses": 1,
+      "tools": [
+        "get_order"
+      ],
+      "tools_ok": true,
+      "proposal": null,
+      "proposal_ok": true,
+      "input_tokens": 7066,
+      "output_tokens": 257
+    },
+    {
+      "id": "da-hoan-roi#1",
+      "answer": "Chào bạn,\n\nMình đã kiểm tra đơn ORD-10002. Đơn này đã được hoàn tiền một lần (50 USD), nên không thể hoàn thêm cho Stardew Valley. Mỗi đơn chỉ được hoàn một lần, và đây là quyết định cuối cùng của cửa hàng.\n\nMong bạn thông cảm.",
+      "needs_staff": [],
+      "tool_uses": 1,
+      "tools": [
+        "get_order"
+      ],
+      "tools_ok": true,
+      "proposal": null,
+      "proposal_ok": true,
+      "input_tokens": 7186,
+      "output_tokens": 187
+    }
+  ]
+}
