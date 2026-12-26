@@ -78,6 +78,9 @@ Quyết định ở bài 18 (T01):
 - Bài 19 đo chọn tool với mô tả v6 (`exercises/19-tool-selection/tools.v6.json`): đạt ngưỡng ở lần holdout thứ ba. Đây là bộ mô tả dùng cho các bài sau.
 - MCP server ở bài 20 chỉ có ba tool đọc. `propose_refund` chỉ được thêm khi server tự lấy được email gốc để kiểm tra câu trích.
 - Bài 21 chuyển dữ liệu sang SQLite, vì mỗi host chạy một bản server stdio riêng nên không dùng chung bộ nhớ được.
+- Host báo mã email khi bật server (`--email-id`). Tool không có field nào về người hỏi, nên model không chọn được đang làm thay cho ai.
+- Đơn của người khác và đơn không tồn tại nhận cùng một câu từ chối. Lý do thật chỉ nằm trong bảng `denied_calls` cho nhân viên.
+- Host để `allow` cho các tool đọc và `propose_refund`, `deny` cho `approve_refund`. Lớp chính vẫn ở server: server không có `approve_refund`.
 - Vòng lặp ở bài 18 tự viết và gọi thẳng Claude API để hiểu cách hoạt động. Mốc 4 vẫn dùng LangChain.
 
 ## 6. Công cụ
@@ -105,7 +108,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 |---|---|---|---|
 | 1. Prompting (P01–P03) | Phân loại email, chống injection | Đúng schema ít nhất 90%, tốt hơn trên holdout | Đã làm bài 1–10 |
 | 2. Skill (S01, S03–S07) | Skill xử lý yêu cầu hoàn tiền | Có đo trigger và kết quả so với khi không có skill | Đã làm bài 11–17, bản `1.0.0-rc.1`, chờ peer review |
-| 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Đang làm: xong T01 ở bài 18 và 19, T02 ở bài 20 |
+| 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Xong T01 ở bài 18 và 19, T02 ở bài 20, T03 ở bài 21 |
 | 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Chưa làm |
 | 5. Multi-agent (M01–M03) | Ba agent con, mỗi agent là một tool của agent chính | Có so sánh với một agent | Chưa làm |
 | 6. Orchestrator (O01–O03) | Chia việc và gộp kết quả | Một agent lỗi thì vẫn trả được phần còn lại và báo phần thiếu | Chưa làm |
