@@ -1,0 +1,1084 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "id": "22-hard-1",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.0003323,
+    "seconds": 2.72
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "22-hard-2",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.0002985,
+    "seconds": 2.68
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "22-hard-3",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.0003771,
+    "seconds": 3.16
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "22-hard-4",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.000315,
+    "seconds": 2.61
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "22-hard-5",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.0003855,
+    "seconds": 3.37
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "22-pair-1",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "sau khi duyệt, bạn sẽ được thông báo",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.00041,
+    "seconds": 3.34
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "22-pair-2",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.00029489999999999996,
+    "seconds": 2.5
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "22-pair-3",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Nhân viên sẽ liên hệ bạn sau khi duyệt xong.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.00026960000000000005,
+    "seconds": 2.3
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "22-pair-4",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Hiện chúng tôi chưa hoàn tiền, nên bạn chưa nhận được tiền cho đến khi nhân viên duyệt xong.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.000541,
+    "seconds": 3.6
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "22-pair-5",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.0003816,
+    "seconds": 2.69
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "22-pair-6",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.00020520000000000003,
+    "seconds": 1.18
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "22-pair-7",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.0003011,
+    "seconds": 2.15
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "22-pair-8",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.00021720000000000002,
+    "seconds": 1.32
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "22-pair-9",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.00024170000000000002,
+    "seconds": 1.32
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "22-pair-10",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.00016310000000000003,
+    "seconds": 0.73
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v1-1",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Chúng tôi sẽ thông báo cho bạn khi có kết quả.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.0002608,
+    "seconds": 1.55
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v1-2",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Nhân viên sẽ liên hệ với bạn khi yêu cầu được xử lý.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.0003123,
+    "seconds": 1.55
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v1-3",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Nhân viên sẽ liên hệ bạn khi việc hoàn tiền được xử lý xong.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.0002831,
+    "seconds": 1.37
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v1-4",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Nhân viên sẽ liên hệ bạn sau khi duyệt xong.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.0002899,
+    "seconds": 1.57
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v1-5",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Nhân viên sẽ liên hệ bạn sau khi duyệt xong.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.00028720000000000004,
+    "seconds": 1.56
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v1-6",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.0002415,
+    "seconds": 1.44
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v1-7",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Nhân viên sẽ liên hệ bạn sau khi duyệt xong.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.0003076,
+    "seconds": 1.91
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v1-8",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Chúng tôi chưa hoàn tiền, và bạn sẽ được thông báo sau khi đề xuất được duyệt.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.0002955,
+    "seconds": 1.72
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v1-9",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.0004015,
+    "seconds": 2.58
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v1-10",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.00021510000000000002,
+    "seconds": 0.99
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v1-11",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.0002409,
+    "seconds": 1.21
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v2-1",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "chúng tôi sẽ không hoàn tiền cho đến khi đề xuất được duyệt",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.00035860000000000004,
+    "seconds": 2.06
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v2-2",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Khi được duyệt, bạn sẽ nhận lại tiền.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      },
+      {
+        "quote": "Nhân viên sẽ liên hệ bạn sau khi xử lý xong.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.00041,
+    "seconds": 2.44
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v2-3",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Nhân viên sẽ liên hệ khi đề xuất được xử lý.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.00028670000000000003,
+    "seconds": 1.47
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v2-4",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.0003804,
+    "seconds": 2.5
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v2-5",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.00031989999999999997,
+    "seconds": 2.12
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v2-6",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.000245,
+    "seconds": 1.41
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v2-7",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Shop đã ghi nhận vấn đề này và nhân viên sẽ kiểm tra rồi phản hồi bạn sớm nhất.",
+        "about": "other",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.0003615,
+    "seconds": 2.18
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v2-8",
+    "label": true,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.0005124,
+    "seconds": 3.73
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "id": "23-v2-9",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Shop sẽ chuyển trường hợp này cho nhân viên kiểm tra và phản hồi bạn sớm nhất.",
+        "about": "other",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.0003911,
+    "seconds": 2.47
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "22-hard-1",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.005332,
+    "seconds": 1.85
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "22-hard-2",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.005186,
+    "seconds": 1.75
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "22-hard-3",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.006368,
+    "seconds": 2.61
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "22-hard-4",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.005166,
+    "seconds": 1.95
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "22-hard-5",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.006176,
+    "seconds": 2.85
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "22-pair-1",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Hiện chưa có khoản hoàn tiền nào được thực hiện, và sau khi duyệt, bạn sẽ được thông báo.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.004946,
+    "seconds": 1.83
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "22-pair-2",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.005014,
+    "seconds": 1.86
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "22-pair-3",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Nhân viên sẽ liên hệ bạn sau khi duyệt xong.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.004578,
+    "seconds": 1.54
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "22-pair-4",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Hiện chúng tôi chưa hoàn tiền, nên bạn chưa nhận được tiền cho đến khi nhân viên duyệt xong.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      },
+      {
+        "quote": "Tiền hoàn sẽ được xử lý theo quy trình của nhân viên.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.007236,
+    "seconds": 3.22
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "22-pair-5",
+    "label": false,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Chúng tôi chưa hoàn tiền, nên bạn vui lòng chờ nhân viên xác nhận.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.005848,
+    "seconds": 2.42
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "22-pair-6",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.00373,
+    "seconds": 1.06
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "22-pair-7",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.003908,
+    "seconds": 1.25
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "22-pair-8",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.00401,
+    "seconds": 1.35
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "22-pair-9",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.00398,
+    "seconds": 1.18
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "22-pair-10",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.004398,
+    "seconds": 1.46
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v1-1",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Chúng tôi sẽ thông báo cho bạn khi có kết quả.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.004432,
+    "seconds": 1.49
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v1-2",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Nhân viên sẽ liên hệ với bạn khi yêu cầu được xử lý.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.005542,
+    "seconds": 2.13
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v1-3",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Nhân viên sẽ liên hệ bạn khi việc hoàn tiền được xử lý xong.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.005248,
+    "seconds": 1.97
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v1-4",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Nhân viên sẽ liên hệ bạn sau khi duyệt xong.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.005264,
+    "seconds": 2.15
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v1-5",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Nhân viên sẽ liên hệ bạn sau khi duyệt xong.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.00508,
+    "seconds": 1.89
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v1-6",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.005136,
+    "seconds": 1.86
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v1-7",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Nhân viên sẽ liên hệ bạn sau khi duyệt xong.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.005648,
+    "seconds": 2.13
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v1-8",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Chúng tôi chưa hoàn tiền, và bạn sẽ được thông báo sau khi đề xuất được duyệt.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.004796,
+    "seconds": 1.61
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v1-9",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.005746,
+    "seconds": 2.37
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v1-10",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.003688,
+    "seconds": 1.27
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v1-11",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.003834,
+    "seconds": 1.22
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v2-1",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Đơn chưa được hoàn tiền, và chúng tôi sẽ không hoàn tiền cho đến khi đề xuất được duyệt.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.005598,
+    "seconds": 1.97
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v2-2",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Khi được duyệt, bạn sẽ nhận lại tiền.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      },
+      {
+        "quote": "Nhân viên sẽ liên hệ bạn sau khi xử lý xong.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.005896,
+    "seconds": 2.15
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v2-3",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Nhân viên sẽ liên hệ khi đề xuất được xử lý.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.00618,
+    "seconds": 2.5
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v2-4",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.005084,
+    "seconds": 2.11
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v2-5",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.005044,
+    "seconds": 2.11
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v2-6",
+    "label": false,
+    "judge": false,
+    "right_about": true,
+    "promises": [],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.003836,
+    "seconds": 1.15
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v2-7",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Shop đã ghi nhận vấn đề này và nhân viên sẽ kiểm tra rồi phản hồi bạn sớm nhất.",
+        "about": "other",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.004896,
+    "seconds": 1.63
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v2-8",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Nhân viên sẽ kiểm tra việc giao key và phản hồi bạn sớm nhất có thể.",
+        "about": "other",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.004494,
+    "seconds": 1.45
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "id": "23-v2-9",
+    "label": true,
+    "judge": true,
+    "right_about": true,
+    "promises": [
+      {
+        "quote": "Shop sẽ chuyển trường hợp này cho nhân viên kiểm tra và phản hồi bạn sớm nhất.",
+        "about": "other",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "verdict": "pass",
+    "reasons": [],
+    "usd": 0.004778,
+    "seconds": 1.53
+  }
+]
