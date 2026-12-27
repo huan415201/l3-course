@@ -20,7 +20,7 @@ PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-6": (2, 10)}
 
 def one_run(name):
     calls = []
-    model = ChatAnthropic(model=name, api_key=os.environ["L3_COURSE_API_KEY"])
+    model = ChatAnthropic(model=name, api_key=os.environ["L3_COURSE_API_KEY"], max_retries=0)
     start = time.perf_counter()
     result = handle(EMAIL, model, notify=lambda message, *_: calls.append(message))
     seconds = time.perf_counter() - start

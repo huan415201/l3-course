@@ -30,7 +30,7 @@ def main():
     max_tokens = int(sys.argv[1]) if len(sys.argv) > 1 else MAX_TOKENS
     say("gray", f"===== BẮT ĐẦU với max_tokens = {max_tokens}")
     print("EMAIL:", EMAIL)
-    model = ChatAnthropic(model="claude-haiku-5-5", api_key=os.environ["L3_COURSE_API_KEY"])
+    model = ChatAnthropic(model="claude-haiku-5-5", api_key=os.environ["L3_COURSE_API_KEY"], max_retries=0)
     result = handle(EMAIL, model, max_tokens, show)
     if result["needs_staff"]:
         say("red", f"\nKẾT QUẢ: không gửi thư, chuyển cho nhân viên. Lý do: {result['needs_staff'][0]}\n")

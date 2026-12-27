@@ -33,6 +33,8 @@ def main():
                     say("yellow", f"[ANTHROPIC] vừa chạy {block['name']}: {block['input']}")
             reason = message.response_metadata["stop_reason"]
             say({"end_turn": "green", "tool_use": "blue"}.get(reason, "red"), f"stop_reason: {reason}")
+            usage = message.usage_metadata
+            say("gray", f"token vào {usage['input_tokens']}, ra {usage['output_tokens']}")
             if message.text:
                 print(message.text)
 
