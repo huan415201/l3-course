@@ -150,9 +150,9 @@ class Resume(Base):
         self.assertEqual(self.run_mail(REFUND, DONE, tick=4)[0]["answer"], DONE.text)
 
     def test_running_time_adds_up(self):
-        self.run_mail(LOOK, REFUND, cut_at=2, tick=9)
-        result, *_ = self.run_mail(REFUND, DONE, tick=9)
-        self.assertIn("15 giây", result["needs_staff"][0])
+        self.run_mail(LOOK, REFUND, cut_at=2, tick=11)
+        result, *_ = self.run_mail(REFUND, DONE, tick=11)
+        self.assertIn("20 giây", result["needs_staff"][0])
 
     def test_tool_calls_add_up(self):
         two = ask(*[("get_order", {"order_number": "ORD-10003"})] * 2)
