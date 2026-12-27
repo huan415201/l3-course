@@ -1,0 +1,28 @@
+[
+  {
+    "id": 1,
+    "time": "2026-12-27T15:52:18+00:00",
+    "staff_id": "NV-01",
+    "proposal_id": "P-001",
+    "order_number": "ORD-10001",
+    "products": [
+      "Hades"
+    ],
+    "amount_cents": 2500,
+    "decision": "approved",
+    "reason": "Khách chỉ xin trả Hades, giữ lại Zelda"
+  },
+  {
+    "id": 2,
+    "time": "2026-12-27T15:52:18+00:00",
+    "staff_id": "NV-02",
+    "proposal_id": "P-002",
+    "order_number": "ORD-10003",
+    "products": [
+      "Zelda: Breath of the Wild"
+    ],
+    "amount_cents": 3500,
+    "decision": "rejected",
+    "reason": "Khách đã dùng key của game"
+  }
+]
