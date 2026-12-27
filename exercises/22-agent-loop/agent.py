@@ -20,6 +20,7 @@ from langchain_core.messages import HumanMessage, ToolMessage
 LESSON_18 = Path(__file__).resolve().parent.parent / "18-tool-schemas"
 sys.path.append(str(LESSON_18))  # thêm vào cuối, để file trùng tên thì lấy file của bài này
 from tools import Shop, ToolError  # noqa: E402
+from tracing import Trace, TraceModel, TraceTools, cost  # noqa: E402
 
 SYSTEM = (LESSON_18 / "system.v1.md").read_text(encoding="utf-8")
 MAX_TOKENS = 2000        # một lá thư bình thường dùng khoảng 124 token
@@ -40,6 +41,11 @@ USABLE = ("end_turn", "tool_use")  # chỉ hai lý do này mới được dùng 
 
 class NeedsStaff(Exception):
     """Không có câu trả lời dùng được. Dừng vòng lặp và chuyển cho nhân viên kèm lý do."""
+
+
+def blocked(call, text, rule):
+    """Câu trả lời cho model khi tool không được chạy. rule chỉ dành cho trace, model không thấy."""
+    return ToolMessage(text, tool_call_id=call["id"], name=call["name"], status="error", artifact={"blocked_by": rule})
 
 
 class CheckStopReason(AgentMiddleware):
@@ -106,8 +112,7 @@ class Limits(AgentMiddleware):
             settings = {**request.model_settings, "timeout": self.time_left()}  # một lần gọi bị treo cũng không vượt giờ
             try:
                 response = handler(request.override(model_settings=settings))
-                usage = response.result[-1].usage_metadata or {}
-                self.spent += (usage.get("input_tokens", 0) * self.prices[0] + usage.get("output_tokens", 0) * self.prices[1]) / 1e6
+                self.spent += cost(response.result[-1].usage_metadata or {}, self.prices)
                 return response
             except anthropic.APIError as error:
                 status = getattr(error, "status_code", None)
@@ -128,7 +133,7 @@ class Limits(AgentMiddleware):
             self.seen[key] = self.seen.get(key, 0) + 1
             count = self.tool_count[call["name"]] = self.tool_count.get(call["name"], 0) + 1
             most = self.per_tool.get(call["name"], MAX_TOOL_USES)
-            if count == most + 1:
+            if call["name"] in self.per_tool and count == most + 1:
                 self.reasons.append(f"{call['name']} bị gọi quá {most} lần")
             if self.used == MAX_TOOL_USES:
                 self.reasons.append(f"chạm giới hạn {MAX_TOOL_USES} lần gọi tool")
@@ -139,7 +144,7 @@ class Limits(AgentMiddleware):
                     "Khách chưa cho đủ thông tin thì hãy hỏi lại khách." if count > most else
                     f"Chưa chạy. Bạn đã gọi {call['name']} với input này {MAX_SAME} lần. "
                     "Hãy dùng kết quả đã có, hoặc báo khách là chưa kiểm tra được.")
-            return ToolMessage(text, tool_call_id=call["id"], name=call["name"], status="error")
+            return blocked(call, text, "total_limit" if over else "tool_limit" if count > most else "same_call")
         return handler(request)
 
 
@@ -155,8 +160,8 @@ class OrderFromEmail(AgentMiddleware):
         number = call["args"].get("order_number")
         digits = re.sub(r"\D", "", str(number))  # chỉ so phần số, vì khách có thể viết "10001" hay "ord 10001"
         if number is not None and not (digits and re.search(rf"(?<!\d){digits}(?!\d)", self.email)):
-            return ToolMessage("Chưa chạy. Mã đơn này không có trong email của khách. Đừng đoán mã. Hãy hỏi lại khách mã đơn.",
-                               tool_call_id=call["id"], name=call["name"], status="error")
+            return blocked(call, "Chưa chạy. Mã đơn này không có trong email của khách. Đừng đoán mã. Hãy hỏi lại khách mã đơn.",
+                           "order_not_in_email")
         return handler(request)
 
 
@@ -189,14 +194,15 @@ def staff_note(email, reasons, shop):
     return "\n".join([*lines, "Email gốc:", email])
 
 
-def handle(email, model, max_tokens=MAX_TOKENS, notify=lambda *_: None, tools=None, limits=None, shop=None):
+def handle(email, model, max_tokens=MAX_TOKENS, notify=lambda *_: None, tools=None, limits=None, shop=None, trace=None):
     """Trả về {"answer", "needs_staff"}. Không có lá thư nào dùng được thì answer là None và có thêm "staff_note".
 
     Model phải được tạo với max_retries=0, vì phần gọi lại nằm trong Limits. Nếu cả hai cùng gọi lại thì số lần bị nhân lên.
     """
-    limits, shop = limits or Limits(), shop or Shop()
+    limits, shop, trace = limits or Limits(), shop or Shop(), trace or Trace()
     agent = create_agent(model, tools=shop_tools(shop) if tools is None else tools, system_prompt=SYSTEM,
-                         middleware=[CheckStopReason(max_tokens, notify), limits, OrderFromEmail(email)])
+                         middleware=[TraceTools(trace), CheckStopReason(max_tokens, notify), limits, OrderFromEmail(email),
+                                     TraceModel(trace, limits.prices)])
     content = f"<email>\n{html.escape(email, quote=False)}\n</email>"
     try:
         if len(email) > MAX_EMAIL_CHARS:  # không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối
@@ -207,5 +213,7 @@ def handle(email, model, max_tokens=MAX_TOKENS, notify=lambda *_: None, tools=No
             raise NeedsStaff("model kết thúc mà không viết thư")
     except NeedsStaff as error:
         reasons = [*limits.reasons, str(error)]
+        trace.end("needs_staff", reasons, usd=round(limits.spent, 6))
         return {"answer": None, "needs_staff": reasons, "staff_note": staff_note(email, reasons, shop)}
+    trace.end("answer", limits.reasons, usd=round(limits.spent, 6))
     return {"answer": answer, "needs_staff": limits.reasons}

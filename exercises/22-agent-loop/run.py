@@ -14,6 +14,7 @@ from langchain_anthropic import ChatAnthropic
 from agent import MAX_TOKENS, handle
 from first_try import say
 
+TRACES = Path(__file__).resolve().parent / "traces"
 EMAIL = "Đơn ORD-10001 của mình gồm những game nào, mỗi game mình đã trả bao nhiêu tiền?"
 
 LONG_EMAIL = ("Game của mình cứ vào màn 2 là văng, bực quá. " * 10 + "Thông báo lỗi: "
@@ -49,7 +50,10 @@ def run_mail(email_id, model):
         database.create(db)
         sender, body = database.get_email(db, email_id)
         print(f"NGƯỜI GỬI: {sender}\nEMAIL: {body}")
-        finish(handle_mail(db, email_id, model, notify=show))
+        finish(handle_mail(db, email_id, model, trace_folder=TRACES, notify=show))
+        path = max(TRACES.glob("*.jsonl"), key=lambda p: p.stat().st_mtime)
+        say("cyan", f"\nTRACE (traces/{path.name})")
+        print(path.read_text(encoding="utf-8"))
         for row in database.denied_calls(db):
             say("yellow", f"Log cho nhân viên: {row['email_id']} gọi {row['tool']} {row['order_number']}, bị từ chối vì {row['reason']}")
 

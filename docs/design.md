@@ -89,6 +89,7 @@ Quyết định ở bài 18 (T01):
 - Mỗi email được xử lý tối đa 15 giây, tính cả thời gian gọi lại. Hết giờ thì dừng và chuyển cho nhân viên. Đây là con số khởi đầu, chọn theo email dễ mất khoảng 2 giây, sẽ xem lại khi đo email nhiều việc. Ngân sách mỗi email là 0,005 USD, gấp khoảng 4 lần email ba việc ở bài 18. Hai giới hạn 10 `tool_use` và 2 lần trùng nhau giữ như bài 18. Riêng `get_order` tối đa 3 lần mỗi email, để model không thử hết mã đơn này tới mã khác.
 - Tool có `order_number` chỉ chạy khi phần số của mã đó có trong email của khách. Việc này chặn model đoán mã, nhưng không chặn khách ghi mã đơn của người khác. Phần đó do MCP server của bài 21 kiểm tra.
 - Agent nối với MCP server của bài 21 bằng thư viện `mcp`, qua đoạn nối `shop_server.py`. Chưa dùng `langchain[mcp]` vì phần đó đang beta và kéo theo hơn 20 thư viện.
+- Mỗi lần xử lý email ghi một file trace, mỗi bước một dòng JSON do code ghi. Trace chỉ có `email_id`, không có email, thư trả lời, input hay kết quả của tool. Ai được mở database mới tìm được email gốc.
 - Email dài hơn 2.000 ký tự thì không đưa cho model và không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối. Nhân viên nhận email gốc kèm thông tin đơn hàng do code tìm, không có bản tóm tắt của model vì nó có thể bỏ sót.
 
 ## 6. Công cụ

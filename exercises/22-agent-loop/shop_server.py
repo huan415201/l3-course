@@ -16,6 +16,7 @@ LESSON_21 = Path(__file__).resolve().parent.parent / "21-mcp-permissions"
 sys.path.append(str(LESSON_21))
 import database  # noqa: E402
 from secure_shop import SecureShop  # noqa: E402
+from tracing import Trace  # noqa: E402
 
 
 @contextmanager
@@ -40,9 +41,10 @@ def server_tools(db, email_id):
         yield [make(info) for info in portal.call(client.list_tools).tools]
 
 
-def handle_mail(db, email_id, model, **options):
+def handle_mail(db, email_id, model, trace_folder=None, **options):
     """Xử lý một email có trong database. Người gửi và nội dung lấy từ database, không lấy từ model."""
     limits = options.pop("limits", None) or Limits()  # bấm giờ trước khi bật server, vì khách cũng phải chờ lúc đó
-    shop = SecureShop(db, email_id)
-    with server_tools(db, email_id) as tools:
-        return handle(shop.body, model, tools=tools, limits=limits, shop=shop, **options)
+    with Trace(email_id, trace_folder) as trace:  # mở trace trước, để server không bật được thì cũng có ghi lại
+        shop = SecureShop(db, email_id)
+        with server_tools(db, email_id) as tools:
+            return handle(shop.body, model, tools=tools, limits=limits, shop=shop, trace=trace, **options)
