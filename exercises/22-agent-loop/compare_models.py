@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from langchain_anthropic import ChatAnthropic
 
-from agent import handle
+from agent import Limits, handle
 from first_try import say
 from run import EMAIL
 
@@ -22,7 +22,7 @@ def one_run(name):
     calls = []
     model = ChatAnthropic(model=name, api_key=os.environ["L3_COURSE_API_KEY"], max_retries=0)
     start = time.perf_counter()
-    result = handle(EMAIL, model, notify=lambda message, *_: calls.append(message))
+    result = handle(EMAIL, model, limits=Limits(usd=1, prices=PRICES[name]), notify=lambda message, *_: calls.append(message))
     seconds = time.perf_counter() - start
     tokens_in = sum(m.usage_metadata["input_tokens"] for m in calls)
     tokens_out = sum(m.usage_metadata["output_tokens"] for m in calls)

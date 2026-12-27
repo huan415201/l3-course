@@ -8,7 +8,7 @@ from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import AIMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
 
-from agent import LAST_TURN, MAX_LENGTH_RETRIES, MAX_TOOL_USES, Limits, handle
+from agent import LAST_TURN, MAX_EMAIL_CHARS, MAX_LENGTH_RETRIES, MAX_TOOL_USES, Limits, handle
 
 
 class FakeModel(BaseChatModel):
@@ -227,6 +227,46 @@ class ApiErrors(unittest.TestCase):
     def test_wrong_key_is_not_retried(self):
         with self.assertRaises(anthropic.APIStatusError):
             run_with([DONE] * 9, self.failing(9, self.status(401)))
+
+
+class Money(unittest.TestCase):
+    def paid(self, message, tokens_in, tokens_out=0):
+        usage = {"input_tokens": tokens_in, "output_tokens": tokens_out, "total_tokens": tokens_in + tokens_out}
+        return message.model_copy(update={"usage_metadata": usage})
+
+    def test_stops_when_budget_is_gone(self):
+        result, model, *_ = run_with([self.paid(ask(n, f"ORD-1000{n}"), 30_000) for n in range(9)])
+        self.assertEqual(len(model.limits), 2)  # mỗi lần 0,003 USD, sau hai lần là 0,006
+        self.assertIn("ngân sách", result["needs_staff"][0])
+
+    def test_hard_email_from_lesson_18_fits(self):
+        result, *_ = run_with([self.paid(ask(1), 4_300, 500), self.paid(DONE, 4_300, 500)])
+        self.assertEqual(result["answer"], DONE.text)
+
+    def test_cut_letters_cost_money_too(self):
+        result, model, *_ = run_with([self.paid(CUT, 60_000)] * 9)
+        self.assertEqual(len(model.limits), 1)
+
+
+class LongEmail(unittest.TestCase):
+    def test_long_email_never_reaches_the_model(self):
+        model = FakeModel(replies=[DONE], limits=[], calls=[])
+        email = "x" * MAX_EMAIL_CHARS + " hoàn tiền đơn ord-10003 và ORD-99999 giúp mình"
+        result = handle(email, model)
+        self.assertEqual(model.limits, [])
+        self.assertIsNone(result["answer"])
+        note = result["staff_note"]
+        self.assertTrue(note.endswith(email))  # nguyên văn, kể cả câu cuối
+        self.assertIn("ORD-10003: Zelda: Breath of the Wild, đã trả 35 USD", note)
+        self.assertIn("ORD-99999: không có đơn này", note)
+
+    def test_email_at_the_limit_is_accepted(self):
+        model = FakeModel(replies=[DONE], limits=[], calls=[])
+        self.assertEqual(handle("x" * MAX_EMAIL_CHARS, model)["answer"], DONE.text)
+
+    def test_other_failures_also_get_a_note(self):
+        model = FakeModel(replies=[reply("refusal")], limits=[], calls=[])
+        self.assertIn("ORD-10001: Hades", handle("Đơn ORD-10001", model)["staff_note"])
 
 
 if __name__ == "__main__":

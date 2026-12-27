@@ -5,6 +5,7 @@ create_agent chỉ xem model có gọi tool hay không, nên thư bị cắt vì
 import html
 import json
 import random
+import re
 import sys
 import threading
 import time
@@ -18,7 +19,7 @@ from langchain_core.messages import HumanMessage, ToolMessage
 
 LESSON_18 = Path(__file__).resolve().parent.parent / "18-tool-schemas"
 sys.path.append(str(LESSON_18))  # thêm vào cuối, để file trùng tên thì lấy file của bài này
-from tools import Shop  # noqa: E402
+from tools import Shop, ToolError  # noqa: E402
 
 SYSTEM = (LESSON_18 / "system.v1.md").read_text(encoding="utf-8")
 MAX_TOKENS = 2000        # một lá thư bình thường dùng khoảng 124 token
@@ -27,6 +28,9 @@ MAX_UNKNOWN_RETRIES = 1  # số lần gọi lại khi gặp stop_reason mà code
 MAX_TOOL_USES = 10       # cho mỗi email. Email ba việc cần khoảng 4
 MAX_SAME = 2             # cùng tool và cùng input
 MAX_SECONDS = 15         # cho cả email, tính từ lúc bắt đầu xử lý. Email dễ mất khoảng 2 giây
+MAX_USD = 0.005          # cho mỗi email. Email ba việc ở bài 18 tốn khoảng 0,0013 USD
+PRICES = (0.10, 0.50)    # USD cho một triệu token vào và ra của Haiku 5.5, với prompt dưới 100.000 token
+MAX_EMAIL_CHARS = 2000   # dài hơn thì không đưa cho model
 MAX_API_RETRIES = 3      # chỉ cho lỗi tạm thời của API
 LAST_TURN = ("Đã hết lượt dùng tool. Hãy viết thư trả lời từ những gì đã biết. "
              "Việc nào chưa có kết quả thì nói là chưa kiểm tra được và nhân viên sẽ xem lại.")
@@ -75,12 +79,13 @@ class CheckStopReason(AgentMiddleware):
 
 
 class Limits(AgentMiddleware):
-    """Giới hạn cho một email: thời gian, số lần gọi tool, và số lần lặp lại y hệt."""
+    """Giới hạn cho một email: thời gian, tiền, số lần gọi tool, và số lần lặp lại y hệt."""
 
-    def __init__(self, seconds=MAX_SECONDS, clock=time.monotonic, sleep=time.sleep):
+    def __init__(self, seconds=MAX_SECONDS, usd=MAX_USD, prices=PRICES, clock=time.monotonic, sleep=time.sleep):
         super().__init__()
         self.seconds, self.clock, self.sleep = seconds, clock, sleep
         self.deadline = clock() + seconds
+        self.max_usd, self.prices, self.spent = usd, prices, 0
         self.used, self.seen, self.reasons = 0, {}, []
         self.lock = threading.Lock()  # LangChain chạy các tool của cùng một lượt song song
 
@@ -93,10 +98,15 @@ class Limits(AgentMiddleware):
     def wrap_model_call(self, request, handler):
         if self.used >= MAX_TOOL_USES:  # hết lượt: không cho gọi tool nữa, chỉ được viết thư
             request = request.override(messages=[*request.messages, HumanMessage(LAST_TURN)], tool_choice={"type": "none"})
+        if self.spent >= self.max_usd:  # chỉ biết sau khi đã tiêu, nên số thật có thể vượt bằng giá của một lần gọi
+            raise NeedsStaff(f"hết ngân sách {self.max_usd} USD, đã tiêu {self.spent:.4f} USD")
         for attempt in range(MAX_API_RETRIES + 1):
             settings = {**request.model_settings, "timeout": self.time_left()}  # một lần gọi bị treo cũng không vượt giờ
             try:
-                return handler(request.override(model_settings=settings))
+                response = handler(request.override(model_settings=settings))
+                usage = response.result[-1].usage_metadata or {}
+                self.spent += (usage.get("input_tokens", 0) * self.prices[0] + usage.get("output_tokens", 0) * self.prices[1]) / 1e6
+                return response
             except anthropic.APIError as error:
                 status = getattr(error, "status_code", None)
                 if not (isinstance(error, anthropic.APIConnectionError) or status == 429 or (status or 0) >= 500):
@@ -134,20 +144,40 @@ def shop_tools(shop):
     return [get_order]
 
 
+def staff_note(email, reasons, shop):
+    """Ghi chú cho nhân viên, do code viết nên không gọi model. Có email gốc, vì vậy không được ghi vào log."""
+    lines = [f"Lý do: {'; '.join(reasons)}"]
+    numbers = list(dict.fromkeys(n.upper() for n in re.findall(r"\bORD-\d{5}\b", email, re.IGNORECASE)))
+    lines.append(f"Mã đơn tìm thấy: {', '.join(numbers) or 'không có'}")
+    for number in numbers:
+        try:
+            order = shop.get_order(number)
+        except ToolError:
+            lines.append(f"  {number}: không có đơn này")
+            continue
+        lines += [f"  {number}: {item['name']}, đã trả {item['paid_usd']} USD" for item in order["items"]]
+        if order["refunded_usd"]:
+            lines.append(f"  {number}: đã hoàn {order['refunded_usd']} USD")
+    return "\n".join([*lines, "Email gốc:", email])
+
+
 def handle(email, model, max_tokens=MAX_TOKENS, notify=lambda *_: None, tools=None, limits=None):
-    """Trả về {"answer", "needs_staff"}. answer là None nếu không có lá thư nào dùng được.
+    """Trả về {"answer", "needs_staff"}. Không có lá thư nào dùng được thì answer là None và có thêm "staff_note".
 
     Model phải được tạo với max_retries=0, vì phần gọi lại nằm trong Limits. Nếu cả hai cùng gọi lại thì số lần bị nhân lên.
     """
-    limits = limits or Limits()
-    agent = create_agent(model, tools=shop_tools(Shop()) if tools is None else tools, system_prompt=SYSTEM,
+    limits, shop = limits or Limits(), Shop()
+    agent = create_agent(model, tools=shop_tools(shop) if tools is None else tools, system_prompt=SYSTEM,
                          middleware=[CheckStopReason(max_tokens, notify), limits])
     content = f"<email>\n{html.escape(email, quote=False)}\n</email>"
     try:
+        if len(email) > MAX_EMAIL_CHARS:  # không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối
+            raise NeedsStaff(f"email dài {len(email)} ký tự, vượt giới hạn {MAX_EMAIL_CHARS}")
         state = agent.invoke({"messages": [{"role": "user", "content": content}]})
         answer = state["messages"][-1].text.strip()
         if not answer:  # end_turn nhưng không viết chữ nào
             raise NeedsStaff("model kết thúc mà không viết thư")
     except NeedsStaff as error:
-        return {"answer": None, "needs_staff": [*limits.reasons, str(error)]}
+        reasons = [*limits.reasons, str(error)]
+        return {"answer": None, "needs_staff": reasons, "staff_note": staff_note(email, reasons, shop)}
     return {"answer": answer, "needs_staff": limits.reasons}
