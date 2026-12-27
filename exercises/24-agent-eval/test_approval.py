@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from approval import Refused, database, decide, read_log, refunds_without_approval
+from approval import Refused, correct, database, decide, read_log, refunds_without_approval
 
 ZELDA = "Zelda: Breath of the Wild"
 
@@ -69,6 +69,16 @@ class Approval(unittest.TestCase):
             with self.assertRaises(sqlite3.IntegrityError):
                 self.sql(text)
         self.assertEqual(read_log(self.db)[0]["reason"], "đúng yêu cầu")
+
+    def test_correction_keeps_the_old_row(self):
+        self.hades(reason="ghi nhầm")
+        correct(self.db, "NV-01", 1, "Khách chỉ xin trả Hades")
+        self.assertEqual([(r["id"], r["decision"], r["reason"], r["corrects"]) for r in read_log(self.db)],
+                         [(1, "approved", "ghi nhầm", None), (2, "correction", "Khách chỉ xin trả Hades", 1)])
+        self.assertEqual(self.refunded(), 2500)
+        for staff, row, reason in (("NV-01", 9, "x"), ("NV-01", 2, "x"), ("NV-01", 1, " ")):
+            with self.assertRaises(Refused):
+                correct(self.db, staff, row, reason)
 
     def test_refund_without_approval_is_found(self):
         self.hades("rejected")

@@ -103,7 +103,7 @@ Quyết định ở bài 18 (T01):
 - Bộ đếm tiền, số lần gọi tool và thời gian chạy được lưu xuống ổ đĩa ngay khi thay đổi, nên bật lại thì đếm tiếp. Thời gian không tính lúc máy tắt. Một email được bật tối đa 3 lần, vẫn chưa xong thì chuyển cho nhân viên.
 - Khi cần dọn context: tra lại được thì chỉ giữ tên hoặc mã, lời khách dặn thì code giữ nguyên văn, plan chỉ giữ bản mới nhất. Chưa viết code, vì email hiện chỉ cần vài lượt.
 - Khi nhân viên duyệt hoặc từ chối một đề xuất, code tự tạo việc "báo kết quả cho khách". Việc này chỉ đóng khi nhân viên đã gửi thư. Nhờ vậy thư được phép viết rằng nhân viên sẽ báo kết quả, nhưng chỉ khi database có đề xuất, và không được hứa thời hạn. Bài 24 đã có code tạo việc này, còn màn hình duyệt thì chưa có.
-- Mỗi quyết định của nhân viên được ghi vào sổ duyệt: ai, lúc nào, đề xuất nào, bao nhiêu tiền, duyệt hay từ chối, và lý do. Tiền, trạng thái và sổ được lưu trong một transaction. Sổ chỉ ghi thêm, không sửa hay xóa.
+- Mỗi quyết định của nhân viên được ghi vào sổ duyệt: ai, lúc nào, đề xuất nào, bao nhiêu tiền, duyệt hay từ chối, và lý do. Tiền, trạng thái và sổ được lưu trong một transaction. Sổ chỉ ghi thêm, không sửa hay xóa. Ghi nhầm thì thêm một dòng đính chính trỏ về dòng cũ.
 - Kết quả của agent gồm hai field: `letter` cho khách và `note_for_staff` cho nhân viên. Agent chỉ nhắn khi nhân viên phải làm một việc cụ thể. Thư có thẻ như `<email>` thì trả lại cho model viết lại một lần.
 - Đánh giá agent bằng pass^5: mỗi email chạy 5 lần, đủ 5 lần đạt mới tính là đạt. Code chấm trước, Sonnet làm judge cho phần phải hiểu nghĩa.
 - Email dài hơn 2.000 ký tự thì không đưa cho model và không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối. Nhân viên nhận email gốc kèm thông tin đơn hàng do code tìm, không có bản tóm tắt của model vì nó có thể bỏ sót.
@@ -135,7 +135,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | 1. Prompting (P01–P03) | Phân loại email, chống injection | Đúng schema ít nhất 90%, tốt hơn trên holdout | Đã làm bài 1–10 |
 | 2. Skill (S01, S03–S07) | Skill xử lý yêu cầu hoàn tiền | Có đo trigger và kết quả so với khi không có skill | Đã làm bài 11–17, bản `1.0.0-rc.1`, chờ peer review |
 | 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Xong T01 ở bài 18 và 19, T02 ở bài 20, T03 ở bài 21 |
-| 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22, A02 ở bài 23 |
+| 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22, A02 ở bài 23, A03 ở bài 24 |
 | 5. Multi-agent (M01–M03) | Ba agent con, mỗi agent là một tool của agent chính | Có so sánh với một agent | Chưa làm |
 | 6. Orchestrator (O01–O03) | Chia việc và gộp kết quả | Một agent lỗi thì vẫn trả được phần còn lại và báo phần thiếu | Chưa làm |
 | 7. Workflow (W01–W03) | Chạy trọn từ email tới duyệt, lưu trạng thái khi chờ | Dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Chưa làm |

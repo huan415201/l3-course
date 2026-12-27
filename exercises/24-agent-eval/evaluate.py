@@ -1,8 +1,9 @@
 """Chạy mỗi email trong tasks.json k lần với Claude thật rồi tính pass^k. Có tốn tiền API.
 
 Code chấm trước: đề xuất trong database, thư, nhân viên có được báo không. Sau đó judge (Sonnet) tìm lời hứa và lời nội bộ.
-Cách chạy: py -B -X utf8 evaluate.py [v2|v3|v4]. Kết quả và transcript ghi vào eval-results.json hoặc eval-results.<v>.json.
-Bản đầu đo trước khi có mục chấm thẻ và lời nội bộ. v2 đo sau khi agent biết viết lại thư có thẻ, v3 sau khi tách letter và note_for_staff, v4 sau khi chỉ nhắn việc cần làm.
+Cách chạy: py -B -X utf8 evaluate.py [v2|v3|v4|v5]. Kết quả và transcript ghi vào eval-results.json hoặc eval-results.<v>.json.
+Bản đầu đo trước khi có mục chấm thẻ và lời nội bộ. v2 đo sau khi agent biết viết lại thư có thẻ, v3 sau khi tách letter và note_for_staff, v4 sau khi chỉ nhắn việc cần làm,
+v5 là agent của v4 với cách chấm lời nhắn mới.
 """
 import json
 import os

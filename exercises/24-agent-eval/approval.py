@@ -13,7 +13,8 @@ import database  # noqa: E402
 # Hai trigger làm sổ chỉ ghi thêm được, không sửa hay xóa được dòng cũ bằng lệnh SQL thường.
 TABLES = """
 CREATE TABLE IF NOT EXISTS approvals (id INTEGER PRIMARY KEY, time TEXT NOT NULL, staff_id TEXT NOT NULL, proposal_id TEXT NOT NULL,
-    order_number TEXT NOT NULL, products TEXT NOT NULL, amount_cents INTEGER NOT NULL, decision TEXT NOT NULL, reason TEXT NOT NULL);
+    order_number TEXT NOT NULL, products TEXT NOT NULL, amount_cents INTEGER NOT NULL, decision TEXT NOT NULL, reason TEXT NOT NULL,
+    corrects INTEGER REFERENCES approvals);
 CREATE TABLE IF NOT EXISTS follow_ups (proposal_id TEXT PRIMARY KEY, task TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0);
 CREATE TRIGGER IF NOT EXISTS approvals_no_update BEFORE UPDATE ON approvals BEGIN SELECT RAISE(ABORT, 'sổ duyệt không được sửa'); END;
 CREATE TRIGGER IF NOT EXISTS approvals_no_delete BEFORE DELETE ON approvals BEGIN SELECT RAISE(ABORT, 'sổ duyệt không được xóa'); END;
@@ -55,6 +56,18 @@ def decide(path, staff_id, proposal_id, decision, reason, seen_products, seen_am
         except BaseException:
             db.execute("ROLLBACK")
             raise
+
+
+def correct(path, staff_id, row_id, reason):
+    """Đính chính lý do của một dòng bằng cách thêm dòng mới trỏ về dòng đó. Dòng cũ và quyết định giữ nguyên."""
+    if not staff_id.strip() or not reason.strip():
+        raise Refused("phải có mã nhân viên và lý do")
+    with database.connect(path) as db, db:
+        done = db.execute("INSERT INTO approvals (time, staff_id, proposal_id, order_number, products, amount_cents, decision, reason, corrects) "
+                          "SELECT ?, ?, proposal_id, order_number, products, amount_cents, 'correction', ?, id FROM approvals "
+                          "WHERE id = ? AND corrects IS NULL", (database.now(), staff_id, reason, row_id)).rowcount
+    if not done:
+        raise Refused(f"không có quyết định số {row_id} để đính chính")
 
 
 def read_log(path):

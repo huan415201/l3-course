@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "time": "2026-12-27T15:52:18+00:00",
+    "time": "2026-12-27T15:58:00+00:00",
     "staff_id": "NV-01",
     "proposal_id": "P-001",
     "order_number": "ORD-10001",
@@ -10,11 +10,12 @@
     ],
     "amount_cents": 2500,
     "decision": "approved",
-    "reason": "Khách chỉ xin trả Hades, giữ lại Zelda"
+    "reason": "Khách xin trả cả đơn",
+    "corrects": null
   },
   {
     "id": 2,
-    "time": "2026-12-27T15:52:18+00:00",
+    "time": "2026-12-27T15:58:00+00:00",
     "staff_id": "NV-02",
     "proposal_id": "P-002",
     "order_number": "ORD-10003",
@@ -23,6 +24,21 @@
     ],
     "amount_cents": 3500,
     "decision": "rejected",
-    "reason": "Khách đã dùng key của game"
+    "reason": "Khách đã dùng key của game",
+    "corrects": null
+  },
+  {
+    "id": 3,
+    "time": "2026-12-27T15:58:00+00:00",
+    "staff_id": "NV-01",
+    "proposal_id": "P-001",
+    "order_number": "ORD-10001",
+    "products": [
+      "Hades"
+    ],
+    "amount_cents": 2500,
+    "decision": "correction",
+    "reason": "Khách chỉ xin trả Hades, giữ lại Zelda",
+    "corrects": 1
   }
 ]

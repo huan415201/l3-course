@@ -3,7 +3,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from approval import Refused, database, decide, read_log
+from approval import Refused, correct, database, decide, read_log
 from judge import say
 from test_approval import ZELDA, proposal
 
@@ -15,13 +15,15 @@ def main():
         with database.connect(path) as db, db:
             database.save_proposal(db, proposal("P-001", "ORD-10001", ["Hades"], 25))
             database.save_proposal(db, proposal("P-002", "ORD-10003", [ZELDA], 35))
-        decide(path, "NV-01", "P-001", "approved", "Khách chỉ xin trả Hades, giữ lại Zelda", ["Hades"], 25)
+        decide(path, "NV-01", "P-001", "approved", "Khách xin trả cả đơn", ["Hades"], 25)
         decide(path, "NV-02", "P-002", "rejected", "Khách đã dùng key của game", [ZELDA], 35)
+        correct(path, "NV-01", 1, "Khách chỉ xin trả Hades, giữ lại Zelda")
         say("cyan", "\nSỔ DUYỆT")
+        words = {"approved": "DUYỆT", "rejected": "TỪ CHỐI", "correction": "ĐÍNH CHÍNH"}
         for row in read_log(path):
-            say("green" if row["decision"] == "approved" else "yellow", f"\n{row['time']}  nhân viên {row['staff_id']}")
+            say("green" if row["decision"] == "approved" else "yellow", f"\nDòng {row['id']}, {row['time']}, nhân viên {row['staff_id']}")
             print(f"  Đề xuất:    {row['proposal_id']}, đơn {row['order_number']}, {', '.join(row['products'])}, {row['amount_cents'] / 100:.2f} USD")
-            print(f"  Quyết định: {'DUYỆT' if row['decision'] == 'approved' else 'TỪ CHỐI'}\n  Lý do:      {row['reason']}")
+            print(f"  Quyết định: {words[row['decision']]}{' cho dòng ' + str(row['corrects']) if row['corrects'] else ''}\n  Lý do:      {row['reason']}")
         say("cyan", "\nNV-02 thử duyệt P-001 lần nữa:")
         try:
             decide(path, "NV-02", "P-001", "approved", "duyệt lại", ["Hades"], 25)
