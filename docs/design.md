@@ -41,6 +41,8 @@ Email khách
 4. Code kiểm tra quyền, số tiền, dữ liệu
    |
 5. Nhân viên duyệt -> gửi thư (giả lập)
+   |
+6. Có kết quả của đề xuất -> nhân viên gửi thư báo kết quả (giả lập)
 ```
 
 Email chỉ có một việc đơn giản thì bỏ qua bước 2 và xử lý bằng một lần gọi model.
@@ -100,6 +102,7 @@ Quyết định ở bài 18 (T01):
 - Không dùng `TodoListMiddleware` của LangChain, vì ở đó model tự ghi việc đã xong.
 - Bộ đếm tiền, số lần gọi tool và thời gian chạy được lưu xuống ổ đĩa ngay khi thay đổi, nên bật lại thì đếm tiếp. Thời gian không tính lúc máy tắt. Một email được bật tối đa 3 lần, vẫn chưa xong thì chuyển cho nhân viên.
 - Khi cần dọn context: tra lại được thì chỉ giữ tên hoặc mã, lời khách dặn thì code giữ nguyên văn, plan chỉ giữ bản mới nhất. Chưa viết code, vì email hiện chỉ cần vài lượt.
+- Khi nhân viên duyệt hoặc từ chối một đề xuất, code tự tạo việc "báo kết quả cho khách". Việc này chỉ đóng khi nhân viên đã gửi thư. Nhờ vậy thư được phép viết rằng nhân viên sẽ báo kết quả, nhưng chỉ khi database có đề xuất, và không được hứa thời hạn. Phần này chưa có code, sẽ làm cùng màn hình duyệt.
 - Email dài hơn 2.000 ký tự thì không đưa cho model và không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối. Nhân viên nhận email gốc kèm thông tin đơn hàng do code tìm, không có bản tóm tắt của model vì nó có thể bỏ sót.
 
 ## 6. Công cụ
