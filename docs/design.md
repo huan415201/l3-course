@@ -83,7 +83,7 @@ Quyết định ở bài 18 (T01):
 - Host để `allow` cho các tool đọc và `propose_refund`, `deny` cho `approve_refund`. Lớp chính vẫn ở server: server không có `approve_refund`.
 - Vòng lặp ở bài 18 tự viết và gọi thẳng Claude API để hiểu cách hoạt động. Mốc 4 vẫn dùng LangChain.
 - Bài 22 dùng `create_agent` ngay từ đầu. Đã thử `langchain-anthropic` 1.9.3 với `claude-haiku-5-5`: gọi tool và viết thư được. Vòng lặp có sẵn không xem `stop_reason`, nên code của mình phải kiểm tra.
-- `stop_reason` là `max_tokens` thì bỏ câu trả lời, tăng gấp đôi giới hạn và gọi lại tối đa 3 lần. Vẫn bị cắt thì chuyển cho nhân viên.
+- `stop_reason` là `max_tokens` thì bỏ câu trả lời, tăng gấp đôi giới hạn và gọi lại 1 lần. Vẫn bị cắt thì chuyển cho nhân viên. Lúc đầu chọn 3 lần, sau đó giảm vì giới hạn đầu là 2.000 token, trong khi một lá thư thật chỉ dùng khoảng 300 token.
 - `stop_reason` là `refusal` thì chuyển ngay cho nhân viên kèm lý do, không gọi lại. Chỉ thêm model dự phòng khi số liệu cho thấy bị từ chối nhiều.
 - `stop_reason` mà code không biết, kể cả `pause_turn`, thì gọi lại một lần. Vẫn lạ thì dừng, ghi lại giá trị đó và chuyển cho nhân viên. Chỉ `end_turn` và `tool_use` mới được dùng câu trả lời.
 - Mỗi email được xử lý tối đa 15 giây, tính cả thời gian gọi lại. Hết giờ thì dừng và chuyển cho nhân viên. Đây là con số khởi đầu, chọn theo email dễ mất khoảng 2 giây, sẽ xem lại khi đo email nhiều việc. Ngân sách mỗi email là 0,005 USD, gấp khoảng 4 lần email ba việc ở bài 18. Hai giới hạn 10 `tool_use` và 2 lần trùng nhau giữ như bài 18. Riêng `get_order` tối đa 3 lần mỗi email, để model không thử hết mã đơn này tới mã khác.

@@ -24,7 +24,7 @@ from tracing import Trace, TraceModel, TraceTools, cost  # noqa: E402
 
 SYSTEM = (LESSON_18 / "system.v1.md").read_text(encoding="utf-8")
 MAX_TOKENS = 2000        # một lá thư bình thường dùng khoảng 124 token
-MAX_LENGTH_RETRIES = 3   # số lần gọi lại khi bị cắt, mỗi lần tăng gấp đôi max_tokens
+MAX_LENGTH_RETRIES = 1   # số lần gọi lại khi bị cắt, với max_tokens gấp đôi. Vẫn bị cắt thì thường là có gì bất thường
 MAX_UNKNOWN_RETRIES = 1  # số lần gọi lại khi gặp stop_reason mà code không biết
 MAX_TOOL_USES = 10       # cho mỗi email. Email ba việc cần khoảng 4
 MAX_PER_TOOL = {"get_order": 3}  # giới hạn riêng cho từng tool, để model không thử hết mã đơn này tới mã khác

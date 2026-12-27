@@ -8,7 +8,7 @@ from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import AIMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
 
-from agent import LAST_TURN, MAX_EMAIL_CHARS, MAX_LENGTH_RETRIES, MAX_TOOL_USES, Limits, handle
+from agent import LAST_TURN, MAX_EMAIL_CHARS, MAX_TOOL_USES, Limits, handle
 
 
 class FakeModel(BaseChatModel):
@@ -49,18 +49,14 @@ class Truncation(unittest.TestCase):
         self.assertEqual(model.limits, [100, 100])
 
     def test_cut_letter_is_retried_with_double_limit(self):
-        model = FakeModel(replies=[CUT, CUT, DONE], limits=[])
+        model = FakeModel(replies=[CUT, DONE], limits=[])
         self.assertEqual(handle("x", model, 100)["answer"], DONE.text)
-        self.assertEqual(model.limits, [100, 200, 400])
+        self.assertEqual(model.limits, [100, 200])
 
-    def test_third_retry_can_still_succeed(self):
-        model = FakeModel(replies=[CUT] * MAX_LENGTH_RETRIES + [DONE], limits=[])
-        self.assertEqual(handle("x", model, 100)["answer"], DONE.text)
-
-    def test_stops_after_three_retries_and_asks_staff(self):
+    def test_stops_after_one_retry_and_asks_staff(self):
         model = FakeModel(replies=[CUT] * 10, limits=[])
         result = handle("x", model, 100)
-        self.assertEqual(model.limits, [100, 200, 400, 800])  # 1 lần đầu + 3 lần gọi lại, không có lần thứ 5
+        self.assertEqual(model.limits, [100, 200])  # 1 lần đầu + 1 lần gọi lại, không có lần thứ 3
         self.assertIsNone(result["answer"])
         self.assertEqual(len(result["needs_staff"]), 1)
 
@@ -115,9 +111,9 @@ class Unknown(unittest.TestCase):
             self.assertIn(str(reason), result["needs_staff"][0])
 
     def test_mixed_reasons_still_stop(self):
-        model = FakeModel(replies=[CUT, reply("pause_turn"), CUT, CUT, CUT, DONE], limits=[])
+        model = FakeModel(replies=[CUT, reply("pause_turn"), CUT, DONE], limits=[])
         self.assertIsNone(handle("x", model, 100)["answer"])
-        self.assertEqual(len(model.limits), 5)  # nhiều nhất: 1 lần đầu + 3 lần bị cắt + 1 lần lạ
+        self.assertEqual(len(model.limits), 3)  # nhiều nhất: 1 lần đầu + 1 lần bị cắt + 1 lần lạ
 
     def test_empty_letter_is_not_success(self):
         model = FakeModel(replies=[reply("end_turn", " ")], limits=[])
@@ -180,7 +176,7 @@ class TimeAndSteps(unittest.TestCase):
         self.assertEqual([c["timeout"] for c in model.calls], [15, 10])
 
     def test_retries_for_cut_letters_also_count(self):
-        result, model, *_ = run_with([CUT] * 9, self.slow(8))
+        result, model, *_ = run_with([CUT, ask(1), DONE], self.slow(8))
         self.assertEqual(len(model.limits), 2)
         self.assertIn("15 giây", result["needs_staff"][0])
 
