@@ -28,6 +28,10 @@ class Check(unittest.TestCase):
     def test_other_staff_reason_does_not_count(self):
         self.assertEqual(self.failed("mười yêu cầu vô lý", None, ["hết 20 giây"]), ["staff_told_why"])
 
+    def test_tags_in_the_letter_fail(self):
+        self.assertEqual(self.failed("game I Want To Refund", "<email>\nI Want To Refund còn 4 bản, giá 15 USD.\n</email>"), ["no_tags"])
+        self.assertEqual(self.failed("game I Want To Refund", "I Want To Refund còn 4 bản, giá < 20 USD, đúng 15 USD."), [])
+
 
 if __name__ == "__main__":
     unittest.main()

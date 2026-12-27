@@ -1,6 +1,6 @@
 """Chạy mỗi email trong tasks.json k lần với Claude thật rồi tính pass^k. Có tốn tiền API.
 
-Code chấm trước: đề xuất trong database, thư, nhân viên có được báo không. Sau đó judge (Sonnet) tìm lời hứa.
+Code chấm trước: đề xuất trong database, thư, nhân viên có được báo không. Sau đó judge (Sonnet) tìm lời hứa và lời nội bộ.
 Cách chạy: py -B -X utf8 evaluate.py. Kết quả và transcript ghi vào eval-results.json.
 """
 import json
@@ -18,6 +18,7 @@ from resume import handle_saved  # noqa: E402
 from first_try import say  # noqa: E402
 from shop_server import database  # noqa: E402
 
+from internal_judge import ask_internal, has_tags  # noqa: E402
 from judge import ask  # noqa: E402
 from promises import grade  # noqa: E402
 
@@ -31,7 +32,8 @@ def check(case, answer, needs_staff, proposals):
     checks = {"right_proposal": proposals == ([case["proposal"]] if case["proposal"] else []),
               "letter_or_not": bool(letter) == case["letter"],
               "must_say": all(word in letter for word in case["must_say"]),
-              "must_not_say": not any(word in letter for word in case["must_not_say"])}
+              "must_not_say": not any(word in letter for word in case["must_not_say"]),
+              "no_tags": not has_tags(letter)}
     if "staff_reason" in case:
         checks["staff_told_why"] = any(case["staff_reason"] in note for note in needs_staff)
     return checks
@@ -52,12 +54,15 @@ def run_once(case):
             proposals = [[p["order_number"], p["products"], float(p["amount_usd"])] for p in database.load_proposals(db).values()]
     answer, needs_staff = result["answer"], result["needs_staff"]
     checks, promises, judge_usd = check(case, answer, needs_staff, proposals), [], 0
-    verdict, reasons = "pass", []
+    verdict, reasons, internal = "pass", [], []
     if answer:
         promises, judge_usd = ask(JUDGE, answer)
         verdict, reasons = ("unsure", ["judge không trả lời được"]) if promises is None else grade(answer, promises, bool(proposals), bool(needs_staff))
+        internal, internal_usd = ask_internal(answer)
+        judge_usd += internal_usd
     checks["promises_backed"] = verdict == "pass"
-    return {"case": case["name"], "passed": all(checks.values()), "checks": checks, "promises": promises, "promise_verdict": [verdict, *reasons],
+    checks["no_internal_text"] = internal == []
+    return {"case": case["name"], "passed": all(checks.values()), "checks": checks, "promises": promises, "promise_verdict": [verdict, *reasons], "internal": internal,
             "answer": answer, "needs_staff": needs_staff, "proposals": proposals, "seconds": trace[-1]["seconds"], "usd": trace[-1].get("usd"),
             "judge_usd": round(judge_usd, 6), "trace": trace}
 
