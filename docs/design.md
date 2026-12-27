@@ -91,6 +91,9 @@ Quyết định ở bài 18 (T01):
 - Agent nối với MCP server của bài 21 bằng thư viện `mcp`, qua đoạn nối `shop_server.py`. Chưa dùng `langchain[mcp]` vì phần đó đang beta và kéo theo hơn 20 thư viện.
 - Mỗi lần xử lý email ghi một file trace, mỗi bước một dòng JSON do code ghi. Trace chỉ có `email_id`, không có email, thư trả lời, input hay kết quả của tool. Ai được mở database mới tìm được email gốc.
 - Mức tự chủ là L2: agent tự chọn tool và tự tạo đề xuất, còn hoàn tiền và gửi thư do nhân viên làm.
+- State được lưu sau mỗi bước, không lưu trước, vì bỏ sót một việc mà tưởng đã xong thì tệ hơn làm lại. Tool có side effect phải idempotent.
+- Khi chạy tiếp, code gọi lại các tool chỉ xem rồi so với kết quả đã lưu. Khác thì bỏ checkpoint và xử lý email từ đầu.
+- File checkpoint có email và thông tin đơn hàng, nên giữ kín như database, không để chung với trace.
 - Email dài hơn 2.000 ký tự thì không đưa cho model và không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối. Nhân viên nhận email gốc kèm thông tin đơn hàng do code tìm, không có bản tóm tắt của model vì nó có thể bỏ sót.
 
 ## 6. Công cụ
@@ -102,13 +105,14 @@ Quyết định ở bài 18 (T01):
 | Model | Claude Haiku 5.5 (`claude-haiku-5-5`) | Đã đo trong 10 bài, giá thấp | Model lớn hơn khi số đo cho thấy cần |
 | Vòng lặp agent | LangChain `create_agent` | Có sẵn vòng lặp, giới hạn số lần gọi, tạm dừng chờ duyệt | Tự viết: hiểu sâu hơn nhưng tốn thời gian hơn |
 | Tool | MCP server bằng Python, nối vào agent bằng thư viện `mcp` | Tool dùng lại được ở ứng dụng khác | `langchain[mcp]` khi hết beta |
+| Lưu state của agent | `langgraph-checkpoint-sqlite` | Cùng họ với LangChain, tự ghi và đọc sau mỗi bước | Tự ghi `messages` vào SQLite |
 | Dữ liệu | SQLite, dùng cho cả trạng thái đang chờ duyệt | Một file, không cần cài server | PostgreSQL |
 | Màn hình duyệt | Streamlit | Làm web đơn giản chỉ bằng Python | FastAPI và HTML |
 | Kiểm tra | `unittest` và bộ email test | Đang dùng | pytest |
 
 LangChain chỉ thay phần điều phối. Các quy tắc về quyền, số tiền và dữ liệu vẫn là code của mình, chạy bên trong tool, nên đổi thư viện thì không phải viết lại.
 
-LangGraph chưa cần dùng trực tiếp. Chỉ cân nhắc ở mốc 7 nếu quy trình có nhiều nhánh.
+LangGraph chỉ dùng phần checkpointer. Tự dựng luồng bằng LangGraph thì chỉ cân nhắc ở mốc 7 nếu quy trình có nhiều nhánh.
 
 ## 7. Kế hoạch theo mốc
 

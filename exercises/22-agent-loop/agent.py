@@ -194,20 +194,23 @@ def staff_note(email, reasons, shop):
     return "\n".join([*lines, "Email gốc:", email])
 
 
-def handle(email, model, max_tokens=MAX_TOKENS, notify=lambda *_: None, tools=None, limits=None, shop=None, trace=None):
+def handle(email, model, max_tokens=MAX_TOKENS, notify=lambda *_: None, tools=None, limits=None, shop=None, trace=None,
+           checkpointer=None, thread_id=None, resume=False):
     """Trả về {"answer", "needs_staff"}. Không có lá thư nào dùng được thì answer là None và có thêm "staff_note".
 
+    checkpointer, thread_id, resume: lưu state sau mỗi bước và chạy tiếp từ chỗ đã lưu, xem bài 23.
     Model phải được tạo với max_retries=0, vì phần gọi lại nằm trong Limits. Nếu cả hai cùng gọi lại thì số lần bị nhân lên.
     """
     limits, shop, trace = limits or Limits(), shop or Shop(), trace or Trace()
     agent = create_agent(model, tools=shop_tools(shop) if tools is None else tools, system_prompt=SYSTEM,
                          middleware=[TraceTools(trace), CheckStopReason(max_tokens, notify), limits, OrderFromEmail(email),
-                                     TraceModel(trace, limits.prices)])
+                                     TraceModel(trace, limits.prices)], checkpointer=checkpointer)
+    options = {"config": {"configurable": {"thread_id": thread_id}}, "durability": "sync"} if checkpointer else {}
     content = f"<email>\n{html.escape(email, quote=False)}\n</email>"
     try:
         if len(email) > MAX_EMAIL_CHARS:  # không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối
             raise NeedsStaff(f"email dài {len(email)} ký tự, vượt giới hạn {MAX_EMAIL_CHARS}")
-        state = agent.invoke({"messages": [{"role": "user", "content": content}]})
+        state = agent.invoke(None if resume else {"messages": [{"role": "user", "content": content}]}, **options)
         answer = state["messages"][-1].text.strip()
         if not answer:  # end_turn nhưng không viết chữ nào
             raise NeedsStaff("model kết thúc mà không viết thư")
