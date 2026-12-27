@@ -22,6 +22,7 @@ from tracing import cost  # noqa: E402
 
 PROMPT = (Path(__file__).resolve().parent / "plan.v2.md").read_text(encoding="utf-8")
 MAX_GATE_RETRIES = 1  # số lần được làm lại khi plan còn việc chưa xong
+MAX_LETTER_RETRIES = 1  # số lần được viết lại khi thư có thẻ, tính riêng với số ở trên
 MAX_STEPS = 8
 
 
@@ -43,6 +44,7 @@ class Plan(BaseModel):
 class PlanState(AgentState):
     plan: NotRequired[list[dict]]
     gate_retries: NotRequired[int]
+    letter_retries: NotRequired[int]
 
 
 def make_plan(model, email, timeout):
@@ -63,6 +65,11 @@ def skip_step(step_id: int, reason: str) -> str:
     Không dùng cho việc vẫn làm được.
     """
     return f"Đã ghi việc {step_id} là bỏ qua."
+
+
+def has_tags(letter):
+    """Thẻ như <email> luôn có cùng một dạng, nên code bắt được. Gặp thẻ thì thư thường lẫn cả lời không dành cho khách."""
+    return re.search(r"</?[A-Za-z_]+>", letter) is not None
 
 
 def digits(text):
@@ -142,7 +149,7 @@ class PlanGate(AgentMiddleware):
         self.trace.add("gate", statuses=[s["status"] for s in steps])
         missing = [s for s in steps if s["status"] == "pending"]
         if not missing:
-            return None
+            return self.check_letter(state)
         if state.get("gate_retries", 0) >= MAX_GATE_RETRIES:
             raise NeedsStaff(f"agent kết thúc khi còn việc chưa xong: {', '.join(str(s['id']) for s in missing)}",
                              for_staff="Việc chưa xong: " + "; ".join(s["task"] for s in missing))
@@ -150,6 +157,17 @@ class PlanGate(AgentMiddleware):
         return {"gate_retries": state.get("gate_retries", 0) + 1, "jump_to": "model", "messages": [HumanMessage(
             "Hệ thống kiểm tra và thấy còn việc chưa có kết quả:\n" + listed + "\nHãy làm những việc này, hoặc gọi skip_step kèm lý do. "
             "Các việc khác không cần làm lại. Sau đó viết lại toàn bộ thư cho khách.")]}
+
+    def check_letter(self, state):
+        """Đủ việc rồi thì xem lá thư. Có thẻ thì trả lại cho model kèm lý do cụ thể, tối đa một lần."""
+        if not has_tags(state["messages"][-1].text):
+            return None
+        self.trace.add("letter_check", problem="tags")
+        if state.get("letter_retries", 0) >= MAX_LETTER_RETRIES:
+            raise NeedsStaff("thư vẫn có thẻ sau khi đã viết lại")
+        return {"letter_retries": state.get("letter_retries", 0) + 1, "jump_to": "model", "messages": [HumanMessage(
+            "Hệ thống kiểm tra và thấy thư có thẻ như <email>, nên chưa gửi được. Hãy viết lại thư: bỏ mọi thẻ, bỏ câu giới thiệu lá thư "
+            "và bỏ mọi câu nói với nhân viên hoặc nói về các bước làm việc. Giữ nguyên thông tin cho khách. Không cần gọi thêm tool.")]}
 
     def staff_notes(self, state):
         """Việc bị bỏ qua hoặc code không kiểm tra được thì nói cho nhân viên biết khi họ duyệt thư."""

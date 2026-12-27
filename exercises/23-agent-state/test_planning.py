@@ -76,5 +76,23 @@ class Gate(Base):
         self.assertEqual(result["needs_staff"], ["Việc code không kiểm tra được: Hỏi vì sao chưa có key"])
 
 
+    def test_letter_with_tags_is_rewritten_once(self):
+        dirty = reply("end_turn", "Việc 1 bị ghi sai.\n<email>\nChào bạn\n</email>")
+        result, model, *_ = self.run_mail(LOOK, REFUND, dirty, DONE, planner=self.plan(*self.THREE))
+        self.assertEqual(result, {"answer": DONE.text, "needs_staff": []})
+        self.assertIn("bỏ mọi thẻ", model.calls[-1]["last_message"])
+
+    def test_letter_still_with_tags_goes_to_staff(self):
+        dirty = reply("end_turn", "<email>\nChào bạn\n</email>")
+        result, model, *_ = self.run_mail(LOOK, REFUND, dirty, dirty, dirty, planner=self.plan(*self.THREE))
+        self.assertEqual((result["answer"], len(model.limits)), (None, 4))
+        self.assertIsNone(self.run_mail()[0]["answer"])  # chạy lại không được lọt
+
+    def test_missing_step_and_tags_have_separate_retries(self):
+        dirty = reply("end_turn", "<email>\nChào bạn\n</email>")
+        result, *_ = self.run_mail(LOOK, DONE, REFUND, dirty, DONE, planner=self.plan(*self.THREE))
+        self.assertEqual(result["answer"], DONE.text)
+
+
 if __name__ == "__main__":
     unittest.main()

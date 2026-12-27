@@ -5,28 +5,26 @@ Cách chạy: py -B -X utf8 internal_judge.py. Kết quả ghi vào internal-res
 import html
 import json
 import os
-import re
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from langchain_anthropic import ChatAnthropic
 from pydantic import BaseModel
 
-from judge import PRICES, say
-from promises import clean
-
 HERE = Path(__file__).resolve().parent
+sys.path.append(str(HERE.parent / "23-agent-state"))
+from planning import has_tags  # noqa: E402
+
+from judge import PRICES, say  # noqa: E402
+from promises import clean  # noqa: E402
+
 PROMPT = (HERE / "internal.v1.md").read_text(encoding="utf-8")
 JUDGE = "claude-sonnet-5-6"
 
 
 class Internal(BaseModel):
     quotes: list[str]
-
-
-def has_tags(letter):
-    """Thẻ như <email> luôn có cùng một dạng, nên code bắt được, không cần judge."""
-    return re.search(r"</?[A-Za-z_]+>", letter) is not None
 
 
 def ask_internal(letter):

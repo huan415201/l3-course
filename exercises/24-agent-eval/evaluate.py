@@ -1,7 +1,8 @@
 """Chạy mỗi email trong tasks.json k lần với Claude thật rồi tính pass^k. Có tốn tiền API.
 
 Code chấm trước: đề xuất trong database, thư, nhân viên có được báo không. Sau đó judge (Sonnet) tìm lời hứa và lời nội bộ.
-Cách chạy: py -B -X utf8 evaluate.py. Kết quả và transcript ghi vào eval-results.json.
+Cách chạy: py -B -X utf8 evaluate.py [v2]. Kết quả và transcript ghi vào eval-results.json hoặc eval-results.v2.json.
+Bản đầu đo trước khi có mục chấm thẻ và lời nội bộ. v2 đo sau khi agent biết viết lại thư có thẻ.
 """
 import json
 import os
@@ -39,8 +40,8 @@ def check(case, answer, needs_staff, proposals):
     return checks
 
 
-def run_once(case):
-    model = ChatAnthropic(model="claude-haiku-5-5", api_key=os.environ["L3_COURSE_API_KEY"], max_retries=0)
+def run_once(case, model_class=ChatAnthropic):
+    model = model_class(model="claude-haiku-5-5", api_key=os.environ["L3_COURSE_API_KEY"], max_retries=0)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as name:
         folder = Path(name)
         database.create(folder / "shop.db")
@@ -71,7 +72,7 @@ def main():
     k, cases = TASKS["k"], TASKS["cases"]
     with ThreadPoolExecutor(8) as pool:
         results = list(pool.map(run_once, [case for case in cases for _ in range(k)]))
-    (HERE / "eval-results.json").write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    (HERE / ("eval-results.v2.json" if sys.argv[1:] == ["v2"] else "eval-results.json")).write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     for kind in ("regression", "capability"):
         say("cyan", f"\n===== {kind.upper()}")
         for case in (c for c in cases if c["kind"] == kind):
