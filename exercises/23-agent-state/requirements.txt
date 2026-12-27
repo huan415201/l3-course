@@ -1,0 +1,2 @@
+-r ../22-agent-loop/requirements.txt
+langgraph-checkpoint-sqlite==3.2.0

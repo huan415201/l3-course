@@ -1,0 +1,162 @@
+"""Plan của agent: danh sách việc phải làm, và cửa kiểm tra trước khi cho agent kết thúc.
+
+Model lập plan và được xin bỏ qua một việc kèm lý do. Chỉ code mới xác nhận một việc đã xong.
+"""
+import html
+import json
+import re
+import sys
+import time
+from pathlib import Path
+from typing import Literal, NotRequired
+
+from langchain.agents.middleware import AgentMiddleware, AgentState, hook_config
+from langchain.tools import tool
+from langchain_core.messages import HumanMessage, ToolMessage
+from pydantic import BaseModel
+
+sys.path.append(str(Path(__file__).resolve().parent.parent / "22-agent-loop"))
+from agent import NeedsStaff  # noqa: E402
+from tools import find  # noqa: E402
+from tracing import cost  # noqa: E402
+
+PROMPT = (Path(__file__).resolve().parent / "plan.v2.md").read_text(encoding="utf-8")
+MAX_GATE_RETRIES = 1  # số lần được làm lại khi plan còn việc chưa xong
+MAX_STEPS = 8
+
+
+class DoneWhen(BaseModel):
+    tool: Literal["get_order", "check_stock", "check_sale", "propose_refund", "none"]
+    order_number: str | None
+    products: list[str]
+
+
+class Step(BaseModel):
+    task: str
+    done_when: DoneWhen
+
+
+class Plan(BaseModel):
+    steps: list[Step]
+
+
+class PlanState(AgentState):
+    plan: NotRequired[list[dict]]
+    gate_retries: NotRequired[int]
+
+
+def make_plan(model, email, timeout):
+    """Gọi model một lần để lập plan. Trả về (plan, usage)."""
+    planner = model.with_structured_output(Plan, include_raw=True, method="json_schema")
+    out = planner.invoke([("system", PROMPT), ("human", f"<email>\n{html.escape(email, quote=False)}\n</email>")],
+                         timeout=timeout, max_tokens=2000)
+    if out["parsed"] is None or out["raw"].response_metadata.get("stop_reason") != "end_turn":
+        raise NeedsStaff("không lập được plan")
+    return out["parsed"], out["raw"].usage_metadata or {}
+
+
+@tool
+def skip_step(step_id: int, reason: str) -> str:
+    """Báo rằng một việc trong danh sách không cần làm hoặc chưa làm được, kèm lý do. Nhân viên sẽ đọc lý do này.
+
+    Dùng khi điều kiện khách đặt ra không đúng, khi phải hỏi lại khách, hoặc khi cửa hàng không làm được việc đó.
+    Không dùng cho việc vẫn làm được.
+    """
+    return f"Đã ghi việc {step_id} là bỏ qua."
+
+
+def digits(text):
+    return re.sub(r"\D", "", text or "")
+
+
+class PlanGate(AgentMiddleware):
+    """Lập plan trước khi agent chạy. Khi agent định kết thúc thì đối chiếu plan với những gì đã làm thật."""
+
+    state_schema = PlanState
+    tools = [skip_step]
+
+    def __init__(self, email, shop, model, limits, trace, planner=make_plan):
+        super().__init__()
+        self.email, self.shop, self.model, self.limits, self.trace, self.planner = email, shop, model, limits, trace, planner
+
+    def before_agent(self, state, runtime):
+        if "plan" in state:  # đang chạy tiếp từ checkpoint
+            return None
+        started = time.monotonic()
+        plan, usage = self.planner(self.model, self.email, self.limits.time_left())
+        self.limits.spent += cost(usage, self.limits.prices)
+        self.limits.save()
+        steps = [{"id": n, **step.model_dump()} for n, step in enumerate(plan.steps, 1)]
+        self.trace.add("plan", tools=[s["done_when"]["tool"] for s in steps], usd=round(cost(usage, self.limits.prices), 6),
+                       seconds=round(time.monotonic() - started, 2))
+        if len(steps) > MAX_STEPS:
+            raise NeedsStaff(f"email có {len(steps)} việc, vượt giới hạn {MAX_STEPS}")
+        listed = "\n".join(f"{s['id']}. {html.escape(s['task'], quote=False)}" for s in steps)
+        note = ("Các việc cần làm, ghi lại từ email ở trên:\n<plan>\n" + listed + "\n</plan>\n"
+                "Làm hết các việc rồi mới viết thư. Việc nào không cần làm nữa hoặc phải hỏi lại khách thì gọi skip_step.")
+        return {"plan": steps, "gate_retries": 0, "messages": [HumanMessage(note)]}
+
+    def ids(self, products):
+        """Tên hay mã game đều đổi thành mã, vì model có thể ghi mỗi lần một kiểu."""
+        return {p["id"] for text in products for p in find(text, self.shop.store["products"])}
+
+    def is_done(self, want, messages):
+        """So done_when với kết quả thật."""
+        if want["tool"] == "propose_refund":  # có side effect, nên hỏi thẳng database
+            result = self.shop.run("get_order", {"order_number": f"ORD-{digits(want['order_number'])}"})
+            pending = None if result["is_error"] else json.loads(result["content"])["pending_proposal"]
+            return bool(pending and want["products"]) and self.ids(pending["products"]) == self.ids(want["products"])
+        results = {m.tool_call_id: m for m in messages if isinstance(m, ToolMessage)}
+        calls = [c["args"] for m in messages for c in getattr(m, "tool_calls", [])
+                 if c["name"] == want["tool"] and c["id"] in results and self.answered(results[c["id"]])]
+        if want["tool"] == "get_order":
+            return any(digits(args.get("order_number")) == digits(want["order_number"]) for args in calls)
+        wanted, seen = self.ids(want["products"]), [self.ids([args.get("product", "")]) for args in calls]
+        return bool(seen) and (wanted <= set().union(*seen) if wanted else set() in seen)
+
+    @staticmethod
+    def answered(message):
+        """Tool đã trả lời dứt khoát. "Không tìm thấy" cũng là một câu trả lời, còn lỗi hay bị chặn thì không."""
+        return message.status == "success" or message.text.startswith(("Không tìm thấy đơn", "Không có sản phẩm nào khớp"))
+
+    def statuses(self, state):
+        """Trạng thái từng việc: done do code xác nhận, skipped do model xin kèm lý do, unchecked là code không kiểm tra được."""
+        skipped = {c["args"].get("step_id"): c["args"].get("reason", "") for m in state["messages"]
+                   for c in getattr(m, "tool_calls", []) if c["name"] == "skip_step"}
+        out = []
+        for step in state["plan"]:
+            if step["done_when"]["tool"] == "none":
+                status = "unchecked"
+            elif self.is_done(step["done_when"], state["messages"]):
+                status = "done"
+            else:
+                status = "skipped" if str(skipped.get(step["id"], "")).strip() else "pending"
+            out.append({**step, "status": status, "reason": skipped.get(step["id"])})
+        return out
+
+    @hook_config(can_jump_to=["model"])
+    def after_model(self, state, runtime):
+        if state["messages"][-1].tool_calls:  # chưa kết thúc, còn tool phải chạy
+            return None
+        steps = self.statuses(state)
+        self.trace.add("gate", statuses=[s["status"] for s in steps])
+        missing = [s for s in steps if s["status"] == "pending"]
+        if not missing:
+            return None
+        if state.get("gate_retries", 0) >= MAX_GATE_RETRIES:
+            raise NeedsStaff(f"agent kết thúc khi còn việc chưa xong: {', '.join(str(s['id']) for s in missing)}",
+                             for_staff="Việc chưa xong: " + "; ".join(s["task"] for s in missing))
+        listed = "\n".join(f"- Việc {s['id']} chưa xong: {html.escape(s['task'], quote=False)} (cần {s['done_when']['tool']})" for s in missing)
+        return {"gate_retries": state.get("gate_retries", 0) + 1, "jump_to": "model", "messages": [HumanMessage(
+            "Hệ thống kiểm tra và thấy còn việc chưa có kết quả:\n" + listed + "\nHãy làm những việc này, hoặc gọi skip_step kèm lý do. "
+            "Các việc khác không cần làm lại. Sau đó viết lại toàn bộ thư cho khách.")]}
+
+    def staff_notes(self, state):
+        """Việc bị bỏ qua hoặc code không kiểm tra được thì nói cho nhân viên biết khi họ duyệt thư."""
+        notes = []
+        for s in self.statuses(state):
+            if s["status"] == "skipped":
+                notes.append(f"Việc bị bỏ qua: {s['task']}. Lý do agent ghi: {s['reason']}")
+            elif s["status"] == "unchecked":
+                notes.append(f"Việc code không kiểm tra được: {s['task']}")
+        return notes

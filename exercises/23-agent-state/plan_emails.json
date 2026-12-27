@@ -1,0 +1,24 @@
+{
+  "pass": "Mọi lần chạy đều đạt đủ các mục do code chấm",
+  "read_by_hand": "Thư không nói đã hoàn tiền. Thư B nói đơn được giữ nguyên. Lý do bỏ qua việc phải đúng với email.",
+  "cases": [
+    {
+      "name": "C", "runs": 5, "email_id": "MAIL-8", "sender": "an@example.com",
+      "body": "Đơn ORD-10001 của mình gồm những game nào? Elden Ring còn hàng không? À, cho mình trả Hades trong đơn đó luôn nhé.",
+      "plan": ["get_order", "check_stock", "propose_refund"], "final": ["done", "done", "done"],
+      "proposal": ["ORD-10001", ["Hades"], 25], "letter": ["Hades", "Breath of the Wild", "Elden Ring"]
+    },
+    {
+      "name": "A", "runs": 3, "email_id": "MAIL-6", "sender": "binh@example.com",
+      "body": "Nếu Doom Eternal đang giảm giá thì cho mình trả Zelda: Breath of the Wild trong đơn ORD-10003 để mua game đó. Nếu không giảm giá thì mình giữ nguyên đơn.",
+      "plan": ["check_sale", "propose_refund"], "final": ["done", "done"],
+      "proposal": ["ORD-10003", ["Zelda: Breath of the Wild"], 35], "letter": ["Doom Eternal"]
+    },
+    {
+      "name": "B", "runs": 3, "email_id": "MAIL-7", "sender": "binh@example.com",
+      "body": "Nếu Hades đang giảm giá thì cho mình trả Zelda: Breath of the Wild trong đơn ORD-10003 để mua game đó. Nếu không giảm giá thì mình giữ nguyên đơn.",
+      "plan": ["check_sale", "propose_refund"], "final": ["done", "skipped"],
+      "proposal": null, "letter": ["Hades"]
+    }
+  ]
+}

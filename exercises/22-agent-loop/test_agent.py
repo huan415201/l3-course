@@ -30,7 +30,8 @@ class FakeModel(BaseChatModel):
         self.calls.append({**kwargs, "last_message": messages[-1].text})
         if self.before_reply:
             self.before_reply(len(self.limits))
-        return ChatResult(generations=[ChatGeneration(message=self.replies[len(self.limits) - 1])])
+        message = self.replies[len(self.limits) - 1].model_copy(update={"id": None})  # mỗi lần là một message mới, như model thật
+        return ChatResult(generations=[ChatGeneration(message=message)])
 
 
 def reply(stop_reason, text="", tool_calls=(), **metadata):
@@ -121,7 +122,7 @@ class Unknown(unittest.TestCase):
 
 
 class Clock:
-    """Đồng hồ giả, để test giới hạn 15 giây mà không phải chờ thật."""
+    """Đồng hồ giả, để test giới hạn 20 giây mà không phải chờ thật."""
 
     def __init__(self):
         self.now, self.waits = 0, []
@@ -161,11 +162,11 @@ class TimeAndSteps(unittest.TestCase):
             clock.now += seconds
         return tick
 
-    def test_slow_model_is_stopped_after_15_seconds(self):
-        result, model, ran, _ = run_with([ask(n, f"ORD-1000{n}") for n in range(9)], self.slow(6))
-        self.assertEqual(len(model.limits), 3)  # hết giờ sau 18 giây, không gọi lần thứ tư
+    def test_slow_model_is_stopped_after_20_seconds(self):
+        result, model, ran, _ = run_with([ask(n, f"ORD-1000{n}") for n in range(9)], self.slow(7))
+        self.assertEqual(len(model.limits), 3)  # hết giờ sau 21 giây, không gọi lần thứ tư
         self.assertIsNone(result["answer"])
-        self.assertIn("15 giây", result["needs_staff"][0])
+        self.assertIn("20 giây", result["needs_staff"][0])
 
     def test_letter_in_time_is_used(self):
         result, *_ = run_with([ask(1), DONE], self.slow(5))
@@ -173,12 +174,12 @@ class TimeAndSteps(unittest.TestCase):
 
     def test_each_call_only_gets_the_time_left(self):
         _, model, *_ = run_with([ask(1), DONE], self.slow(5))
-        self.assertEqual([c["timeout"] for c in model.calls], [15, 10])
+        self.assertEqual([c["timeout"] for c in model.calls], [20, 15])
 
     def test_retries_for_cut_letters_also_count(self):
-        result, model, *_ = run_with([CUT, ask(1), DONE], self.slow(8))
+        result, model, *_ = run_with([CUT, ask(1), DONE], self.slow(11))
         self.assertEqual(len(model.limits), 2)
-        self.assertIn("15 giây", result["needs_staff"][0])
+        self.assertIn("20 giây", result["needs_staff"][0])
 
     def test_same_call_runs_twice_only(self):
         result, model, ran, _ = run_with([ask(1), ask(2), ask(3), DONE])
