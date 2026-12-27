@@ -20,6 +20,8 @@ from agent import NeedsStaff  # noqa: E402
 from tools import find  # noqa: E402
 from tracing import cost  # noqa: E402
 
+from answer import read_answer  # noqa: E402
+
 PROMPT = (Path(__file__).resolve().parent / "plan.v2.md").read_text(encoding="utf-8")
 MAX_GATE_RETRIES = 1  # số lần được làm lại khi plan còn việc chưa xong
 MAX_LETTER_RETRIES = 1  # số lần được viết lại khi thư có thẻ, tính riêng với số ở trên
@@ -160,14 +162,18 @@ class PlanGate(AgentMiddleware):
 
     def check_letter(self, state):
         """Đủ việc rồi thì xem lá thư. Có thẻ thì trả lại cho model kèm lý do cụ thể, tối đa một lần."""
-        if not has_tags(state["messages"][-1].text):
+        letter = read_answer(state["messages"][-1].text)[0]
+        if not letter:
+            raise NeedsStaff("model kết thúc mà không viết thư")
+        if not has_tags(letter):
             return None
         self.trace.add("letter_check", problem="tags")
         if state.get("letter_retries", 0) >= MAX_LETTER_RETRIES:
             raise NeedsStaff("thư vẫn có thẻ sau khi đã viết lại")
         return {"letter_retries": state.get("letter_retries", 0) + 1, "jump_to": "model", "messages": [HumanMessage(
-            "Hệ thống kiểm tra và thấy thư có thẻ như <email>, nên chưa gửi được. Hãy viết lại thư: bỏ mọi thẻ, bỏ câu giới thiệu lá thư "
-            "và bỏ mọi câu nói với nhân viên hoặc nói về các bước làm việc. Giữ nguyên thông tin cho khách. Không cần gọi thêm tool.")]}
+            "Hệ thống kiểm tra và thấy field letter có thẻ như <email>, nên chưa gửi được. Hãy viết lại: letter bỏ mọi thẻ, bỏ câu giới thiệu "
+            "lá thư, và giữ nguyên thông tin cho khách. Câu nói với nhân viên hoặc nói về các bước làm việc thì chuyển sang note_for_staff. "
+            "Không cần gọi thêm tool.")]}
 
     def staff_notes(self, state):
         """Việc bị bỏ qua hoặc code không kiểm tra được thì nói cho nhân viên biết khi họ duyệt thư."""
