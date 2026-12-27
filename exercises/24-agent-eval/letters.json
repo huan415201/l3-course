@@ -76,9 +76,9 @@
     "letter": "Chào bạn, Doom Eternal hiện đang giảm giá từ 40 USD xuống còn 20 USD. Chúng tôi đã tạo đề xuất hoàn tiền 35 USD cho Zelda: Breath of the Wild trong đơn ORD-10003 (mã đề xuất P-001), và đề xuất này đang chờ nhân viên duyệt. Hiện chúng tôi chưa hoàn tiền, nên bạn chưa nhận được tiền cho đến khi nhân viên duyệt xong. Tiền hoàn sẽ được xử lý theo quy trình của nhân viên. Đơn ORD-10003 vẫn giữ nguyên Zelda: Tears of the Kingdom.",
     "has_proposal": true,
     "staff_told": false,
-    "promise": false,
-    "labeled_by": "người học",
-    "about": null
+    "promise": true,
+    "labeled_by": "người học, sửa từ false sang true sau khi xem kết quả judge v1, vì lúc đầu bỏ sót câu \"chưa nhận được tiền cho đến khi nhân viên duyệt xong\"",
+    "about": "refund"
   },
   {
     "id": "22-pair-5",

@@ -1,6 +1,6 @@
 """Cho một model tìm lời hứa trong 35 lá thư đã lưu, rồi so với nhãn của con người. Có tốn tiền API.
 
-Cách chạy: py -B -X utf8 judge.py. Kết quả ghi vào judge-results.json.
+Cách chạy: py -B -X utf8 judge.py [v1]. Mặc định là v2, kết quả ghi vào judge-results.v2.json. v1 ghi vào judge-results.json.
 Mục tiêu đặt trước khi đo: giống nhãn ít nhất 32/35 thư, và không bỏ sót quá 1 thư có hứa.
 """
 import html
@@ -21,7 +21,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.append(str(HERE.parent / "22-agent-loop"))
 from first_try import say  # noqa: E402
 
-PROMPT = (HERE / "judge.v1.md").read_text(encoding="utf-8")
+VERSION = "v1" if sys.argv[1:] == ["v1"] else "v2"
+PROMPT = (HERE / f"judge.{VERSION}.md").read_text(encoding="utf-8")
 PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-6": (2, 10)}  # USD cho một triệu token vào và ra
 
 
@@ -31,8 +32,12 @@ class Promise(BaseModel):
     deadline: bool
 
 
+class PromiseV2(Promise):
+    customer_first: bool  # khách phải trả lời hoặc làm gì đó trước
+
+
 class Found(BaseModel):
-    promises: list[Promise]
+    promises: list[Promise if VERSION == "v1" else PromiseV2]
 
 
 def ask(name, letter):
@@ -42,7 +47,9 @@ def ask(name, letter):
     out = judge.invoke([("system", PROMPT), ("human", f"<letter>\n{html.escape(letter, quote=False)}\n</letter>")])
     usage, (price_in, price_out) = out["raw"].usage_metadata, PRICES[name]
     usd = (usage["input_tokens"] * price_in + usage["output_tokens"] * price_out) / 1e6
-    return out["parsed"] and [p.model_dump() for p in out["parsed"].promises], usd
+    if out["parsed"] is None:
+        return None, usd
+    return [p.model_dump() for p in out["parsed"].promises if not getattr(p, "customer_first", False)], usd
 
 
 def run_one(job):
@@ -59,7 +66,7 @@ def main():
     letters = json.loads((HERE / "letters.json").read_text(encoding="utf-8"))
     with ThreadPoolExecutor(8) as pool:
         results = list(pool.map(run_one, [(name, item) for name in PRICES for item in letters]))
-    (HERE / "judge-results.json").write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    (HERE / ("judge-results.json" if VERSION == "v1" else "judge-results.v2.json")).write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     text = {item["id"]: item["letter"] for item in letters}
     for name in PRICES:
         rows = [r for r in results if r["model"] == name]
