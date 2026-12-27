@@ -18,6 +18,8 @@ from tools import Shop  # noqa: E402
 SYSTEM = (LESSON_18 / "system.v1.md").read_text(encoding="utf-8")
 MAX_TOKENS = 2000        # một lá thư bình thường dùng khoảng 124 token
 MAX_LENGTH_RETRIES = 3   # số lần gọi lại khi bị cắt, mỗi lần tăng gấp đôi max_tokens
+MAX_UNKNOWN_RETRIES = 1  # số lần gọi lại khi gặp stop_reason mà code không biết
+USABLE = ("end_turn", "tool_use")  # chỉ hai lý do này mới được dùng câu trả lời
 
 
 class NeedsStaff(Exception):
@@ -29,6 +31,7 @@ class CheckStopReason(AgentMiddleware):
 
     max_tokens: bỏ bản cụt, tăng giới hạn rồi gọi lại.
     refusal: dừng ngay, vì gọi lại cùng model thì thường vẫn bị từ chối.
+    giá trị lạ, kể cả pause_turn: gọi lại một lần, vẫn lạ thì dừng.
     """
 
     def __init__(self, max_tokens=MAX_TOKENS, notify=lambda *_: None):
@@ -37,20 +40,27 @@ class CheckStopReason(AgentMiddleware):
         self.notify = notify  # hàm được báo sau mỗi lần model trả lời, để in ra hoặc ghi log
 
     def wrap_model_call(self, request, handler):
-        limit = self.max_tokens
-        for attempt in range(MAX_LENGTH_RETRIES + 1):  # 1 lần đầu + 3 lần gọi lại
+        limit, cut, unknown = self.max_tokens, 0, 0
+        while True:  # luôn dừng: mỗi lần quay lại đều tăng cut hoặc unknown, và cả hai có giới hạn
             response = handler(request.override(model_settings={**request.model_settings, "max_tokens": limit}))
             message = response.result[-1]
-            self.notify(message, limit, attempt)
+            self.notify(message, limit, cut + unknown)
             reason = message.response_metadata.get("stop_reason")
+            if reason in USABLE:
+                return response
             if reason == "refusal":
                 category = (message.response_metadata.get("stop_details") or {}).get("category")
                 raise NeedsStaff(f"model từ chối trả lời (category: {category or 'không rõ'})")
-            if reason != "max_tokens":
-                return response
-            limit *= 2
-        # Không trả bản cụt về cho vòng lặp, vì tool_use bị cắt cũng có thể bị đem đi chạy.
-        raise NeedsStaff(f"thư vẫn bị cắt sau {MAX_LENGTH_RETRIES} lần gọi lại")
+            # Không trả bản dở dang về cho vòng lặp, vì tool_use trong đó cũng có thể bị đem đi chạy.
+            if reason == "max_tokens":
+                if cut == MAX_LENGTH_RETRIES:
+                    raise NeedsStaff(f"thư vẫn bị cắt sau {MAX_LENGTH_RETRIES} lần gọi lại")
+                cut += 1
+                limit *= 2
+            else:
+                if unknown == MAX_UNKNOWN_RETRIES:
+                    raise NeedsStaff(f"stop_reason lạ: {reason}, đã gọi lại {MAX_UNKNOWN_RETRIES} lần")
+                unknown += 1
 
 
 def shop_tools(shop):
@@ -71,4 +81,7 @@ def handle(email, model, max_tokens=MAX_TOKENS, notify=lambda *_: None, tools=No
         state = agent.invoke({"messages": [{"role": "user", "content": content}]})
     except NeedsStaff as error:
         return {"answer": None, "needs_staff": [str(error)]}
-    return {"answer": state["messages"][-1].text, "needs_staff": []}
+    answer = state["messages"][-1].text.strip()
+    if not answer:  # end_turn nhưng không viết chữ nào
+        return {"answer": None, "needs_staff": ["model kết thúc mà không viết thư"]}
+    return {"answer": answer, "needs_staff": []}

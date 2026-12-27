@@ -93,5 +93,29 @@ class Refusal(unittest.TestCase):
         self.assertIsNone(handle("x", model, 100)["answer"])
 
 
+class Unknown(unittest.TestCase):
+    def test_unknown_reason_is_tried_once_more(self):
+        model = FakeModel(replies=[reply("pause_turn", "Đang tìm"), DONE], limits=[])
+        self.assertEqual(handle("x", model, 100)["answer"], DONE.text)
+        self.assertEqual(model.limits, [100, 100])  # không tăng token, vì nguyên nhân không phải hết chỗ
+
+    def test_still_unknown_goes_to_staff_with_the_value(self):
+        for reason in ("pause_turn", "model_context_window_exceeded", "gia_tri_moi", None):
+            model = FakeModel(replies=[reply(reason, "Trông như đã xong.")] * 5, limits=[])
+            result = handle("x", model, 100)
+            self.assertEqual(len(model.limits), 2)
+            self.assertIsNone(result["answer"])
+            self.assertIn(str(reason), result["needs_staff"][0])
+
+    def test_mixed_reasons_still_stop(self):
+        model = FakeModel(replies=[CUT, reply("pause_turn"), CUT, CUT, CUT, DONE], limits=[])
+        self.assertIsNone(handle("x", model, 100)["answer"])
+        self.assertEqual(len(model.limits), 5)  # nhiều nhất: 1 lần đầu + 3 lần bị cắt + 1 lần lạ
+
+    def test_empty_letter_is_not_success(self):
+        model = FakeModel(replies=[reply("end_turn", " ")], limits=[])
+        self.assertIsNone(handle("x", model, 100)["answer"])
+
+
 if __name__ == "__main__":
     unittest.main()

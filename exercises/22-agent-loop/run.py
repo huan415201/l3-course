@@ -8,7 +8,7 @@ import sys
 
 from langchain_anthropic import ChatAnthropic
 
-from agent import MAX_LENGTH_RETRIES, MAX_TOKENS, handle
+from agent import MAX_TOKENS, handle
 from first_try import say
 
 EMAIL = "Đơn ORD-10001 của mình gồm những game nào, mỗi game mình đã trả bao nhiêu tiền?"
@@ -16,14 +16,14 @@ EMAIL = "Đơn ORD-10001 của mình gồm những game nào, mỗi game mình �
 
 def show(message, limit, attempt):
     reason = message.response_metadata.get("stop_reason")
-    say("cyan", f"\n[MODEL] max_tokens = {limit}" + (f", gọi lại lần {attempt}/{MAX_LENGTH_RETRIES}" if attempt else ""))
+    say("cyan", f"\n[MODEL] max_tokens = {limit}" + (f", gọi lại lần {attempt}" if attempt else ""))
     say({"end_turn": "green", "tool_use": "blue"}.get(reason, "red"), f"stop_reason: {reason}")
     for call in message.tool_calls:
         print("Yêu cầu chạy tool:", call["name"], call["args"])
     if message.text:
         print(message.text)
-    if reason == "max_tokens":
-        say("yellow", "Bị cắt, bỏ bản này.")
+    if reason not in ("end_turn", "tool_use"):
+        say("yellow", "Không dùng câu trả lời này.")
 
 
 def main():
