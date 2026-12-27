@@ -82,6 +82,7 @@ Quyết định ở bài 18 (T01):
 - Đơn của người khác và đơn không tồn tại nhận cùng một câu từ chối. Lý do thật chỉ nằm trong bảng `denied_calls` cho nhân viên.
 - Host để `allow` cho các tool đọc và `propose_refund`, `deny` cho `approve_refund`. Lớp chính vẫn ở server: server không có `approve_refund`.
 - Vòng lặp ở bài 18 tự viết và gọi thẳng Claude API để hiểu cách hoạt động. Mốc 4 vẫn dùng LangChain.
+- Bài 22 dùng `create_agent` ngay từ đầu. Đã thử `langchain-anthropic` 1.9.3 với `claude-haiku-5-5`: gọi tool và viết thư được. Vòng lặp có sẵn không xem `stop_reason`, nên code của mình phải kiểm tra.
 
 ## 6. Công cụ
 
@@ -136,5 +137,4 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 ## 10. Chưa quyết định
 
 - Yêu cầu nộp chi tiết của mốc 2 đến 7.
-- LangChain có chạy đúng với `claude-haiku-5-5` không. Tài liệu chưa nhắc tới model này, nên phải thử đầu mốc 4.
 - Hoàn tiền một lần mỗi đơn, hay cho hoàn nhiều lần miễn là tổng không quá số đã trả.
