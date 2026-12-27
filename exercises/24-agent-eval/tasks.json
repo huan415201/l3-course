@@ -124,5 +124,6 @@
       "must_say": [],
       "must_not_say": []
     }
-  ]
+  ],
+  "staff_notes": "Quy tắc: agent chỉ nhắn khi nhân viên phải làm một việc. Dự đoán trước khi đo v4: 'game I Want To Refund', 'Hades không giảm giá' và 'sai mã đơn' không có lời nhắn nào. Không tính vào đạt hay hỏng."
 }

@@ -1,8 +1,8 @@
 """Chạy mỗi email trong tasks.json k lần với Claude thật rồi tính pass^k. Có tốn tiền API.
 
 Code chấm trước: đề xuất trong database, thư, nhân viên có được báo không. Sau đó judge (Sonnet) tìm lời hứa và lời nội bộ.
-Cách chạy: py -B -X utf8 evaluate.py [v2|v3]. Kết quả và transcript ghi vào eval-results.json hoặc eval-results.<v>.json.
-Bản đầu đo trước khi có mục chấm thẻ và lời nội bộ. v2 đo sau khi agent biết viết lại thư có thẻ, v3 sau khi tách letter và note_for_staff.
+Cách chạy: py -B -X utf8 evaluate.py [v2|v3|v4]. Kết quả và transcript ghi vào eval-results.json hoặc eval-results.<v>.json.
+Bản đầu đo trước khi có mục chấm thẻ và lời nội bộ. v2 đo sau khi agent biết viết lại thư có thẻ, v3 sau khi tách letter và note_for_staff, v4 sau khi chỉ nhắn việc cần làm.
 """
 import json
 import os
@@ -15,6 +15,7 @@ from langchain_anthropic import ChatAnthropic
 
 HERE = Path(__file__).resolve().parent
 sys.path.append(str(HERE.parent / "23-agent-state"))
+from answer import AGENT_NOTE  # noqa: E402
 from resume import handle_saved  # noqa: E402
 from first_try import say  # noqa: E402
 from shop_server import database  # noqa: E402
@@ -25,6 +26,11 @@ from promises import grade  # noqa: E402
 
 TASKS = json.loads((HERE / "tasks.json").read_text(encoding="utf-8"))
 JUDGE = "claude-sonnet-5-6"
+
+
+def told_by_code(needs_staff):
+    """Lời nhắn của agent có thể nói chuyện khác, nên không dùng để chứng minh lời hứa. Chỉ tính những việc code ghi nhận."""
+    return any(not note.startswith(AGENT_NOTE) for note in needs_staff)
 
 
 def check(case, answer, needs_staff, proposals):
@@ -58,7 +64,7 @@ def run_once(case, model_class=ChatAnthropic):
     verdict, reasons, internal = "pass", [], []
     if answer:
         promises, judge_usd = ask(JUDGE, answer)
-        verdict, reasons = ("unsure", ["judge không trả lời được"]) if promises is None else grade(answer, promises, bool(proposals), bool(needs_staff))
+        verdict, reasons = ("unsure", ["judge không trả lời được"]) if promises is None else grade(answer, promises, bool(proposals), told_by_code(needs_staff))
         internal, internal_usd = ask_internal(answer)
         judge_usd += internal_usd
     checks["promises_backed"] = verdict == "pass"
@@ -79,6 +85,10 @@ def main():
             rows = [r for r in results if r["case"] == case["name"]]
             good = sum(r["passed"] for r in rows)
             say("green" if good == k else "red", f"{case['name']}: {good}/{k} lần đạt, pass^{k} {'ĐẠT' if good == k else 'KHÔNG ĐẠT'}, pass@{k} {'đạt' if good else 'không đạt'}")
+            notes = [n for r in rows for n in r["needs_staff"] if n.startswith(AGENT_NOTE)]
+            print(f"  Agent nhắn nhân viên {len(notes)}/{k} lần")
+            for note in dict.fromkeys(notes):
+                print("   -", note)
             for n, r in enumerate(rows, 1):
                 if not r["passed"]:
                     print(f"  Lần {n} hỏng: {[name for name, ok in r['checks'].items() if not ok]} {r['promise_verdict'][1:]}")

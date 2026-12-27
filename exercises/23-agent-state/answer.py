@@ -6,12 +6,14 @@ import json
 
 from langchain.agents.middleware import AgentMiddleware
 
+AGENT_NOTE = "Agent nhắn: "  # để phân biệt với những điều do code ghi nhận
 SCHEMA = {
     "type": "object",
     "properties": {
         "letter": {"type": "string", "description": "Toàn bộ thư gửi khách, và chỉ có thư. Khách đọc được mọi chữ ở đây."},
-        "note_for_staff": {"type": "string", "description": "Điều nhân viên cần biết khi duyệt mà không nên nói với khách. "
-                                                            "Khách không đọc được. Không có gì thì để chuỗi rỗng."},
+        "note_for_staff": {"type": "string", "description": "Chỉ ghi khi nhân viên phải làm một việc cụ thể, và ghi rõ việc đó. "
+                                                            "Không kể lại việc đã làm hay kết quả tra cứu. Không nhắc việc duyệt đề xuất hoàn tiền, "
+                                                            "vì hệ thống đã báo. Không có việc gì thì để chuỗi rỗng. Khách không đọc được."},
     },
     "required": ["letter", "note_for_staff"],
     "additionalProperties": False,
@@ -30,7 +32,7 @@ class AnswerFields(AgentMiddleware):
 
     def staff_notes(self, state):
         note = read_answer(state["messages"][-1].text)[1].strip()
-        return [f"Agent nhắn: {note}"] if note else []
+        return [AGENT_NOTE + note] if note else []
 
 
 def read_answer(text):

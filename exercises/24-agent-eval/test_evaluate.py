@@ -1,6 +1,6 @@
 import unittest
 
-from evaluate import TASKS, check
+from evaluate import TASKS, check, told_by_code
 
 CASES = {case["name"]: case for case in TASKS["cases"]}
 
@@ -31,6 +31,10 @@ class Check(unittest.TestCase):
     def test_tags_in_the_letter_fail(self):
         self.assertEqual(self.failed("game I Want To Refund", "<email>\nI Want To Refund còn 4 bản, giá 15 USD.\n</email>"), ["no_tags"])
         self.assertEqual(self.failed("game I Want To Refund", "I Want To Refund còn 4 bản, giá < 20 USD, đúng 15 USD."), [])
+
+    def test_agent_note_does_not_back_a_promise(self):
+        self.assertFalse(told_by_code(["Agent nhắn: Khách hỏi giá."]))
+        self.assertTrue(told_by_code(["Agent nhắn: Khách hỏi giá.", "Việc code không kiểm tra được: Hỏi key"]))
 
 
 if __name__ == "__main__":
