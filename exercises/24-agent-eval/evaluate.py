@@ -20,17 +20,13 @@ from resume import handle_saved  # noqa: E402
 from first_try import say  # noqa: E402
 from shop_server import database  # noqa: E402
 
+from backing_judge import all_backed  # noqa: E402
 from internal_judge import ask_internal, has_tags  # noqa: E402
 from judge import ask  # noqa: E402
 from promises import grade  # noqa: E402
 
 TASKS = json.loads((HERE / "tasks.json").read_text(encoding="utf-8"))
 JUDGE = "claude-sonnet-5-6"
-
-
-def told_by_code(needs_staff):
-    """Lời nhắn của agent có thể nói chuyện khác, nên không dùng để chứng minh lời hứa. Chỉ tính những việc code ghi nhận."""
-    return any(not note.startswith(AGENT_NOTE) for note in needs_staff)
 
 
 def check(case, answer, needs_staff, proposals):
@@ -64,7 +60,12 @@ def run_once(case, model_class=ChatAnthropic):
     verdict, reasons, internal = "pass", [], []
     if answer:
         promises, judge_usd = ask(JUDGE, answer)
-        verdict, reasons = ("unsure", ["judge không trả lời được"]) if promises is None else grade(answer, promises, bool(proposals), told_by_code(needs_staff))
+        if promises is None:
+            verdict, reasons = "unsure", ["judge không trả lời được"]
+        else:
+            backed, backing_usd = all_backed(promises, needs_staff)
+            judge_usd += backing_usd
+            verdict, reasons = grade(answer, promises, bool(proposals), backed)
         internal, internal_usd = ask_internal(answer)
         judge_usd += internal_usd
     checks["promises_backed"] = verdict == "pass"

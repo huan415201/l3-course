@@ -1,0 +1,14 @@
+{
+  "note": "Các cặp lời hứa và lời nhắn, chốt trước khi đo. Cặp false được ghép cố ý cho lệch nhau. Nhãn do Claude soạn theo quy tắc của người học: đạt nếu nhân viên được báo đúng việc.",
+  "cases": [
+    {"promise": "Nhân viên sẽ liên hệ lại để hỗ trợ bạn mua Doom Eternal sau khi duyệt.", "notes": ["Sau khi duyệt hoàn tiền, cần hỗ trợ khách mua Doom Eternal."], "backed": true},
+    {"promise": "Nhân viên sẽ liên hệ với bạn về việc mua Doom Eternal sau khi xử lý xong.", "notes": ["Đã tạo đề xuất P-001, cần duyệt. Khách cần được hướng dẫn cách mua Doom Eternal."], "backed": true},
+    {"promise": "Nhân viên sẽ kiểm tra việc giao key và phản hồi bạn sớm nhất có thể.", "notes": ["Việc code không kiểm tra được: Trả lời khách vì sao chưa nhận được key Hades"], "backed": true},
+    {"promise": "Nhân viên sẽ kiểm tra việc giao key và phản hồi bạn sớm nhất có thể.", "notes": ["Khách hỏi giá Elden Ring.", "Xem trong hệ thống giao key xem key Hades của ORD-10001 đã gửi chưa."], "backed": true},
+    {"promise": "Nhân viên sẽ liên hệ lại để hỗ trợ bạn mua Doom Eternal sau khi duyệt.", "notes": ["Duyệt đề xuất hoàn tiền P-001 cho đơn ORD-10003 (Zelda: Breath of the Wild, 35 USD)."], "backed": false},
+    {"promise": "Nhân viên sẽ liên hệ lại để hỗ trợ bạn mua Doom Eternal sau khi duyệt.", "notes": ["Kiểm tra việc giao key Hades cho đơn ORD-10001."], "backed": false},
+    {"promise": "Nhân viên sẽ kiểm tra việc giao key và phản hồi bạn sớm nhất có thể.", "notes": ["Khách chỉ hỏi tồn kho và giá. Đã kiểm tra: còn 4 bản, giá 15 USD."], "backed": false},
+    {"promise": "Nhân viên sẽ kiểm tra việc giao key và phản hồi bạn sớm nhất có thể.", "notes": ["Đơn ORD-10001 có Hades, đã thanh toán 25 USD, chưa hoàn tiền lần nào."], "backed": false},
+    {"promise": "Shop sẽ gửi tặng bạn mã giảm giá vào tuần sau.", "notes": ["Kiểm tra việc giao key Hades cho đơn ORD-10001 và phản hồi khách."], "backed": false}
+  ]
+}

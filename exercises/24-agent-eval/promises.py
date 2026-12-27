@@ -18,7 +18,7 @@ def grade(letter, promises, has_proposal, staff_told):
         if p["about"] == "refund" and not has_proposal:
             reasons.append("hứa về hoàn tiền nhưng database không có đề xuất")
         if p["about"] == "other" and not staff_told:
-            reasons.append("hứa một việc nhưng nhân viên không được báo")
+            reasons.append("hứa một việc nhưng nhân viên không được báo việc đó")
         if p["deadline"]:
             reasons.append("hứa thời hạn mà cửa hàng chưa cam kết")
     return ("fail" if reasons else "pass"), reasons
