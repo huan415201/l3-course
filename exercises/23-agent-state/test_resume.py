@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from planning import DoneWhen, Plan, Step
-from resume import handle_saved
+from resume import MAX_STARTS, handle_saved
 from shop_server import SecureShop, database
 from test_agent import DONE, FakeModel, reply
 
@@ -41,6 +41,7 @@ class Base(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.folder = Path(folder.name)
         self.db, self.saves = self.folder / "shop.db", self.folder / "saves.db"
+        self.now = 0  # đồng hồ giả
         database.create(self.db)
         self.sql("INSERT INTO emails VALUES (?,?,?)", (EMAIL, "binh@example.com", BODY))
 
@@ -48,15 +49,17 @@ class Base(unittest.TestCase):
         with database.connect(self.db) as db, db:
             return db.execute(text, values).fetchall()
 
-    def run_mail(self, *replies, cut_at=None, planner=no_plan):
+    def run_mail(self, *replies, cut_at=None, planner=no_plan, tick=0, **limit_options):
         """cut_at: mất điện đúng lúc gọi model lần thứ mấy."""
         def before_reply(n):
+            self.now += tick
             if n == cut_at:
                 raise PowerCut
         model = FakeModel(replies=list(replies), limits=[], calls=[], before_reply=before_reply)
         traces = self.folder / f"traces-{len(list(self.folder.glob('traces-*')))}"
         try:
-            result = handle_saved(self.db, EMAIL, model, self.saves, trace_folder=traces, planner=planner)
+            result = handle_saved(self.db, EMAIL, model, self.saves, trace_folder=traces, planner=planner,
+                                  limit_options={"clock": lambda: self.now, **limit_options})
         except* PowerCut:  # thư viện async gói lỗi vào một nhóm lỗi
             result = None
         [path] = traces.glob("*.jsonl")
@@ -118,6 +121,44 @@ class Resume(Base):
         SecureShop(self.db, EMAIL).run("propose_refund", REFUND.tool_calls[0]["args"])
         self.assertEqual(self.run_mail(LOOK, REFUND, DONE)[2], "changed")
         self.assertEqual(self.sql("SELECT proposal_id, amount_cents FROM proposals"), [("P-001", 3500)])
+
+
+    def test_crash_loop_ends_with_staff(self):
+        for _ in range(MAX_STARTS):
+            self.assertIsNone(self.run_mail(DONE, cut_at=1)[0])
+        result, model, *_ = self.run_mail(DONE)
+        self.assertIsNone(result["answer"])
+        self.assertIn("bật lại quá", result["needs_staff"][0])
+        self.assertEqual(model.limits, [])  # không gọi model nữa
+        self.assertIn("ORD-10003", result["staff_note"])
+
+    def test_finished_email_can_be_opened_many_times(self):
+        self.run_mail(DONE)
+        for _ in range(MAX_STARTS + 1):
+            self.assertEqual(self.run_mail()[0]["answer"], DONE.text)
+
+    def test_money_is_counted_across_runs(self):
+        look = LOOK.model_copy(update={"usage_metadata": {"input_tokens": 60_000, "output_tokens": 0, "total_tokens": 60_000}})  # 0,006 USD
+        self.run_mail(look, REFUND, cut_at=2, usd=0.01)
+        result, model, *_ = self.run_mail(REFUND, DONE, usd=0.005)
+        self.assertEqual((result["answer"], model.limits), (None, []))
+        self.assertIn("ngân sách", result["needs_staff"][0])
+
+    def test_only_running_time_counts(self):
+        self.run_mail(LOOK, REFUND, cut_at=2, tick=4)  # đã lưu 4 giây ở lượt đầu
+        self.now += 2 * 24 * 3600  # máy tắt hai ngày
+        self.assertEqual(self.run_mail(REFUND, DONE, tick=4)[0]["answer"], DONE.text)
+
+    def test_running_time_adds_up(self):
+        self.run_mail(LOOK, REFUND, cut_at=2, tick=9)
+        result, *_ = self.run_mail(REFUND, DONE, tick=9)
+        self.assertIn("15 giây", result["needs_staff"][0])
+
+    def test_tool_calls_add_up(self):
+        two = ask(*[("get_order", {"order_number": "ORD-10003"})] * 2)
+        self.run_mail(two, DONE, cut_at=2)
+        _, model, *_ = self.run_mail(two, DONE)
+        self.assertIn("Chưa chạy", model.calls[-1]["last_message"])
 
 
 if __name__ == "__main__":

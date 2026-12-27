@@ -98,6 +98,7 @@ Quyết định ở bài 18 (T01):
 - Model được bỏ qua một việc kèm lý do. Code không kiểm tra lý do, mà báo cho nhân viên khi duyệt thư.
 - Agent kết thúc khi còn việc chưa xong thì code nhắn rõ việc nào thiếu và cho làm lại 1 lần. Vẫn thiếu thì chuyển cho nhân viên.
 - Không dùng `TodoListMiddleware` của LangChain, vì ở đó model tự ghi việc đã xong.
+- Bộ đếm tiền, số lần gọi tool và thời gian chạy được lưu xuống ổ đĩa ngay khi thay đổi, nên bật lại thì đếm tiếp. Thời gian không tính lúc máy tắt. Một email được bật tối đa 3 lần, vẫn chưa xong thì chuyển cho nhân viên.
 - Email dài hơn 2.000 ký tự thì không đưa cho model và không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối. Nhân viên nhận email gốc kèm thông tin đơn hàng do code tìm, không có bản tóm tắt của model vì nó có thể bỏ sót.
 
 ## 6. Công cụ

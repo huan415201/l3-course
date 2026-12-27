@@ -4,14 +4,16 @@ LangGraph lo việc ghi và đọc checkpoint. File này quyết định khi nà
 File checkpoint có chứa email và thông tin đơn hàng, nên phải giữ kín như database.
 """
 import json
+import sqlite3
 import sys
+from contextlib import closing
 from pathlib import Path
 
 from langchain_core.messages import AIMessage, ToolMessage
 from langgraph.checkpoint.sqlite import SqliteSaver
 
 sys.path.append(str(Path(__file__).resolve().parent.parent / "22-agent-loop"))
-from agent import Limits, handle  # noqa: E402
+from agent import Limits, handle, staff_note  # noqa: E402
 from shop_server import SecureShop, server_tools  # noqa: E402
 from tracing import Trace  # noqa: E402
 
@@ -19,6 +21,40 @@ from planning import PlanGate, make_plan  # noqa: E402
 
 READ_ONLY = ("get_order", "check_stock", "check_sale")  # chỉ xem, nên gọi lại bao nhiêu lần cũng vô hại
 SIDE_EFFECT = ("propose_refund",)  # thay đổi dữ liệu của cửa hàng
+MAX_STARTS = 3  # số lần được bật lên cho một email. Bật lại mãi vẫn sập thì chuyển cho nhân viên
+
+
+class SavedLimits(Limits):
+    """Giới hạn của bài 22, nhưng bộ đếm nằm trên ổ đĩa, nên bật lại thì đếm tiếp chứ không về 0.
+
+    Ghi ngay khi bộ đếm thay đổi, không chờ checkpoint, vì tiền đã tiêu trong bước bị sập cũng phải tính.
+    Thời gian chỉ tính lúc agent đang chạy, không tính lúc máy tắt.
+    """
+    COUNTERS = ("starts", "spent", "used", "tool_count", "seen", "reasons")
+
+    def __init__(self, path, email_id, **options):
+        super().__init__(**options)
+        self.path, self.email_id, self.starts, self.began, self.ran_before = str(path), email_id, 0, self.clock(), 0
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("CREATE TABLE IF NOT EXISTS counters (email_id TEXT PRIMARY KEY, data TEXT NOT NULL)")
+            row = db.execute("SELECT data FROM counters WHERE email_id = ?", (email_id,)).fetchone()
+        if row:
+            saved = json.loads(row[0])
+            self.ran_before = saved.pop("seconds")
+            self.__dict__.update(saved)
+            self.deadline -= self.ran_before
+
+    def save(self):
+        data = {name: getattr(self, name) for name in self.COUNTERS}
+        data["seconds"] = self.ran_before + self.clock() - self.began
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("INSERT OR REPLACE INTO counters VALUES (?,?)", (self.email_id, json.dumps(data, ensure_ascii=False)))
+
+    def start(self, from_scratch):
+        self.starts += 1
+        if from_scratch:  # kết quả cũ đã bị bỏ, nên được tra lại. Tiền, thời gian và tổng số lần gọi tool vẫn đếm tiếp
+            self.tool_count, self.seen = {}, {}
+        self.save()
 
 
 def saved_messages(saver, email_id):
@@ -73,9 +109,9 @@ def check(saver, email_id, tools):
     return "changed" if changed else "same", changed
 
 
-def handle_saved(db, email_id, model, saves, trace_folder=None, planner=make_plan, **options):
+def handle_saved(db, email_id, model, saves, trace_folder=None, planner=make_plan, limit_options=None, **options):
     """Như handle_mail của bài 22, thêm phần lưu và chạy tiếp. Mỗi email có một thread_id riêng, chính là email_id."""
-    limits = options.pop("limits", None) or Limits()
+    limits = SavedLimits(saves, email_id, **(limit_options or {}))
     with Trace(email_id, trace_folder) as trace, SqliteSaver.from_conn_string(str(saves)) as saver:
         shop = SecureShop(db, email_id)
         with server_tools(db, email_id) as tools:
@@ -84,7 +120,15 @@ def handle_saved(db, email_id, model, saves, trace_folder=None, planner=make_pla
             if found == "changed":  # quyết định cũ dựa trên dữ liệu cũ, nên bỏ hết và làm lại từ đầu
                 saver.delete_thread(email_id)
             elif changed:  # thư dựa trên dữ liệu cũ và có thể đã có đề xuất, nên để người quyết định
-                limits.reasons.append(f"Kết quả {', '.join(changed)} đã khác so với lúc agent tra cứu, hãy kiểm tra trước khi duyệt")
+                note = f"Kết quả {', '.join(changed)} đã khác so với lúc agent tra cứu, hãy kiểm tra trước khi duyệt"
+                if note not in limits.reasons:
+                    limits.reasons.append(note)
+            if found != "finished":  # xem lại thư đã viết xong thì không tính là một lần chạy
+                limits.start(from_scratch=found == "changed")
+            if limits.starts > MAX_STARTS:
+                reasons = [*limits.reasons, f"đã bật lại quá {MAX_STARTS} lần mà vẫn chưa xong"]
+                trace.end("needs_staff", reasons, usd=round(limits.spent, 6))
+                return {"answer": None, "needs_staff": reasons, "staff_note": staff_note(shop.body, reasons, shop)}
             gate = PlanGate(shop.body, shop, model, limits, trace, planner)
             return handle(shop.body, model, tools=tools, limits=limits, shop=shop, trace=trace, checkpointer=saver,
                           thread_id=email_id, resume=found in ("same", "acted", "finished"), extra=[gate], **options)

@@ -6,9 +6,11 @@ Cách chạy: py -B -X utf8 crash_demo.py          tắt trước khi tạo đ�
 """
 import json
 import os
+import sqlite3
 import subprocess
 import sys
 import tempfile
+from contextlib import closing
 from pathlib import Path
 
 from langchain_anthropic import ChatAnthropic
@@ -24,6 +26,12 @@ def power_cut(note):
     say("red", f"*** MẤT ĐIỆN: tắt ngang chương trình, {note} ***")
     sys.stdout.flush()
     os._exit(1)  # tắt ngay, không dọn dẹp gì, giống mất điện
+
+
+def show_counters(folder):
+    with closing(sqlite3.connect(folder / "saves.db")) as db:
+        c = json.loads(db.execute("SELECT data FROM counters").fetchone()[0])
+    say("yellow", f"Bộ đếm đã lưu: lần bật thứ {c['starts']}, {c['spent']:.6f} USD, {c['used']} lần gọi tool, {c['seconds']:.1f} giây")
 
 
 def run(folder, crash):
@@ -52,12 +60,14 @@ def main():
         print("EMAIL:", EMAIL["body"])
         say("yellow", "\n===== LẦN CHẠY 1")
         subprocess.run([sys.executable, "-B", "-X", "utf8", __file__, "child", name, "acted" if sys.argv[1:] == ["acted"] else "before"])
+        show_counters(folder)
         if sys.argv[1:] in (["changed"], ["acted"]):
             with database.connect(folder / "shop.db") as db, db:
                 db.execute("UPDATE products SET sale_price_cents = NULL WHERE name = 'Doom Eternal'")
             say("yellow", "\n(Trong lúc máy tắt, Doom Eternal hết giảm giá, quay về 40 USD)")
         say("yellow", "\n===== LẦN CHẠY 2: bật máy lại")
         subprocess.run([sys.executable, "-B", "-X", "utf8", __file__, "child", name, "normal"])
+        show_counters(folder)
         newest = max((folder / "traces").glob("*.jsonl"), key=lambda p: p.stat().st_mtime)
         found = next(e["found"] for e in map(json.loads, newest.read_text(encoding="utf-8").splitlines()) if e["type"] == "checkpoint")
         with database.connect(folder / "shop.db") as db:

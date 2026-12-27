@@ -104,6 +104,9 @@ class Limits(AgentMiddleware):
         self.used, self.seen, self.reasons = 0, {}, []
         self.lock = threading.Lock()  # LangChain chạy các tool của cùng một lượt song song
 
+    def save(self):
+        """Được gọi mỗi khi bộ đếm thay đổi. Bài 23 dùng chỗ này để lưu bộ đếm xuống ổ đĩa."""
+
     def time_left(self):
         left = self.deadline - self.clock()
         if left <= 0:
@@ -120,6 +123,7 @@ class Limits(AgentMiddleware):
             try:
                 response = handler(request.override(model_settings=settings))
                 self.spent += cost(response.result[-1].usage_metadata or {}, self.prices)
+                self.save()
                 return response
             except anthropic.APIError as error:
                 status = getattr(error, "status_code", None)
@@ -145,6 +149,7 @@ class Limits(AgentMiddleware):
             if self.used == MAX_TOOL_USES:
                 self.reasons.append(f"chạm giới hạn {MAX_TOOL_USES} lần gọi tool")
             over, same = self.used > MAX_TOOL_USES, self.seen[key] > MAX_SAME
+            self.save()
         if over or same or count > most:
             text = ("Chưa chạy vì đã hết lượt dùng tool." if over else
                     f"Chưa chạy. Mỗi email chỉ được gọi {call['name']} {most} lần. Đừng đoán input. "

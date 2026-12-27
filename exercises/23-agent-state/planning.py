@@ -85,6 +85,7 @@ class PlanGate(AgentMiddleware):
         started = time.monotonic()
         plan, usage = self.planner(self.model, self.email, self.limits.time_left())
         self.limits.spent += cost(usage, self.limits.prices)
+        self.limits.save()
         steps = [{"id": n, **step.model_dump()} for n, step in enumerate(plan.steps, 1)]
         self.trace.add("plan", tools=[s["done_when"]["tool"] for s in steps], usd=round(cost(usage, self.limits.prices), 6),
                        seconds=round(time.monotonic() - started, 2))
