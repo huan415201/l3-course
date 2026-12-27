@@ -26,6 +26,7 @@ MAX_TOKENS = 2000        # một lá thư bình thường dùng khoảng 124 tok
 MAX_LENGTH_RETRIES = 3   # số lần gọi lại khi bị cắt, mỗi lần tăng gấp đôi max_tokens
 MAX_UNKNOWN_RETRIES = 1  # số lần gọi lại khi gặp stop_reason mà code không biết
 MAX_TOOL_USES = 10       # cho mỗi email. Email ba việc cần khoảng 4
+MAX_PER_TOOL = {"get_order": 3}  # giới hạn riêng cho từng tool, để model không thử hết mã đơn này tới mã khác
 MAX_SAME = 2             # cùng tool và cùng input
 MAX_SECONDS = 15         # cho cả email, tính từ lúc bắt đầu xử lý. Email dễ mất khoảng 2 giây
 MAX_USD = 0.005          # cho mỗi email. Email ba việc ở bài 18 tốn khoảng 0,0013 USD
@@ -81,11 +82,12 @@ class CheckStopReason(AgentMiddleware):
 class Limits(AgentMiddleware):
     """Giới hạn cho một email: thời gian, tiền, số lần gọi tool, và số lần lặp lại y hệt."""
 
-    def __init__(self, seconds=MAX_SECONDS, usd=MAX_USD, prices=PRICES, clock=time.monotonic, sleep=time.sleep):
+    def __init__(self, seconds=MAX_SECONDS, usd=MAX_USD, prices=PRICES, per_tool=MAX_PER_TOOL, clock=time.monotonic, sleep=time.sleep):
         super().__init__()
         self.seconds, self.clock, self.sleep = seconds, clock, sleep
         self.deadline = clock() + seconds
         self.max_usd, self.prices, self.spent = usd, prices, 0
+        self.per_tool, self.tool_count = per_tool, {}
         self.used, self.seen, self.reasons = 0, {}, []
         self.lock = threading.Lock()  # LangChain chạy các tool của cùng một lượt song song
 
@@ -124,11 +126,17 @@ class Limits(AgentMiddleware):
         with self.lock:
             self.used += 1
             self.seen[key] = self.seen.get(key, 0) + 1
+            count = self.tool_count[call["name"]] = self.tool_count.get(call["name"], 0) + 1
+            most = self.per_tool.get(call["name"], MAX_TOOL_USES)
+            if count == most + 1:
+                self.reasons.append(f"{call['name']} bị gọi quá {most} lần")
             if self.used == MAX_TOOL_USES:
                 self.reasons.append(f"chạm giới hạn {MAX_TOOL_USES} lần gọi tool")
             over, same = self.used > MAX_TOOL_USES, self.seen[key] > MAX_SAME
-        if over or same:
+        if over or same or count > most:
             text = ("Chưa chạy vì đã hết lượt dùng tool." if over else
+                    f"Chưa chạy. Mỗi email chỉ được gọi {call['name']} {most} lần. Đừng đoán input. "
+                    "Khách chưa cho đủ thông tin thì hãy hỏi lại khách." if count > most else
                     f"Chưa chạy. Bạn đã gọi {call['name']} với input này {MAX_SAME} lần. "
                     "Hãy dùng kết quả đã có, hoặc báo khách là chưa kiểm tra được.")
             return ToolMessage(text, tool_call_id=call["id"], name=call["name"], status="error")
@@ -138,7 +146,10 @@ class Limits(AgentMiddleware):
 def shop_tools(shop):
     @tool
     def get_order(order_number: str) -> str:
-        """Xem một đơn hàng: các game trong đơn và số tiền khách đã trả. Mã đơn có dạng ORD-10001."""
+        """Xem một đơn hàng: các game trong đơn và số tiền khách đã trả. Mã đơn có dạng ORD-10001.
+
+        Dùng khi khách có ghi mã đơn. Không tự đoán mã. Nếu khách chưa cho mã đơn, hãy hỏi lại khách.
+        """
         return json.dumps(shop.get_order(order_number), ensure_ascii=False, default=float)
 
     return [get_order]

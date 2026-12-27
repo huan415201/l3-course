@@ -142,7 +142,7 @@ def ask(number, order="ORD-10001"):
     return reply("tool_use", tool_calls=[{"name": "get_order", "args": {"order_number": order}, "id": f"t{number}"}])
 
 
-def run_with(replies, tick=None):
+def run_with(replies, tick=None, **limits):
     clock, ran = Clock(), []
 
     @tool
@@ -152,7 +152,7 @@ def run_with(replies, tick=None):
         return "ok"
 
     model = FakeModel(replies=replies, limits=[], calls=[], before_reply=tick and (lambda n: tick(clock, n)))
-    result = handle("x", model, 100, tools=[get_order], limits=Limits(clock=clock, sleep=clock.sleep))
+    result = handle("x", model, 100, tools=[get_order], limits=Limits(clock=clock, sleep=clock.sleep, **limits))
     return result, model, ran, clock
 
 
@@ -188,17 +188,24 @@ class TimeAndSteps(unittest.TestCase):
         self.assertEqual(result["answer"], DONE.text)
 
     def test_tool_cap_forces_a_letter_and_tells_staff(self):
-        result, model, ran, _ = run_with([ask(n, f"ORD-{10000 + n}") for n in range(MAX_TOOL_USES)] + [DONE])
+        result, model, ran, _ = run_with([ask(n, f"ORD-{10000 + n}") for n in range(MAX_TOOL_USES)] + [DONE], per_tool={})
         self.assertEqual(len(ran), MAX_TOOL_USES)
         self.assertEqual(model.calls[-1]["tool_choice"], {"type": "none"})
         self.assertEqual(model.calls[-1]["last_message"], LAST_TURN)
         self.assertEqual(result["answer"], DONE.text)
         self.assertEqual(len(result["needs_staff"]), 1)
 
+    def test_guessing_order_numbers_is_stopped_after_three(self):
+        result, model, ran, _ = run_with([ask(n, f"ORD-{10001 + n}") for n in range(5)] + [DONE])
+        self.assertEqual(ran, ["ORD-10001", "ORD-10002", "ORD-10003"])
+        self.assertIn("hỏi lại khách", model.calls[-1]["last_message"])
+        self.assertEqual(result["answer"], DONE.text)
+        self.assertEqual(result["needs_staff"], ["get_order bị gọi quá 3 lần"])
+
     def test_too_many_calls_in_one_turn(self):
         many = reply("tool_use", tool_calls=[{"name": "get_order", "args": {"order_number": f"ORD-{10000 + n}"}, "id": f"t{n}"}
                                              for n in range(MAX_TOOL_USES + 3)])
-        _, _, ran, _ = run_with([many, DONE])
+        _, _, ran, _ = run_with([many, DONE], per_tool={})
         self.assertEqual(len(ran), MAX_TOOL_USES)
 
 

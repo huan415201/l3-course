@@ -86,7 +86,7 @@ Quyết định ở bài 18 (T01):
 - `stop_reason` là `max_tokens` thì bỏ câu trả lời, tăng gấp đôi giới hạn và gọi lại tối đa 3 lần. Vẫn bị cắt thì chuyển cho nhân viên.
 - `stop_reason` là `refusal` thì chuyển ngay cho nhân viên kèm lý do, không gọi lại. Chỉ thêm model dự phòng khi số liệu cho thấy bị từ chối nhiều.
 - `stop_reason` mà code không biết, kể cả `pause_turn`, thì gọi lại một lần. Vẫn lạ thì dừng, ghi lại giá trị đó và chuyển cho nhân viên. Chỉ `end_turn` và `tool_use` mới được dùng câu trả lời.
-- Mỗi email được xử lý tối đa 15 giây, tính cả thời gian gọi lại. Hết giờ thì dừng và chuyển cho nhân viên. Đây là con số khởi đầu, chọn theo email dễ mất khoảng 2 giây, sẽ xem lại khi đo email nhiều việc. Ngân sách mỗi email là 0,005 USD, gấp khoảng 4 lần email ba việc ở bài 18. Hai giới hạn 10 `tool_use` và 2 lần trùng nhau giữ như bài 18.
+- Mỗi email được xử lý tối đa 15 giây, tính cả thời gian gọi lại. Hết giờ thì dừng và chuyển cho nhân viên. Đây là con số khởi đầu, chọn theo email dễ mất khoảng 2 giây, sẽ xem lại khi đo email nhiều việc. Ngân sách mỗi email là 0,005 USD, gấp khoảng 4 lần email ba việc ở bài 18. Hai giới hạn 10 `tool_use` và 2 lần trùng nhau giữ như bài 18. Riêng `get_order` tối đa 3 lần mỗi email, để model không thử hết mã đơn này tới mã khác.
 - Email dài hơn 2.000 ký tự thì không đưa cho model và không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối. Nhân viên nhận email gốc kèm thông tin đơn hàng do code tìm, không có bản tóm tắt của model vì nó có thể bỏ sót.
 
 ## 6. Công cụ
