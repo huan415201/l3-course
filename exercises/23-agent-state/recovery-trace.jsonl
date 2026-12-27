@@ -1,0 +1,14 @@
+{"run": "20261227-131720-aadfc9", "step": 1, "type": "start", "email_id": "MAIL-6", "time": "2026-12-27T13:17:20+00:00"}
+{"run": "20261227-131720-aadfc9", "step": 2, "type": "checkpoint", "found": "none", "changed_tools": []}
+{"run": "20261227-131720-aadfc9", "step": 3, "type": "plan", "tools": ["check_sale", "propose_refund"], "usd": 0.000379, "seconds": 3.93}
+{"run": "20261227-131720-aadfc9", "step": 4, "type": "model", "max_tokens": 2000, "stop_reason": "tool_use", "input_tokens": 3190, "output_tokens": 186, "usd": 0.000412, "seconds": 1.31}
+{"run": "20261227-131720-aadfc9", "step": 5, "type": "tool", "name": "check_sale", "status": "success", "seconds": 0.01}
+{"run": "20261227-131720-aadfc9", "step": 6, "type": "tool", "name": "get_order", "status": "success", "seconds": 0.01}
+{"run": "20261227-131720-aadfc9", "step": 7, "type": "model", "max_tokens": 2000, "stop_reason": "tool_use", "input_tokens": 3647, "output_tokens": 367, "usd": 0.000548, "seconds": 1.8}
+{"run": "20261227-131732-b6d056", "step": 1, "type": "start", "email_id": "MAIL-6", "time": "2026-12-27T13:17:32+00:00"}
+{"run": "20261227-131732-b6d056", "step": 2, "type": "checkpoint", "found": "same", "changed_tools": []}
+{"run": "20261227-131732-b6d056", "step": 3, "type": "model", "max_tokens": 2000, "stop_reason": "tool_use", "input_tokens": 3647, "output_tokens": 350, "usd": 0.00054, "seconds": 2.42}
+{"run": "20261227-131732-b6d056", "step": 4, "type": "tool", "name": "propose_refund", "status": "success", "seconds": 0.01}
+{"run": "20261227-131732-b6d056", "step": 5, "type": "model", "max_tokens": 2000, "stop_reason": "end_turn", "input_tokens": 4079, "output_tokens": 226, "usd": 0.000521, "seconds": 1.74}
+{"run": "20261227-131732-b6d056", "step": 6, "type": "gate", "statuses": ["done", "done"]}
+{"run": "20261227-131732-b6d056", "step": 7, "type": "end", "result": "answer", "reasons": [], "seconds": 4.93, "usd": 0.0024}

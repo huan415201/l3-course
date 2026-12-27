@@ -99,6 +99,7 @@ Quyết định ở bài 18 (T01):
 - Agent kết thúc khi còn việc chưa xong thì code nhắn rõ việc nào thiếu và cho làm lại 1 lần. Vẫn thiếu thì chuyển cho nhân viên.
 - Không dùng `TodoListMiddleware` của LangChain, vì ở đó model tự ghi việc đã xong.
 - Bộ đếm tiền, số lần gọi tool và thời gian chạy được lưu xuống ổ đĩa ngay khi thay đổi, nên bật lại thì đếm tiếp. Thời gian không tính lúc máy tắt. Một email được bật tối đa 3 lần, vẫn chưa xong thì chuyển cho nhân viên.
+- Khi cần dọn context: tra lại được thì chỉ giữ tên hoặc mã, lời khách dặn thì code giữ nguyên văn, plan chỉ giữ bản mới nhất. Chưa viết code, vì email hiện chỉ cần vài lượt.
 - Email dài hơn 2.000 ký tự thì không đưa cho model và không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối. Nhân viên nhận email gốc kèm thông tin đơn hàng do code tìm, không có bản tóm tắt của model vì nó có thể bỏ sót.
 
 ## 6. Công cụ
@@ -128,7 +129,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | 1. Prompting (P01–P03) | Phân loại email, chống injection | Đúng schema ít nhất 90%, tốt hơn trên holdout | Đã làm bài 1–10 |
 | 2. Skill (S01, S03–S07) | Skill xử lý yêu cầu hoàn tiền | Có đo trigger và kết quả so với khi không có skill | Đã làm bài 11–17, bản `1.0.0-rc.1`, chờ peer review |
 | 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Xong T01 ở bài 18 và 19, T02 ở bài 20, T03 ở bài 21 |
-| 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22 |
+| 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22, A02 ở bài 23 |
 | 5. Multi-agent (M01–M03) | Ba agent con, mỗi agent là một tool của agent chính | Có so sánh với một agent | Chưa làm |
 | 6. Orchestrator (O01–O03) | Chia việc và gộp kết quả | Một agent lỗi thì vẫn trả được phần còn lại và báo phần thiếu | Chưa làm |
 | 7. Workflow (W01–W03) | Chạy trọn từ email tới duyệt, lưu trạng thái khi chờ | Dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Chưa làm |

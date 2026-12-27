@@ -3,6 +3,7 @@
 Cách chạy: py -B -X utf8 crash_demo.py          tắt trước khi tạo đề xuất, bật lại khi giá vẫn như cũ
            py -B -X utf8 crash_demo.py changed  tắt trước khi tạo đề xuất, bật lại khi đã hết giảm giá
            py -B -X utf8 crash_demo.py acted    tắt sau khi tạo đề xuất, bật lại khi đã hết giảm giá
+           py -B -X utf8 crash_demo.py save     như cách đầu, và lưu trace của hai lần chạy vào recovery-trace.jsonl
 """
 import json
 import os
@@ -68,7 +69,11 @@ def main():
         say("yellow", "\n===== LẦN CHẠY 2: bật máy lại")
         subprocess.run([sys.executable, "-B", "-X", "utf8", __file__, "child", name, "normal"])
         show_counters(folder)
-        newest = max((folder / "traces").glob("*.jsonl"), key=lambda p: p.stat().st_mtime)
+        traces = sorted((folder / "traces").glob("*.jsonl"), key=lambda p: p.stat().st_mtime)
+        newest = traces[-1]
+        if sys.argv[1:] == ["save"]:
+            text = "".join(t.read_text(encoding="utf-8") for t in traces)
+            (Path(__file__).resolve().parent / "recovery-trace.jsonl").write_text(text, encoding="utf-8", newline="\n")
         found = next(e["found"] for e in map(json.loads, newest.read_text(encoding="utf-8").splitlines()) if e["type"] == "checkpoint")
         with database.connect(folder / "shop.db") as db:
             proposals = [f"{p['proposal_id']} {p['amount_usd']} USD" for p in database.load_proposals(db).values()]
