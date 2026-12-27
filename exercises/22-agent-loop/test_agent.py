@@ -289,7 +289,7 @@ class LongEmail(unittest.TestCase):
         note = result["staff_note"]
         self.assertTrue(note.endswith(email))  # nguyên văn, kể cả câu cuối
         self.assertIn("ORD-10003: Zelda: Breath of the Wild, đã trả 35 USD", note)
-        self.assertIn("ORD-99999: không có đơn này", note)
+        self.assertIn("ORD-99999: khách này không có đơn này", note)
 
     def test_email_at_the_limit_is_accepted(self):
         model = FakeModel(replies=[DONE], limits=[], calls=[])

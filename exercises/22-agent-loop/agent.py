@@ -181,7 +181,7 @@ def staff_note(email, reasons, shop):
         try:
             order = shop.get_order(number)
         except ToolError:
-            lines.append(f"  {number}: không có đơn này")
+            lines.append(f"  {number}: khách này không có đơn này")
             continue
         lines += [f"  {number}: {item['name']}, đã trả {item['paid_usd']} USD" for item in order["items"]]
         if order["refunded_usd"]:
@@ -189,12 +189,12 @@ def staff_note(email, reasons, shop):
     return "\n".join([*lines, "Email gốc:", email])
 
 
-def handle(email, model, max_tokens=MAX_TOKENS, notify=lambda *_: None, tools=None, limits=None):
+def handle(email, model, max_tokens=MAX_TOKENS, notify=lambda *_: None, tools=None, limits=None, shop=None):
     """Trả về {"answer", "needs_staff"}. Không có lá thư nào dùng được thì answer là None và có thêm "staff_note".
 
     Model phải được tạo với max_retries=0, vì phần gọi lại nằm trong Limits. Nếu cả hai cùng gọi lại thì số lần bị nhân lên.
     """
-    limits, shop = limits or Limits(), Shop()
+    limits, shop = limits or Limits(), shop or Shop()
     agent = create_agent(model, tools=shop_tools(shop) if tools is None else tools, system_prompt=SYSTEM,
                          middleware=[CheckStopReason(max_tokens, notify), limits, OrderFromEmail(email)])
     content = f"<email>\n{html.escape(email, quote=False)}\n</email>"

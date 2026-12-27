@@ -1,10 +1,13 @@
 """Chạy agent với Claude thật và in từng bước. Có tốn tiền API.
 
-Cách chạy: py -B -X utf8 run.py [max_tokens], hoặc run.py long để thử email quá dài (không gọi model)
+Cách chạy: py -B -X utf8 run.py [max_tokens], run.py long để thử email quá dài (không gọi model),
+hoặc run.py MAIL-1 để xử lý một email trong bài 21 qua MCP server
 Cần: py -m pip install -r requirements.txt, và API key trong environment variable L3_COURSE_API_KEY.
 """
 import os
 import sys
+import tempfile
+from pathlib import Path
 
 from langchain_anthropic import ChatAnthropic
 
@@ -29,18 +32,37 @@ def show(message, limit, attempt):
         say("yellow", "Không dùng câu trả lời này.")
 
 
+def finish(result):
+    if result["needs_staff"]:
+        say("yellow", f"\nBáo nhân viên: {'; '.join(result['needs_staff'])}")
+    if result["answer"]:
+        say("green", "\nKẾT QUẢ: có thư hoàn chỉnh, chờ nhân viên duyệt.\n")
+    else:
+        say("red", "\nKẾT QUẢ: không có thư, chuyển cho nhân viên")
+        print(result["staff_note"])
+
+
+def run_mail(email_id, model):
+    from shop_server import database, handle_mail  # chỉ cần khi chạy với MCP server
+    with tempfile.TemporaryDirectory() as folder:
+        db = Path(folder) / "shop.db"
+        database.create(db)
+        sender, body = database.get_email(db, email_id)
+        print(f"NGƯỜI GỬI: {sender}\nEMAIL: {body}")
+        finish(handle_mail(db, email_id, model, notify=show))
+        for row in database.denied_calls(db):
+            say("yellow", f"Log cho nhân viên: {row['email_id']} gọi {row['tool']} {row['order_number']}, bị từ chối vì {row['reason']}")
+
+
 def main():
+    model = ChatAnthropic(model="claude-haiku-5-5", api_key=os.environ["L3_COURSE_API_KEY"], max_retries=0)
+    if sys.argv[1:] and sys.argv[1].startswith("MAIL-"):
+        return run_mail(sys.argv[1], model)
     email = LONG_EMAIL if sys.argv[1:] == ["long"] else EMAIL
     max_tokens = int(sys.argv[1]) if len(sys.argv) > 1 and email == EMAIL else MAX_TOKENS
     say("gray", f"===== BẮT ĐẦU với max_tokens = {max_tokens}")
     print("EMAIL:", email if len(email) < 300 else f"{email[:80]}... ({len(email)} ký tự)")
-    model = ChatAnthropic(model="claude-haiku-5-5", api_key=os.environ["L3_COURSE_API_KEY"], max_retries=0)
-    result = handle(email, model, max_tokens, show)
-    if result["needs_staff"]:
-        say("red", "\nKẾT QUẢ: không có thư, chuyển cho nhân viên")
-        print(result.get("staff_note") or "; ".join(result["needs_staff"]))
-    else:
-        say("green", "\nKẾT QUẢ: có thư hoàn chỉnh, chờ nhân viên duyệt.\n")
+    finish(handle(email, model, max_tokens, show))
 
 
 if __name__ == "__main__":

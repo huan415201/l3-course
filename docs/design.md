@@ -87,7 +87,8 @@ Quyết định ở bài 18 (T01):
 - `stop_reason` là `refusal` thì chuyển ngay cho nhân viên kèm lý do, không gọi lại. Chỉ thêm model dự phòng khi số liệu cho thấy bị từ chối nhiều.
 - `stop_reason` mà code không biết, kể cả `pause_turn`, thì gọi lại một lần. Vẫn lạ thì dừng, ghi lại giá trị đó và chuyển cho nhân viên. Chỉ `end_turn` và `tool_use` mới được dùng câu trả lời.
 - Mỗi email được xử lý tối đa 15 giây, tính cả thời gian gọi lại. Hết giờ thì dừng và chuyển cho nhân viên. Đây là con số khởi đầu, chọn theo email dễ mất khoảng 2 giây, sẽ xem lại khi đo email nhiều việc. Ngân sách mỗi email là 0,005 USD, gấp khoảng 4 lần email ba việc ở bài 18. Hai giới hạn 10 `tool_use` và 2 lần trùng nhau giữ như bài 18. Riêng `get_order` tối đa 3 lần mỗi email, để model không thử hết mã đơn này tới mã khác.
-- Tool có `order_number` chỉ chạy khi phần số của mã đó có trong email của khách. Việc này chặn model đoán mã, nhưng không chặn khách ghi mã đơn của người khác. Phần đó cần kiểm tra chủ đơn như bài 21.
+- Tool có `order_number` chỉ chạy khi phần số của mã đó có trong email của khách. Việc này chặn model đoán mã, nhưng không chặn khách ghi mã đơn của người khác. Phần đó do MCP server của bài 21 kiểm tra.
+- Agent nối với MCP server của bài 21 bằng thư viện `mcp`, qua đoạn nối `shop_server.py`. Chưa dùng `langchain[mcp]` vì phần đó đang beta và kéo theo hơn 20 thư viện.
 - Email dài hơn 2.000 ký tự thì không đưa cho model và không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối. Nhân viên nhận email gốc kèm thông tin đơn hàng do code tìm, không có bản tóm tắt của model vì nó có thể bỏ sót.
 
 ## 6. Công cụ
@@ -98,7 +99,7 @@ Quyết định ở bài 18 (T01):
 | Gọi model | LangChain (`langchain-anthropic`) | Khóa học gấp, dùng thư viện để đỡ phải tự viết | Anthropic SDK |
 | Model | Claude Haiku 5.5 (`claude-haiku-5-5`) | Đã đo trong 10 bài, giá thấp | Model lớn hơn khi số đo cho thấy cần |
 | Vòng lặp agent | LangChain `create_agent` | Có sẵn vòng lặp, giới hạn số lần gọi, tạm dừng chờ duyệt | Tự viết: hiểu sâu hơn nhưng tốn thời gian hơn |
-| Tool | MCP server bằng Python, nối vào agent qua `langchain[mcp]` | Tool dùng lại được ở ứng dụng khác | Khai báo tool ngay trong app nếu phần MCP của LangChain (đang beta) gây lỗi |
+| Tool | MCP server bằng Python, nối vào agent bằng thư viện `mcp` | Tool dùng lại được ở ứng dụng khác | `langchain[mcp]` khi hết beta |
 | Dữ liệu | SQLite, dùng cho cả trạng thái đang chờ duyệt | Một file, không cần cài server | PostgreSQL |
 | Màn hình duyệt | Streamlit | Làm web đơn giản chỉ bằng Python | FastAPI và HTML |
 | Kiểm tra | `unittest` và bộ email test | Đang dùng | pytest |
