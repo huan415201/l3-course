@@ -92,7 +92,7 @@ Quyết định ở bài 18 (T01):
 - Mỗi lần xử lý email ghi một file trace, mỗi bước một dòng JSON do code ghi. Trace chỉ có `email_id`, không có email, thư trả lời, input hay kết quả của tool. Ai được mở database mới tìm được email gốc.
 - Mức tự chủ là L2: agent tự chọn tool và tự tạo đề xuất, còn hoàn tiền và gửi thư do nhân viên làm.
 - State được lưu sau mỗi bước, không lưu trước, vì bỏ sót một việc mà tưởng đã xong thì tệ hơn làm lại. Tool có side effect phải idempotent.
-- Khi chạy tiếp, code gọi lại các tool chỉ xem rồi so với kết quả đã lưu. Khác thì bỏ checkpoint và xử lý email từ đầu. Nhưng khi `propose_refund` đã chạy xong thì giữ checkpoint và chỉ viết nốt thư, vì checkpoint có lý do của đề xuất.
+- Khi chạy tiếp, code gọi lại các tool chỉ xem rồi so với kết quả đã lưu. Khác thì bỏ checkpoint và xử lý email từ đầu. Nhưng khi `propose_refund` đã chạy xong thì giữ checkpoint và chỉ viết nốt thư, vì checkpoint có lý do của đề xuất. Nếu kết quả tra cứu đã đổi thì cảnh báo cho nhân viên, không để model tự xử lý.
 - File checkpoint có email và thông tin đơn hàng, nên giữ kín như database, không để chung với trace.
 - Email dài hơn 2.000 ký tự thì không đưa cho model và không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối. Nhân viên nhận email gốc kèm thông tin đơn hàng do code tìm, không có bản tóm tắt của model vì nó có thể bỏ sót.
 

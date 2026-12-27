@@ -3,6 +3,7 @@
 LangGraph lo việc ghi và đọc checkpoint. File này quyết định khi nào được tin checkpoint.
 File checkpoint có chứa email và thông tin đơn hàng, nên phải giữ kín như database.
 """
+import json
 import sys
 from pathlib import Path
 
@@ -29,8 +30,29 @@ def saved_messages(saver, email_id):
     return messages
 
 
+def changed_tools(messages, tools, ignore=()):
+    """Gọi lại các tool chỉ xem với đúng input cũ. Trả về tên những tool cho kết quả khác lúc lưu."""
+    def content(message):
+        try:
+            return {k: v for k, v in json.loads(message.content).items() if k not in ignore}
+        except ValueError:  # câu báo lỗi, không phải JSON
+            return message.content
+
+    tools = {t.name: t for t in tools}
+    results = {m.tool_call_id: m for m in messages if isinstance(m, ToolMessage)}
+    changed = []
+    for call in [c for m in messages for c in getattr(m, "tool_calls", [])]:
+        old = results.get(call["id"])
+        if call["name"] not in READ_ONLY or old is None or (old.artifact or {}).get("blocked_by"):
+            continue  # không gọi lại tool có side effect, tool chưa có kết quả, hoặc tool đã bị chặn
+        new = tools[call["name"]].invoke({**call, "type": "tool_call"})
+        if (content(new), new.status) != (content(old), old.status) and call["name"] not in changed:
+            changed.append(call["name"])
+    return changed
+
+
 def check(saver, email_id, tools):
-    """Quyết định làm gì với checkpoint của email này.
+    """Quyết định làm gì với checkpoint của email này. Trả về (kết luận, tên các tool có kết quả đã đổi).
 
     none: chưa có gì để chạy tiếp.
     finished: đã viết xong thư, trả lại đúng lá thư đó.
@@ -39,22 +61,13 @@ def check(saver, email_id, tools):
     """
     messages = saved_messages(saver, email_id)
     if not messages:
-        return "none"
-    if isinstance(messages[-1], AIMessage) and not messages[-1].tool_calls:
-        return "finished"
-    tools = {t.name: t for t in tools}
-    results = {m.tool_call_id: m for m in messages if isinstance(m, ToolMessage)}
-    if any(m.name not in READ_ONLY and m.status == "success" for m in results.values()):
-        return "acted"
-    for message in messages:
-        for call in getattr(message, "tool_calls", []):
-            old = results.get(call["id"])
-            if call["name"] not in READ_ONLY or old is None or (old.artifact or {}).get("blocked_by"):
-                continue  # không gọi lại tool có side effect, tool chưa có kết quả, hoặc tool đã bị chặn
-            new = tools[call["name"]].invoke({**call, "type": "tool_call"})
-            if (new.content, new.status) != (old.content, old.status):
-                return "changed"
-    return "same"
+        return "none", []
+    finished = isinstance(messages[-1], AIMessage) and not messages[-1].tool_calls
+    acted = any(isinstance(m, ToolMessage) and m.name not in READ_ONLY and m.status == "success" for m in messages)
+    if finished or acted:  # đề xuất đang chờ là do chính agent vừa tạo, nên không tính là dữ liệu đã đổi
+        return "finished" if finished else "acted", changed_tools(messages, tools, ignore=("pending_proposal",))
+    changed = changed_tools(messages, tools)
+    return "changed" if changed else "same", changed
 
 
 def handle_saved(db, email_id, model, saves, trace_folder=None, **options):
@@ -63,9 +76,11 @@ def handle_saved(db, email_id, model, saves, trace_folder=None, **options):
     with Trace(email_id, trace_folder) as trace, SqliteSaver.from_conn_string(str(saves)) as saver:
         shop = SecureShop(db, email_id)
         with server_tools(db, email_id) as tools:
-            found = check(saver, email_id, tools)
-            trace.add("checkpoint", found=found)
+            found, changed = check(saver, email_id, tools)
+            trace.add("checkpoint", found=found, changed_tools=changed)
             if found == "changed":  # quyết định cũ dựa trên dữ liệu cũ, nên bỏ hết và làm lại từ đầu
                 saver.delete_thread(email_id)
+            elif changed:  # thư dựa trên dữ liệu cũ và có thể đã có đề xuất, nên để người quyết định
+                limits.reasons.append(f"Kết quả {', '.join(changed)} đã khác so với lúc agent tra cứu, hãy kiểm tra trước khi duyệt")
             return handle(shop.body, model, tools=tools, limits=limits, shop=shop, trace=trace, checkpointer=saver,
                           thread_id=email_id, resume=found in ("same", "acted", "finished"), **options)

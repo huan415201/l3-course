@@ -87,7 +87,14 @@ class Resume(unittest.TestCase):
         self.sql("UPDATE products SET sale_price_cents = NULL WHERE id = 'GAME-104'")
         result, model, found, tools = self.run_mail(DONE)
         self.assertEqual((found, tools, result["answer"], len(model.limits)), ("acted", [], DONE.text, 1))
-        self.assertEqual(self.sql("SELECT proposal_id, amount_cents FROM proposals"), [("P-001", 3500)])
+        self.assertEqual(len(result["needs_staff"]), 1)
+        self.assertIn("check_sale", result["needs_staff"][0])
+        self.assertNotIn("get_order", result["needs_staff"][0])  # đơn chỉ khác vì có đề xuất do chính agent tạo
+        self.assertEqual(self.run_mail()[0], result)  # chạy lại lần nữa vẫn còn thư cũ và cảnh báo
+
+    def test_no_warning_when_nothing_changed(self):
+        self.run_mail(LOOK, REFUND, DONE, cut_at=3)
+        self.assertEqual(self.run_mail(DONE)[0], {"answer": DONE.text, "needs_staff": []})
 
     def test_failed_proposal_does_not_count_as_done(self):
         bad = ask(("propose_refund", {"order_number": "ORD-10003", "products": ["Hades"], "pending_proposal_id": None, "customer_quote": "x"}))

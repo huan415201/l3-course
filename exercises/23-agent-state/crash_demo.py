@@ -38,7 +38,9 @@ def run(folder, crash):
             power_cut("propose_refund chưa kịp chạy")
 
     model = ChatAnthropic(model="claude-haiku-5-5", api_key=os.environ["L3_COURSE_API_KEY"], max_retries=0)
-    handle_saved(folder / "shop.db", EMAIL["email_id"], model, folder / "saves.db", trace_folder=folder / "traces", notify=show)
+    result = handle_saved(folder / "shop.db", EMAIL["email_id"], model, folder / "saves.db", trace_folder=folder / "traces", notify=show)
+    if result["needs_staff"]:
+        say("yellow", f"\nBáo nhân viên: {'; '.join(result['needs_staff'])}")
 
 
 def main():
