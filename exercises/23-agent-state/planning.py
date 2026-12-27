@@ -20,7 +20,7 @@ from agent import NeedsStaff  # noqa: E402
 from tools import find  # noqa: E402
 from tracing import cost  # noqa: E402
 
-PROMPT = (Path(__file__).resolve().parent / "plan.v1.md").read_text(encoding="utf-8")
+PROMPT = (Path(__file__).resolve().parent / "plan.v2.md").read_text(encoding="utf-8")
 MAX_GATE_RETRIES = 1  # số lần được làm lại khi plan còn việc chưa xong
 MAX_STEPS = 8
 

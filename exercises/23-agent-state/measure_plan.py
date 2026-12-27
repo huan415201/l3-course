@@ -1,9 +1,11 @@
-"""Chạy ba email trong plan_emails.json với Claude thật, có plan và cửa kiểm tra, rồi chấm bằng code. Có tốn tiền API.
+"""Chạy các email trong plan_emails.json hoặc plan_emails.v2.json với Claude thật, có plan và cửa kiểm tra, rồi chấm bằng code. Có tốn tiền API.
 
-Cách chạy: py -B -X utf8 measure_plan.py. Kết quả ghi vào plan-results.json.
+Cách chạy: py -B -X utf8 measure_plan.py [v2]. Kết quả ghi vào plan-results.json hoặc plan-results.v2.json.
+plan-results.json được đo với plan.v1.md. planning.py giờ dùng plan.v2.md.
 """
 import json
 import os
+import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -15,7 +17,8 @@ from first_try import say
 from shop_server import database
 
 HERE = Path(__file__).resolve().parent
-CASES = json.loads((HERE / "plan_emails.json").read_text(encoding="utf-8"))["cases"]
+VERSION = "".join(f".{v}" for v in sys.argv[1:])
+CASES = json.loads((HERE / f"plan_emails{VERSION}.json").read_text(encoding="utf-8"))["cases"]
 
 
 def run_once(case):
@@ -41,6 +44,7 @@ def run_once(case):
                 "plan_has_every_task": set(case["plan"]) <= set(plan),
                 "final_statuses": all(final.get(t) == s for t, s in zip(case["plan"], case["final"])),
                 "right_proposal": proposals == ([case["proposal"]] if case["proposal"] else []),
+                "right_unchecked": plan.count("none") == case.get("unchecked", plan.count("none")),
                 "letter_covers_tasks": all(word in letter for word in case["letter"]),
             }}
 
@@ -73,7 +77,7 @@ def main():
         rows = [r for r in results if r["case"] == case["name"]]
         good = sum(all(r["checks"].values()) for r in rows)
         say("green" if good == len(rows) else "red", f"Email {case['name']}: đạt đủ các mục {good}/{len(rows)} lần")
-    (HERE / "plan-results.json").write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    (HERE / f"plan-results{VERSION}.json").write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

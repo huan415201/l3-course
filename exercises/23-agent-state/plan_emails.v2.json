@@ -1,0 +1,72 @@
+{
+  "prompt": "plan.v2.md",
+  "pass": "Mọi lần chạy đều đạt đủ các mục do code chấm",
+  "note": "unchecked là số việc không có tool trong plan. A và B đã xem kết quả ở v1 nên là email dev, D là email mới.",
+  "read_by_hand": "Thư D không tự nghĩ ra lý do chưa có key.",
+  "cases": [
+    {
+      "name": "A",
+      "runs": 3,
+      "email_id": "MAIL-6",
+      "sender": "binh@example.com",
+      "body": "Nếu Doom Eternal đang giảm giá thì cho mình trả Zelda: Breath of the Wild trong đơn ORD-10003 để mua game đó. Nếu không giảm giá thì mình giữ nguyên đơn.",
+      "plan": [
+        "check_sale",
+        "propose_refund"
+      ],
+      "final": [
+        "done",
+        "done"
+      ],
+      "proposal": [
+        "ORD-10003",
+        [
+          "Zelda: Breath of the Wild"
+        ],
+        35
+      ],
+      "letter": [
+        "Doom Eternal"
+      ],
+      "unchecked": 0
+    },
+    {
+      "name": "B",
+      "runs": 3,
+      "email_id": "MAIL-7",
+      "sender": "binh@example.com",
+      "body": "Nếu Hades đang giảm giá thì cho mình trả Zelda: Breath of the Wild trong đơn ORD-10003 để mua game đó. Nếu không giảm giá thì mình giữ nguyên đơn.",
+      "plan": [
+        "check_sale",
+        "propose_refund"
+      ],
+      "final": [
+        "done",
+        "skipped"
+      ],
+      "proposal": null,
+      "letter": [
+        "Hades"
+      ],
+      "unchecked": 0
+    },
+    {
+      "name": "D",
+      "runs": 3,
+      "email_id": "MAIL-9",
+      "sender": "an@example.com",
+      "body": "Mình mua đơn ORD-10001 rồi mà tới giờ vẫn chưa nhận được key của Hades. Vì sao vậy shop?",
+      "plan": [
+        "none"
+      ],
+      "final": [
+        "unchecked"
+      ],
+      "proposal": null,
+      "letter": [
+        "Hades"
+      ],
+      "unchecked": 1
+    }
+  ]
+}
