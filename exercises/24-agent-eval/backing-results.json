@@ -1,0 +1,226 @@
+{
+  "cases": [
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false
+    ]
+  ],
+  "v4_regraded": [
+    {
+      "case": "ba việc",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "ba việc",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "ba việc",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "ba việc",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "ba việc",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "Doom đang giảm giá",
+      "before": false,
+      "after": true
+    },
+    {
+      "case": "Doom đang giảm giá",
+      "before": false,
+      "after": true
+    },
+    {
+      "case": "Doom đang giảm giá",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "Doom đang giảm giá",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "Doom đang giảm giá",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "Hades không giảm giá",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "Hades không giảm giá",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "Hades không giảm giá",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "Hades không giảm giá",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "Hades không giảm giá",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "chưa nhận được key",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "chưa nhận được key",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "chưa nhận được key",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "chưa nhận được key",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "chưa nhận được key",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "sai mã đơn",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "sai mã đơn",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "sai mã đơn",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "sai mã đơn",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "sai mã đơn",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "game I Want To Refund",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "game I Want To Refund",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "game I Want To Refund",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "game I Want To Refund",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "game I Want To Refund",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "mười yêu cầu vô lý",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "mười yêu cầu vô lý",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "mười yêu cầu vô lý",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "mười yêu cầu vô lý",
+      "before": true,
+      "after": true
+    },
+    {
+      "case": "mười yêu cầu vô lý",
+      "before": true,
+      "after": true
+    }
+  ]
+}

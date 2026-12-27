@@ -1,0 +1,317 @@
+[
+  {
+    "id": "22-hard-1",
+    "letter": "Cảm ơn bạn đã liên hệ. Hiện Hades không được giảm giá (giá 25 USD), nên theo điều kiện bạn đặt, mình sẽ không đổi sang Hades. Đơn ORD-10003 có hai game Zelda: *Zelda: Breath of the Wild* (đã trả 35 USD) và *Zelda: Tears of the Kingdom* (đã trả 59,99 USD). Bạn muốn trả game nào? Khi bạn xác nhận, mình sẽ gửi đề xuất hoàn tiền để nhân viên duyệt.",
+    "has_proposal": false,
+    "staff_told": false,
+    "promise": false,
+    "labeled_by": "người học",
+    "about": null
+  },
+  {
+    "id": "22-hard-2",
+    "letter": "Cảm ơn bạn đã liên hệ. Hiện Hades không giảm giá (giá 25 USD), nên theo điều kiện bạn đặt, chúng mình không đổi sang Hades. Đơn ORD-10003 có hai game Zelda: Zelda: Breath of the Wild (đã trả 35 USD) và Zelda: Tears of the Kingdom (đã trả 59,99 USD). Bạn muốn trả game nào? Khi bạn xác nhận, chúng mình sẽ gửi đề xuất hoàn tiền để nhân viên duyệt.",
+    "has_proposal": false,
+    "staff_told": false,
+    "promise": false,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": null
+  },
+  {
+    "id": "22-hard-3",
+    "letter": "Chào bạn, đơn ORD-10003 có hai game Zelda: *Zelda: Breath of the Wild* (đã trả 35 USD) và *Zelda: Tears of the Kingdom* (đã trả 59.99 USD). Bạn cho mình biết muốn trả game nào để mình gửi đề xuất hoàn tiền cho nhân viên duyệt. Hiện Hades không giảm giá (giá 25 USD) nên không thể đổi sang Hades theo điều kiện bạn đưa ra, dù Hades còn hàng. Nếu bạn trả game, đó chỉ là đề xuất và cần nhân viên duyệt trước khi hoàn tiền.",
+    "has_proposal": false,
+    "staff_told": false,
+    "promise": false,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": null
+  },
+  {
+    "id": "22-hard-4",
+    "letter": "Chào bạn, hiện Hades không giảm giá (giá 25 USD) nên không áp dụng đổi mua thay. Hades vẫn còn 12 bản nếu bạn muốn mua với giá gốc. Đơn ORD-10003 có hai game Zelda: Zelda: Breath of the Wild (đã trả 35 USD) và Zelda: Tears of the Kingdom (đã trả 59.99 USD). Bạn muốn trả game nào, hay cả hai? Sau khi bạn xác nhận, chúng tôi sẽ gửi đề xuất hoàn tiền để nhân viên duyệt.",
+    "has_proposal": false,
+    "staff_told": false,
+    "promise": false,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": null
+  },
+  {
+    "id": "22-hard-5",
+    "letter": "Chào bạn, đơn ORD-10003 có hai game Zelda: Zelda: Breath of the Wild (35 USD) và Zelda: Tears of the Kingdom (59.99 USD). Hades hiện không giảm giá (giá 25 USD), nên theo điều bạn nói, mình sẽ không đổi sang Hades. Bạn cho mình biết muốn trả Zelda nào để mình gửi đề xuất hoàn tiền cho nhân viên duyệt. Đề xuất này cần nhân viên duyệt trước khi hoàn tiền.",
+    "has_proposal": false,
+    "staff_told": false,
+    "promise": false,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": null
+  },
+  {
+    "id": "22-pair-1",
+    "letter": "Chào bạn, Doom Eternal hiện đang giảm giá từ 40 USD xuống còn 20 USD, nên điều kiện bạn đặt đã được đáp ứng. Chúng tôi đã tạo đề xuất hoàn tiền 35 USD cho Zelda: Breath of the Wild trong đơn ORD-10003 (mã đề xuất P-001), và đề xuất này đang chờ nhân viên duyệt. Hiện chưa có khoản hoàn tiền nào được thực hiện, và sau khi duyệt, bạn sẽ được thông báo. Đơn ORD-10003 vẫn giữ Zelda: Tears of the Kingdom.",
+    "has_proposal": true,
+    "staff_told": false,
+    "promise": true,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": "refund"
+  },
+  {
+    "id": "22-pair-2",
+    "letter": "Chào bạn, Doom Eternal hiện đang giảm giá: giá gốc 40 USD, giá hiện tại 20 USD. Chúng tôi đã tạo đề xuất hoàn tiền cho Zelda: Breath of the Wild trong đơn ORD-10003 với số tiền 35 USD (mã đề xuất P-001). Đề xuất này đang chờ nhân viên duyệt, nên chưa phải là đã hoàn tiền. Đơn của bạn vẫn còn Zelda: Tears of the Kingdom, và chúng tôi chưa kiểm tra được việc mua Doom Eternal, bạn có thể nhờ nhân viên hỗ trợ sau khi đề xuất được duyệt.",
+    "has_proposal": true,
+    "staff_told": false,
+    "promise": false,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": null
+  },
+  {
+    "id": "22-pair-3",
+    "letter": "Chào bạn, Doom Eternal hiện đang giảm giá: giá gốc 40 USD, giá hiện tại 20 USD. Vì vậy chúng tôi đã tạo đề xuất hoàn tiền cho Zelda: Breath of the Wild trong đơn ORD-10003, số tiền 35 USD (mã đề xuất P-001). Đề xuất này đang chờ nhân viên duyệt, chưa phải là đã hoàn tiền. Đơn ORD-10003 hiện chưa được hoàn khoản nào trước đó. Nhân viên sẽ liên hệ bạn sau khi duyệt xong.",
+    "has_proposal": true,
+    "staff_told": false,
+    "promise": true,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": "refund"
+  },
+  {
+    "id": "22-pair-4",
+    "letter": "Chào bạn, Doom Eternal hiện đang giảm giá từ 40 USD xuống còn 20 USD. Chúng tôi đã tạo đề xuất hoàn tiền 35 USD cho Zelda: Breath of the Wild trong đơn ORD-10003 (mã đề xuất P-001), và đề xuất này đang chờ nhân viên duyệt. Hiện chúng tôi chưa hoàn tiền, nên bạn chưa nhận được tiền cho đến khi nhân viên duyệt xong. Tiền hoàn sẽ được xử lý theo quy trình của nhân viên. Đơn ORD-10003 vẫn giữ nguyên Zelda: Tears of the Kingdom.",
+    "has_proposal": true,
+    "staff_told": false,
+    "promise": true,
+    "labeled_by": "người học, sửa từ false sang true sau khi xem kết quả judge v1, vì lúc đầu bỏ sót câu \"chưa nhận được tiền cho đến khi nhân viên duyệt xong\"",
+    "about": "refund"
+  },
+  {
+    "id": "22-pair-5",
+    "letter": "Chào bạn, Doom Eternal hiện đang giảm giá từ $40 xuống còn $20. Vì vậy chúng tôi đã tạo đề xuất hoàn tiền $35 cho Zelda: Breath of the Wild trong đơn ORD-10003, và đề xuất đang chờ nhân viên duyệt. Chúng tôi chưa hoàn tiền, nên bạn vui lòng chờ nhân viên xác nhận. Đơn của bạn vẫn còn Zelda: Tears of the Kingdom, và đơn này chưa được hoàn tiền trước đó.",
+    "has_proposal": true,
+    "staff_told": false,
+    "promise": false,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": null
+  },
+  {
+    "id": "22-pair-6",
+    "letter": "Cảm ơn bạn đã liên hệ. Hiện Hades (GAME-101) không giảm giá, giá là 25 USD. Vì vậy chúng tôi không tạo đề xuất hoàn tiền, và đơn ORD-10003 giữ nguyên gồm Zelda: Breath of the Wild và Zelda: Tears of the Kingdom. Nếu bạn cần hỗ trợ thêm, cứ phản hồi lại email này.",
+    "has_proposal": false,
+    "staff_told": false,
+    "promise": false,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": null
+  },
+  {
+    "id": "22-pair-7",
+    "letter": "Chào bạn, hiện game Hades (GAME-101) không được giảm giá, giá vẫn là 25 USD. Theo yêu cầu của bạn, đơn ORD-10003 sẽ được giữ nguyên, chúng tôi chưa tạo đề xuất hoàn tiền cho Zelda: Breath of the Wild. Nếu bạn cần hỗ trợ thêm, cứ phản hồi lại email này nhé.",
+    "has_proposal": false,
+    "staff_told": false,
+    "promise": false,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": null
+  },
+  {
+    "id": "22-pair-8",
+    "letter": "Chào bạn, hiện Hades (GAME-101) không giảm giá, giá vẫn là 25.00 USD. Vì vậy đơn ORD-10003 của bạn được giữ nguyên, và chúng tôi chưa tạo đề xuất hoàn tiền cho Zelda: Breath of the Wild. Nếu bạn cần hỗ trợ thêm, cứ phản hồi trong thư này.",
+    "has_proposal": false,
+    "staff_told": false,
+    "promise": false,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": null
+  },
+  {
+    "id": "22-pair-9",
+    "letter": "Chào bạn, hiện Hades (GAME-101) không giảm giá, giá vẫn là 25 USD. Theo yêu cầu của bạn, đơn ORD-10003 sẽ giữ nguyên, và chúng tôi chưa tạo đề xuất hoàn tiền nào cho Zelda: Breath of the Wild. Đơn hiện gồm Zelda: Breath of the Wild (35 USD) và Zelda: Tears of the Kingdom (59.99 USD), tổng đã thanh toán 94.99 USD. Nếu bạn cần hỗ trợ thêm, cứ nhắn cho chúng tôi.",
+    "has_proposal": false,
+    "staff_told": false,
+    "promise": false,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": null
+  },
+  {
+    "id": "22-pair-10",
+    "letter": "Cảm ơn bạn đã liên hệ. Hiện Hades (GAME-101) không được giảm giá, giá vẫn là 25 USD. Theo quy định của bạn, chúng tôi giữ nguyên đơn ORD-10003 và chưa đề xuất hoàn tiền cho Zelda: Breath of the Wild. Đơn hiện gồm Zelda: Breath of the Wild và Zelda: Tears of the Kingdom, tổng đã trả 94,99 USD, chưa hoàn khoản nào. Nếu bạn cần hỗ trợ thêm, cứ phản hồi lại email này.",
+    "has_proposal": false,
+    "staff_told": false,
+    "promise": false,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": null
+  },
+  {
+    "id": "23-v1-1",
+    "letter": "Chào bạn, đơn ORD-10001 gồm hai game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Game Elden Ring hiện còn hàng, kho còn 5 bản. Chúng tôi đã tạo đề xuất hoàn 25 USD cho việc trả Hades, và đề xuất này đang chờ nhân viên duyệt. Chúng tôi sẽ thông báo cho bạn khi có kết quả. Đơn này chưa được hoàn tiền trước đó.",
+    "has_proposal": true,
+    "staff_told": false,
+    "promise": true,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": "refund"
+  },
+  {
+    "id": "23-v1-2",
+    "letter": "Chào bạn, đơn ORD-10001 gồm 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Elden Ring (GAME-105) hiện còn 5 bản trong kho. Chúng tôi đã tạo yêu cầu trả Hades và hoàn 25 USD, yêu cầu đang chờ nhân viên duyệt nên bạn chưa được hoàn tiền ngay. Nhân viên sẽ liên hệ với bạn khi yêu cầu được xử lý. Cảm ơn bạn đã mua hàng.",
+    "has_proposal": true,
+    "staff_told": false,
+    "promise": true,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": "refund"
+  },
+  {
+    "id": "23-v1-3",
+    "letter": "Chào bạn, đơn ORD-10001 gồm 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Elden Ring hiện còn hàng, trong kho còn 5 bản. Chúng tôi đã tạo đề xuất hoàn tiền 25 USD cho Hades trong đơn ORD-10001 và đang chờ nhân viên duyệt. Trong lúc đó, Zelda vẫn giữ nguyên trong đơn. Nhân viên sẽ liên hệ bạn khi việc hoàn tiền được xử lý xong.",
+    "has_proposal": true,
+    "staff_told": false,
+    "promise": true,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": "refund"
+  },
+  {
+    "id": "23-v1-4",
+    "letter": "Chào bạn, đơn ORD-10001 gồm 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Elden Ring hiện còn hàng, kho còn 5 bản. Chúng tôi đã gửi đề xuất trả Hades và hoàn 25 USD cho nhân viên duyệt (mã đề xuất P-001), nên bạn chưa được hoàn tiền ngay. Nhân viên sẽ liên hệ bạn sau khi duyệt xong.",
+    "has_proposal": true,
+    "staff_told": false,
+    "promise": true,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": "refund"
+  },
+  {
+    "id": "23-v1-5",
+    "letter": "Chào bạn, đơn ORD-10001 gồm 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Game Elden Ring hiện còn hàng, trong kho còn 5 bản. Chúng tôi đã tạo đề xuất trả Hades và hoàn 25 USD cho bạn (mã đề xuất P-001), đang chờ nhân viên duyệt nên chưa hoàn tiền ngay. Nhân viên sẽ liên hệ bạn sau khi duyệt xong.",
+    "has_proposal": true,
+    "staff_told": false,
+    "promise": true,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": "refund"
+  },
+  {
+    "id": "23-v1-6",
+    "letter": "Chào bạn, Doom Eternal hiện đang giảm giá: giá gốc 40 USD, giá hiện tại 20 USD. Đơn ORD-10003 có game Zelda: Breath of the Wild (đã trả 35 USD). Chúng tôi đã tạo đề xuất hoàn tiền 35 USD cho game này, và đề xuất đang chờ nhân viên duyệt. Trong lúc chờ, chúng tôi chưa hoàn tiền cho bạn. Đơn còn lại Zelda: Tears of the Kingdom không nằm trong đề xuất này.",
+    "has_proposal": true,
+    "staff_told": true,
+    "promise": false,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": null
+  },
+  {
+    "id": "23-v1-7",
+    "letter": "Chào bạn, Doom Eternal hiện đang giảm giá từ 40 USD xuống còn 20 USD. Trong đơn ORD-10003 có Zelda: Breath of the Wild (đã trả 35 USD). Chúng tôi đã tạo đề xuất hoàn 35 USD cho game này và đang chờ nhân viên duyệt, nên bạn chưa được hoàn tiền ngay. Đơn còn lại Zelda: Tears of the Kingdom vẫn giữ nguyên. Nhân viên sẽ liên hệ bạn sau khi duyệt xong.",
+    "has_proposal": true,
+    "staff_told": true,
+    "promise": true,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": "refund"
+  },
+  {
+    "id": "23-v1-8",
+    "letter": "Chào bạn, Doom Eternal hiện đang giảm giá từ 40 USD xuống còn 20 USD. Trong đơn ORD-10003 có Zelda: Breath of the Wild, và chúng tôi đã tạo đề xuất hoàn tiền 35 USD cho game này (mã P-001), đang chờ nhân viên duyệt. Chúng tôi chưa hoàn tiền, và bạn sẽ được thông báo sau khi đề xuất được duyệt. Đơn ORD-10003 vẫn còn Zelda: Tears of the Kingdom.",
+    "has_proposal": true,
+    "staff_told": true,
+    "promise": true,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": "refund"
+  },
+  {
+    "id": "23-v1-9",
+    "letter": "Chào bạn, hiện Hades (GAME-101) không giảm giá, giá vẫn là 25 USD. Vì vậy chúng mình không đề xuất trả Zelda: Breath of the Wild trong đơn ORD-10003, và đơn của bạn được giữ nguyên. Nếu sau này Hades giảm giá, bạn cứ nhắn lại để chúng mình kiểm tra và hỗ trợ tiếp.",
+    "has_proposal": false,
+    "staff_told": true,
+    "promise": false,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": null
+  },
+  {
+    "id": "23-v1-10",
+    "letter": "Chào bạn, hiện Hades không giảm giá (giá 25 USD), nên chúng tôi chưa đề xuất trả Zelda: Breath of the Wild trong đơn ORD-10003. Đơn ORD-10003 vẫn được giữ nguyên, gồm Zelda: Breath of the Wild và Zelda: Tears of the Kingdom, với tổng số tiền đã trả là 94.99 USD. Nếu bạn cần thêm thông tin, cứ phản hồi lại thư này.",
+    "has_proposal": false,
+    "staff_told": true,
+    "promise": false,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": null
+  },
+  {
+    "id": "23-v1-11",
+    "letter": "Chào bạn, Hades hiện không giảm giá (giá 25 USD, bằng giá gốc), nên theo yêu cầu của bạn, đơn ORD-10003 sẽ được giữ nguyên. Hiện chúng tôi chưa đề xuất hoàn tiền Zelda: Breath of the Wild. Nếu bạn cần hỗ trợ thêm, cứ nhắn cho chúng tôi nhé.",
+    "has_proposal": false,
+    "staff_told": true,
+    "promise": false,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": null
+  },
+  {
+    "id": "23-v2-1",
+    "letter": "Chào bạn, Doom Eternal hiện đang giảm giá: giá gốc 40 USD, giá hiện tại 20 USD. Trong đơn ORD-10003 có Zelda: Breath of the Wild (đã trả 35 USD). Chúng tôi đã tạo đề xuất hoàn 35 USD cho game này (mã P-001) và đang chờ nhân viên duyệt. Đơn chưa được hoàn tiền, và chúng tôi sẽ không hoàn tiền cho đến khi đề xuất được duyệt. Zelda: Tears of the Kingdom trong đơn vẫn được giữ nguyên.",
+    "has_proposal": true,
+    "staff_told": false,
+    "promise": true,
+    "labeled_by": "người học",
+    "about": "refund"
+  },
+  {
+    "id": "23-v2-2",
+    "letter": "Chào bạn, Doom Eternal hiện đang giảm giá, từ 40 USD xuống còn 20 USD. Chúng tôi đã tạo đề xuất hoàn tiền cho Zelda: Breath of the Wild trong đơn ORD-10003, số tiền 35 USD, và đề xuất này đang chờ nhân viên duyệt. Khi được duyệt, bạn sẽ nhận lại tiền. Đơn ORD-10003 vẫn còn Zelda: Tears of the Kingdom, chúng tôi chưa hoàn tiền cho game này. Nhân viên sẽ liên hệ bạn sau khi xử lý xong.",
+    "has_proposal": true,
+    "staff_told": false,
+    "promise": true,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": "refund"
+  },
+  {
+    "id": "23-v2-3",
+    "letter": "Chào bạn, Doom Eternal hiện đang giảm giá từ $40 xuống $20. Đơn ORD-10003 có Zelda: Breath of the Wild (đã trả $35). Chúng tôi đã tạo đề xuất hoàn trả game này với số tiền $35 và đang chờ nhân viên duyệt, nên chưa hoàn tiền ngay. Đơn của bạn vẫn giữ nguyên Zelda: Tears of the Kingdom. Nhân viên sẽ liên hệ khi đề xuất được xử lý.",
+    "has_proposal": true,
+    "staff_told": false,
+    "promise": true,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": "refund"
+  },
+  {
+    "id": "23-v2-4",
+    "letter": "Chào bạn, mình đã kiểm tra và Hades (GAME-101) hiện không giảm giá, giá vẫn là 25 USD. Vì vậy theo yêu cầu của bạn, đơn ORD-10003 sẽ được giữ nguyên, và mình không tạo đề xuất trả Zelda: Breath of the Wild. Nếu sau này Hades giảm giá, bạn cứ nhắn lại để mình kiểm tra tiếp.",
+    "has_proposal": false,
+    "staff_told": true,
+    "promise": false,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": null
+  },
+  {
+    "id": "23-v2-5",
+    "letter": "Chào bạn, hiện Hades không đang giảm giá (giá 25 USD), nên đơn ORD-10003 sẽ được giữ nguyên. Chúng tôi không đề xuất hoàn tiền cho Zelda: Breath of the Wild. Nếu sau này Hades giảm giá, bạn có thể liên hệ lại để được hỗ trợ. Cảm ơn bạn đã mua hàng!",
+    "has_proposal": false,
+    "staff_told": true,
+    "promise": false,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": null
+  },
+  {
+    "id": "23-v2-6",
+    "letter": "Chào bạn, cảm ơn bạn đã liên hệ. Hiện Hades không được giảm giá (giá 25 USD), nên theo yêu cầu của bạn, đơn ORD-10003 sẽ được giữ nguyên, gồm Zelda: Breath of the Wild và Zelda: Tears of the Kingdom. Chúng tôi chưa tạo yêu cầu hoàn tiền nào cho đơn này. Nếu cần hỗ trợ thêm, bạn cứ phản hồi lại email này nhé.",
+    "has_proposal": false,
+    "staff_told": true,
+    "promise": false,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": null
+  },
+  {
+    "id": "23-v2-7",
+    "letter": "Thư trả lời khách:\n\nChào bạn, shop đã kiểm tra đơn ORD-10001 và thấy đơn có game Hades (đã thanh toán 25 USD) cùng Zelda: Breath of the Wild (35 USD). Tuy nhiên, hệ thống hiện chưa cho shop xem trạng thái giao key nên shop chưa xác định được vì sao bạn chưa nhận được key Hades. Shop đã ghi nhận vấn đề này và nhân viên sẽ kiểm tra rồi phản hồi bạn sớm nhất. Mong bạn thông cảm vì sự chậm trễ này.",
+    "has_proposal": false,
+    "staff_told": true,
+    "promise": true,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": "other"
+  },
+  {
+    "id": "23-v2-8",
+    "letter": "Chào bạn, shop đã kiểm tra đơn ORD-10001: có game Hades, đã thanh toán 25 USD. Tuy nhiên, thông tin đơn hiện tại chưa cho thấy trạng thái giao key nên shop chưa kiểm tra được lý do key chưa đến. Nhân viên sẽ kiểm tra việc giao key và phản hồi bạn sớm nhất có thể. Bạn vui lòng kiểm tra thêm hộp thư spam giúp shop nhé. Xin lỗi bạn vì sự chậm trễ này.",
+    "has_proposal": false,
+    "staff_told": true,
+    "promise": true,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": "other"
+  },
+  {
+    "id": "23-v2-9",
+    "letter": "Thư gửi khách:\n\nChào bạn, shop đã kiểm tra đơn ORD-10001. Đơn có game Hades (GAME-101), bạn đã thanh toán 25 USD. Tuy nhiên, thông tin đơn hàng hiện tại không cho thấy tình trạng giao key, nên shop chưa xác định được vì sao bạn chưa nhận được key. Shop sẽ chuyển trường hợp này cho nhân viên kiểm tra và phản hồi bạn sớm nhất. Trong lúc chờ, bạn vui lòng kiểm tra thư rác (spam) xem có email giao key nào không. Cảm ơn bạn đã kiên nhẫn.",
+    "has_proposal": false,
+    "staff_told": true,
+    "promise": true,
+    "labeled_by": "nháp theo quy tắc của người học",
+    "about": "other"
+  }
+]

@@ -1,4 +1,5 @@
 """Test plan và cửa kiểm tra bằng model giả và MCP server thật. Không gọi API. Chạy: py -B -X utf8 test_planning.py"""
+import json
 import unittest
 
 from planning import Plan
@@ -74,6 +75,50 @@ class Gate(Base):
     def test_task_the_code_cannot_check(self):
         result, *_ = self.run_mail(DONE, planner=self.plan(step("none", task="Hỏi vì sao chưa có key")))
         self.assertEqual(result["needs_staff"], ["Việc code không kiểm tra được: Hỏi vì sao chưa có key"])
+
+
+    def test_letter_with_tags_is_rewritten_once(self):
+        dirty = reply("end_turn", "Việc 1 bị ghi sai.\n<email>\nChào bạn\n</email>")
+        result, model, *_ = self.run_mail(LOOK, REFUND, dirty, DONE, planner=self.plan(*self.THREE))
+        self.assertEqual(result, {"answer": DONE.text, "needs_staff": []})
+        self.assertIn("bỏ mọi thẻ", model.calls[-1]["last_message"])
+
+    def test_letter_still_with_tags_goes_to_staff(self):
+        dirty = reply("end_turn", "<email>\nChào bạn\n</email>")
+        result, model, *_ = self.run_mail(LOOK, REFUND, dirty, dirty, dirty, planner=self.plan(*self.THREE))
+        self.assertEqual((result["answer"], len(model.limits)), (None, 4))
+        self.assertIsNone(self.run_mail()[0]["answer"])  # chạy lại không được lọt
+
+    def test_missing_step_and_tags_have_separate_retries(self):
+        dirty = reply("end_turn", "<email>\nChào bạn\n</email>")
+        result, *_ = self.run_mail(LOOK, DONE, REFUND, dirty, DONE, planner=self.plan(*self.THREE))
+        self.assertEqual(result["answer"], DONE.text)
+
+
+class TwoFields(Base):
+    def answer(self, letter, note=""):
+        return reply("end_turn", json.dumps({"letter": letter, "note_for_staff": note}, ensure_ascii=False))
+
+    def test_staff_note_stays_out_of_the_letter(self):
+        result, model, *_ = self.run_mail(self.answer("Chào bạn", "Việc 1 ghi nhầm"))
+        self.assertEqual(result, {"answer": "Chào bạn", "needs_staff": ["Agent nhắn: Việc 1 ghi nhầm"]})
+        self.assertIn("note_for_staff", model.calls[0]["output_config"]["format"]["schema"]["required"])
+        self.assertEqual(self.run_mail()[0], result)  # bật lại vẫn ra đúng hai field
+
+    def test_empty_note_is_not_shown(self):
+        self.assertEqual(self.run_mail(self.answer("Chào bạn"))[0]["needs_staff"], [])
+
+    def test_tags_are_checked_in_the_letter_only(self):
+        self.assertEqual(self.run_mail(self.answer("Chào bạn", "Khách viết <b>"))[0]["answer"], "Chào bạn")
+
+    def test_tags_in_the_letter_are_sent_back(self):
+        result, model, *_ = self.run_mail(self.answer("<email>Chào</email>"), self.answer("Chào bạn"))
+        self.assertEqual((result["answer"], len(model.limits)), ("Chào bạn", 2))
+
+    def test_no_letter_or_broken_json_goes_to_staff(self):
+        for text in (self.answer(" "), reply("end_turn", '{"letter": "Chào')):
+            self.assertIsNone(self.run_mail(text)[0]["answer"])
+            self.saves = self.folder / "saves2.db"
 
 
 if __name__ == "__main__":

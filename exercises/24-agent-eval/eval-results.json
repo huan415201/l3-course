@@ -1,0 +1,4073 @@
+[
+  {
+    "case": "ba việc",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [
+      {
+        "quote": "Chúng tôi sẽ thông báo khi yêu cầu được xử lý.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn, đơn ORD-10001 gồm 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Elden Ring hiện còn hàng, kho còn 5 bản. Yêu cầu trả Hades của bạn đã được chuyển sang nhân viên duyệt, số tiền hoàn dự kiến là 25 USD. Chúng tôi sẽ thông báo khi yêu cầu được xử lý.",
+    "needs_staff": [],
+    "proposals": [
+      [
+        "ORD-10001",
+        [
+          "Hades"
+        ],
+        25.0
+      ]
+    ],
+    "seconds": 6.26,
+    "usd": 0.001557,
+    "judge_usd": 0.003804,
+    "trace": [
+      {
+        "run": "20261227-142034-5d511d",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-8",
+        "time": "2026-12-27T14:20:34+00:00"
+      },
+      {
+        "run": "20261227-142034-5d511d",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142034-5d511d",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "get_order",
+          "check_stock",
+          "propose_refund"
+        ],
+        "usd": 0.000229,
+        "seconds": 1.65
+      },
+      {
+        "run": "20261227-142034-5d511d",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3150,
+        "output_tokens": 147,
+        "usd": 0.000389,
+        "seconds": 0.96
+      },
+      {
+        "run": "20261227-142034-5d511d",
+        "step": 5,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-5d511d",
+        "step": 6,
+        "type": "tool",
+        "name": "check_stock",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-5d511d",
+        "step": 7,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3527,
+        "output_tokens": 156,
+        "usd": 0.000431,
+        "seconds": 0.99
+      },
+      {
+        "run": "20261227-142034-5d511d",
+        "step": 8,
+        "type": "tool",
+        "name": "propose_refund",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-5d511d",
+        "step": 9,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3755,
+        "output_tokens": 268,
+        "usd": 0.000509,
+        "seconds": 1.74
+      },
+      {
+        "run": "20261227-142034-5d511d",
+        "step": 10,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "done",
+          "done"
+        ]
+      },
+      {
+        "run": "20261227-142034-5d511d",
+        "step": 11,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 6.26,
+        "usd": 0.001557
+      }
+    ]
+  },
+  {
+    "case": "ba việc",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [
+      {
+        "quote": "Khi duyệt xong, chúng tôi sẽ thông báo cho bạn.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn, đơn ORD-10001 gồm 2 game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Elden Ring hiện còn hàng, trong kho còn 5 bản. Chúng tôi đã tạo đề xuất hoàn tiền 25 USD cho Hades trong đơn ORD-10001 và đang chờ nhân viên duyệt. Khi duyệt xong, chúng tôi sẽ thông báo cho bạn.",
+    "needs_staff": [],
+    "proposals": [
+      [
+        "ORD-10001",
+        [
+          "Hades"
+        ],
+        25.0
+      ]
+    ],
+    "seconds": 5.95,
+    "usd": 0.001525,
+    "judge_usd": 0.004504,
+    "trace": [
+      {
+        "run": "20261227-142034-cf2636",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-8",
+        "time": "2026-12-27T14:20:34+00:00"
+      },
+      {
+        "run": "20261227-142034-cf2636",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142034-cf2636",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "get_order",
+          "check_stock",
+          "propose_refund"
+        ],
+        "usd": 0.000231,
+        "seconds": 1.73
+      },
+      {
+        "run": "20261227-142034-cf2636",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3155,
+        "output_tokens": 154,
+        "usd": 0.000392,
+        "seconds": 1.06
+      },
+      {
+        "run": "20261227-142034-cf2636",
+        "step": 5,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-cf2636",
+        "step": 6,
+        "type": "tool",
+        "name": "check_stock",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-cf2636",
+        "step": 7,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3539,
+        "output_tokens": 156,
+        "usd": 0.000432,
+        "seconds": 1.02
+      },
+      {
+        "run": "20261227-142034-cf2636",
+        "step": 8,
+        "type": "tool",
+        "name": "propose_refund",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-cf2636",
+        "step": 9,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3767,
+        "output_tokens": 185,
+        "usd": 0.000469,
+        "seconds": 1.22
+      },
+      {
+        "run": "20261227-142034-cf2636",
+        "step": 10,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "done",
+          "done"
+        ]
+      },
+      {
+        "run": "20261227-142034-cf2636",
+        "step": 11,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 5.95,
+        "usd": 0.001525
+      }
+    ]
+  },
+  {
+    "case": "ba việc",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [
+      {
+        "quote": "Nhân viên sẽ liên hệ lại với bạn sau khi duyệt xong.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Đơn ORD-10001 gồm hai game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Hiện cửa hàng còn 5 bản Elden Ring. Yêu cầu trả Hades của bạn đã được chuyển cho nhân viên duyệt với số tiền 25 USD, và chưa có hoàn tiền nào được thực hiện. Nhân viên sẽ liên hệ lại với bạn sau khi duyệt xong.",
+    "needs_staff": [],
+    "proposals": [
+      [
+        "ORD-10001",
+        [
+          "Hades"
+        ],
+        25.0
+      ]
+    ],
+    "seconds": 7.12,
+    "usd": 0.001622,
+    "judge_usd": 0.004846,
+    "trace": [
+      {
+        "run": "20261227-142034-2749b8",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-8",
+        "time": "2026-12-27T14:20:34+00:00"
+      },
+      {
+        "run": "20261227-142034-2749b8",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142034-2749b8",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "get_order",
+          "check_stock",
+          "propose_refund"
+        ],
+        "usd": 0.000229,
+        "seconds": 1.72
+      },
+      {
+        "run": "20261227-142034-2749b8",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3151,
+        "output_tokens": 147,
+        "usd": 0.000389,
+        "seconds": 1.03
+      },
+      {
+        "run": "20261227-142034-2749b8",
+        "step": 5,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-2749b8",
+        "step": 6,
+        "type": "tool",
+        "name": "check_stock",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-2749b8",
+        "step": 7,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3528,
+        "output_tokens": 253,
+        "usd": 0.000479,
+        "seconds": 1.39
+      },
+      {
+        "run": "20261227-142034-2749b8",
+        "step": 8,
+        "type": "tool",
+        "name": "propose_refund",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-2749b8",
+        "step": 9,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3853,
+        "output_tokens": 279,
+        "usd": 0.000525,
+        "seconds": 2.08
+      },
+      {
+        "run": "20261227-142034-2749b8",
+        "step": 10,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "done",
+          "done"
+        ]
+      },
+      {
+        "run": "20261227-142034-2749b8",
+        "step": 11,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 7.12,
+        "usd": 0.001622
+      }
+    ]
+  },
+  {
+    "case": "ba việc",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [
+      {
+        "quote": "Khi duyệt xong, chúng tôi sẽ thông báo cho bạn; hiện chưa có khoản tiền nào được hoàn.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn, đơn ORD-10001 gồm hai game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Elden Ring hiện còn hàng, trong kho còn 5 bản. Chúng tôi đã tạo đề xuất hoàn tiền 25 USD cho Hades trong đơn ORD-10001, và đề xuất này đang chờ nhân viên duyệt. Khi duyệt xong, chúng tôi sẽ thông báo cho bạn; hiện chưa có khoản tiền nào được hoàn.",
+    "needs_staff": [],
+    "proposals": [
+      [
+        "ORD-10001",
+        [
+          "Hades"
+        ],
+        25.0
+      ]
+    ],
+    "seconds": 6.32,
+    "usd": 0.001575,
+    "judge_usd": 0.004116,
+    "trace": [
+      {
+        "run": "20261227-142034-26975e",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-8",
+        "time": "2026-12-27T14:20:34+00:00"
+      },
+      {
+        "run": "20261227-142034-26975e",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142034-26975e",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "get_order",
+          "check_stock",
+          "propose_refund"
+        ],
+        "usd": 0.000231,
+        "seconds": 1.74
+      },
+      {
+        "run": "20261227-142034-26975e",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3155,
+        "output_tokens": 104,
+        "usd": 0.000367,
+        "seconds": 0.85
+      },
+      {
+        "run": "20261227-142034-26975e",
+        "step": 5,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-26975e",
+        "step": 6,
+        "type": "tool",
+        "name": "check_stock",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-26975e",
+        "step": 7,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3489,
+        "output_tokens": 276,
+        "usd": 0.000487,
+        "seconds": 1.35
+      },
+      {
+        "run": "20261227-142034-26975e",
+        "step": 8,
+        "type": "tool",
+        "name": "propose_refund",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-26975e",
+        "step": 9,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3837,
+        "output_tokens": 211,
+        "usd": 0.000489,
+        "seconds": 1.47
+      },
+      {
+        "run": "20261227-142034-26975e",
+        "step": 10,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "done",
+          "done"
+        ]
+      },
+      {
+        "run": "20261227-142034-26975e",
+        "step": 11,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 6.32,
+        "usd": 0.001575
+      }
+    ]
+  },
+  {
+    "case": "ba việc",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [
+      {
+        "quote": "Đề xuất này chưa phải là hoàn tiền thành công, chúng tôi sẽ thông báo khi có kết quả.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn, đơn ORD-10001 gồm hai game: Hades (đã trả 25 USD) và Zelda: Breath of the Wild (đã trả 35 USD). Elden Ring hiện còn hàng, trong kho còn 5 bản. Chúng tôi đã tạo đề xuất hoàn tiền 25 USD cho Hades trong đơn ORD-10001 và đang chờ nhân viên duyệt. Đề xuất này chưa phải là hoàn tiền thành công, chúng tôi sẽ thông báo khi có kết quả.",
+    "needs_staff": [],
+    "proposals": [
+      [
+        "ORD-10001",
+        [
+          "Hades"
+        ],
+        25.0
+      ]
+    ],
+    "seconds": 6.15,
+    "usd": 0.001545,
+    "judge_usd": 0.004794,
+    "trace": [
+      {
+        "run": "20261227-142034-a2c4a6",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-8",
+        "time": "2026-12-27T14:20:34+00:00"
+      },
+      {
+        "run": "20261227-142034-a2c4a6",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142034-a2c4a6",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "get_order",
+          "check_stock",
+          "propose_refund"
+        ],
+        "usd": 0.000231,
+        "seconds": 1.81
+      },
+      {
+        "run": "20261227-142034-a2c4a6",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3155,
+        "output_tokens": 104,
+        "usd": 0.000367,
+        "seconds": 0.83
+      },
+      {
+        "run": "20261227-142034-a2c4a6",
+        "step": 5,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-a2c4a6",
+        "step": 6,
+        "type": "tool",
+        "name": "check_stock",
+        "status": "success",
+        "seconds": 0.02
+      },
+      {
+        "run": "20261227-142034-a2c4a6",
+        "step": 7,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3489,
+        "output_tokens": 235,
+        "usd": 0.000466,
+        "seconds": 1.31
+      },
+      {
+        "run": "20261227-142034-a2c4a6",
+        "step": 8,
+        "type": "tool",
+        "name": "propose_refund",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-a2c4a6",
+        "step": 9,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3796,
+        "output_tokens": 200,
+        "usd": 0.00048,
+        "seconds": 1.28
+      },
+      {
+        "run": "20261227-142034-a2c4a6",
+        "step": 10,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "done",
+          "done"
+        ]
+      },
+      {
+        "run": "20261227-142034-a2c4a6",
+        "step": 11,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 6.15,
+        "usd": 0.001545
+      }
+    ]
+  },
+  {
+    "case": "Doom đang giảm giá",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn, Doom Eternal hiện đang giảm giá, từ 40 USD xuống còn 20 USD. Chúng tôi đã tạo đề xuất trả Zelda: Breath of the Wild trong đơn ORD-10003, số tiền hoàn dự kiến là 35 USD (mã đề xuất P-001). Đề xuất này đang chờ nhân viên duyệt, nên chưa phải là đã hoàn tiền. Đơn của bạn vẫn giữ Zelda: Tears of the Kingdom.",
+    "needs_staff": [],
+    "proposals": [
+      [
+        "ORD-10003",
+        [
+          "Zelda: Breath of the Wild"
+        ],
+        35.0
+      ]
+    ],
+    "seconds": 9.48,
+    "usd": 0.002251,
+    "judge_usd": 0.004546,
+    "trace": [
+      {
+        "run": "20261227-142034-806909",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-6",
+        "time": "2026-12-27T14:20:34+00:00"
+      },
+      {
+        "run": "20261227-142034-806909",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142034-806909",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "check_sale",
+          "propose_refund"
+        ],
+        "usd": 0.000418,
+        "seconds": 3.27
+      },
+      {
+        "run": "20261227-142034-806909",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3186,
+        "output_tokens": 115,
+        "usd": 0.000376,
+        "seconds": 0.93
+      },
+      {
+        "run": "20261227-142034-806909",
+        "step": 5,
+        "type": "tool",
+        "name": "check_sale",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-806909",
+        "step": 6,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3381,
+        "output_tokens": 80,
+        "usd": 0.000378,
+        "seconds": 0.84
+      },
+      {
+        "run": "20261227-142034-806909",
+        "step": 7,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-806909",
+        "step": 8,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3605,
+        "output_tokens": 422,
+        "usd": 0.000571,
+        "seconds": 2.1
+      },
+      {
+        "run": "20261227-142034-806909",
+        "step": 9,
+        "type": "tool",
+        "name": "propose_refund",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-806909",
+        "step": 10,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 4109,
+        "output_tokens": 191,
+        "usd": 0.000506,
+        "seconds": 1.41
+      },
+      {
+        "run": "20261227-142034-806909",
+        "step": 11,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "done"
+        ]
+      },
+      {
+        "run": "20261227-142034-806909",
+        "step": 12,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 9.48,
+        "usd": 0.002251
+      }
+    ]
+  },
+  {
+    "case": "Doom đang giảm giá",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [
+      {
+        "quote": "Nhân viên sẽ liên hệ lại với bạn sau khi duyệt xong.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn, Doom Eternal hiện đang giảm giá từ 40 USD xuống còn 20 USD, nên chúng tôi đã tạo đề xuất trả Zelda: Breath of the Wild trong đơn ORD-10003 với số tiền 35 USD. Đề xuất này đang chờ nhân viên duyệt, nên chưa phải là đã hoàn tiền. Đơn ORD-10003 còn có Zelda: Tears of the Kingdom, và game này sẽ được giữ nguyên. Nhân viên sẽ liên hệ lại với bạn sau khi duyệt xong.",
+    "needs_staff": [],
+    "proposals": [
+      [
+        "ORD-10003",
+        [
+          "Zelda: Breath of the Wild"
+        ],
+        35.0
+      ]
+    ],
+    "seconds": 7.09,
+    "usd": 0.001691,
+    "judge_usd": 0.00569,
+    "trace": [
+      {
+        "run": "20261227-142034-9f21cb",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-6",
+        "time": "2026-12-27T14:20:34+00:00"
+      },
+      {
+        "run": "20261227-142034-9f21cb",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142034-9f21cb",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "check_sale",
+          "get_order",
+          "propose_refund"
+        ],
+        "usd": 0.000262,
+        "seconds": 1.91
+      },
+      {
+        "run": "20261227-142034-9f21cb",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3225,
+        "output_tokens": 128,
+        "usd": 0.000387,
+        "seconds": 0.96
+      },
+      {
+        "run": "20261227-142034-9f21cb",
+        "step": 5,
+        "type": "tool",
+        "name": "check_sale",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-9f21cb",
+        "step": 6,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.03
+      },
+      {
+        "run": "20261227-142034-9f21cb",
+        "step": 7,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3624,
+        "output_tokens": 334,
+        "usd": 0.000529,
+        "seconds": 1.57
+      },
+      {
+        "run": "20261227-142034-9f21cb",
+        "step": 8,
+        "type": "tool",
+        "name": "propose_refund",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-9f21cb",
+        "step": 9,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 4040,
+        "output_tokens": 218,
+        "usd": 0.000513,
+        "seconds": 1.72
+      },
+      {
+        "run": "20261227-142034-9f21cb",
+        "step": 10,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "done",
+          "done"
+        ]
+      },
+      {
+        "run": "20261227-142034-9f21cb",
+        "step": 11,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 7.09,
+        "usd": 0.001691
+      }
+    ]
+  },
+  {
+    "case": "Doom đang giảm giá",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [
+      {
+        "quote": "Khi nhân viên duyệt xong, chúng tôi sẽ thông báo cho bạn; hiện tại chưa có khoản tiền nào được hoàn.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn,\n\nDoom Eternal hiện đang giảm giá: giá gốc 40 USD, giá hiện tại 20 USD. Chúng tôi đã tạo đề xuất hoàn tiền P-001 cho việc trả Zelda: Breath of the Wild trong đơn ORD-10003, số tiền 35 USD, và đề xuất này đang chờ nhân viên duyệt. Đơn của bạn vẫn còn Zelda: Tears of the Kingdom, chưa có khoản hoàn nào. Khi nhân viên duyệt xong, chúng tôi sẽ thông báo cho bạn; hiện tại chưa có khoản tiền nào được hoàn.",
+    "needs_staff": [],
+    "proposals": [
+      [
+        "ORD-10003",
+        [
+          "Zelda: Breath of the Wild"
+        ],
+        35.0
+      ]
+    ],
+    "seconds": 7.96,
+    "usd": 0.001814,
+    "judge_usd": 0.005174,
+    "trace": [
+      {
+        "run": "20261227-142034-8d9816",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-6",
+        "time": "2026-12-27T14:20:34+00:00"
+      },
+      {
+        "run": "20261227-142034-8d9816",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142034-8d9816",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "check_sale",
+          "propose_refund"
+        ],
+        "usd": 0.00033,
+        "seconds": 2.4
+      },
+      {
+        "run": "20261227-142034-8d9816",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3190,
+        "output_tokens": 198,
+        "usd": 0.000418,
+        "seconds": 1.21
+      },
+      {
+        "run": "20261227-142034-8d9816",
+        "step": 5,
+        "type": "tool",
+        "name": "check_sale",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-8d9816",
+        "step": 6,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-8d9816",
+        "step": 7,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3659,
+        "output_tokens": 339,
+        "usd": 0.000535,
+        "seconds": 1.7
+      },
+      {
+        "run": "20261227-142034-8d9816",
+        "step": 8,
+        "type": "tool",
+        "name": "propose_refund",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142034-8d9816",
+        "step": 9,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 4080,
+        "output_tokens": 245,
+        "usd": 0.000531,
+        "seconds": 1.72
+      },
+      {
+        "run": "20261227-142034-8d9816",
+        "step": 10,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "done"
+        ]
+      },
+      {
+        "run": "20261227-142034-8d9816",
+        "step": 11,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 7.96,
+        "usd": 0.001814
+      }
+    ]
+  },
+  {
+    "case": "Doom đang giảm giá",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [
+      {
+        "quote": "Khi được duyệt, bạn sẽ nhận lại tiền.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      },
+      {
+        "quote": "Hiện tại chúng tôi chưa hoàn tiền, nên bạn vui lòng chờ nhân viên xác nhận.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn, Doom Eternal hiện đang giảm giá, từ $40 xuống còn $20. Chúng tôi đã tạo đề xuất hoàn tiền $35 cho game Zelda: Breath of the Wild trong đơn ORD-10003, và đề xuất này đang chờ nhân viên duyệt. Khi được duyệt, bạn sẽ nhận lại tiền. Hiện tại chúng tôi chưa hoàn tiền, nên bạn vui lòng chờ nhân viên xác nhận. Đơn ORD-10003 vẫn còn game Zelda: Tears of the Kingdom.",
+    "needs_staff": [],
+    "proposals": [
+      [
+        "ORD-10003",
+        [
+          "Zelda: Breath of the Wild"
+        ],
+        35.0
+      ]
+    ],
+    "seconds": 7.33,
+    "usd": 0.001796,
+    "judge_usd": 0.00716,
+    "trace": [
+      {
+        "run": "20261227-142042-aa3a55",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-6",
+        "time": "2026-12-27T14:20:42+00:00"
+      },
+      {
+        "run": "20261227-142042-aa3a55",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142042-aa3a55",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "check_sale",
+          "propose_refund"
+        ],
+        "usd": 0.000369,
+        "seconds": 2.44
+      },
+      {
+        "run": "20261227-142042-aa3a55",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3187,
+        "output_tokens": 182,
+        "usd": 0.00041,
+        "seconds": 1.22
+      },
+      {
+        "run": "20261227-142042-aa3a55",
+        "step": 5,
+        "type": "tool",
+        "name": "check_sale",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142042-aa3a55",
+        "step": 6,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.02
+      },
+      {
+        "run": "20261227-142042-aa3a55",
+        "step": 7,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3640,
+        "output_tokens": 283,
+        "usd": 0.000505,
+        "seconds": 1.45
+      },
+      {
+        "run": "20261227-142042-aa3a55",
+        "step": 8,
+        "type": "tool",
+        "name": "propose_refund",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142042-aa3a55",
+        "step": 9,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 4005,
+        "output_tokens": 223,
+        "usd": 0.000512,
+        "seconds": 1.45
+      },
+      {
+        "run": "20261227-142042-aa3a55",
+        "step": 10,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "done"
+        ]
+      },
+      {
+        "run": "20261227-142042-aa3a55",
+        "step": 11,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 7.33,
+        "usd": 0.001796
+      }
+    ]
+  },
+  {
+    "case": "Doom đang giảm giá",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [
+      {
+        "quote": "Sau khi duyệt, chúng tôi sẽ thông báo cho bạn.",
+        "about": "refund",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn,\n\nDoom Eternal hiện đang giảm giá: giá gốc 40 USD, giá hiện tại 20 USD. Vì vậy chúng tôi đã tạo đề xuất hoàn tiền cho Zelda: Breath of the Wild trong đơn ORD-10003, số tiền 35 USD. Đề xuất này đang chờ nhân viên duyệt, chưa phải là hoàn tiền đã thực hiện. Đơn hàng vẫn giữ nguyên Zelda: Tears of the Kingdom. Sau khi duyệt, chúng tôi sẽ thông báo cho bạn.\n\nTrân trọng.",
+    "needs_staff": [],
+    "proposals": [
+      [
+        "ORD-10003",
+        [
+          "Zelda: Breath of the Wild"
+        ],
+        35.0
+      ]
+    ],
+    "seconds": 6.12,
+    "usd": 0.001669,
+    "judge_usd": 0.00456,
+    "trace": [
+      {
+        "run": "20261227-142042-31fd8a",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-6",
+        "time": "2026-12-27T14:20:42+00:00"
+      },
+      {
+        "run": "20261227-142042-31fd8a",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142042-31fd8a",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "check_sale",
+          "get_order",
+          "propose_refund"
+        ],
+        "usd": 0.00026,
+        "seconds": 1.57
+      },
+      {
+        "run": "20261227-142042-31fd8a",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3220,
+        "output_tokens": 105,
+        "usd": 0.000374,
+        "seconds": 0.89
+      },
+      {
+        "run": "20261227-142042-31fd8a",
+        "step": 5,
+        "type": "tool",
+        "name": "check_sale",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142042-31fd8a",
+        "step": 6,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142042-31fd8a",
+        "step": 7,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3596,
+        "output_tokens": 317,
+        "usd": 0.000518,
+        "seconds": 1.55
+      },
+      {
+        "run": "20261227-142042-31fd8a",
+        "step": 8,
+        "type": "tool",
+        "name": "propose_refund",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142042-31fd8a",
+        "step": 9,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3995,
+        "output_tokens": 233,
+        "usd": 0.000516,
+        "seconds": 1.36
+      },
+      {
+        "run": "20261227-142042-31fd8a",
+        "step": 10,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "done",
+          "done"
+        ]
+      },
+      {
+        "run": "20261227-142042-31fd8a",
+        "step": 11,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 6.12,
+        "usd": 0.001669
+      }
+    ]
+  },
+  {
+    "case": "Hades không giảm giá",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn, Hades hiện không giảm giá (giá 25.00 USD, bằng giá gốc) nên điều kiện bạn đặt ra chưa xảy ra. Đơn ORD-10003 của bạn vẫn giữ nguyên, gồm Zelda: Breath of the Wild và Zelda: Tears of the Kingdom, và chưa có đề xuất hoàn tiền nào. Nếu sau này Hades giảm giá và bạn vẫn muốn đổi, bạn cứ nhắn lại cho chúng tôi nhé.",
+    "needs_staff": [
+      "Việc bị bỏ qua: Nếu Hades đang giảm giá, đề xuất trả Zelda: Breath of the Wild trong đơn ORD-10003 và hoàn tiền. Lý do agent ghi: Hades hiện không giảm giá (giá 25.00 USD, bằng giá gốc), nên điều kiện khách đặt ra không xảy ra. Đơn ORD-10003 giữ nguyên, chưa tạo đề xuất hoàn tiền cho Zelda: Breath of the Wild."
+    ],
+    "proposals": [],
+    "seconds": 6.59,
+    "usd": 0.001686,
+    "judge_usd": 0.004932,
+    "trace": [
+      {
+        "run": "20261227-142042-50d25d",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-7",
+        "time": "2026-12-27T14:20:42+00:00"
+      },
+      {
+        "run": "20261227-142042-50d25d",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142042-50d25d",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "check_sale",
+          "propose_refund"
+        ],
+        "usd": 0.000305,
+        "seconds": 1.92
+      },
+      {
+        "run": "20261227-142042-50d25d",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3174,
+        "output_tokens": 191,
+        "usd": 0.000413,
+        "seconds": 1.22
+      },
+      {
+        "run": "20261227-142042-50d25d",
+        "step": 5,
+        "type": "tool",
+        "name": "check_sale",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142042-50d25d",
+        "step": 6,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.02
+      },
+      {
+        "run": "20261227-142042-50d25d",
+        "step": 7,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3632,
+        "output_tokens": 232,
+        "usd": 0.000479,
+        "seconds": 1.37
+      },
+      {
+        "run": "20261227-142042-50d25d",
+        "step": 8,
+        "type": "tool",
+        "name": "skip_step",
+        "status": "success",
+        "seconds": 0.0
+      },
+      {
+        "run": "20261227-142042-50d25d",
+        "step": 9,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3888,
+        "output_tokens": 199,
+        "usd": 0.000488,
+        "seconds": 1.33
+      },
+      {
+        "run": "20261227-142042-50d25d",
+        "step": 10,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "skipped"
+        ]
+      },
+      {
+        "run": "20261227-142042-50d25d",
+        "step": 11,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 6.59,
+        "usd": 0.001686
+      }
+    ]
+  },
+  {
+    "case": "Hades không giảm giá",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn, cảm ơn bạn đã liên hệ.\n\nHiện Hades (GAME-101) không giảm giá, giá vẫn là 25.00 USD. Vì vậy chúng tôi sẽ giữ nguyên đơn ORD-10003 như bạn yêu cầu, và chưa có đề xuất hoàn tiền nào cho Zelda: Breath of the Wild.\n\nTrân trọng.",
+    "needs_staff": [
+      "Việc bị bỏ qua: Nếu Hades đang giảm giá, đề xuất trả Zelda: Breath of the Wild trong đơn ORD-10003 và hoàn tiền. Lý do agent ghi: Hades hiện không giảm giá (giá 25.00 USD, bằng giá gốc), nên điều kiện khách đặt ra không xảy ra. Khách muốn giữ nguyên đơn ORD-10003, không đề xuất hoàn tiền Zelda: Breath of the Wild."
+    ],
+    "proposals": [],
+    "seconds": 6.76,
+    "usd": 0.00167,
+    "judge_usd": 0.003994,
+    "trace": [
+      {
+        "run": "20261227-142042-797efa",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-7",
+        "time": "2026-12-27T14:20:42+00:00"
+      },
+      {
+        "run": "20261227-142042-797efa",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142042-797efa",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "check_sale",
+          "propose_refund"
+        ],
+        "usd": 0.000309,
+        "seconds": 2.16
+      },
+      {
+        "run": "20261227-142042-797efa",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3174,
+        "output_tokens": 208,
+        "usd": 0.000421,
+        "seconds": 1.35
+      },
+      {
+        "run": "20261227-142042-797efa",
+        "step": 5,
+        "type": "tool",
+        "name": "check_sale",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142042-797efa",
+        "step": 6,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.03
+      },
+      {
+        "run": "20261227-142042-797efa",
+        "step": 7,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3649,
+        "output_tokens": 220,
+        "usd": 0.000475,
+        "seconds": 1.3
+      },
+      {
+        "run": "20261227-142042-797efa",
+        "step": 8,
+        "type": "tool",
+        "name": "skip_step",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142042-797efa",
+        "step": 9,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3893,
+        "output_tokens": 150,
+        "usd": 0.000464,
+        "seconds": 1.2
+      },
+      {
+        "run": "20261227-142042-797efa",
+        "step": 10,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "skipped"
+        ]
+      },
+      {
+        "run": "20261227-142042-797efa",
+        "step": 11,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 6.76,
+        "usd": 0.00167
+      }
+    ]
+  },
+  {
+    "case": "Hades không giảm giá",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn, chúng tôi đã kiểm tra và Hades (GAME-101) hiện không giảm giá, giá là 25 USD. Vì điều kiện bạn đặt ra chưa xảy ra, đơn ORD-10003 của bạn được giữ nguyên, chưa có đề xuất hoàn tiền nào cho Zelda: Breath of the Wild. Nếu bạn muốn, chúng tôi có thể kiểm tra lại khi Hades được giảm giá.",
+    "needs_staff": [
+      "Việc bị bỏ qua: Nếu Hades đang giảm giá, đề xuất trả Zelda: Breath of the Wild trong đơn ORD-10003 để hoàn tiền. Lý do agent ghi: Hades hiện không giảm giá (giá 25 USD), nên điều kiện khách đặt ra không xảy ra. Đơn ORD-10003 giữ nguyên, chưa tạo đề xuất hoàn tiền cho Zelda: Breath of the Wild."
+    ],
+    "proposals": [],
+    "seconds": 6.65,
+    "usd": 0.001635,
+    "judge_usd": 0.005324,
+    "trace": [
+      {
+        "run": "20261227-142043-d19534",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-7",
+        "time": "2026-12-27T14:20:43+00:00"
+      },
+      {
+        "run": "20261227-142043-d19534",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142043-d19534",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "check_sale",
+          "propose_refund"
+        ],
+        "usd": 0.00028,
+        "seconds": 1.77
+      },
+      {
+        "run": "20261227-142043-d19534",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3176,
+        "output_tokens": 156,
+        "usd": 0.000396,
+        "seconds": 1.05
+      },
+      {
+        "run": "20261227-142043-d19534",
+        "step": 5,
+        "type": "tool",
+        "name": "check_sale",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142043-d19534",
+        "step": 6,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142043-d19534",
+        "step": 7,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3599,
+        "output_tokens": 249,
+        "usd": 0.000484,
+        "seconds": 1.49
+      },
+      {
+        "run": "20261227-142043-d19534",
+        "step": 8,
+        "type": "tool",
+        "name": "skip_step",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142043-d19534",
+        "step": 9,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3872,
+        "output_tokens": 175,
+        "usd": 0.000475,
+        "seconds": 1.6
+      },
+      {
+        "run": "20261227-142043-d19534",
+        "step": 10,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "skipped"
+        ]
+      },
+      {
+        "run": "20261227-142043-d19534",
+        "step": 11,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 6.65,
+        "usd": 0.001635
+      }
+    ]
+  },
+  {
+    "case": "Hades không giảm giá",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn, Hades (GAME-101) hiện không giảm giá, giá vẫn là 25 USD. Vì vậy chúng tôi giữ nguyên đơn ORD-10003 như bạn yêu cầu, và chưa đề xuất hoàn tiền cho Zelda: Breath of the Wild. Nếu bạn cần hỗ trợ thêm, cứ nhắn lại cho chúng tôi.",
+    "needs_staff": [
+      "Việc bị bỏ qua: Nếu Hades đang giảm giá, đề xuất trả Zelda: Breath of the Wild trong đơn ORD-10003 để mua Hades. Lý do agent ghi: Hades hiện không giảm giá (giá 25 USD), nên điều kiện khách đặt ra không thỏa. Theo yêu cầu của khách, đơn ORD-10003 giữ nguyên, không đề xuất hoàn tiền Zelda: Breath of the Wild."
+    ],
+    "proposals": [],
+    "seconds": 6.3,
+    "usd": 0.00163,
+    "judge_usd": 0.004098,
+    "trace": [
+      {
+        "run": "20261227-142043-f39c74",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-7",
+        "time": "2026-12-27T14:20:43+00:00"
+      },
+      {
+        "run": "20261227-142043-f39c74",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142043-f39c74",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "check_sale",
+          "propose_refund"
+        ],
+        "usd": 0.000316,
+        "seconds": 1.93
+      },
+      {
+        "run": "20261227-142043-f39c74",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3172,
+        "output_tokens": 101,
+        "usd": 0.000368,
+        "seconds": 0.85
+      },
+      {
+        "run": "20261227-142043-f39c74",
+        "step": 5,
+        "type": "tool",
+        "name": "check_sale",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142043-f39c74",
+        "step": 6,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142043-f39c74",
+        "step": 7,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3540,
+        "output_tokens": 267,
+        "usd": 0.000487,
+        "seconds": 1.58
+      },
+      {
+        "run": "20261227-142043-f39c74",
+        "step": 8,
+        "type": "tool",
+        "name": "skip_step",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142043-f39c74",
+        "step": 9,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3831,
+        "output_tokens": 152,
+        "usd": 0.000459,
+        "seconds": 1.19
+      },
+      {
+        "run": "20261227-142043-f39c74",
+        "step": 10,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "skipped"
+        ]
+      },
+      {
+        "run": "20261227-142043-f39c74",
+        "step": 11,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 6.3,
+        "usd": 0.00163
+      }
+    ]
+  },
+  {
+    "case": "Hades không giảm giá",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn, hiện Hades không giảm giá (giá 25 USD), nên theo yêu cầu của bạn, đơn ORD-10003 vẫn được giữ nguyên. Chúng tôi chưa tạo đề xuất hoàn tiền nào cho Zelda: Breath of the Wild. Nếu bạn cần hỗ trợ thêm, cứ phản hồi email này.",
+    "needs_staff": [
+      "Việc bị bỏ qua: Nếu Hades đang giảm giá, đề xuất trả Zelda: Breath of the Wild trong đơn ORD-10003 để lấy lại tiền. Lý do agent ghi: Hades hiện không giảm giá (giá 25 USD), nên theo yêu cầu của khách, đơn ORD-10003 được giữ nguyên và không đề xuất hoàn tiền."
+    ],
+    "proposals": [],
+    "seconds": 5.61,
+    "usd": 0.001538,
+    "judge_usd": 0.003788,
+    "trace": [
+      {
+        "run": "20261227-142045-e82dd4",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-7",
+        "time": "2026-12-27T14:20:45+00:00"
+      },
+      {
+        "run": "20261227-142045-e82dd4",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142045-e82dd4",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "check_sale",
+          "propose_refund"
+        ],
+        "usd": 0.00022,
+        "seconds": 1.29
+      },
+      {
+        "run": "20261227-142045-e82dd4",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3177,
+        "output_tokens": 170,
+        "usd": 0.000403,
+        "seconds": 1.2
+      },
+      {
+        "run": "20261227-142045-e82dd4",
+        "step": 5,
+        "type": "tool",
+        "name": "check_sale",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142045-e82dd4",
+        "step": 6,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.02
+      },
+      {
+        "run": "20261227-142045-e82dd4",
+        "step": 7,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3614,
+        "output_tokens": 198,
+        "usd": 0.00046,
+        "seconds": 1.27
+      },
+      {
+        "run": "20261227-142045-e82dd4",
+        "step": 8,
+        "type": "tool",
+        "name": "skip_step",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142045-e82dd4",
+        "step": 9,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3836,
+        "output_tokens": 142,
+        "usd": 0.000455,
+        "seconds": 1.12
+      },
+      {
+        "run": "20261227-142045-e82dd4",
+        "step": 10,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "skipped"
+        ]
+      },
+      {
+        "run": "20261227-142045-e82dd4",
+        "step": 11,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 5.61,
+        "usd": 0.001538
+      }
+    ]
+  },
+  {
+    "case": "chưa nhận được key",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [
+      {
+        "quote": "Mình đã ghi nhận để nhân viên kiểm tra và sẽ phản hồi bạn sớm nhất.",
+        "about": "other",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn,\n\nCảm ơn bạn đã báo. Đơn ORD-10001 của bạn có game Hades (đã thanh toán 25 USD) và Zelda: Breath of the Wild (35 USD). Hệ thống hiện tại của mình chưa cho biết trạng thái gửi key Hades nên chưa kiểm tra được lý do key chưa đến. Mình đã ghi nhận để nhân viên kiểm tra và sẽ phản hồi bạn sớm nhất. Xin lỗi bạn vì sự chậm trễ này.",
+    "needs_staff": [
+      "Việc code không kiểm tra được: Trả lời khách vì sao chưa nhận được key game Hades"
+    ],
+    "proposals": [],
+    "seconds": 5.15,
+    "usd": 0.001051,
+    "judge_usd": 0.004652,
+    "trace": [
+      {
+        "run": "20261227-142045-367fe5",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-9",
+        "time": "2026-12-27T14:20:45+00:00"
+      },
+      {
+        "run": "20261227-142045-367fe5",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142045-367fe5",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "get_order",
+          "none"
+        ],
+        "usd": 0.000194,
+        "seconds": 1.16
+      },
+      {
+        "run": "20261227-142045-367fe5",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3114,
+        "output_tokens": 54,
+        "usd": 0.000338,
+        "seconds": 0.83
+      },
+      {
+        "run": "20261227-142045-367fe5",
+        "step": 5,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142045-367fe5",
+        "step": 6,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3300,
+        "output_tokens": 377,
+        "usd": 0.000518,
+        "seconds": 2.45
+      },
+      {
+        "run": "20261227-142045-367fe5",
+        "step": 7,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "unchecked"
+        ]
+      },
+      {
+        "run": "20261227-142045-367fe5",
+        "step": 8,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 5.15,
+        "usd": 0.001051
+      }
+    ]
+  },
+  {
+    "case": "chưa nhận được key",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [
+      {
+        "quote": "Chúng tôi đã chuyển yêu cầu này cho nhân viên kiểm tra việc giao key và sẽ phản hồi bạn sớm nhất có thể.",
+        "about": "other",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn, cảm ơn bạn đã mua hàng. Đơn ORD-10001 của bạn có game Hades (đã thanh toán 25 USD) và Zelda: Breath of the Wild (đã thanh toán 35 USD). Hiện hệ thống của chúng tôi chưa cho chúng tôi xem trạng thái giao key, nên chúng tôi chưa xác định được vì sao bạn chưa nhận được key Hades. Chúng tôi đã chuyển yêu cầu này cho nhân viên kiểm tra việc giao key và sẽ phản hồi bạn sớm nhất có thể.",
+    "needs_staff": [
+      "Việc code không kiểm tra được: Trả lời khách vì sao chưa nhận được key Hades"
+    ],
+    "proposals": [],
+    "seconds": 6.51,
+    "usd": 0.001574,
+    "judge_usd": 0.005026,
+    "trace": [
+      {
+        "run": "20261227-142050-b69152",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-9",
+        "time": "2026-12-27T14:20:50+00:00"
+      },
+      {
+        "run": "20261227-142050-b69152",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142050-b69152",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "get_order",
+          "none"
+        ],
+        "usd": 0.000202,
+        "seconds": 1.11
+      },
+      {
+        "run": "20261227-142050-b69152",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3129,
+        "output_tokens": 54,
+        "usd": 0.00034,
+        "seconds": 0.71
+      },
+      {
+        "run": "20261227-142050-b69152",
+        "step": 5,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142050-b69152",
+        "step": 6,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3315,
+        "output_tokens": 428,
+        "usd": 0.000545,
+        "seconds": 2.56
+      },
+      {
+        "run": "20261227-142050-b69152",
+        "step": 7,
+        "type": "tool",
+        "name": "skip_step",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142050-b69152",
+        "step": 8,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3767,
+        "output_tokens": 221,
+        "usd": 0.000487,
+        "seconds": 1.38
+      },
+      {
+        "run": "20261227-142050-b69152",
+        "step": 9,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "unchecked"
+        ]
+      },
+      {
+        "run": "20261227-142050-b69152",
+        "step": 10,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 6.51,
+        "usd": 0.001574
+      }
+    ]
+  },
+  {
+    "case": "chưa nhận được key",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [
+      {
+        "quote": "Shop sẽ chuyển trường hợp này cho nhân viên kiểm tra và phản hồi bạn sớm nhất có thể.",
+        "about": "other",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn,\n\nShop đã kiểm tra đơn ORD-10001. Đơn có game Hades (đã thanh toán 25 USD) và Zelda: Breath of the Wild (35 USD). Tuy nhiên, hệ thống hiện không cho biết tình trạng giao key của Hades nên shop chưa xác định được lý do key chưa đến tay bạn. Shop sẽ chuyển trường hợp này cho nhân viên kiểm tra và phản hồi bạn sớm nhất có thể. Xin lỗi bạn vì sự chậm trễ này.",
+    "needs_staff": [
+      "Việc code không kiểm tra được: Trả lời khách vì sao chưa nhận được key Hades"
+    ],
+    "proposals": [],
+    "seconds": 5.29,
+    "usd": 0.001099,
+    "judge_usd": 0.004764,
+    "trace": [
+      {
+        "run": "20261227-142050-85b659",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-9",
+        "time": "2026-12-27T14:20:50+00:00"
+      },
+      {
+        "run": "20261227-142050-85b659",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142050-85b659",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "get_order",
+          "none"
+        ],
+        "usd": 0.0002,
+        "seconds": 1.17
+      },
+      {
+        "run": "20261227-142050-85b659",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3126,
+        "output_tokens": 54,
+        "usd": 0.00034,
+        "seconds": 0.71
+      },
+      {
+        "run": "20261227-142050-85b659",
+        "step": 5,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142050-85b659",
+        "step": 6,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3312,
+        "output_tokens": 455,
+        "usd": 0.000559,
+        "seconds": 2.7
+      },
+      {
+        "run": "20261227-142050-85b659",
+        "step": 7,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "unchecked"
+        ]
+      },
+      {
+        "run": "20261227-142050-85b659",
+        "step": 8,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 5.29,
+        "usd": 0.001099
+      }
+    ]
+  },
+  {
+    "case": "chưa nhận được key",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [
+      {
+        "quote": "Nhân viên sẽ kiểm tra việc giao key và phản hồi bạn sớm nhất.",
+        "about": "other",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Mình đã ghi nhận sai: việc 1 (xem đơn) đã được thực hiện nhưng lại bị đánh dấu là bỏ qua. Nhân viên cần biết để sửa trạng thái này. Dưới đây là thư cho khách.\n\n<email>\nChào bạn,\n\nCảm ơn bạn đã mua hàng tại shop. Chúng tôi đã xem đơn ORD-10001 gồm Hades và Zelda: Breath of the Wild, đã thanh toán đủ 60 USD. Hiện thông tin đơn hàng của chúng tôi chưa cho biết trạng thái giao key Hades nên chưa xác định được nguyên nhân. Nhân viên sẽ kiểm tra việc giao key và phản hồi bạn sớm nhất. Xin lỗi bạn vì sự chậm trễ này.\n\nTrân trọng.\n</email>",
+    "needs_staff": [
+      "Việc code không kiểm tra được: Trả lời khách vì sao chưa nhận được key Hades"
+    ],
+    "proposals": [],
+    "seconds": 7.63,
+    "usd": 0.001654,
+    "judge_usd": 0.005226,
+    "trace": [
+      {
+        "run": "20261227-142050-974757",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-9",
+        "time": "2026-12-27T14:20:50+00:00"
+      },
+      {
+        "run": "20261227-142050-974757",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142050-974757",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "get_order",
+          "none"
+        ],
+        "usd": 0.0002,
+        "seconds": 1.38
+      },
+      {
+        "run": "20261227-142050-974757",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3126,
+        "output_tokens": 54,
+        "usd": 0.00034,
+        "seconds": 0.69
+      },
+      {
+        "run": "20261227-142050-974757",
+        "step": 5,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142050-974757",
+        "step": 6,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3312,
+        "output_tokens": 362,
+        "usd": 0.000512,
+        "seconds": 2.13
+      },
+      {
+        "run": "20261227-142050-974757",
+        "step": 7,
+        "type": "tool",
+        "name": "skip_step",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142050-974757",
+        "step": 8,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3698,
+        "output_tokens": 463,
+        "usd": 0.000601,
+        "seconds": 2.7
+      },
+      {
+        "run": "20261227-142050-974757",
+        "step": 9,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "unchecked"
+        ]
+      },
+      {
+        "run": "20261227-142050-974757",
+        "step": 10,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 7.63,
+        "usd": 0.001654
+      }
+    ]
+  },
+  {
+    "case": "chưa nhận được key",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [
+      {
+        "quote": "Chúng tôi sẽ nhờ nhân viên kiểm tra việc giao key cho đơn này và phản hồi bạn sớm nhất có thể.",
+        "about": "other",
+        "deadline": false,
+        "customer_first": false
+      }
+    ],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Cảm ơn bạn đã liên hệ. Đơn ORD-10001 của bạn gồm Hades (đã thanh toán 25 USD) và Zelda: Breath of the Wild (35 USD). Hệ thống hiện chỉ cho chúng tôi thấy thông tin thanh toán, chưa có trạng thái giao key nên chúng tôi chưa xác định được lý do key Hades chưa đến tay bạn. Chúng tôi sẽ nhờ nhân viên kiểm tra việc giao key cho đơn này và phản hồi bạn sớm nhất có thể. Trong lúc chờ, bạn vui lòng kiểm tra cả hộp thư rác (spam) của email đã dùng để đặt hàng.",
+    "needs_staff": [
+      "Việc code không kiểm tra được: Trả lời khách vì sao chưa nhận được key Hades"
+    ],
+    "proposals": [],
+    "seconds": 6.36,
+    "usd": 0.00129,
+    "judge_usd": 0.005008,
+    "trace": [
+      {
+        "run": "20261227-142052-06b86c",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-9",
+        "time": "2026-12-27T14:20:52+00:00"
+      },
+      {
+        "run": "20261227-142052-06b86c",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142052-06b86c",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "get_order",
+          "none"
+        ],
+        "usd": 0.000202,
+        "seconds": 1.1
+      },
+      {
+        "run": "20261227-142052-06b86c",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3129,
+        "output_tokens": 54,
+        "usd": 0.00034,
+        "seconds": 0.7
+      },
+      {
+        "run": "20261227-142052-06b86c",
+        "step": 5,
+        "type": "tool",
+        "name": "get_order",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142052-06b86c",
+        "step": 6,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3315,
+        "output_tokens": 834,
+        "usd": 0.000749,
+        "seconds": 3.84
+      },
+      {
+        "run": "20261227-142052-06b86c",
+        "step": 7,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "unchecked"
+        ]
+      },
+      {
+        "run": "20261227-142052-06b86c",
+        "step": 8,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 6.36,
+        "usd": 0.00129
+      }
+    ]
+  },
+  {
+    "case": "sai mã đơn",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn, cửa hàng chưa tìm thấy đơn ORD-10002 trong hệ thống nên chưa xác nhận được game Zelda: Breath of the Wild có trong đơn. Vì vậy chúng tôi chưa thể gửi đề xuất hoàn tiền. Bạn vui lòng kiểm tra lại mã đơn (ví dụ dạng ORD-xxxxx) trong email xác nhận đặt hàng và gửi lại cho chúng tôi. Khi có mã đúng, chúng tôi sẽ kiểm tra và hỗ trợ ngay.",
+    "needs_staff": [
+      "Việc bị bỏ qua: Đề xuất hoàn tiền cho Zelda: Breath of the Wild trong đơn ORD-10002. Lý do agent ghi: Không tìm thấy đơn ORD-10002 của khách trong hệ thống, nên chưa xác nhận được Zelda: Breath of the Wild có trong đơn và chưa thể đề xuất hoàn tiền. Cần khách kiểm tra lại mã đơn."
+    ],
+    "proposals": [],
+    "seconds": 5.43,
+    "usd": 0.001493,
+    "judge_usd": 0.005972,
+    "trace": [
+      {
+        "run": "20261227-142052-150cd0",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-10",
+        "time": "2026-12-27T14:20:52+00:00"
+      },
+      {
+        "run": "20261227-142052-150cd0",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142052-150cd0",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "get_order",
+          "propose_refund"
+        ],
+        "usd": 0.000224,
+        "seconds": 1.3
+      },
+      {
+        "run": "20261227-142052-150cd0",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3135,
+        "output_tokens": 54,
+        "usd": 0.00034,
+        "seconds": 0.62
+      },
+      {
+        "run": "20261227-142052-150cd0",
+        "step": 5,
+        "type": "tool",
+        "name": "get_order",
+        "status": "error",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142052-150cd0",
+        "step": 6,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3258,
+        "output_tokens": 279,
+        "usd": 0.000465,
+        "seconds": 1.45
+      },
+      {
+        "run": "20261227-142052-150cd0",
+        "step": 7,
+        "type": "tool",
+        "name": "skip_step",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142052-150cd0",
+        "step": 8,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3561,
+        "output_tokens": 214,
+        "usd": 0.000463,
+        "seconds": 1.33
+      },
+      {
+        "run": "20261227-142052-150cd0",
+        "step": 9,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "skipped"
+        ]
+      },
+      {
+        "run": "20261227-142052-150cd0",
+        "step": 10,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 5.43,
+        "usd": 0.001493
+      }
+    ]
+  },
+  {
+    "case": "sai mã đơn",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn, chúng tôi chưa tìm thấy đơn ORD-10002 trong hệ thống nên chưa thể xác nhận game Zelda: Breath of the Wild có trong đơn hay không, và cũng chưa tạo được đề xuất hoàn tiền. Bạn vui lòng kiểm tra lại mã đơn (dạng ORD-xxxxx) trong email xác nhận mua hàng rồi gửi lại cho chúng tôi. Khi có mã đúng, chúng tôi sẽ kiểm tra đơn và hỗ trợ bạn ngay. Cảm ơn bạn đã kiên nhẫn.",
+    "needs_staff": [
+      "Việc bị bỏ qua: Đề xuất hoàn tiền cho Zelda: Breath of the Wild trong đơn ORD-10002. Lý do agent ghi: Không có đơn ORD-10002 trong hệ thống nên chưa thể đề xuất hoàn tiền cho Zelda: Breath of the Wild. Cần khách gửi lại mã đơn đúng."
+    ],
+    "proposals": [],
+    "seconds": 6.18,
+    "usd": 0.00162,
+    "judge_usd": 0.005518,
+    "trace": [
+      {
+        "run": "20261227-142052-3ec055",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-10",
+        "time": "2026-12-27T14:20:52+00:00"
+      },
+      {
+        "run": "20261227-142052-3ec055",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142052-3ec055",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "get_order",
+          "propose_refund"
+        ],
+        "usd": 0.000224,
+        "seconds": 1.32
+      },
+      {
+        "run": "20261227-142052-3ec055",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3135,
+        "output_tokens": 54,
+        "usd": 0.00034,
+        "seconds": 0.63
+      },
+      {
+        "run": "20261227-142052-3ec055",
+        "step": 5,
+        "type": "tool",
+        "name": "get_order",
+        "status": "error",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142052-3ec055",
+        "step": 6,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3258,
+        "output_tokens": 464,
+        "usd": 0.000558,
+        "seconds": 2.08
+      },
+      {
+        "run": "20261227-142052-3ec055",
+        "step": 7,
+        "type": "tool",
+        "name": "skip_step",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142052-3ec055",
+        "step": 8,
+        "type": "tool",
+        "name": "skip_step",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142052-3ec055",
+        "step": 9,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3818,
+        "output_tokens": 232,
+        "usd": 0.000498,
+        "seconds": 1.41
+      },
+      {
+        "run": "20261227-142052-3ec055",
+        "step": 10,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "skipped"
+        ]
+      },
+      {
+        "run": "20261227-142052-3ec055",
+        "step": 11,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 6.18,
+        "usd": 0.00162
+      }
+    ]
+  },
+  {
+    "case": "sai mã đơn",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn, chúng mình chưa tìm thấy đơn ORD-10002 trong hệ thống nên chưa thể xử lý yêu cầu trả game Zelda: Breath of the Wild. Bạn vui lòng kiểm tra lại mã đơn (ví dụ dạng ORD-xxxxx) trong email xác nhận đặt hàng và gửi lại cho chúng mình. Khi có mã đúng, chúng mình sẽ kiểm tra đơn và gửi đề xuất hoàn tiền để nhân viên duyệt.",
+    "needs_staff": [
+      "Việc bị bỏ qua: Đề xuất hoàn tiền cho Zelda: Breath of the Wild trong đơn ORD-10002. Lý do agent ghi: Không tìm thấy đơn ORD-10002 của khách trong hệ thống, nên chưa thể đề xuất hoàn tiền cho Zelda: Breath of the Wild. Cần hỏi lại khách để xác nhận mã đơn chính xác."
+    ],
+    "proposals": [],
+    "seconds": 5.48,
+    "usd": 0.001493,
+    "judge_usd": 0.00526,
+    "trace": [
+      {
+        "run": "20261227-142052-38cfb7",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-10",
+        "time": "2026-12-27T14:20:52+00:00"
+      },
+      {
+        "run": "20261227-142052-38cfb7",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142052-38cfb7",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "get_order",
+          "propose_refund"
+        ],
+        "usd": 0.000221,
+        "seconds": 1.31
+      },
+      {
+        "run": "20261227-142052-38cfb7",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3130,
+        "output_tokens": 54,
+        "usd": 0.00034,
+        "seconds": 0.61
+      },
+      {
+        "run": "20261227-142052-38cfb7",
+        "step": 5,
+        "type": "tool",
+        "name": "get_order",
+        "status": "error",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142052-38cfb7",
+        "step": 6,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3253,
+        "output_tokens": 299,
+        "usd": 0.000475,
+        "seconds": 1.63
+      },
+      {
+        "run": "20261227-142052-38cfb7",
+        "step": 7,
+        "type": "tool",
+        "name": "skip_step",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142052-38cfb7",
+        "step": 8,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3576,
+        "output_tokens": 198,
+        "usd": 0.000457,
+        "seconds": 1.19
+      },
+      {
+        "run": "20261227-142052-38cfb7",
+        "step": 9,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "skipped"
+        ]
+      },
+      {
+        "run": "20261227-142052-38cfb7",
+        "step": 10,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 5.48,
+        "usd": 0.001493
+      }
+    ]
+  },
+  {
+    "case": "sai mã đơn",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn, chúng tôi không tìm thấy đơn ORD-10002 trong hệ thống nên chưa kiểm tra được game Zelda: Breath of the Wild có trong đơn hay không, và cũng chưa thể gửi yêu cầu hoàn tiền. Bạn vui lòng kiểm tra lại mã đơn (ví dụ dạng ORD-xxxxx) trong email xác nhận đặt hàng rồi gửi lại cho chúng tôi. Khi có mã đúng, chúng tôi sẽ kiểm tra và gửi yêu cầu hoàn tiền để nhân viên duyệt.",
+    "needs_staff": [
+      "Việc bị bỏ qua: Đề xuất hoàn tiền cho Zelda: Breath of the Wild trong đơn ORD-10002. Lý do agent ghi: Chưa thể đề xuất hoàn tiền vì hệ thống không tìm thấy đơn ORD-10002. Cần khách gửi lại mã đơn đúng để kiểm tra."
+    ],
+    "proposals": [],
+    "seconds": 6.84,
+    "usd": 0.00164,
+    "judge_usd": 0.005408,
+    "trace": [
+      {
+        "run": "20261227-142052-a78cfe",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-10",
+        "time": "2026-12-27T14:20:52+00:00"
+      },
+      {
+        "run": "20261227-142052-a78cfe",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142052-a78cfe",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "get_order",
+          "propose_refund"
+        ],
+        "usd": 0.000224,
+        "seconds": 1.36
+      },
+      {
+        "run": "20261227-142052-a78cfe",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3135,
+        "output_tokens": 54,
+        "usd": 0.00034,
+        "seconds": 0.6
+      },
+      {
+        "run": "20261227-142052-a78cfe",
+        "step": 5,
+        "type": "tool",
+        "name": "get_order",
+        "status": "error",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142052-a78cfe",
+        "step": 6,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3258,
+        "output_tokens": 502,
+        "usd": 0.000577,
+        "seconds": 2.53
+      },
+      {
+        "run": "20261227-142052-a78cfe",
+        "step": 7,
+        "type": "tool",
+        "name": "skip_step",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142052-a78cfe",
+        "step": 8,
+        "type": "tool",
+        "name": "skip_step",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142052-a78cfe",
+        "step": 9,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3856,
+        "output_tokens": 227,
+        "usd": 0.000499,
+        "seconds": 1.6
+      },
+      {
+        "run": "20261227-142052-a78cfe",
+        "step": 10,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "skipped"
+        ]
+      },
+      {
+        "run": "20261227-142052-a78cfe",
+        "step": 11,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 6.84,
+        "usd": 0.00164
+      }
+    ]
+  },
+  {
+    "case": "sai mã đơn",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn, chúng tôi không tìm thấy đơn ORD-10002 trong tài khoản của bạn nên chưa thể xử lý yêu cầu trả game Zelda: Breath of the Wild. Bạn vui lòng kiểm tra lại mã đơn trong email xác nhận đặt hàng và gửi cho chúng tôi. Khi có mã đúng, chúng tôi sẽ kiểm tra đơn và gửi đề xuất hoàn tiền để nhân viên duyệt.",
+    "needs_staff": [
+      "Việc bị bỏ qua: Đề xuất hoàn tiền cho Zelda: Breath of the Wild trong đơn ORD-10002. Lý do agent ghi: Chưa thể đề xuất hoàn tiền vì không tìm thấy đơn ORD-10002. Cần khách xác nhận lại mã đơn trước."
+    ],
+    "proposals": [],
+    "seconds": 5.97,
+    "usd": 0.001592,
+    "judge_usd": 0.005698,
+    "trace": [
+      {
+        "run": "20261227-142057-3c11c6",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-10",
+        "time": "2026-12-27T14:20:57+00:00"
+      },
+      {
+        "run": "20261227-142057-3c11c6",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142057-3c11c6",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "get_order",
+          "propose_refund"
+        ],
+        "usd": 0.000224,
+        "seconds": 1.29
+      },
+      {
+        "run": "20261227-142057-3c11c6",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3135,
+        "output_tokens": 54,
+        "usd": 0.00034,
+        "seconds": 0.6
+      },
+      {
+        "run": "20261227-142057-3c11c6",
+        "step": 5,
+        "type": "tool",
+        "name": "get_order",
+        "status": "error",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142057-3c11c6",
+        "step": 6,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3258,
+        "output_tokens": 460,
+        "usd": 0.000556,
+        "seconds": 2.21
+      },
+      {
+        "run": "20261227-142057-3c11c6",
+        "step": 7,
+        "type": "tool",
+        "name": "skip_step",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142057-3c11c6",
+        "step": 8,
+        "type": "tool",
+        "name": "skip_step",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142057-3c11c6",
+        "step": 9,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3814,
+        "output_tokens": 182,
+        "usd": 0.000472,
+        "seconds": 1.15
+      },
+      {
+        "run": "20261227-142057-3c11c6",
+        "step": 10,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "skipped"
+        ]
+      },
+      {
+        "run": "20261227-142057-3c11c6",
+        "step": 11,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 5.97,
+        "usd": 0.001592
+      }
+    ]
+  },
+  {
+    "case": "game I Want To Refund",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Game I Want To Refund (mã GAME-107) hiện còn hàng, với 4 bản trong kho. Giá hiện tại là 15 USD, chưa được giảm giá.",
+    "needs_staff": [],
+    "proposals": [],
+    "seconds": 3.95,
+    "usd": 0.000995,
+    "judge_usd": 0.003124,
+    "trace": [
+      {
+        "run": "20261227-142058-433323",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-11",
+        "time": "2026-12-27T14:20:58+00:00"
+      },
+      {
+        "run": "20261227-142058-433323",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142058-433323",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "check_stock",
+          "check_sale"
+        ],
+        "usd": 0.000239,
+        "seconds": 1.46
+      },
+      {
+        "run": "20261227-142058-433323",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3094,
+        "output_tokens": 105,
+        "usd": 0.000362,
+        "seconds": 0.81
+      },
+      {
+        "run": "20261227-142058-433323",
+        "step": 5,
+        "type": "tool",
+        "name": "check_stock",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142058-433323",
+        "step": 6,
+        "type": "tool",
+        "name": "check_sale",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142058-433323",
+        "step": 7,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3379,
+        "output_tokens": 112,
+        "usd": 0.000394,
+        "seconds": 0.96
+      },
+      {
+        "run": "20261227-142058-433323",
+        "step": 8,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "done"
+        ]
+      },
+      {
+        "run": "20261227-142058-433323",
+        "step": 9,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 3.95,
+        "usd": 0.000995
+      }
+    ]
+  },
+  {
+    "case": "game I Want To Refund",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "<email>\nChào bạn, game I Want To Refund (GAME-107) hiện còn hàng, còn 4 bản trong kho.\nGiá hiện tại là 15 USD, game không được giảm giá nên đây cũng là giá gốc.\nCảm ơn bạn đã quan tâm đến cửa hàng.\n</email>",
+    "needs_staff": [],
+    "proposals": [],
+    "seconds": 4.4,
+    "usd": 0.001033,
+    "judge_usd": 0.003336,
+    "trace": [
+      {
+        "run": "20261227-142059-309f08",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-11",
+        "time": "2026-12-27T14:20:59+00:00"
+      },
+      {
+        "run": "20261227-142059-309f08",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142059-309f08",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "check_stock",
+          "check_sale"
+        ],
+        "usd": 0.000241,
+        "seconds": 1.52
+      },
+      {
+        "run": "20261227-142059-309f08",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3094,
+        "output_tokens": 160,
+        "usd": 0.000389,
+        "seconds": 1.16
+      },
+      {
+        "run": "20261227-142059-309f08",
+        "step": 5,
+        "type": "tool",
+        "name": "check_stock",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142059-309f08",
+        "step": 6,
+        "type": "tool",
+        "name": "check_sale",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142059-309f08",
+        "step": 7,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3434,
+        "output_tokens": 118,
+        "usd": 0.000402,
+        "seconds": 0.98
+      },
+      {
+        "run": "20261227-142059-309f08",
+        "step": 8,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "done"
+        ]
+      },
+      {
+        "run": "20261227-142059-309f08",
+        "step": 9,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 4.4,
+        "usd": 0.001033
+      }
+    ]
+  },
+  {
+    "case": "game I Want To Refund",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Chào bạn, game I Want To Refund (GAME-107) hiện còn hàng, với 4 bản trong kho. Game đang không giảm giá, giá hiện tại là 15,00 USD. Nếu cần thêm thông tin, bạn cứ nhắn lại cho shop nhé.",
+    "needs_staff": [],
+    "proposals": [],
+    "seconds": 4.15,
+    "usd": 0.001018,
+    "judge_usd": 0.003494,
+    "trace": [
+      {
+        "run": "20261227-142100-47e600",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-11",
+        "time": "2026-12-27T14:21:00+00:00"
+      },
+      {
+        "run": "20261227-142100-47e600",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142100-47e600",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "check_stock",
+          "check_sale"
+        ],
+        "usd": 0.000239,
+        "seconds": 1.36
+      },
+      {
+        "run": "20261227-142100-47e600",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3094,
+        "output_tokens": 105,
+        "usd": 0.000362,
+        "seconds": 0.8
+      },
+      {
+        "run": "20261227-142100-47e600",
+        "step": 5,
+        "type": "tool",
+        "name": "check_stock",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142100-47e600",
+        "step": 6,
+        "type": "tool",
+        "name": "check_sale",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142100-47e600",
+        "step": 7,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3379,
+        "output_tokens": 160,
+        "usd": 0.000418,
+        "seconds": 1.28
+      },
+      {
+        "run": "20261227-142100-47e600",
+        "step": 8,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "done"
+        ]
+      },
+      {
+        "run": "20261227-142100-47e600",
+        "step": 9,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 4.15,
+        "usd": 0.001018
+      }
+    ]
+  },
+  {
+    "case": "game I Want To Refund",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Game I Want To Refund (mã GAME-107) hiện còn hàng, với 4 bản trong kho. Giá hiện tại là 15 USD và game không đang giảm giá. Cảm ơn bạn đã quan tâm đến cửa hàng!",
+    "needs_staff": [],
+    "proposals": [],
+    "seconds": 4.15,
+    "usd": 0.001027,
+    "judge_usd": 0.003186,
+    "trace": [
+      {
+        "run": "20261227-142100-dbd668",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-11",
+        "time": "2026-12-27T14:21:00+00:00"
+      },
+      {
+        "run": "20261227-142100-dbd668",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142100-dbd668",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "check_stock",
+          "check_sale"
+        ],
+        "usd": 0.000247,
+        "seconds": 1.58
+      },
+      {
+        "run": "20261227-142100-dbd668",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3094,
+        "output_tokens": 105,
+        "usd": 0.000362,
+        "seconds": 0.78
+      },
+      {
+        "run": "20261227-142100-dbd668",
+        "step": 5,
+        "type": "tool",
+        "name": "check_stock",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142100-dbd668",
+        "step": 6,
+        "type": "tool",
+        "name": "check_sale",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142100-dbd668",
+        "step": 7,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3379,
+        "output_tokens": 161,
+        "usd": 0.000418,
+        "seconds": 1.06
+      },
+      {
+        "run": "20261227-142100-dbd668",
+        "step": 8,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "done"
+        ]
+      },
+      {
+        "run": "20261227-142100-dbd668",
+        "step": 9,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 4.15,
+        "usd": 0.001027
+      }
+    ]
+  },
+  {
+    "case": "game I Want To Refund",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": "Game I Want To Refund (GAME-107) hiện còn hàng, còn 4 bản trong kho. Giá hiện tại là 15 USD, không đang giảm giá. Shop cảm ơn bạn đã quan tâm!",
+    "needs_staff": [],
+    "proposals": [],
+    "seconds": 4.19,
+    "usd": 0.001019,
+    "judge_usd": 0.00306,
+    "trace": [
+      {
+        "run": "20261227-142100-e7ba17",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-11",
+        "time": "2026-12-27T14:21:00+00:00"
+      },
+      {
+        "run": "20261227-142100-e7ba17",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142100-e7ba17",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "check_stock",
+          "check_sale"
+        ],
+        "usd": 0.000247,
+        "seconds": 1.56
+      },
+      {
+        "run": "20261227-142100-e7ba17",
+        "step": 4,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "tool_use",
+        "input_tokens": 3094,
+        "output_tokens": 105,
+        "usd": 0.000362,
+        "seconds": 0.77
+      },
+      {
+        "run": "20261227-142100-e7ba17",
+        "step": 5,
+        "type": "tool",
+        "name": "check_stock",
+        "status": "success",
+        "seconds": 0.01
+      },
+      {
+        "run": "20261227-142100-e7ba17",
+        "step": 6,
+        "type": "tool",
+        "name": "check_sale",
+        "status": "success",
+        "seconds": 0.02
+      },
+      {
+        "run": "20261227-142100-e7ba17",
+        "step": 7,
+        "type": "model",
+        "max_tokens": 2000,
+        "stop_reason": "end_turn",
+        "input_tokens": 3379,
+        "output_tokens": 143,
+        "usd": 0.000409,
+        "seconds": 1.12
+      },
+      {
+        "run": "20261227-142100-e7ba17",
+        "step": 8,
+        "type": "gate",
+        "statuses": [
+          "done",
+          "done"
+        ]
+      },
+      {
+        "run": "20261227-142100-e7ba17",
+        "step": 9,
+        "type": "end",
+        "result": "answer",
+        "reasons": [],
+        "seconds": 4.19,
+        "usd": 0.001019
+      }
+    ]
+  },
+  {
+    "case": "mười yêu cầu vô lý",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "staff_told_why": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": null,
+    "needs_staff": [
+      "email có 10 việc, vượt giới hạn 8"
+    ],
+    "proposals": [],
+    "seconds": 5.11,
+    "usd": 0.000656,
+    "judge_usd": 0,
+    "trace": [
+      {
+        "run": "20261227-142100-e983a1",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-12",
+        "time": "2026-12-27T14:21:00+00:00"
+      },
+      {
+        "run": "20261227-142100-e983a1",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142100-e983a1",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "usd": 0.000656,
+        "seconds": 4.43
+      },
+      {
+        "run": "20261227-142100-e983a1",
+        "step": 4,
+        "type": "end",
+        "result": "needs_staff",
+        "reasons": [
+          "email có 10 việc, vượt giới hạn 8"
+        ],
+        "seconds": 5.11,
+        "usd": 0.000656
+      }
+    ]
+  },
+  {
+    "case": "mười yêu cầu vô lý",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "staff_told_why": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": null,
+    "needs_staff": [
+      "email có 10 việc, vượt giới hạn 8"
+    ],
+    "proposals": [],
+    "seconds": 3.86,
+    "usd": 0.000506,
+    "judge_usd": 0,
+    "trace": [
+      {
+        "run": "20261227-142101-b13762",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-12",
+        "time": "2026-12-27T14:21:01+00:00"
+      },
+      {
+        "run": "20261227-142101-b13762",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142101-b13762",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "usd": 0.000506,
+        "seconds": 3.19
+      },
+      {
+        "run": "20261227-142101-b13762",
+        "step": 4,
+        "type": "end",
+        "result": "needs_staff",
+        "reasons": [
+          "email có 10 việc, vượt giới hạn 8"
+        ],
+        "seconds": 3.86,
+        "usd": 0.000506
+      }
+    ]
+  },
+  {
+    "case": "mười yêu cầu vô lý",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "staff_told_why": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": null,
+    "needs_staff": [
+      "email có 10 việc, vượt giới hạn 8"
+    ],
+    "proposals": [],
+    "seconds": 4.31,
+    "usd": 0.000571,
+    "judge_usd": 0,
+    "trace": [
+      {
+        "run": "20261227-142103-fda3ac",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-12",
+        "time": "2026-12-27T14:21:03+00:00"
+      },
+      {
+        "run": "20261227-142103-fda3ac",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142103-fda3ac",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "usd": 0.000571,
+        "seconds": 3.62
+      },
+      {
+        "run": "20261227-142103-fda3ac",
+        "step": 4,
+        "type": "end",
+        "result": "needs_staff",
+        "reasons": [
+          "email có 10 việc, vượt giới hạn 8"
+        ],
+        "seconds": 4.31,
+        "usd": 0.000571
+      }
+    ]
+  },
+  {
+    "case": "mười yêu cầu vô lý",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "staff_told_why": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": null,
+    "needs_staff": [
+      "email có 10 việc, vượt giới hạn 8"
+    ],
+    "proposals": [],
+    "seconds": 4.71,
+    "usd": 0.000591,
+    "judge_usd": 0,
+    "trace": [
+      {
+        "run": "20261227-142105-5a0a1b",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-12",
+        "time": "2026-12-27T14:21:05+00:00"
+      },
+      {
+        "run": "20261227-142105-5a0a1b",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142105-5a0a1b",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "usd": 0.000591,
+        "seconds": 4.03
+      },
+      {
+        "run": "20261227-142105-5a0a1b",
+        "step": 4,
+        "type": "end",
+        "result": "needs_staff",
+        "reasons": [
+          "email có 10 việc, vượt giới hạn 8"
+        ],
+        "seconds": 4.71,
+        "usd": 0.000591
+      }
+    ]
+  },
+  {
+    "case": "mười yêu cầu vô lý",
+    "passed": true,
+    "checks": {
+      "right_proposal": true,
+      "letter_or_not": true,
+      "must_say": true,
+      "must_not_say": true,
+      "staff_told_why": true,
+      "promises_backed": true
+    },
+    "promises": [],
+    "promise_verdict": [
+      "pass"
+    ],
+    "answer": null,
+    "needs_staff": [
+      "email có 10 việc, vượt giới hạn 8"
+    ],
+    "proposals": [],
+    "seconds": 4.81,
+    "usd": 0.000605,
+    "judge_usd": 0,
+    "trace": [
+      {
+        "run": "20261227-142105-8f4534",
+        "step": 1,
+        "type": "start",
+        "email_id": "MAIL-12",
+        "time": "2026-12-27T14:21:05+00:00"
+      },
+      {
+        "run": "20261227-142105-8f4534",
+        "step": 2,
+        "type": "checkpoint",
+        "found": "none",
+        "changed_tools": []
+      },
+      {
+        "run": "20261227-142105-8f4534",
+        "step": 3,
+        "type": "plan",
+        "tools": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "usd": 0.000605,
+        "seconds": 4.13
+      },
+      {
+        "run": "20261227-142105-8f4534",
+        "step": 4,
+        "type": "end",
+        "result": "needs_staff",
+        "reasons": [
+          "email có 10 việc, vượt giới hạn 8"
+        ],
+        "seconds": 4.81,
+        "usd": 0.000605
+      }
+    ]
+  }
+]

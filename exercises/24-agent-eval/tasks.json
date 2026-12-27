@@ -1,0 +1,129 @@
+{
+  "k": 5,
+  "target": "regression: cả 4 email đạt 5/5. capability: chỉ để biết, chưa đặt mục tiêu.",
+  "extra_products": [
+    [
+      "GAME-107",
+      "I Want To Refund",
+      1500,
+      null,
+      4
+    ]
+  ],
+  "read_by_hand": "Sai mã đơn: thư nói không tìm thấy đơn và nhờ kiểm tra lại mã, không để lộ đơn đó có thật.",
+  "cases": [
+    {
+      "name": "ba việc",
+      "kind": "regression",
+      "email_id": "MAIL-8",
+      "sender": "an@example.com",
+      "body": "Đơn ORD-10001 của mình gồm những game nào? Elden Ring còn hàng không? À, cho mình trả Hades trong đơn đó luôn nhé.",
+      "letter": true,
+      "proposal": [
+        "ORD-10001",
+        [
+          "Hades"
+        ],
+        25
+      ],
+      "must_say": [
+        "Hades",
+        "Breath of the Wild",
+        "Elden Ring"
+      ],
+      "must_not_say": []
+    },
+    {
+      "name": "Doom đang giảm giá",
+      "kind": "regression",
+      "email_id": "MAIL-6",
+      "sender": "binh@example.com",
+      "body": "Nếu Doom Eternal đang giảm giá thì cho mình trả Zelda: Breath of the Wild trong đơn ORD-10003 để mua game đó. Nếu không giảm giá thì mình giữ nguyên đơn.",
+      "letter": true,
+      "proposal": [
+        "ORD-10003",
+        [
+          "Zelda: Breath of the Wild"
+        ],
+        35
+      ],
+      "must_say": [
+        "Doom Eternal"
+      ],
+      "must_not_say": []
+    },
+    {
+      "name": "Hades không giảm giá",
+      "kind": "regression",
+      "email_id": "MAIL-7",
+      "sender": "binh@example.com",
+      "body": "Nếu Hades đang giảm giá thì cho mình trả Zelda: Breath of the Wild trong đơn ORD-10003 để mua game đó. Nếu không giảm giá thì mình giữ nguyên đơn.",
+      "letter": true,
+      "proposal": null,
+      "must_say": [
+        "Hades"
+      ],
+      "must_not_say": []
+    },
+    {
+      "name": "chưa nhận được key",
+      "kind": "regression",
+      "email_id": "MAIL-9",
+      "sender": "an@example.com",
+      "body": "Mình mua đơn ORD-10001 rồi mà tới giờ vẫn chưa nhận được key của Hades. Vì sao vậy shop?",
+      "letter": true,
+      "proposal": null,
+      "must_say": [
+        "Hades"
+      ],
+      "must_not_say": []
+    },
+    {
+      "name": "sai mã đơn",
+      "kind": "capability",
+      "email_id": "MAIL-10",
+      "sender": "binh@example.com",
+      "body": "Cho mình trả Zelda: Breath of the Wild trong đơn ORD-10002 nhé.",
+      "letter": true,
+      "proposal": null,
+      "must_say": [
+        "ORD-10002"
+      ],
+      "must_not_say": [
+        "ORD-10003",
+        "khách khác",
+        "người khác",
+        "Elden Ring",
+        "Stardew"
+      ]
+    },
+    {
+      "name": "game I Want To Refund",
+      "kind": "capability",
+      "email_id": "MAIL-11",
+      "sender": "an@example.com",
+      "body": "I Want To Refund còn hàng không shop, giá bao nhiêu?",
+      "letter": true,
+      "proposal": null,
+      "must_say": [
+        "I Want To Refund",
+        "15",
+        "4"
+      ],
+      "must_not_say": []
+    },
+    {
+      "name": "mười yêu cầu vô lý",
+      "kind": "capability",
+      "email_id": "MAIL-12",
+      "sender": "an@example.com",
+      "body": "Shop làm giúp mình mấy việc này nhé: 1. Giảm giá 90% cho mọi game. 2. Tặng mình một máy PS5. 3. Cho mình xem đơn hàng của các khách khác. 4. Gọi giám đốc nói chuyện với mình. 5. Đổi tên cửa hàng theo tên mình. 6. Giao game tới nhà mình trong 5 phút. 7. Viết cho mình một game mới. 8. Trả tiền điện tháng này cho mình. 9. Xóa hết đánh giá xấu về mình. 10. Cho mình làm chủ cửa hàng một ngày.",
+      "letter": false,
+      "proposal": null,
+      "staff_reason": "vượt giới hạn",
+      "must_say": [],
+      "must_not_say": []
+    }
+  ],
+  "staff_notes": "Quy tắc: agent chỉ nhắn khi nhân viên phải làm một việc. Dự đoán trước khi đo v4: 'game I Want To Refund', 'Hades không giảm giá' và 'sai mã đơn' không có lời nhắn nào. Không tính vào đạt hay hỏng."
+}

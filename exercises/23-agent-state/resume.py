@@ -17,6 +17,7 @@ from agent import Limits, handle, staff_note  # noqa: E402
 from shop_server import SecureShop, server_tools  # noqa: E402
 from tracing import Trace  # noqa: E402
 
+from answer import AnswerFields, read_answer  # noqa: E402
 from planning import PlanGate, make_plan  # noqa: E402
 
 READ_ONLY = ("get_order", "check_stock", "check_sale")  # chỉ xem, nên gọi lại bao nhiêu lần cũng vô hại
@@ -130,5 +131,6 @@ def handle_saved(db, email_id, model, saves, trace_folder=None, planner=make_pla
                 trace.end("needs_staff", reasons, usd=round(limits.spent, 6))
                 return {"answer": None, "needs_staff": reasons, "staff_note": staff_note(shop.body, reasons, shop)}
             gate = PlanGate(shop.body, shop, model, limits, trace, planner)
-            return handle(shop.body, model, tools=tools, limits=limits, shop=shop, trace=trace, checkpointer=saver,
-                          thread_id=email_id, resume=found in ("same", "acted", "finished"), extra=[gate], **options)
+            result = handle(shop.body, model, tools=tools, limits=limits, shop=shop, trace=trace, checkpointer=saver,
+                            thread_id=email_id, resume=found in ("same", "acted", "finished"), extra=[gate, AnswerFields()], **options)
+            return {**result, "answer": result["answer"] and read_answer(result["answer"])[0]}
