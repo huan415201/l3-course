@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from resume import handle_saved
-from shop_server import database
+from shop_server import SecureShop, database
 from test_agent import DONE, FakeModel, reply
 
 EMAIL = "MAIL-6"
@@ -81,12 +81,24 @@ class Resume(unittest.TestCase):
         self.run_mail(DONE, cut_at=1)
         self.assertEqual(self.run_mail(DONE)[0]["answer"], DONE.text)
 
-    def test_power_cut_right_after_the_proposal(self):
-        """Đề xuất đã có trong database. Chạy lại không được sinh ra đề xuất thứ hai."""
+    def test_after_the_proposal_it_only_writes_the_letter(self):
+        """Đề xuất đã có, chỉ thiếu thư. Giá đổi trong lúc máy tắt cũng không làm lại từ đầu."""
         self.run_mail(LOOK, REFUND, DONE, cut_at=3)
-        self.assertEqual(self.sql("SELECT count(*) FROM proposals"), [(1,)])
-        _, _, found, _ = self.run_mail(LOOK, REFUND, DONE)
-        print("\nmất điện ngay sau khi tạo đề xuất:", found)
+        self.sql("UPDATE products SET sale_price_cents = NULL WHERE id = 'GAME-104'")
+        result, model, found, tools = self.run_mail(DONE)
+        self.assertEqual((found, tools, result["answer"], len(model.limits)), ("acted", [], DONE.text, 1))
+        self.assertEqual(self.sql("SELECT proposal_id, amount_cents FROM proposals"), [("P-001", 3500)])
+
+    def test_failed_proposal_does_not_count_as_done(self):
+        bad = ask(("propose_refund", {"order_number": "ORD-10003", "products": ["Hades"], "pending_proposal_id": None, "customer_quote": "x"}))
+        self.run_mail(LOOK, bad, DONE, cut_at=3)
+        self.assertEqual(self.run_mail(DONE)[2], "same")
+
+    def test_power_cut_between_the_proposal_and_its_checkpoint(self):
+        """Khe hở của việc ghi sau: đề xuất đã có nhưng checkpoint chưa biết. Làm lại từ đầu, vẫn chỉ có một đề xuất."""
+        self.run_mail(LOOK, REFUND, cut_at=2)
+        SecureShop(self.db, EMAIL).run("propose_refund", REFUND.tool_calls[0]["args"])
+        self.assertEqual(self.run_mail(LOOK, REFUND, DONE)[2], "changed")
         self.assertEqual(self.sql("SELECT proposal_id, amount_cents FROM proposals"), [("P-001", 3500)])
 
 

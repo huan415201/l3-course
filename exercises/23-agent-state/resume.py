@@ -30,7 +30,13 @@ def saved_messages(saver, email_id):
 
 
 def check(saver, email_id, tools):
-    """none: chưa có gì để chạy tiếp. finished: đã viết xong thư. same hoặc changed: kết quả tra lại giống hay khác lúc lưu."""
+    """Quyết định làm gì với checkpoint của email này.
+
+    none: chưa có gì để chạy tiếp.
+    finished: đã viết xong thư, trả lại đúng lá thư đó.
+    acted: tool có side effect đã chạy xong. Viết nốt thư theo những gì đã lưu, vì trong đó có lý do của việc đã làm.
+    same, changed: chưa có side effect, và kết quả tra lại giống hay khác lúc lưu.
+    """
     messages = saved_messages(saver, email_id)
     if not messages:
         return "none"
@@ -38,6 +44,8 @@ def check(saver, email_id, tools):
         return "finished"
     tools = {t.name: t for t in tools}
     results = {m.tool_call_id: m for m in messages if isinstance(m, ToolMessage)}
+    if any(m.name not in READ_ONLY and m.status == "success" for m in results.values()):
+        return "acted"
     for message in messages:
         for call in getattr(message, "tool_calls", []):
             old = results.get(call["id"])
@@ -60,4 +68,4 @@ def handle_saved(db, email_id, model, saves, trace_folder=None, **options):
             if found == "changed":  # quyết định cũ dựa trên dữ liệu cũ, nên bỏ hết và làm lại từ đầu
                 saver.delete_thread(email_id)
             return handle(shop.body, model, tools=tools, limits=limits, shop=shop, trace=trace, checkpointer=saver,
-                          thread_id=email_id, resume=found in ("same", "finished"), **options)
+                          thread_id=email_id, resume=found in ("same", "acted", "finished"), **options)
