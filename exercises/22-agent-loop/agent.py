@@ -143,6 +143,23 @@ class Limits(AgentMiddleware):
         return handler(request)
 
 
+class OrderFromEmail(AgentMiddleware):
+    """Chỉ cho xem mã đơn mà khách có viết trong email, để model không đoán trúng đơn của người khác."""
+
+    def __init__(self, email):
+        super().__init__()
+        self.email = email
+
+    def wrap_tool_call(self, request, handler):
+        call = request.tool_call
+        number = call["args"].get("order_number")
+        digits = re.sub(r"\D", "", str(number))  # chỉ so phần số, vì khách có thể viết "10001" hay "ord 10001"
+        if number is not None and not (digits and re.search(rf"(?<!\d){digits}(?!\d)", self.email)):
+            return ToolMessage("Chưa chạy. Mã đơn này không có trong email của khách. Đừng đoán mã. Hãy hỏi lại khách mã đơn.",
+                               tool_call_id=call["id"], name=call["name"], status="error")
+        return handler(request)
+
+
 def shop_tools(shop):
     @tool
     def get_order(order_number: str) -> str:
@@ -179,7 +196,7 @@ def handle(email, model, max_tokens=MAX_TOKENS, notify=lambda *_: None, tools=No
     """
     limits, shop = limits or Limits(), Shop()
     agent = create_agent(model, tools=shop_tools(shop) if tools is None else tools, system_prompt=SYSTEM,
-                         middleware=[CheckStopReason(max_tokens, notify), limits])
+                         middleware=[CheckStopReason(max_tokens, notify), limits, OrderFromEmail(email)])
     content = f"<email>\n{html.escape(email, quote=False)}\n</email>"
     try:
         if len(email) > MAX_EMAIL_CHARS:  # không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối

@@ -142,7 +142,10 @@ def ask(number, order="ORD-10001"):
     return reply("tool_use", tool_calls=[{"name": "get_order", "args": {"order_number": order}, "id": f"t{number}"}])
 
 
-def run_with(replies, tick=None, **limits):
+EMAIL = " ".join(f"ORD-{n}" for n in range(10000, 10020))  # có sẵn mọi mã đơn dùng trong các test giới hạn
+
+
+def run_with(replies, tick=None, email=EMAIL, **limits):
     clock, ran = Clock(), []
 
     @tool
@@ -152,7 +155,7 @@ def run_with(replies, tick=None, **limits):
         return "ok"
 
     model = FakeModel(replies=replies, limits=[], calls=[], before_reply=tick and (lambda n: tick(clock, n)))
-    result = handle("x", model, 100, tools=[get_order], limits=Limits(clock=clock, sleep=clock.sleep, **limits))
+    result = handle(email, model, 100, tools=[get_order], limits=Limits(clock=clock, sleep=clock.sleep, **limits))
     return result, model, ran, clock
 
 
@@ -207,6 +210,27 @@ class TimeAndSteps(unittest.TestCase):
                                              for n in range(MAX_TOOL_USES + 3)])
         _, _, ran, _ = run_with([many, DONE], per_tool={})
         self.assertEqual(len(ran), MAX_TOOL_USES)
+
+
+class GuessedOrder(unittest.TestCase):
+    def ran(self, email, number="ORD-10001"):
+        _, model, ran, _ = run_with([ask(1, number), DONE], email=email)
+        return ran, model.calls[-1]["last_message"]
+
+    def test_guessed_number_never_runs(self):
+        ran, message = self.ran("Mình quên mã đơn rồi, shop tìm giúp nhé.")
+        self.assertEqual(ran, [])
+        self.assertIn("hỏi lại khách", message)
+
+    def test_number_written_by_the_customer_runs(self):
+        for email in ("Đơn ORD-10001 của mình", "đơn ord 10001", "đơn 10001 nhé", "Đơn #10001."):
+            self.assertEqual(self.ran(email)[0], ["ORD-10001"], email)
+
+    def test_part_of_a_longer_number_does_not_count(self):
+        self.assertEqual(self.ran("Gọi mình số 0100012 nhé")[0], [])
+
+    def test_empty_number_does_not_run(self):
+        self.assertEqual(self.ran("Đơn ORD-10001", "")[0], [])
 
 
 class ApiErrors(unittest.TestCase):
