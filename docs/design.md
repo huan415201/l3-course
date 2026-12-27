@@ -94,6 +94,10 @@ Quyết định ở bài 18 (T01):
 - State được lưu sau mỗi bước, không lưu trước, vì bỏ sót một việc mà tưởng đã xong thì tệ hơn làm lại. Tool có side effect phải idempotent.
 - Khi chạy tiếp, code gọi lại các tool chỉ xem rồi so với kết quả đã lưu. Khác thì bỏ checkpoint và xử lý email từ đầu. Nhưng khi `propose_refund` đã chạy xong thì giữ checkpoint và chỉ viết nốt thư, vì checkpoint có lý do của đề xuất. Nếu kết quả tra cứu đã đổi thì cảnh báo cho nhân viên, không để model tự xử lý.
 - File checkpoint có email và thông tin đơn hàng, nên giữ kín như database, không để chung với trace.
+- Model lập plan trước khi làm. Mỗi việc có `done_when` để code so với kết quả tool, riêng đề xuất hoàn tiền thì so với database. Chỉ code được ghi `done`.
+- Model được bỏ qua một việc kèm lý do. Code không kiểm tra lý do, mà báo cho nhân viên khi duyệt thư.
+- Agent kết thúc khi còn việc chưa xong thì code nhắn rõ việc nào thiếu và cho làm lại 1 lần. Vẫn thiếu thì chuyển cho nhân viên.
+- Không dùng `TodoListMiddleware` của LangChain, vì ở đó model tự ghi việc đã xong.
 - Email dài hơn 2.000 ký tự thì không đưa cho model và không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối. Nhân viên nhận email gốc kèm thông tin đơn hàng do code tìm, không có bản tóm tắt của model vì nó có thể bỏ sót.
 
 ## 6. Công cụ
