@@ -26,8 +26,8 @@ class FakeModel(BaseChatModel):
         return ChatResult(generations=[ChatGeneration(message=self.replies[len(self.limits) - 1])])
 
 
-def reply(stop_reason, text="", tool_calls=()):
-    return AIMessage(content=text, tool_calls=list(tool_calls), response_metadata={"stop_reason": stop_reason})
+def reply(stop_reason, text="", tool_calls=(), **metadata):
+    return AIMessage(content=text, tool_calls=list(tool_calls), response_metadata={"stop_reason": stop_reason, **metadata})
 
 
 CALL = {"name": "get_order", "args": {"order_number": "ORD-10001"}, "id": "t1"}
@@ -69,6 +69,28 @@ class Truncation(unittest.TestCase):
         model = FakeModel(replies=[reply("max_tokens", tool_calls=[CALL])] * 10, limits=[])
         self.assertIsNone(handle("x", model, 100, tools=[get_order])["answer"])
         self.assertEqual(ran, [])
+
+
+class Refusal(unittest.TestCase):
+    def test_refusal_goes_to_staff_without_retry(self):
+        model = FakeModel(replies=[reply("refusal", stop_details={"type": "refusal", "category": "cyber"}), DONE], limits=[])
+        result = handle("x", model, 100)
+        self.assertEqual(len(model.limits), 1)
+        self.assertIsNone(result["answer"])
+        self.assertIn("cyber", result["needs_staff"][0])
+
+    def test_refusal_without_category(self):
+        for details in (None, {"type": "refusal", "category": None}):
+            model = FakeModel(replies=[reply("refusal", stop_details=details)], limits=[])
+            self.assertIn("không rõ", handle("x", model, 100)["needs_staff"][0])
+
+    def test_partial_text_before_refusal_is_not_used(self):
+        model = FakeModel(replies=[reply("refusal", "Chào bạn, để")], limits=[])
+        self.assertIsNone(handle("x", model, 100)["answer"])
+
+    def test_refusal_after_a_tool_call(self):
+        model = FakeModel(replies=[reply("tool_use", tool_calls=[CALL]), reply("refusal")], limits=[])
+        self.assertIsNone(handle("x", model, 100)["answer"])
 
 
 if __name__ == "__main__":

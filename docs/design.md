@@ -83,6 +83,8 @@ Quyết định ở bài 18 (T01):
 - Host để `allow` cho các tool đọc và `propose_refund`, `deny` cho `approve_refund`. Lớp chính vẫn ở server: server không có `approve_refund`.
 - Vòng lặp ở bài 18 tự viết và gọi thẳng Claude API để hiểu cách hoạt động. Mốc 4 vẫn dùng LangChain.
 - Bài 22 dùng `create_agent` ngay từ đầu. Đã thử `langchain-anthropic` 1.9.3 với `claude-haiku-5-5`: gọi tool và viết thư được. Vòng lặp có sẵn không xem `stop_reason`, nên code của mình phải kiểm tra.
+- `stop_reason` là `max_tokens` thì bỏ câu trả lời, tăng gấp đôi giới hạn và gọi lại tối đa 3 lần. Vẫn bị cắt thì chuyển cho nhân viên.
+- `stop_reason` là `refusal` thì chuyển ngay cho nhân viên kèm lý do, không gọi lại. Chỉ thêm model dự phòng khi số liệu cho thấy bị từ chối nhiều.
 
 ## 6. Công cụ
 

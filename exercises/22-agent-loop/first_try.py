@@ -14,7 +14,7 @@ from langchain_anthropic import ChatAnthropic
 from langgraph.errors import GraphRecursionError
 
 LESSON_18 = Path(__file__).resolve().parent.parent / "18-tool-schemas"
-sys.path.insert(0, str(LESSON_18))
+sys.path.append(str(LESSON_18))  # thêm vào cuối, để file trùng tên thì lấy file của bài này
 from tools import Shop  # noqa: E402
 
 SAFETY_STEPS = 12  # mỗi lần gọi model hoặc chạy tool là một bước. Mặc định của LangChain là 9999
