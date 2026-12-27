@@ -2,7 +2,7 @@
 
 Dự án học tập trong chương trình AI Augmented Engineer (L2c lên L3a). Trợ lý đọc email khách, tra cứu, soạn thư trả lời và đề xuất cách xử lý. Nhân viên duyệt trước khi có việc gì xảy ra.
 
-**Trạng thái:** đã xong 10 bài ôn mốc Prompting. Đang làm mốc Skill, xong S01 đến S07 (S03, S05 và bản phát hành còn chờ peer review). Đang làm mốc Tool Calling và MCP, xong T01, T02 và T03. Ứng dụng hoàn chỉnh chưa được xây. Thiết kế và kế hoạch nằm ở [docs/design.md](docs/design.md).
+**Trạng thái:** đã xong 10 bài ôn mốc Prompting. Đang làm mốc Skill, xong S01 đến S07 (S03, S05 và bản phát hành còn chờ peer review). Đang làm mốc Tool Calling và MCP, xong T01, T02 và T03. Đang làm mốc Agent, xong A01. Ứng dụng hoàn chỉnh chưa được xây. Thiết kế và kế hoạch nằm ở [docs/design.md](docs/design.md).
 
 Mọi email, đơn hàng và khách hàng trong repo đều là dữ liệu giả.
 
@@ -31,6 +31,7 @@ Mọi email, đơn hàng và khách hàng trong repo đều là dữ liệu gi�
 | [19](exercises/19-tool-selection/summary.md) | Đo tỉ lệ chọn đúng tool trên ba bộ holdout (T01) |
 | [20](exercises/20-mcp-server/summary.md) | MCP server của cửa hàng, cấu hình và trace (T02) |
 | [21](exercises/21-mcp-permissions/summary.md) | Quyền, threat model và log lần gọi bị từ chối (T03) |
+| [22](exercises/22-agent-loop/summary.md) | Vòng lặp agent có giới hạn, trace và đo trên email khó (A01) |
 
 `pdf-helper/` là bài thực hành riêng cho mốc Skill. Kết quả đo nằm ở `trigger-report.md` và `outcome-report.md`.
 
@@ -62,6 +63,15 @@ py exercises/20-mcp-server/test_server.py
 py exercises/21-mcp-permissions/test_permissions.py
 ```
 
+Test của bài 22 cần thêm LangChain. Test dùng model giả nên không cần API key:
+
+```powershell
+py -m pip install -r exercises/22-agent-loop/requirements.txt
+py exercises/22-agent-loop/test_agent.py
+py exercises/22-agent-loop/test_tracing.py
+py exercises/22-agent-loop/test_shop_server.py
+```
+
 File `.mcp.json` gắn server `game-shop` của bài 20 vào Claude Code khi mở repo này.
 
 ## Chạy phép đo với model thật
@@ -74,4 +84,4 @@ py -X utf8 exercises/08-reduce-hallucination/run.py
 
 Lệnh này ghi đè `results.json` của bài. File `summary.md` của từng bài ghi rõ script và kết quả.
 
-Riêng bài 18 và 19 gọi thẳng Claude API nên tính tiền riêng. Cách chạy ghi ở đầu file `exercises/18-tool-schemas/run.py` và `exercises/19-tool-selection/evaluate.py`.
+Riêng bài 18, 19 và 22 gọi thẳng Claude API nên tính tiền riêng. Cách chạy ghi ở đầu file `exercises/18-tool-schemas/run.py`, `exercises/19-tool-selection/evaluate.py` và `exercises/22-agent-loop/run.py`.
