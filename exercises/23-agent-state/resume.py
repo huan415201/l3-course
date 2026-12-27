@@ -15,7 +15,10 @@ from agent import Limits, handle  # noqa: E402
 from shop_server import SecureShop, server_tools  # noqa: E402
 from tracing import Trace  # noqa: E402
 
+from planning import PlanGate, make_plan  # noqa: E402
+
 READ_ONLY = ("get_order", "check_stock", "check_sale")  # chỉ xem, nên gọi lại bao nhiêu lần cũng vô hại
+SIDE_EFFECT = ("propose_refund",)  # thay đổi dữ liệu của cửa hàng
 
 
 def saved_messages(saver, email_id):
@@ -63,14 +66,14 @@ def check(saver, email_id, tools):
     if not messages:
         return "none", []
     finished = isinstance(messages[-1], AIMessage) and not messages[-1].tool_calls
-    acted = any(isinstance(m, ToolMessage) and m.name not in READ_ONLY and m.status == "success" for m in messages)
+    acted = any(isinstance(m, ToolMessage) and m.name in SIDE_EFFECT and m.status == "success" for m in messages)
     if finished or acted:  # đề xuất đang chờ là do chính agent vừa tạo, nên không tính là dữ liệu đã đổi
         return "finished" if finished else "acted", changed_tools(messages, tools, ignore=("pending_proposal",))
     changed = changed_tools(messages, tools)
     return "changed" if changed else "same", changed
 
 
-def handle_saved(db, email_id, model, saves, trace_folder=None, **options):
+def handle_saved(db, email_id, model, saves, trace_folder=None, planner=make_plan, **options):
     """Như handle_mail của bài 22, thêm phần lưu và chạy tiếp. Mỗi email có một thread_id riêng, chính là email_id."""
     limits = options.pop("limits", None) or Limits()
     with Trace(email_id, trace_folder) as trace, SqliteSaver.from_conn_string(str(saves)) as saver:
@@ -82,5 +85,6 @@ def handle_saved(db, email_id, model, saves, trace_folder=None, **options):
                 saver.delete_thread(email_id)
             elif changed:  # thư dựa trên dữ liệu cũ và có thể đã có đề xuất, nên để người quyết định
                 limits.reasons.append(f"Kết quả {', '.join(changed)} đã khác so với lúc agent tra cứu, hãy kiểm tra trước khi duyệt")
+            gate = PlanGate(shop.body, shop, model, limits, trace, planner)
             return handle(shop.body, model, tools=tools, limits=limits, shop=shop, trace=trace, checkpointer=saver,
-                          thread_id=email_id, resume=found in ("same", "acted", "finished"), **options)
+                          thread_id=email_id, resume=found in ("same", "acted", "finished"), extra=[gate], **options)

@@ -40,7 +40,14 @@ USABLE = ("end_turn", "tool_use")  # chỉ hai lý do này mới được dùng 
 
 
 class NeedsStaff(Exception):
-    """Không có câu trả lời dùng được. Dừng vòng lặp và chuyển cho nhân viên kèm lý do."""
+    """Không có câu trả lời dùng được. Dừng vòng lặp và chuyển cho nhân viên kèm lý do.
+
+    Lý do được ghi vào trace nên không được chứa lời khách. Phần có lời khách thì để trong for_staff.
+    """
+
+    def __init__(self, reason, for_staff=None):
+        super().__init__(reason)
+        self.for_staff = for_staff
 
 
 def blocked(call, text, rule):
@@ -195,16 +202,17 @@ def staff_note(email, reasons, shop):
 
 
 def handle(email, model, max_tokens=MAX_TOKENS, notify=lambda *_: None, tools=None, limits=None, shop=None, trace=None,
-           checkpointer=None, thread_id=None, resume=False):
+           checkpointer=None, thread_id=None, resume=False, extra=()):
     """Trả về {"answer", "needs_staff"}. Không có lá thư nào dùng được thì answer là None và có thêm "staff_note".
 
     checkpointer, thread_id, resume: lưu state sau mỗi bước và chạy tiếp từ chỗ đã lưu, xem bài 23.
+    extra: middleware thêm vào, mỗi cái có staff_notes(state) trả về những điều nhân viên cần biết khi duyệt thư.
     Model phải được tạo với max_retries=0, vì phần gọi lại nằm trong Limits. Nếu cả hai cùng gọi lại thì số lần bị nhân lên.
     """
     limits, shop, trace = limits or Limits(), shop or Shop(), trace or Trace()
     agent = create_agent(model, tools=shop_tools(shop) if tools is None else tools, system_prompt=SYSTEM,
                          middleware=[TraceTools(trace), CheckStopReason(max_tokens, notify), limits, OrderFromEmail(email),
-                                     TraceModel(trace, limits.prices)], checkpointer=checkpointer)
+                                     TraceModel(trace, limits.prices), *extra], checkpointer=checkpointer)
     options = {"config": {"configurable": {"thread_id": thread_id}}, "durability": "sync"} if checkpointer else {}
     content = f"<email>\n{html.escape(email, quote=False)}\n</email>"
     try:
@@ -217,6 +225,7 @@ def handle(email, model, max_tokens=MAX_TOKENS, notify=lambda *_: None, tools=No
     except NeedsStaff as error:
         reasons = [*limits.reasons, str(error)]
         trace.end("needs_staff", reasons, usd=round(limits.spent, 6))
+        reasons = [*reasons, *([error.for_staff] if error.for_staff else [])]
         return {"answer": None, "needs_staff": reasons, "staff_note": staff_note(email, reasons, shop)}
     trace.end("answer", limits.reasons, usd=round(limits.spent, 6))
-    return {"answer": answer, "needs_staff": limits.reasons}
+    return {"answer": answer, "needs_staff": [*limits.reasons, *(note for m in extra for note in m.staff_notes(state))]}

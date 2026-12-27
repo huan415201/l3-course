@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from planning import DoneWhen, Plan, Step
 from resume import handle_saved
 from shop_server import SecureShop, database
 from test_agent import DONE, FakeModel, reply
@@ -26,7 +27,15 @@ REFUND = ask(("propose_refund", {"order_number": "ORD-10003", "products": ["Zeld
 KEEP = reply("end_turn", "Doom Eternal không còn giảm giá, đơn được giữ nguyên.")
 
 
-class Resume(unittest.TestCase):
+def no_plan(model, email, timeout):
+    return Plan(steps=[]), {}
+
+
+def step(tool, order=None, products=(), task="việc"):
+    return Step(task=task, done_when=DoneWhen(tool=tool, order_number=order, products=list(products)))
+
+
+class Base(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -39,7 +48,7 @@ class Resume(unittest.TestCase):
         with database.connect(self.db) as db, db:
             return db.execute(text, values).fetchall()
 
-    def run_mail(self, *replies, cut_at=None):
+    def run_mail(self, *replies, cut_at=None, planner=no_plan):
         """cut_at: mất điện đúng lúc gọi model lần thứ mấy."""
         def before_reply(n):
             if n == cut_at:
@@ -47,7 +56,7 @@ class Resume(unittest.TestCase):
         model = FakeModel(replies=list(replies), limits=[], calls=[], before_reply=before_reply)
         traces = self.folder / f"traces-{len(list(self.folder.glob('traces-*')))}"
         try:
-            result = handle_saved(self.db, EMAIL, model, self.saves, trace_folder=traces)
+            result = handle_saved(self.db, EMAIL, model, self.saves, trace_folder=traces, planner=planner)
         except* PowerCut:  # thư viện async gói lỗi vào một nhóm lỗi
             result = None
         [path] = traces.glob("*.jsonl")
@@ -55,6 +64,8 @@ class Resume(unittest.TestCase):
         found = next(e["found"] for e in events if e["type"] == "checkpoint")
         return result, model, found, [e["name"] for e in events if e["type"] == "tool"]
 
+
+class Resume(Base):
     def test_continues_without_repeating_the_first_steps(self):
         self.assertIsNone(self.run_mail(LOOK, REFUND, cut_at=2)[0])
         result, model, found, tools = self.run_mail(REFUND, DONE)

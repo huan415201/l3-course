@@ -30,7 +30,8 @@ class FakeModel(BaseChatModel):
         self.calls.append({**kwargs, "last_message": messages[-1].text})
         if self.before_reply:
             self.before_reply(len(self.limits))
-        return ChatResult(generations=[ChatGeneration(message=self.replies[len(self.limits) - 1])])
+        message = self.replies[len(self.limits) - 1].model_copy(update={"id": None})  # mỗi lần là một message mới, như model thật
+        return ChatResult(generations=[ChatGeneration(message=message)])
 
 
 def reply(stop_reason, text="", tool_calls=(), **metadata):
