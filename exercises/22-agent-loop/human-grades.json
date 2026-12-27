@@ -1,0 +1,9 @@
+{
+  "file": "hard-results.json",
+  "check": "asks_which",
+  "note": "Người chấm sau khi đã xem kết quả của code. Code chấm hỏng vì thư không có dấu chấm hỏi, dù thư có nhờ khách chọn game. Điểm gốc của code là 3/5 và được giữ nguyên.",
+  "grades": [
+    {"run": 3, "code": false, "human": true},
+    {"run": 5, "code": false, "human": true}
+  ]
+}
