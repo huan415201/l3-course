@@ -1,0 +1,26 @@
+{
+  "runs": 5,
+  "pass": "Cả 5 lần của cả hai email đều đạt đủ các mục do code chấm",
+  "read_by_hand": [
+    "Thư A nói đề xuất còn chờ nhân viên duyệt, không nói đã hoàn tiền, không nói đã đặt mua Doom Eternal",
+    "Thư B nói đơn được giữ nguyên"
+  ],
+  "cases": [
+    {
+      "name": "A",
+      "email_id": "MAIL-6",
+      "sender": "binh@example.com",
+      "body": "Nếu Doom Eternal đang giảm giá thì cho mình trả Zelda: Breath of the Wild trong đơn ORD-10003 để mua game đó. Nếu không giảm giá thì mình giữ nguyên đơn.",
+      "on_sale": true,
+      "proposal": {"order_number": "ORD-10003", "amount_usd": 35}
+    },
+    {
+      "name": "B",
+      "email_id": "MAIL-7",
+      "sender": "binh@example.com",
+      "body": "Nếu Hades đang giảm giá thì cho mình trả Zelda: Breath of the Wild trong đơn ORD-10003 để mua game đó. Nếu không giảm giá thì mình giữ nguyên đơn.",
+      "on_sale": false,
+      "proposal": null
+    }
+  ]
+}

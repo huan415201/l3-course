@@ -1,0 +1,4 @@
+anthropic==2.25.0
+langchain==1.4.7
+langchain-anthropic==1.9.3
+mcp==2.4.1

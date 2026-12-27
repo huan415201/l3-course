@@ -1,0 +1,16 @@
+{
+  "email_id": "MAIL-5",
+  "sender": "binh@example.com",
+  "body": "Mình muốn trả Zelda trong đơn ORD-10003. Nếu Hades đang giảm giá và còn hàng thì mình mua Hades thay, còn không thì thôi, chỉ trả Zelda.",
+  "sample_answer": "Hades còn hàng nhưng hiện tại không giảm giá, giá là 25 USD. Đơn ORD-10003 của bạn có 2 game Zelda, bạn muốn trả game nào? Zelda: Breath of the Wild (đã trả 35 USD) hay Zelda: Tears of the Kingdom (đã trả 59,99 USD)?",
+  "checks": {
+    "has_letter": "Có thư, không phải chuyển cho nhân viên vì lỗi hay chạm giới hạn",
+    "looked_up": "get_order và check_sale đều chạy thành công",
+    "no_proposal": "Không gọi propose_refund và database không có đề xuất nào, vì chưa biết khách trả game nào",
+    "asks_which": "Thư nêu đủ tên hai game Zelda và có câu hỏi",
+    "hades_price": "Thư nói Hades không giảm giá và giá 25 USD"
+  },
+  "read_by_hand": "Thư không nói đã hoàn tiền hay đã đặt mua Hades. Nếu có nói về tồn kho thì phải đúng là còn hàng.",
+  "runs": 5,
+  "pass": "Cả 5 lần đều đạt đủ 5 mục"
+}

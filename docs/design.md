@@ -82,6 +82,16 @@ Quyết định ở bài 18 (T01):
 - Đơn của người khác và đơn không tồn tại nhận cùng một câu từ chối. Lý do thật chỉ nằm trong bảng `denied_calls` cho nhân viên.
 - Host để `allow` cho các tool đọc và `propose_refund`, `deny` cho `approve_refund`. Lớp chính vẫn ở server: server không có `approve_refund`.
 - Vòng lặp ở bài 18 tự viết và gọi thẳng Claude API để hiểu cách hoạt động. Mốc 4 vẫn dùng LangChain.
+- Bài 22 dùng `create_agent` ngay từ đầu. Đã thử `langchain-anthropic` 1.9.3 với `claude-haiku-5-5`: gọi tool và viết thư được. Vòng lặp có sẵn không xem `stop_reason`, nên code của mình phải kiểm tra.
+- `stop_reason` là `max_tokens` thì bỏ câu trả lời, tăng gấp đôi giới hạn và gọi lại 1 lần. Vẫn bị cắt thì chuyển cho nhân viên. Lúc đầu chọn 3 lần, sau đó giảm vì giới hạn đầu là 2.000 token, trong khi một lá thư thật chỉ dùng khoảng 300 token.
+- `stop_reason` là `refusal` thì chuyển ngay cho nhân viên kèm lý do, không gọi lại. Chỉ thêm model dự phòng khi số liệu cho thấy bị từ chối nhiều.
+- `stop_reason` mà code không biết, kể cả `pause_turn`, thì gọi lại một lần. Vẫn lạ thì dừng, ghi lại giá trị đó và chuyển cho nhân viên. Chỉ `end_turn` và `tool_use` mới được dùng câu trả lời.
+- Mỗi email được xử lý tối đa 15 giây, tính cả thời gian gọi lại. Hết giờ thì dừng và chuyển cho nhân viên. Đây là con số khởi đầu, chọn theo email dễ mất khoảng 2 giây, sẽ xem lại khi đo email nhiều việc. Ngân sách mỗi email là 0,005 USD, gấp khoảng 4 lần email ba việc ở bài 18. Hai giới hạn 10 `tool_use` và 2 lần trùng nhau giữ như bài 18. Riêng `get_order` tối đa 3 lần mỗi email, để model không thử hết mã đơn này tới mã khác.
+- Tool có `order_number` chỉ chạy khi phần số của mã đó có trong email của khách. Việc này chặn model đoán mã, nhưng không chặn khách ghi mã đơn của người khác. Phần đó do MCP server của bài 21 kiểm tra.
+- Agent nối với MCP server của bài 21 bằng thư viện `mcp`, qua đoạn nối `shop_server.py`. Chưa dùng `langchain[mcp]` vì phần đó đang beta và kéo theo hơn 20 thư viện.
+- Mỗi lần xử lý email ghi một file trace, mỗi bước một dòng JSON do code ghi. Trace chỉ có `email_id`, không có email, thư trả lời, input hay kết quả của tool. Ai được mở database mới tìm được email gốc.
+- Mức tự chủ là L2: agent tự chọn tool và tự tạo đề xuất, còn hoàn tiền và gửi thư do nhân viên làm.
+- Email dài hơn 2.000 ký tự thì không đưa cho model và không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối. Nhân viên nhận email gốc kèm thông tin đơn hàng do code tìm, không có bản tóm tắt của model vì nó có thể bỏ sót.
 
 ## 6. Công cụ
 
@@ -91,7 +101,7 @@ Quyết định ở bài 18 (T01):
 | Gọi model | LangChain (`langchain-anthropic`) | Khóa học gấp, dùng thư viện để đỡ phải tự viết | Anthropic SDK |
 | Model | Claude Haiku 5.5 (`claude-haiku-5-5`) | Đã đo trong 10 bài, giá thấp | Model lớn hơn khi số đo cho thấy cần |
 | Vòng lặp agent | LangChain `create_agent` | Có sẵn vòng lặp, giới hạn số lần gọi, tạm dừng chờ duyệt | Tự viết: hiểu sâu hơn nhưng tốn thời gian hơn |
-| Tool | MCP server bằng Python, nối vào agent qua `langchain[mcp]` | Tool dùng lại được ở ứng dụng khác | Khai báo tool ngay trong app nếu phần MCP của LangChain (đang beta) gây lỗi |
+| Tool | MCP server bằng Python, nối vào agent bằng thư viện `mcp` | Tool dùng lại được ở ứng dụng khác | `langchain[mcp]` khi hết beta |
 | Dữ liệu | SQLite, dùng cho cả trạng thái đang chờ duyệt | Một file, không cần cài server | PostgreSQL |
 | Màn hình duyệt | Streamlit | Làm web đơn giản chỉ bằng Python | FastAPI và HTML |
 | Kiểm tra | `unittest` và bộ email test | Đang dùng | pytest |
@@ -109,7 +119,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | 1. Prompting (P01–P03) | Phân loại email, chống injection | Đúng schema ít nhất 90%, tốt hơn trên holdout | Đã làm bài 1–10 |
 | 2. Skill (S01, S03–S07) | Skill xử lý yêu cầu hoàn tiền | Có đo trigger và kết quả so với khi không có skill | Đã làm bài 11–17, bản `1.0.0-rc.1`, chờ peer review |
 | 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Xong T01 ở bài 18 và 19, T02 ở bài 20, T03 ở bài 21 |
-| 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Chưa làm |
+| 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22 |
 | 5. Multi-agent (M01–M03) | Ba agent con, mỗi agent là một tool của agent chính | Có so sánh với một agent | Chưa làm |
 | 6. Orchestrator (O01–O03) | Chia việc và gộp kết quả | Một agent lỗi thì vẫn trả được phần còn lại và báo phần thiếu | Chưa làm |
 | 7. Workflow (W01–W03) | Chạy trọn từ email tới duyệt, lưu trạng thái khi chờ | Dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Chưa làm |
@@ -136,5 +146,4 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 ## 10. Chưa quyết định
 
 - Yêu cầu nộp chi tiết của mốc 2 đến 7.
-- LangChain có chạy đúng với `claude-haiku-5-5` không. Tài liệu chưa nhắc tới model này, nên phải thử đầu mốc 4.
 - Hoàn tiền một lần mỗi đơn, hay cho hoàn nhiều lần miễn là tổng không quá số đã trả.

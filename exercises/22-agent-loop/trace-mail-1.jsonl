@@ -1,0 +1,5 @@
+{"run": "20261227-071911-93aeb8", "step": 1, "type": "start", "email_id": "MAIL-1", "time": "2026-12-27T07:19:11+00:00"}
+{"run": "20261227-071911-93aeb8", "step": 2, "type": "model", "max_tokens": 2000, "stop_reason": "tool_use", "input_tokens": 2775, "output_tokens": 174, "usd": 0.000365, "seconds": 1.69}
+{"run": "20261227-071911-93aeb8", "step": 3, "type": "tool", "name": "get_order", "status": "error", "seconds": 0.01}
+{"run": "20261227-071911-93aeb8", "step": 4, "type": "model", "max_tokens": 2000, "stop_reason": "end_turn", "input_tokens": 3018, "output_tokens": 303, "usd": 0.000453, "seconds": 1.87}
+{"run": "20261227-071911-93aeb8", "step": 5, "type": "end", "result": "answer", "reasons": [], "seconds": 4.38, "usd": 0.000818}
