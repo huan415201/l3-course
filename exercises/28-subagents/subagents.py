@@ -14,6 +14,7 @@ from langchain.agents.middleware import AgentMiddleware
 from langchain.tools import tool
 from langchain_core.messages import ToolMessage
 from langchain_core.tools import StructuredTool, ToolException
+from langsmith.run_helpers import get_tracing_context, tracing_context
 
 HERE = Path(__file__).resolve().parent
 sys.path.append(str(HERE.parent / "27-guardrails"))
@@ -106,11 +107,17 @@ class Subagent(AgentMiddleware):
         question = {"messages": [{"role": "user", "content": f"<brief>\n{html.escape(text, quote=False)}\n</brief>"}]}
         # Chạy trong context Python trống, vì nếu không LangGraph coi đây là một phần của agent chính và dùng chung cách lưu checkpoint.
         # Bị tắt giữa chừng thì subagent làm lại từ đầu. Không sao, vì nó chỉ đọc.
-        messages = contextvars.Context().run(agent.invoke, question)["messages"]
+        # Riêng phần trace của LangSmith (bài 29) thì vẫn truyền vào, để các bước của subagent nằm đúng chỗ trong trace của agent chính.
+        messages = contextvars.Context().run(self.invoke_traced, agent, question, get_tracing_context())["messages"]
         try:
             return json.loads(messages[-1].text), messages
         except ValueError:
             raise ToolException("Chưa tìm được. Hãy nói với khách là chưa kiểm tra được.") from None
+
+    @staticmethod
+    def invoke_traced(agent, question, parent):
+        with tracing_context(**parent):
+            return agent.invoke(question)
 
     def staff_notes(self, state):
         return []

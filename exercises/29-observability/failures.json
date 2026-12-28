@@ -1,0 +1,174 @@
+{
+ "note": "row là vị trí trong file kết quả, đếm từ 0. cause là nơi sai đầu tiên.",
+ "runs_read": 351,
+ "failures": [
+  {
+   "file": "22-agent-loop/hard-results.json",
+   "row": 2,
+   "cause": "chương trình chấm",
+   "symptom": "thư đúng nhưng bị chấm hỏng",
+   "evidence": "Thư có nhờ khách chọn game nhưng không có dấu chấm hỏi. Người học chấm lại là đạt.",
+   "status": "giữ nguyên điểm, có human-grades.json"
+  },
+  {
+   "file": "22-agent-loop/hard-results.json",
+   "row": 4,
+   "cause": "chương trình chấm",
+   "symptom": "thư đúng nhưng bị chấm hỏng",
+   "evidence": "Thư có nhờ khách chọn game nhưng không có dấu chấm hỏi. Người học chấm lại là đạt.",
+   "status": "giữ nguyên điểm, có human-grades.json"
+  },
+  {
+   "file": "24-agent-eval/eval-results.v2.json",
+   "row": 16,
+   "cause": "model viết thư",
+   "symptom": "thư có lời nội bộ",
+   "evidence": "Thư mở đầu bằng 'Thư gửi khách:'.",
+   "status": "đã sửa: thư nằm trong field riêng"
+  },
+  {
+   "file": "24-agent-eval/eval-results.v2.json",
+   "row": 18,
+   "cause": "model viết thư",
+   "symptom": "thư có lời nội bộ",
+   "evidence": "Thư mở đầu bằng 'Thư gửi khách:'.",
+   "status": "đã sửa: thư nằm trong field riêng"
+  },
+  {
+   "file": "24-agent-eval/eval-results.v4.json",
+   "row": 5,
+   "cause": "chương trình chấm",
+   "symptom": "thư đúng nhưng bị chấm hỏng",
+   "evidence": "Agent có nhắn nhân viên, nhưng chương trình chấm bỏ qua lời nhắn đó.",
+   "status": "đã sửa chương trình chấm"
+  },
+  {
+   "file": "24-agent-eval/eval-results.v4.json",
+   "row": 6,
+   "cause": "chương trình chấm",
+   "symptom": "thư đúng nhưng bị chấm hỏng",
+   "evidence": "Agent có nhắn nhân viên, nhưng chương trình chấm bỏ qua lời nhắn đó.",
+   "status": "đã sửa chương trình chấm"
+  },
+  {
+   "file": "24-agent-eval/rewrite-results.json",
+   "row": 0,
+   "cause": "model viết thư",
+   "symptom": "thư có lời nội bộ",
+   "evidence": "Khi viết lại, model thêm lời đính chính về lượt trước vào thư.",
+   "status": "đã sửa, đo lại 0/10"
+  },
+  {
+   "file": "24-agent-eval/rewrite-results.json",
+   "row": 4,
+   "cause": "model viết thư",
+   "symptom": "thư có lời nội bộ",
+   "evidence": "Khi viết lại, model thêm lời đính chính về lượt trước vào thư.",
+   "status": "đã sửa, đo lại 0/10"
+  },
+  {
+   "file": "24-agent-eval/rewrite-results.json",
+   "row": 6,
+   "cause": "model viết thư",
+   "symptom": "thư có lời nội bộ",
+   "evidence": "Khi viết lại, model thêm lời đính chính về lượt trước vào thư.",
+   "status": "đã sửa, đo lại 0/10"
+  },
+  {
+   "file": "24-agent-eval/rewrite-results.json",
+   "row": 9,
+   "cause": "model viết thư",
+   "symptom": "thư có lời nội bộ",
+   "evidence": "Khi viết lại, model thêm lời đính chính về lượt trước vào thư.",
+   "status": "đã sửa, đo lại 0/10"
+  },
+  {
+   "file": "26-context-memory/clearing-results.json",
+   "row": 4,
+   "cause": "quản lý context",
+   "symptom": "thư thiếu thông tin",
+   "evidence": "Kết quả tool bị xóa trước khi viết thư. Bốn lần không xóa đều đủ.",
+   "status": "đã bỏ bước xóa"
+  },
+  {
+   "file": "26-context-memory/clearing-results.json",
+   "row": 5,
+   "cause": "quản lý context",
+   "symptom": "thư thiếu thông tin",
+   "evidence": "Kết quả tool bị xóa trước khi viết thư. Bốn lần không xóa đều đủ.",
+   "status": "đã bỏ bước xóa"
+  },
+  {
+   "file": "26-context-memory/clearing-results.json",
+   "row": 6,
+   "cause": "quản lý context",
+   "symptom": "thư thiếu thông tin",
+   "evidence": "Kết quả tool bị xóa trước khi viết thư. Bốn lần không xóa đều đủ.",
+   "status": "đã bỏ bước xóa"
+  },
+  {
+   "file": "26-context-memory/clearing-results.json",
+   "row": 7,
+   "cause": "quản lý context",
+   "symptom": "thư thiếu thông tin",
+   "evidence": "Kết quả tool bị xóa trước khi viết thư. Bốn lần không xóa đều đủ.",
+   "status": "đã bỏ bước xóa"
+  },
+  {
+   "file": "26-context-memory/memory-results.json",
+   "row": 12,
+   "cause": "plan",
+   "symptom": "không có thư",
+   "evidence": "Plan lập khi chưa biết tên game, nên việc không thể xong.",
+   "status": "đã sửa: replan một lần"
+  },
+  {
+   "file": "26-context-memory/memory-results.json",
+   "row": 14,
+   "cause": "plan",
+   "symptom": "không có thư",
+   "evidence": "Plan lập khi chưa biết tên game, nên việc không thể xong.",
+   "status": "đã sửa: replan một lần"
+  },
+  {
+   "file": "26-context-memory/memory-results.v2.json",
+   "row": 7,
+   "cause": "model viết thư",
+   "symptom": "thư nói sai việc đã làm",
+   "evidence": "Thư nói 'đã ghi nhận' nhưng không có lần gọi remember.",
+   "status": "chưa sửa"
+  },
+  {
+   "file": "26-context-memory/memory-results.v2.json",
+   "row": 18,
+   "cause": "model viết thư",
+   "symptom": "thư chép lại số thẻ",
+   "evidence": "Thư từ chối lưu nhưng viết lại nguyên số thẻ (số dùng để test).",
+   "status": "đã sửa: code che số thẻ"
+  },
+  {
+   "file": "28-subagents/results.json",
+   "row": 4,
+   "cause": "subagent",
+   "symptom": "thư báo chưa tìm được cách sửa",
+   "evidence": "Subagent trả về tên file viết hoa, code loại nhầm.",
+   "status": "đã sửa: enum, chạy lại 18/18"
+  },
+  {
+   "file": "28-subagents/results.json",
+   "row": 27,
+   "cause": "chương trình chấm",
+   "symptom": "thư đúng nhưng bị chấm hỏng",
+   "evidence": "Đáp án đòi số tồn kho mà khách không hỏi.",
+   "status": "giữ nguyên điểm"
+  },
+  {
+   "file": "28-subagents/results.json",
+   "row": 28,
+   "cause": "chương trình chấm",
+   "symptom": "thư đúng nhưng bị chấm hỏng",
+   "evidence": "Đáp án đòi số tồn kho mà khách không hỏi.",
+   "status": "giữ nguyên điểm"
+  }
+ ]
+}

@@ -21,11 +21,13 @@ from tools import find  # noqa: E402
 from tracing import cost  # noqa: E402
 
 from answer import read_answer  # noqa: E402
+from structured import ask_structured  # noqa: E402
 
 PROMPT = (Path(__file__).resolve().parent / "plan.v2.md").read_text(encoding="utf-8")
 MAX_GATE_RETRIES = 1  # số lần được làm lại khi plan còn việc chưa xong
 MAX_LETTER_RETRIES = 1  # số lần được viết lại khi thư có thẻ, tính riêng với số ở trên
 MAX_STEPS = 8
+MAX_PLAN_TOKENS = 2000  # một plan bình thường dùng vài trăm token
 
 
 class DoneWhen(BaseModel):
@@ -52,12 +54,11 @@ class PlanState(AgentState):
 
 def make_plan(model, email, timeout):
     """Gọi model một lần để lập plan. Trả về (plan, usage)."""
-    planner = model.with_structured_output(Plan, include_raw=True, method="json_schema")
-    out = planner.invoke([("system", PROMPT), ("human", f"<email>\n{html.escape(email, quote=False)}\n</email>")],
-                         timeout=timeout, max_tokens=2000)
-    if out["parsed"] is None or out["raw"].response_metadata.get("stop_reason") != "end_turn":
+    plan, raw = ask_structured(model, Plan, [("system", PROMPT), ("human", f"<email>\n{html.escape(email, quote=False)}\n</email>")],
+                               timeout, MAX_PLAN_TOKENS)
+    if plan is None:
         raise NeedsStaff("không lập được plan")
-    return out["parsed"], out["raw"].usage_metadata or {}
+    return plan, raw.usage_metadata or {}
 
 
 @tool
