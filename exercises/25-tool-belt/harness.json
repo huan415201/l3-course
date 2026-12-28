@@ -1,5 +1,5 @@
 {
-  "note": "Cấu hình của harness. Người học đặt mức rủi ro và quyền. Tool không có trong danh sách thì theo default.",
+  "note": "Cấu hình của harness. Người học đặt mức rủi ro và quyền. Tool không có trong danh sách thì theo default. model_tools là quyền của model. code_steps chỉ ghi việc mà code tự khởi động và phải hỏi người trước, không ghi mọi việc code làm.",
   "default": "deny",
   "model_tools": {
     "check_stock": {"risk": "low", "permission": "allow", "why": "Chỉ đọc, tồn kho là thông tin công khai."},
@@ -9,6 +9,9 @@
     "propose_refund": {"risk": "medium", "permission": "allow", "why": "Có ghi dữ liệu, nhưng tiền chưa đi đâu và nhân viên còn từ chối được."},
     "remember": {"risk": "medium", "permission": "allow", "why": "Có ghi dữ liệu riêng tư, nhưng chỉ của khách đang gửi email và sửa lại được."},
     "recall": {"risk": "medium", "permission": "allow", "why": "Chỉ đọc, nhưng là dữ liệu riêng tư. Code chỉ cho đọc của khách đang gửi email."},
+    "read_guide": {"risk": "low", "permission": "allow", "why": "Chỉ đọc tài liệu sửa lỗi, là thông tin công khai."},
+    "find_fix": {"risk": "low", "permission": "allow", "why": "Subagent chỉ được dùng read_guide."},
+    "look_up": {"risk": "medium", "permission": "allow", "why": "Subagent chỉ đọc, nhưng là dữ liệu riêng tư. Vẫn kiểm tra chủ đơn và mã đơn như agent chính."},
     "approve_refund": {"risk": "high", "permission": "deny", "why": "Tiền rời khỏi cửa hàng, khó lấy lại. Chỉ nhân viên làm."},
     "send_reply": {"risk": "high", "permission": "deny", "why": "Thư đã gửi thì không thu hồi được. Code đưa thư cho nhân viên duyệt."}
   },

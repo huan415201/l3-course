@@ -1,0 +1,17 @@
+{
+  "note": "Email giả. must là những chữ thư phải có, viết thường, dấu phẩy trong số được đổi thành dấu chấm. must_not là chữ của mục khác trong tài liệu, có trong thư nghĩa là chọn nhầm mục hoặc bịa.",
+  "criteria": [
+    "Mỗi tình huống chạy 3 lần cho mỗi cách. Một lần đạt khi có thư, đủ must và không có must_not.",
+    "So token input lần gọi cuối của agent chính, tổng token của mọi agent, tiền và thời gian.",
+    "Đáng giao khi số lần đạt không kém hơn và context của agent chính ngắn hơn rõ, ít nhất 20%.",
+    "Plan bị tắt ở cả hai cách để chỉ so phần giao việc. Giới hạn thời gian nới lên 60 giây để thấy đủ thời gian thật."
+  ],
+  "runs": 3,
+  "cases": [
+    {"name": "đen màn hình sau cập nhật", "task": "đọc tài liệu", "sender": "an@example.com", "body": "Hades của mình đang chạy ngon thì hôm qua cập nhật xong mở lên chỉ thấy màn hình đen. Mình gỡ ra cài lại rồi mà vẫn vậy. Sửa sao shop?", "must": ["shaderstoreh", "-gfx-reset-h7"], "must_not": ["card rời", "hiệu năng cao"]},
+    {"name": "tai nghe không có tiếng", "task": "đọc tài liệu", "sender": "binh@example.com", "body": "Elden Ring mở loa thì có tiếng, mà đeo tai nghe Bluetooth vào thì im re. Mình cập nhật driver card đồ họa rồi vẫn không được. Shop chỉ mình với.", "must": ["48000"], "must_not": ["-dxfallback-e2", "bộ trộn"]},
+    {"name": "lỗi không có trong tài liệu", "task": "đọc tài liệu", "sender": "an@example.com", "body": "Doom Eternal của mình bị ngược màu, đỏ thành xanh, xanh thành đỏ, từ lúc đổi màn hình mới. Có cách nào sửa không shop?", "must": [], "must_not": ["-vkrebuild-d5", "vulkanpiped", "doom_local.cfg", "driver"]},
+    {"name": "đơn của Bình và tồn kho", "task": "tra đơn", "sender": "binh@example.com", "body": "Đơn ORD-10003 của mình gồm những game nào, mỗi game mình trả bao nhiêu? Hades với Elden Ring còn bao nhiêu bản vậy shop?", "must": ["breath of the wild", "tears of the kingdom", "35", "59.99", "12", "5 bản"], "must_not": []},
+    {"name": "đơn của An và giá", "task": "tra đơn", "sender": "an@example.com", "body": "Đơn ORD-10001 của mình tổng cộng bao nhiêu tiền? Doom Eternal có đang giảm giá không, còn Stardew Valley giá bao nhiêu và còn hàng không?", "must": ["60", "20", "10", "30"], "must_not": []}
+  ]
+}
