@@ -96,6 +96,7 @@ py exercises/26-context-memory/test_compaction.py
 py exercises/26-context-memory/test_progress.py
 py exercises/26-context-memory/test_memory.py
 py exercises/26-context-memory/test_replan.py
+py exercises/26-context-memory/test_prompt_cache.py
 py exercises/27-guardrails/test_guardrails.py
 py exercises/27-guardrails/test_recheck.py
 py exercises/28-subagents/test_subagents.py

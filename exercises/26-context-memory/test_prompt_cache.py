@@ -2,12 +2,14 @@
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain.agents.middleware.types import ModelRequest, ModelResponse
 
 sys.path.append(str(Path(__file__).resolve().parent.parent / "22-agent-loop"))
+import progress
 from measure_cache import cold_usd
 from prompt_cache import PromptCache
 from tracing import cost
@@ -50,6 +52,13 @@ class Cache(unittest.TestCase):
         self.assertEqual(seen[0].model_settings["cache_control"]["type"], "ephemeral")
         self.assertIn("cache_control", seen[0].system_message.content[-1])
         self.assertEqual(cache.calls, [{"input": 5000, "read": 4000, "write": 1000}])
+
+    def test_real_flow_uses_cache_as_the_last_guard(self):
+        """Đứng cuối thì mới đánh dấu đúng prompt mà các guard khác đã sửa."""
+        for cache in (True, False):
+            with mock.patch.object(progress, "handle_saved", side_effect=RuntimeError) as saved, self.assertRaises(RuntimeError):
+                progress.handle_with_progress("db", "MAIL-1", None, "saves", "folder", guards=["guard khác"], cache=cache)
+            self.assertEqual(isinstance(saved.call_args.kwargs["guards"][-1], PromptCache), cache)
 
     def test_cold_price_turns_the_first_read_into_a_write(self):
         row = {"usd": 0.002, "calls": [{"input": 5000, "read": 4000, "write": 1000}, {"input": 5500, "read": 5000, "write": 500}]}

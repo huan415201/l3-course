@@ -47,8 +47,17 @@
 - **Mình chọn** cho lập lại plan một lần, thay vì đưa memory vào mọi email. Sau đó đạt 3/3.
 - Code không nhận plan mới nếu nó bỏ việc, đổi việc hoàn tiền, hoặc có tên game không có trong dữ liệu.
 
+### 7. Prompt cache (thêm sau, ngày 2026-12-28)
+- **Prompt cache:** API giữ lại phần đầu giống hệt giữa các lần gọi. Lưu lần đầu đắt hơn 25%, đọc lại chỉ tốn 10% giá thường.
+- Hàm tính tiền cũ coi mọi token input cùng một giá, nên phải sửa trước khi đo. Nếu không, giới hạn 0,005 USD cũng sai.
+- **Mình chốt** ba tiêu chí trước khi đo, trong `cache-criteria.md`: tiền giảm ít nhất 10% kể cả khi cache còn trống, số lần đạt không giảm, không chậm thêm quá 1 giây.
+- Đo 18 lần: tiền giảm 13% khi cache còn trống và 36% khi đã có sẵn. Cả hai cách đều đạt 9/9, thời gian 9,1 so với 9,2 giây.
+- **Mình quyết định** bật cache cho agent chính.
+
 ## Giới hạn
 
+- Cache chỉ được đo trên 3 email cùng loại việc. Chỉ 1 trong 9 lần thật sự bắt đầu với cache trống, các lần còn lại được tính lại từ số token. Email chỉ cần một lần gọi model có thể đắt hơn một chút khi cache còn trống.
+- Bước lập plan và subagent chưa dùng cache.
 - Mỗi cách chỉ được đo 3 đến 8 lần, trên một email hoặc bảy tình huống. Các tình huống đã được dùng để sửa agent nên là dev, chưa có holdout.
 - Compaction bị ép chạy sớm, vì chưa email nào chạm 9.000 token. Phép đo chưa cho biết nó có lợi hay không khi context dài thật.
 - Còn thư nói "đã ghi nhận" điều không được lưu: 1/3 lần ở tình huống khách nói không thích một game.
@@ -75,5 +84,6 @@
 - `resume_demo.py`, `resume-trace.jsonl`: tắt ngang rồi bật lại.
 - `memory.py`, `memory-cases.json`, `measure_memory.py`, `memory-results.json`, `memory-results.v2.json`: memory về khách.
 - `replan.py`, `replan.v1.md`: lập lại plan. Cửa kiểm tra nằm ở `planning.py` của bài 23.
+- `cache-criteria.md`, `prompt_cache.py`, `measure_cache.py`, `cache-results.json`: prompt cache và kết quả đo. Cách tính tiền nằm ở `tracing.py` của bài 22.
 - `test_*.py`: test không gọi API.
 - `harness.json` của bài 25 có thêm quyền cho `remember` và `recall`. `resume.py` và `planning.py` của bài 23 được sửa để nhận replan.

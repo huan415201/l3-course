@@ -17,6 +17,7 @@ from resume import handle_saved  # noqa: E402
 from shop_server import database  # noqa: E402
 from tools import ToolError  # noqa: E402
 
+from prompt_cache import PromptCache  # noqa: E402
 from replan import rewrite_steps  # noqa: E402
 
 BUDGET = 12000               # token cho mỗi lần gọi model. Người học chọn
@@ -76,10 +77,14 @@ def write(email_id, result, steps, shop, time):
             + "\n## Khách viết (nguyên văn)\n\n" + "\n".join(f"> {line}" for line in shop.body.splitlines()) + "\n")
 
 
-def handle_with_progress(db, email_id, model, saves, folder, guards=(), **options):
-    """Như handle_saved, thêm quyền của tool, cảnh báo context dài, và progress file khi agent dừng."""
+def handle_with_progress(db, email_id, model, saves, folder, guards=(), cache=True, **options):
+    """Như handle_saved, thêm quyền của tool, cảnh báo context dài, prompt cache, và progress file khi agent dừng.
+
+    PromptCache đứng sau các guard khác, để đánh dấu đúng prompt và danh sách tool cuối cùng.
+    """
     watch = WatchContext()
-    result = handle_saved(db, email_id, model, saves, guards=[Permissions(), watch, *guards], replanner=rewrite_steps, **options)
+    guards = [Permissions(), watch, *guards, *([PromptCache()] if cache else [])]
+    result = handle_saved(db, email_id, model, saves, guards=guards, replanner=rewrite_steps, **options)
     result = {**result, "answer": result["answer"] and hide_cards(result["answer"]), "needs_staff": [hide_cards(note) for note in result["needs_staff"]]}
     if watch.gate is None:  # đã bật lại quá nhiều lần, nên agent không chạy và đã có ghi chú cho nhân viên
         return result

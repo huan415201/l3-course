@@ -20,7 +20,7 @@ from tracing import CACHE_READ, CACHE_WRITE  # noqa: E402
 def one(job):
     case, cached = job
     cache = PromptCache()
-    row = run((case, True), full=True, extra=[cache] if cached else [])
+    row = run((case, True), full=True, extra=[cache] if cached else [], cache=False)  # tự thêm cache để đọc được số token
     return {"cached": cached, **row, "calls": cache.calls}
 
 

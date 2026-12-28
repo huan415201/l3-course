@@ -115,6 +115,7 @@ Quyết định ở bài 18 (T01):
 - Thư nào cũng dừng lại chờ nhân viên đồng ý rồi mới gửi. Việc này do code khởi động bằng `interrupt()` của LangGraph, không phải do model gọi tool. Thư được gửi đúng là thư nhân viên đã xem, mỗi email chỉ có một quyết định, và từ chối thì phải có lý do.
 - Duyệt gửi thư và duyệt hoàn tiền là hai quyết định riêng.
 - Context budget là 12.000 token cho mỗi lần gọi. Vượt 9.000 thì chỉ ghi cảnh báo vào trace. Compaction đã viết và đo nhưng chưa bật, vì chưa email nào dài tới mức đó.
+- Prompt cache loại 5 phút được bật cho agent chính. Tiền mỗi email giảm 13% khi cache còn trống và 36% khi đã có sẵn (đo ở bài 26). Vì vậy system prompt và mô tả tool phải đứng đầu và không được chứa thứ thay đổi theo từng email, như ngày giờ hay tên khách.
 - Không tự sửa các lượt cũ trong `messages`. Haiku 5.5 gắn phần suy nghĩ với nội dung đứng trước, nên sửa thì API có thể trả lỗi 400.
 - Progress file do code ghi một lần, khi agent dừng. Nó có lời khách nên giữ kín như database. Trạng thái trong đó phải tra lại trước khi dùng.
 - Memory về khách chỉ có sở thích game và mức giá khách nói thẳng, kèm câu trích, email nguồn và ngày. Mỗi loại giữ một giá trị mới nhất. Tool không có field nào để chọn khách.

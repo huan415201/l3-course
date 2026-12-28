@@ -31,7 +31,7 @@ def guard(task, delegated, model):
     return [OrderLookup(model)] if delegated else []
 
 
-def run(job, full=False, extra=()):
+def run(job, full=False, extra=(), **options):
     case, delegated = job
     model = ChatAnthropic(model="claude-haiku-5-5", api_key=os.environ["L3_COURSE_API_KEY"], max_retries=0)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as name:
@@ -42,7 +42,7 @@ def run(job, full=False, extra=()):
             connection.execute("INSERT INTO emails VALUES (?,?,?)", (EMAIL_ID, case["sender"], case["body"]))
         guards = guard(case["task"], delegated, model) + ([CustomerMemory()] if full else []) + list(extra)
         result = handle_guarded(db, EMAIL_ID, model, folder / "saves.db", folder / "progress", guards=guards, planner=make_plan if full else no_plan,
-                                trace_folder=folder / "traces", limit_options={} if full else {"seconds": 60})
+                                trace_folder=folder / "traces", limit_options={} if full else {"seconds": 60}, **options)
         [path] = (folder / "traces").glob("*.jsonl")
         trace = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
     calls = [e for e in trace if e["type"] == "model" and "input_tokens" in e]

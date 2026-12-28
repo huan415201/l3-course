@@ -1,6 +1,6 @@
 """Prompt cache cho agent chính: lần gọi sau đọc lại phần đầu giống hệt lần trước với giá rẻ hơn.
 
-Chưa được bật trong luồng thật, xem cache-criteria.md và kết quả đo.
+Đã bật cho agent chính trong progress.py. Bước lập plan và subagent chưa dùng. Kết quả đo: cache-results.json.
 """
 import sys
 from pathlib import Path
