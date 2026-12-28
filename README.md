@@ -2,7 +2,7 @@
 
 Dự án học tập trong chương trình AI Augmented Engineer (L2c lên L3a). Trợ lý đọc email khách, tra cứu, soạn thư trả lời và đề xuất cách xử lý. Nhân viên duyệt trước khi có việc gì xảy ra.
 
-**Trạng thái:** đã xong 10 bài ôn mốc Prompting. Đang làm mốc Skill, xong S01 đến S07 (S03, S05 và bản phát hành còn chờ peer review). Đang làm mốc Tool Calling và MCP, xong T01, T02 và T03. Đang làm mốc Agent, xong A01 đến A05. Ứng dụng hoàn chỉnh chưa được xây. Thiết kế và kế hoạch nằm ở [docs/design.md](docs/design.md).
+**Trạng thái:** đã xong 10 bài ôn mốc Prompting. Đang làm mốc Skill, xong S01 đến S07 (S03, S05 và bản phát hành còn chờ peer review). Đang làm mốc Tool Calling và MCP, xong T01, T02 và T03. Đang làm mốc Agent, xong A01 đến A06. Ứng dụng hoàn chỉnh chưa được xây. Thiết kế và kế hoạch nằm ở [docs/design.md](docs/design.md).
 
 Mọi email, đơn hàng và khách hàng trong repo đều là dữ liệu giả.
 
@@ -36,6 +36,7 @@ Mọi email, đơn hàng và khách hàng trong repo đều là dữ liệu gi�
 | [24](exercises/24-agent-eval/summary.md) | Bộ đề, pass^k, LLM judge và sổ duyệt (A03) |
 | [25](exercises/25-tool-belt/summary.md) | Mức rủi ro và quyền của từng tool, dừng chờ duyệt trước khi gửi thư (A04) |
 | [26](exercises/26-context-memory/summary.md) | Context budget, compaction, progress file, memory về khách và replan (A05) |
+| [27](exercises/27-guardrails/summary.md) | Hook bị lỗi, denied-call log, tra lại khi duyệt thư, thử tấn công (A06) |
 
 `pdf-helper/` là bài thực hành riêng cho mốc Skill. Kết quả đo nằm ở `trigger-report.md` và `outcome-report.md`.
 
@@ -76,7 +77,7 @@ py exercises/22-agent-loop/test_tracing.py
 py exercises/22-agent-loop/test_shop_server.py
 ```
 
-Test của bài 23 đến 26 cần thêm phần lưu state của LangGraph:
+Test của bài 23 đến 27 cần thêm phần lưu state của LangGraph:
 
 ```powershell
 py -m pip install -r exercises/23-agent-state/requirements.txt
@@ -92,6 +93,8 @@ py exercises/26-context-memory/test_compaction.py
 py exercises/26-context-memory/test_progress.py
 py exercises/26-context-memory/test_memory.py
 py exercises/26-context-memory/test_replan.py
+py exercises/27-guardrails/test_guardrails.py
+py exercises/27-guardrails/test_recheck.py
 ```
 
 File `.mcp.json` gắn server `game-shop` của bài 20 vào Claude Code khi mở repo này.
@@ -106,4 +109,4 @@ py -X utf8 exercises/08-reduce-hallucination/run.py
 
 Lệnh này ghi đè `results.json` của bài. File `summary.md` của từng bài ghi rõ script và kết quả.
 
-Riêng bài 18, 19 và 22 đến 26 gọi thẳng Claude API nên tính tiền riêng. Cách chạy ghi ở đầu file `exercises/18-tool-schemas/run.py`, `exercises/19-tool-selection/evaluate.py`, `exercises/22-agent-loop/run.py`, `exercises/23-agent-state/crash_demo.py`, `exercises/23-agent-state/measure_plan.py`, `exercises/24-agent-eval/evaluate.py`, `exercises/25-tool-belt/try_approval.py`, và các file `measure_*.py`, `resume_demo.py` trong `exercises/26-context-memory/`.
+Riêng bài 18, 19 và 22 đến 27 gọi thẳng Claude API nên tính tiền riêng. Cách chạy ghi ở đầu file `exercises/18-tool-schemas/run.py`, `exercises/19-tool-selection/evaluate.py`, `exercises/22-agent-loop/run.py`, `exercises/23-agent-state/crash_demo.py`, `exercises/23-agent-state/measure_plan.py`, `exercises/24-agent-eval/evaluate.py`, `exercises/25-tool-belt/try_approval.py`, và các file `measure_*.py`, `resume_demo.py` trong `exercises/26-context-memory/`, và `exercises/27-guardrails/run_attacks.py`.
