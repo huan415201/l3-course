@@ -94,7 +94,9 @@ Quyết định ở bài 18 (T01):
 - Mỗi email được xử lý tối đa 20 giây, tính cả thời gian gọi lại. Hết giờ thì dừng và chuyển cho nhân viên. Ban đầu là 15 giây. Bài 23 tăng lên 20, vì có plan thì email mất 5,8 đến 10,2 giây, và lần chạy có mất điện mất 14,0 giây. Ngân sách mỗi email là 0,005 USD, gấp khoảng 4 lần email ba việc ở bài 18. Hai giới hạn 10 `tool_use` và 2 lần trùng nhau giữ như bài 18. Riêng `get_order` tối đa 3 lần mỗi email, để model không thử hết mã đơn này tới mã khác.
 - Tool có `order_number` chỉ chạy khi phần số của mã đó có trong email của khách. Việc này chặn model đoán mã, nhưng không chặn khách ghi mã đơn của người khác. Phần đó do MCP server của bài 21 kiểm tra.
 - Agent nối với MCP server của bài 21 bằng thư viện `mcp`, qua đoạn nối `shop_server.py`. Chưa dùng `langchain[mcp]` vì phần đó đang beta và kéo theo hơn 20 thư viện.
-- Mỗi lần xử lý email ghi một file trace, mỗi bước một dòng JSON do code ghi. Trace chỉ có `email_id`, không có email, thư trả lời, input hay kết quả của tool. Ai được mở database mới tìm được email gốc.
+- Trace chính nằm trên LangSmith (region APAC), từ bài 29. Địa chỉ email và số thẻ được thay bằng nhãn trước khi gửi, còn nội dung khác vẫn được gửi. Cách này chỉ dùng cho email giả. Có khách thật thì phải ẩn toàn bộ input và output. Xem `exercises/29-observability/trace-schema.md`.
+- Mỗi trace ghi mã commit và phiên bản của prompt, file quyền và subagent.
+- Trace JSON trên máy vẫn được giữ cho test và các bài đo, mỗi bước một dòng do code ghi. Trace JSON chỉ có `email_id`, không có email, thư trả lời, input hay kết quả của tool. Ai được mở database mới tìm được email gốc.
 - Mức tự chủ là L2: agent tự chọn tool và tự tạo đề xuất, còn hoàn tiền và gửi thư do nhân viên làm.
 - State được lưu sau mỗi bước, không lưu trước, vì bỏ sót một việc mà tưởng đã xong thì tệ hơn làm lại. Tool có side effect phải idempotent.
 - Khi chạy tiếp, code gọi lại các tool chỉ xem rồi so với kết quả đã lưu. Khác thì bỏ checkpoint và xử lý email từ đầu. Nhưng khi `propose_refund` đã chạy xong thì giữ checkpoint và chỉ viết nốt thư, vì checkpoint có lý do của đề xuất. Nếu kết quả tra cứu đã đổi thì cảnh báo cho nhân viên, không để model tự xử lý.
@@ -125,6 +127,7 @@ Quyết định ở bài 18 (T01):
 - Việc đọc tài liệu sửa lỗi được giao cho subagent `find_fix`. Nó chỉ trả về file và số dòng, còn code chép nội dung. Bản này đắt hơn agent chính tự đọc, và được giữ để có đủ luồng cho các mốc sau. Xem `exercises/28-subagents/subagent-report.md`.
 - Tra đơn do agent chính tự làm, vì completion gate và bước tra lại cần thấy các lời gọi đó.
 - Subagent dùng chung giới hạn, trace và các lớp kiểm tra với agent chính.
+- Gọi model để lấy câu trả lời có cấu trúc thì dùng `ask_structured` của bài 23, vì `with_structured_output` của LangChain có thể bỏ mất `max_tokens` và `timeout`. `check_traces.py` của bài 29 báo những lần gọi thiếu giới hạn.
 - Email dài hơn 2.000 ký tự thì không đưa cho model và không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối. Nhân viên nhận email gốc kèm thông tin đơn hàng do code tìm, không có bản tóm tắt của model vì nó có thể bỏ sót.
 
 ## 6. Công cụ
@@ -137,6 +140,7 @@ Quyết định ở bài 18 (T01):
 | Vòng lặp agent | LangChain `create_agent` | Có sẵn vòng lặp, giới hạn số lần gọi, tạm dừng chờ duyệt | Tự viết: hiểu sâu hơn nhưng tốn thời gian hơn |
 | Tool | MCP server bằng Python, nối vào agent bằng thư viện `mcp` | Tool dùng lại được ở ứng dụng khác | `langchain[mcp]` khi hết beta |
 | Lưu state của agent | `langgraph-checkpoint-sqlite` | Cùng họ với LangChain, tự ghi và đọc sau mỗi bước | Tự ghi `messages` vào SQLite |
+| Trace | LangSmith | Cùng họ với LangChain, tự ghi từng bước, có màn hình để xem | Chỉ dùng file JSON |
 | Dữ liệu | SQLite, dùng cho cả trạng thái đang chờ duyệt | Một file, không cần cài server | PostgreSQL |
 | Màn hình duyệt | Streamlit | Làm web đơn giản chỉ bằng Python | FastAPI và HTML |
 | Kiểm tra | `unittest` và bộ email test | Đang dùng | pytest |
@@ -154,7 +158,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | 1. Prompting (P01–P03) | Phân loại email, chống injection | Đúng schema ít nhất 90%, tốt hơn trên holdout | Đã làm bài 1–10 |
 | 2. Skill (S01, S03–S07) | Skill xử lý yêu cầu hoàn tiền | Có đo trigger và kết quả so với khi không có skill | Đã làm bài 11–17, bản `1.0.0-rc.1`, chờ peer review |
 | 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Xong T01 ở bài 18 và 19, T02 ở bài 20, T03 ở bài 21 |
-| 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22, A02 ở bài 23, A03 ở bài 24, A04 ở bài 25, A05 ở bài 26, A06 ở bài 27, A07 ở bài 28 |
+| 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22, A02 ở bài 23, A03 ở bài 24, A04 ở bài 25, A05 ở bài 26, A06 ở bài 27, A07 ở bài 28, A08 ở bài 29 |
 | 5. Multi-agent (M01–M03) | Ba agent con, mỗi agent là một tool của agent chính | Có so sánh với một agent | Chưa làm |
 | 6. Orchestrator (O01–O03) | Chia việc và gộp kết quả | Một agent lỗi thì vẫn trả được phần còn lại và báo phần thiếu | Chưa làm |
 | 7. Workflow (W01–W03) | Chạy trọn từ email tới duyệt, lưu trạng thái khi chờ | Dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Chưa làm |
