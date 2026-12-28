@@ -110,7 +110,7 @@ def check(saver, email_id, tools):
     return "changed" if changed else "same", changed
 
 
-def handle_saved(db, email_id, model, saves, trace_folder=None, planner=make_plan, limit_options=None, guards=(), **options):
+def handle_saved(db, email_id, model, saves, trace_folder=None, planner=make_plan, limit_options=None, guards=(), replanner=None, **options):
     """Như handle_mail của bài 22, thêm phần lưu và chạy tiếp. Mỗi email có một thread_id riêng, chính là email_id.
 
     guards: middleware kiểm tra thêm, ví dụ quyền của từng tool ở bài 25.
@@ -133,7 +133,7 @@ def handle_saved(db, email_id, model, saves, trace_folder=None, planner=make_pla
                 reasons = [*limits.reasons, f"đã bật lại quá {MAX_STARTS} lần mà vẫn chưa xong"]
                 trace.end("needs_staff", reasons, usd=round(limits.spent, 6))
                 return {"answer": None, "needs_staff": reasons, "staff_note": staff_note(shop.body, reasons, shop)}
-            gate = PlanGate(shop.body, shop, model, limits, trace, planner)
+            gate = PlanGate(shop.body, shop, model, limits, trace, planner, replanner)
             for guard in guards:  # để guard ghi được trace, tính được tiền và đọc được plan, ví dụ compaction ở bài 26
                 guard.trace, guard.limits, guard.gate = trace, limits, gate
             result = handle(shop.body, model, tools=tools, limits=limits, shop=shop, trace=trace, checkpointer=saver,

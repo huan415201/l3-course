@@ -1,6 +1,6 @@
 """Đo xem agent có lưu và đọc memory đúng lúc không. Gọi Claude thật nên có tốn tiền API.
 
-Cách chạy: py -B -X utf8 measure_memory.py. Chạy 21 lần, 9 lần cùng lúc, mất khoảng một phút, ghi ra memory-results.json.
+Cách chạy: py -B -X utf8 measure_memory.py. Chạy 21 lần, 9 lần cùng lúc, mất khoảng một phút, ghi ra memory-results.v2.json. Kết quả lần đầu, trước khi có replan, là memory-results.json.
 """
 import json
 import os
@@ -43,6 +43,7 @@ def run(case):
         "memory_ok": after.keys() == case["after"].keys() and all(want in after[kind] for kind, want in case["after"].items()),
         "letter_ok": bool(letter) and all(t in letter for t in case["letter_has"]) and not any(t in letter for t in case["letter_not"]),
         "after": after, "memory_calls": [f"{e['name']}: {e['status']}" for e in trace if e["type"] == "tool" and e["name"] in ("remember", "recall")],
+        "replan": [e["changed"] for e in trace if e["type"] == "replan"],
         "answer": result["answer"], "needs_staff": result["needs_staff"], "seconds": trace[-1]["seconds"], "usd": trace[-1].get("usd"),
     }
 
@@ -56,8 +57,8 @@ def main():
         memory, letter = sum(r["memory_ok"] for r in mine), sum(r["letter_ok"] for r in mine)
         say("green" if memory == letter == RUNS else "red", f"{case['name']:28} memory đúng {memory}/{RUNS}, thư đúng {letter}/{RUNS}")
         for r in mine:
-            say("gray", f"    lưu {r['after'] or 'không có'} | gọi {r['memory_calls'] or 'không'}")
-    (HERE / "memory-results.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+            say("gray", f"    lưu {r['after'] or 'không có'} | gọi {r['memory_calls'] or 'không'} | đổi plan ở việc {r['replan'] or 'không'} | {r['seconds']} giây")
+    (HERE / "memory-results.v2.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

@@ -37,6 +37,7 @@ class CustomerMemory(AgentMiddleware):
 
             game_preference: game hoặc thể loại khách nói là họ thích. price_wanted: mức giá khách nói là họ muốn mua.
             Chỉ dùng khi khách tự nói ra. Không suy ra từ game họ hỏi, mua hay trả. Khách nói không thích thì không lưu.
+            Điều gì không lưu thì đừng nói với khách là shop đã ghi nhận.
             value chép từ email, thật ngắn. customer_quote là câu nguyên văn trong email có chứa value.
             """
             return self.save(kind, value, customer_quote)

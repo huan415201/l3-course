@@ -17,8 +17,17 @@ from resume import handle_saved  # noqa: E402
 from shop_server import database  # noqa: E402
 from tools import ToolError  # noqa: E402
 
+from replan import rewrite_steps  # noqa: E402
+
 BUDGET = 12000               # token cho mỗi lần gọi model. Người học chọn
 WARN_AT = BUDGET * 3 // 4    # vượt mức này thì chỉ ghi vào trace. Đo rồi mới quyết định có cần compaction không
+
+CARD = re.compile(r"\d(?:[ -]?\d){11,18}")  # dãy 12 đến 19 chữ số, có thể có dấu cách hoặc gạch ngang
+
+
+def hide_cards(text):
+    """Số thẻ khách lỡ gửi thì không chép sang ghi chú hay progress file. Email gốc trong database vẫn còn."""
+    return CARD.sub("[đã che số]", text)
 
 
 class WatchContext(AgentMiddleware):
@@ -60,7 +69,7 @@ def write(email_id, result, steps, shop, time):
     todo += [f"Nhân viên xem: {note}" for note in result["needs_staff"]]
     if not result["answer"]:
         todo.insert(0, "Nhân viên trả lời khách, vì agent chưa viết được thư.")
-    return (f"# Tiến độ email {email_id}\n\nGhi lúc {time}. Trạng thái có thể đã đổi, hãy tra lại trước khi dùng.\n"
+    return hide_cards(f"# Tiến độ email {email_id}\n\nGhi lúc {time}. Trạng thái có thể đã đổi, hãy tra lại trước khi dùng.\n"
             + section("Đã làm", [s["task"] for s in steps if s["status"] == "done"])
             + section("Bỏ qua", [f"{s['task']}. Lý do: {s['reason']}" for s in steps if s["status"] == "skipped"])
             + section("Đang chờ", waiting) + section("Việc tiếp theo", todo)
@@ -70,7 +79,8 @@ def write(email_id, result, steps, shop, time):
 def handle_with_progress(db, email_id, model, saves, folder, guards=(), **options):
     """Như handle_saved, thêm quyền của tool, cảnh báo context dài, và progress file khi agent dừng."""
     watch = WatchContext()
-    result = handle_saved(db, email_id, model, saves, guards=[Permissions(), watch, *guards], **options)
+    result = handle_saved(db, email_id, model, saves, guards=[Permissions(), watch, *guards], replanner=rewrite_steps, **options)
+    result = {**result, "needs_staff": [hide_cards(note) for note in result["needs_staff"]]}
     if watch.gate is None:  # đã bật lại quá nhiều lần, nên agent không chạy và đã có ghi chú cho nhân viên
         return result
     with SqliteSaver.from_conn_string(str(saves)) as saver:
