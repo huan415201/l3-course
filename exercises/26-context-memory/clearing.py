@@ -1,4 +1,6 @@
-"""Dọn context: khi vượt mức cho phép thì bỏ nội dung kết quả tool cũ trước khi model đọc.
+"""Bản thử KHÔNG được dùng: bỏ nội dung kết quả tool cũ khi context vượt mức cho phép.
+
+Đo bằng measure_clearing.py thì thư kém đi, vì agent còn cần mọi kết quả lúc viết thư. Agent dùng compaction.py.
 
 Việc xóa do Claude API làm (context editing, đang beta), không do code của mình sửa message. Lý do: model Haiku 5.5 gắn phần
 suy nghĩ của nó với đúng những gì đứng trước. Tự sửa kết quả tool cũ thì API từ chối cả lần gọi với lỗi 400.
@@ -14,9 +16,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.append(str(HERE.parent / "25-tool-belt"))
 import permissions  # noqa: E402, F401  (thêm đường dẫn tới bài 22 và 23)
 
-BUDGET = 8000              # token cho mỗi lần gọi model. Người học chọn
-TRIGGER = BUDGET * 3 // 4  # bắt đầu dọn ở 75%
-KEEP = 3                   # số kết quả gần nhất luôn được giữ
+TRIGGER = 6000  # 75% của budget 8.000, là budget lúc thử
+KEEP = 3        # số kết quả gần nhất luôn được giữ
 NEVER_CLEAR = ("propose_refund",)  # rất ngắn, và thư cần đúng số tiền trong đó
 BETA = "context-management-2025-06-27"
 

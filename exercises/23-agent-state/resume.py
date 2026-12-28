@@ -133,9 +133,9 @@ def handle_saved(db, email_id, model, saves, trace_folder=None, planner=make_pla
                 reasons = [*limits.reasons, f"đã bật lại quá {MAX_STARTS} lần mà vẫn chưa xong"]
                 trace.end("needs_staff", reasons, usd=round(limits.spent, 6))
                 return {"answer": None, "needs_staff": reasons, "staff_note": staff_note(shop.body, reasons, shop)}
-            for guard in guards:
-                guard.trace = trace  # để guard ghi được việc nó làm, ví dụ dọn context ở bài 26
             gate = PlanGate(shop.body, shop, model, limits, trace, planner)
+            for guard in guards:  # để guard ghi được trace, tính được tiền và đọc được plan, ví dụ compaction ở bài 26
+                guard.trace, guard.limits, guard.gate = trace, limits, gate
             result = handle(shop.body, model, tools=tools, limits=limits, shop=shop, trace=trace, checkpointer=saver,
                             thread_id=email_id, resume=found in ("same", "acted", "finished"), extra=[*guards, gate, AnswerFields()], **options)
             return {**result, "answer": result["answer"] and read_answer(result["answer"])[0]}

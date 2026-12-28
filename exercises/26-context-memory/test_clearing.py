@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from context import BETA, KEEP, TRIGGER, ClearOldResults
+from clearing import BETA, KEEP, TRIGGER, ClearOldResults
 import resume
 from test_agent import DONE, FakeModel, reply
 from test_resume import EMAIL, Base, ask, no_plan
@@ -44,4 +44,4 @@ class ClearContext(Base):
 
 
 if __name__ == "__main__":
-    unittest.main(argv=["test_context.py", "ClearContext"])
+    unittest.main(argv=["test_clearing.py", "ClearContext"])

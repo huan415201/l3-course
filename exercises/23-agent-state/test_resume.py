@@ -79,7 +79,7 @@ class Resume(Base):
         self.run_mail(LOOK, REFUND, cut_at=2)
         self.sql("UPDATE products SET sale_price_cents = NULL WHERE id = 'GAME-104'")
         result, model, found, tools = self.run_mail(LOOK, KEEP)
-        self.assertEqual((found, tools, result["answer"]), ("changed", ["check_sale", "get_order"], KEEP.text))
+        self.assertEqual((found, sorted(tools), result["answer"]), ("changed", ["check_sale", "get_order"], KEEP.text))  # hai tool chạy song song, cái nào xong trước cũng được
         self.assertNotIn("20.0", model.calls[1]["last_message"] + model.calls[0]["last_message"])
         self.assertEqual(self.sql("SELECT count(*) FROM proposals"), [(0,)])
 
