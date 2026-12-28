@@ -47,6 +47,7 @@ class PlanState(AgentState):
     plan: NotRequired[list[dict]]
     gate_retries: NotRequired[int]
     letter_retries: NotRequired[int]
+    replans: NotRequired[int]
 
 
 def make_plan(model, email, timeout):
@@ -84,8 +85,9 @@ class PlanGate(AgentMiddleware):
     state_schema = PlanState
     tools = [skip_step]
 
-    def __init__(self, email, shop, model, limits, trace, planner=make_plan):
+    def __init__(self, email, shop, model, limits, trace, planner=make_plan, replanner=None):
         super().__init__()
+        self.replanner = replanner  # bài 26: viết lại những việc không thể xong theo plan cũ. None thì không lập lại plan
         self.email, self.shop, self.model, self.limits, self.trace, self.planner = email, shop, model, limits, trace, planner
 
     def before_agent(self, state, runtime):
@@ -152,13 +154,44 @@ class PlanGate(AgentMiddleware):
         missing = [s for s in steps if s["status"] == "pending"]
         if not missing:
             return self.check_letter(state)
-        if state.get("gate_retries", 0) >= MAX_GATE_RETRIES:
-            raise NeedsStaff(f"agent kết thúc khi còn việc chưa xong: {', '.join(str(s['id']) for s in missing)}",
-                             for_staff="Việc chưa xong: " + "; ".join(s["task"] for s in missing))
+        no_more_tries = state.get("gate_retries", 0) >= MAX_GATE_RETRIES
+        if self.replanner and not state.get("replans") and (no_more_tries or any(self.unknown_product(s) for s in missing)):
+            return self.replan(state, missing)
+        if no_more_tries:
+            self.give_up(missing)
+        return {"gate_retries": state.get("gate_retries", 0) + 1, **self.ask_again(missing)}
+
+    @staticmethod
+    def give_up(missing):
+        raise NeedsStaff(f"agent kết thúc khi còn việc chưa xong: {', '.join(str(s['id']) for s in missing)}",
+                         for_staff="Việc chưa xong: " + "; ".join(s["task"] for s in missing))
+
+    def ask_again(self, missing):
         listed = "\n".join(f"- Việc {s['id']} chưa xong: {html.escape(s['task'], quote=False)} (cần {s['done_when']['tool']})" for s in missing)
-        return {"gate_retries": state.get("gate_retries", 0) + 1, "jump_to": "model", "messages": [HumanMessage(
+        return {"jump_to": "model", "messages": [HumanMessage(
             "Hệ thống kiểm tra và thấy còn việc chưa có kết quả:\n" + listed + "\nHãy làm những việc này, hoặc gọi skip_step kèm lý do. "
             "Các việc khác không cần làm lại. Sau đó viết lại toàn bộ thư cho khách.")]}
+
+    def unknown_product(self, step):
+        """Lúc lập plan chưa biết tên game, nên không lời gọi tool nào làm việc này xong được."""
+        return step["done_when"]["tool"] in ("check_stock", "check_sale") and not self.ids(step["done_when"]["products"])
+
+    def replan(self, state, missing):
+        """Viết lại các việc chưa xong, tối đa một lần. Việc đã xong giữ nguyên, và không việc nào được biến mất."""
+        started = time.monotonic()
+        new, usage = self.replanner(self.model, self.email, missing, state["messages"], self.limits.time_left())
+        self.limits.spent += cost(usage, self.limits.prices)
+        self.limits.save()
+        plan = [{**s, **new.get(s["id"], {})} for s in state["plan"]]
+        self.trace.add("replan", changed=sorted(new), usd=round(cost(usage, self.limits.prices), 6), seconds=round(time.monotonic() - started, 2))
+        updated = {**state, "plan": plan}
+        saved = {"plan": plan, "replans": 1, "gate_retries": MAX_GATE_RETRIES}  # sau lần này mà vẫn thiếu thì chuyển cho nhân viên
+        steps = self.statuses(updated)
+        self.trace.add("gate", statuses=[s["status"] for s in steps])
+        missing = [s for s in steps if s["status"] == "pending"]
+        if missing and not new and state.get("gate_retries", 0) >= MAX_GATE_RETRIES:  # không đổi được gì và đã nhắc rồi
+            self.give_up(missing)
+        return {**saved, **(self.ask_again(missing) if missing else self.check_letter(updated) or {})}
 
     def check_letter(self, state):
         """Đủ việc rồi thì xem lá thư. Có thẻ thì trả lại cho model kèm lý do cụ thể, tối đa một lần."""
@@ -179,6 +212,8 @@ class PlanGate(AgentMiddleware):
         """Việc bị bỏ qua hoặc code không kiểm tra được thì nói cho nhân viên biết khi họ duyệt thư."""
         notes = []
         for s in self.statuses(state):
+            if s.get("old_task"):
+                notes.append(f"Plan đã đổi việc {s['id']}: từ \"{s['old_task']}\" thành \"{s['task']}\"")
             if s["status"] == "skipped":
                 notes.append(f"Việc bị bỏ qua: {s['task']}. Lý do agent ghi: {s['reason']}")
             elif s["status"] == "unchecked":

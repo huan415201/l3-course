@@ -7,6 +7,8 @@
     "skip_step": {"risk": "low", "permission": "allow", "why": "Chỉ ghi vào plan của email đang xử lý. Nhân viên đọc được lý do bỏ qua."},
     "get_order": {"risk": "medium", "permission": "allow", "why": "Chỉ đọc, nhưng là dữ liệu riêng tư. Server kiểm tra chủ đơn."},
     "propose_refund": {"risk": "medium", "permission": "allow", "why": "Có ghi dữ liệu, nhưng tiền chưa đi đâu và nhân viên còn từ chối được."},
+    "remember": {"risk": "medium", "permission": "allow", "why": "Có ghi dữ liệu riêng tư, nhưng chỉ của khách đang gửi email và sửa lại được."},
+    "recall": {"risk": "medium", "permission": "allow", "why": "Chỉ đọc, nhưng là dữ liệu riêng tư. Code chỉ cho đọc của khách đang gửi email."},
     "approve_refund": {"risk": "high", "permission": "deny", "why": "Tiền rời khỏi cửa hàng, khó lấy lại. Chỉ nhân viên làm."},
     "send_reply": {"risk": "high", "permission": "deny", "why": "Thư đã gửi thì không thu hồi được. Code đưa thư cho nhân viên duyệt."}
   },
