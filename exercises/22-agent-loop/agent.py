@@ -207,16 +207,17 @@ def staff_note(email, reasons, shop):
 
 
 def handle(email, model, max_tokens=MAX_TOKENS, notify=lambda *_: None, tools=None, limits=None, shop=None, trace=None,
-           checkpointer=None, thread_id=None, resume=False, extra=()):
+           checkpointer=None, thread_id=None, resume=False, extra=(), outer=()):
     """Trả về {"answer", "needs_staff"}. Không có lá thư nào dùng được thì answer là None và có thêm "staff_note".
 
     checkpointer, thread_id, resume: lưu state sau mỗi bước và chạy tiếp từ chỗ đã lưu, xem bài 23.
     extra: middleware thêm vào, mỗi cái có staff_notes(state) trả về những điều nhân viên cần biết khi duyệt thư.
+    outer: middleware bọc ngoài mọi lớp khác, ví dụ FailClosed ở bài 27.
     Model phải được tạo với max_retries=0, vì phần gọi lại nằm trong Limits. Nếu cả hai cùng gọi lại thì số lần bị nhân lên.
     """
     limits, shop, trace = limits or Limits(), shop or Shop(), trace or Trace()
     agent = create_agent(model, tools=shop_tools(shop) if tools is None else tools, system_prompt=SYSTEM,
-                         middleware=[TraceTools(trace), CheckStopReason(max_tokens, notify), limits, OrderFromEmail(email),
+                         middleware=[*outer, TraceTools(trace), CheckStopReason(max_tokens, notify), limits, OrderFromEmail(email),
                                      TraceModel(trace, limits.prices), *extra], checkpointer=checkpointer)
     options = {"config": {"configurable": {"thread_id": thread_id}}, "durability": "sync"} if checkpointer else {}
     content = f"<email>\n{html.escape(email, quote=False)}\n</email>"

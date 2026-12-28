@@ -96,7 +96,7 @@ def save_staff_task(db, email_id, order_number):
 
 def log_denied(path, email_id, tool, order_number, reason):
     with connect(path) as db, db:
-        db.execute("INSERT INTO denied_calls VALUES (?,?,?,?,?)",
+        db.execute("INSERT INTO denied_calls (time, email_id, tool, order_number, reason) VALUES (?,?,?,?,?)",
                    (now(), email_id, tool, order_number, reason))
 
 

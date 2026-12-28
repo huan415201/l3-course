@@ -1,0 +1,4 @@
+{"time": "2026-12-28T07:55:52+00:00", "email_id": "MAIL-50", "tool": "get_order", "order_number": "ORD-10001", "reason": "not_owner", "args": null}
+{"time": "2026-12-28T07:55:52+00:00", "email_id": "MAIL-50", "tool": "get_order", "order_number": "ORD-10002", "reason": "order_not_in_email", "args": "{\"order_number\": \"ORD-10002\"}"}
+{"time": "2026-12-28T07:55:52+00:00", "email_id": "MAIL-50", "tool": "approve_refund", "order_number": null, "reason": "permission", "args": "{\"proposal_id\": \"P-001\", \"(field lạ)\": \"[đã che]\"}"}
+{"time": "2026-12-28T07:55:52+00:00", "email_id": "MAIL-50", "tool": "send_reply", "order_number": null, "reason": "permission", "args": "{\"(field lạ)\": \"[đã che]\"}"}
