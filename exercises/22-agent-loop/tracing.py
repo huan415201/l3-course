@@ -12,8 +12,21 @@ from pathlib import Path
 from langchain.agents.middleware import AgentMiddleware
 
 
+CACHE_READ, CACHE_WRITE, CACHE_WRITE_1H = 0.1, 1.25, 2  # so với giá input thường, đúng cho Haiku 5.5
+
+
+def cache_tokens(usage):
+    """(đọc từ cache, lưu cache 5 phút, lưu cache 1 giờ). LangChain đã tính cả ba vào input_tokens."""
+    details = usage.get("input_token_details") or {}
+    return (details.get("cache_read") or 0, (details.get("cache_creation") or 0) + (details.get("ephemeral_5m_input_tokens") or 0),
+            details.get("ephemeral_1h_input_tokens") or 0)
+
+
 def cost(usage, prices):
-    return (usage.get("input_tokens", 0) * prices[0] + usage.get("output_tokens", 0) * prices[1]) / 1e6
+    read, write, write_1h = cache_tokens(usage)
+    plain = usage.get("input_tokens", 0) - read - write - write_1h
+    tokens_in = plain + read * CACHE_READ + write * CACHE_WRITE + write_1h * CACHE_WRITE_1H
+    return (tokens_in * prices[0] + usage.get("output_tokens", 0) * prices[1]) / 1e6
 
 
 class Trace:
@@ -81,6 +94,9 @@ class TraceModel(AgentMiddleware):
             usage = message.usage_metadata or {}
             fields = {"stop_reason": message.response_metadata.get("stop_reason"), "input_tokens": usage.get("input_tokens", 0),
                       "output_tokens": usage.get("output_tokens", 0), "usd": round(cost(usage, self.prices), 6)}
+            read, *written = cache_tokens(usage)
+            if read or any(written):
+                fields.update(cache_read=read, cache_write=sum(written))
             return response
         except Exception as error:
             fields = {"error": type(error).__name__}
