@@ -59,6 +59,7 @@ Email chỉ có một việc đơn giản thì bỏ qua bước 2 và xử lý b
 | `ask_staff` | Ghi một việc vào danh sách chờ của nhân viên | Tự chạy, không gửi gì cho khách |
 | `remember` | Lưu sở thích game hoặc mức giá khách nói thẳng | Tự chạy, code kiểm tra câu trích |
 | `recall` | Đọc những điều đã lưu về khách | Tự chạy, chỉ với khách đang gửi email |
+| `find_fix` | Giao subagent tìm cách sửa lỗi trong tài liệu | Tự chạy, code kiểm tra file và số dòng |
 | `approve_refund` | Hoàn tiền (giả lập) | **Chỉ nhân viên**, model không có tool này |
 | `send_reply` | Gửi thư (giả lập) | **Chỉ nhân viên**, model không có tool này |
 
@@ -121,6 +122,9 @@ Quyết định ở bài 18 (T01):
 - Lời gọi tool bị chặn được ghi vào `denied_calls`. Chỉ ghi giá trị mà code nhận ra, còn lại che.
 - Email có dấu hiệu tấn công thì không đưa cho model, chuyển thẳng cho nhân viên. Phần này còn bỏ sót, nên các lớp phía sau vẫn bắt buộc.
 - Khi nhân viên đồng ý gửi thư, code tra lại những gì agent đã tra. Có gì đổi thì chưa gửi. Muốn vẫn gửi thì nhân viên phải xem đúng các thay đổi và ghi lý do.
+- Việc đọc tài liệu sửa lỗi được giao cho subagent `find_fix`. Nó chỉ trả về file và số dòng, còn code chép nội dung. Bản này đắt hơn agent chính tự đọc, và được giữ để có đủ luồng cho các mốc sau. Xem `exercises/28-subagents/subagent-report.md`.
+- Tra đơn do agent chính tự làm, vì completion gate và bước tra lại cần thấy các lời gọi đó.
+- Subagent dùng chung giới hạn, trace và các lớp kiểm tra với agent chính.
 - Email dài hơn 2.000 ký tự thì không đưa cho model và không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối. Nhân viên nhận email gốc kèm thông tin đơn hàng do code tìm, không có bản tóm tắt của model vì nó có thể bỏ sót.
 
 ## 6. Công cụ
@@ -150,7 +154,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | 1. Prompting (P01–P03) | Phân loại email, chống injection | Đúng schema ít nhất 90%, tốt hơn trên holdout | Đã làm bài 1–10 |
 | 2. Skill (S01, S03–S07) | Skill xử lý yêu cầu hoàn tiền | Có đo trigger và kết quả so với khi không có skill | Đã làm bài 11–17, bản `1.0.0-rc.1`, chờ peer review |
 | 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Xong T01 ở bài 18 và 19, T02 ở bài 20, T03 ở bài 21 |
-| 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22, A02 ở bài 23, A03 ở bài 24, A04 ở bài 25, A05 ở bài 26, A06 ở bài 27 |
+| 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22, A02 ở bài 23, A03 ở bài 24, A04 ở bài 25, A05 ở bài 26, A06 ở bài 27, A07 ở bài 28 |
 | 5. Multi-agent (M01–M03) | Ba agent con, mỗi agent là một tool của agent chính | Có so sánh với một agent | Chưa làm |
 | 6. Orchestrator (O01–O03) | Chia việc và gộp kết quả | Một agent lỗi thì vẫn trả được phần còn lại và báo phần thiếu | Chưa làm |
 | 7. Workflow (W01–W03) | Chạy trọn từ email tới duyệt, lưu trạng thái khi chờ | Dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Chưa làm |
