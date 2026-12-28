@@ -5,14 +5,14 @@ Email là giả, có sẵn một địa chỉ email và một số thẻ dùng �
 """
 import os
 import tempfile
-import time
 from pathlib import Path
 
 from langchain_anthropic import ChatAnthropic
 
-from send_trace import PROJECT, handle_traced, make_client  # thêm đường dẫn tới các bài trước, nên đứng đầu
+from send_trace import API_URL, handle_traced, make_client  # thêm đường dẫn tới các bài trước, nên đứng đầu
 from first_try import say
 from memory import CustomerMemory
+from read_trace import read_trace, show
 from shop_server import database
 from subagents import FixFinder
 
@@ -33,16 +33,6 @@ def run(client):
                              guards=[FixFinder(model), CustomerMemory()])
 
 
-def read_back(client, trace_id, tries=15):
-    """LangSmith nhận trace xong vẫn cần vài giây mới đọc lại được."""
-    for _ in range(tries):
-        runs = list(client.list_runs(project_name=PROJECT, trace_id=trace_id))
-        if any(r.parent_run_id is None and r.end_time for r in runs):
-            return sorted(runs, key=lambda r: r.dotted_order)
-        time.sleep(2)
-    raise SystemExit("Chưa đọc lại được trace. Hãy mở LangSmith để xem.")
-
-
 def main():
     client = make_client()
     say("gray", "Agent đang xử lý email...")
@@ -51,17 +41,13 @@ def main():
     say("cyan", "\nThư trả lời")
     print(result["answer"] or result["needs_staff"])
     say("gray", "\nĐang đọc lại trace từ LangSmith...")
-    runs = read_back(client, trace_id)
-    for r in runs:
-        if r.run_type in ("llm", "tool") or r.parent_run_id is None:
-            seconds = (r.end_time - r.start_time).total_seconds() if r.end_time else 0
-            say("red" if r.error else "green", f"{'  ' * min(r.dotted_order.count('.'), 8)}{r.run_type}: {r.name} | {seconds:.1f} giây | {r.total_tokens or 0} token")
-    text = "\n".join(f"{r.inputs} {r.outputs} {r.error} {r.extra}" for r in runs)
+    runs = read_trace(client, trace_id)
+    show(runs)
+    text = "\n".join(f"{r.inputs} {r.outputs} {r.error} {r.extra} {r.metadata}" for r in runs)
     leaked = [s for s in SECRETS if s in text]
-    say("cyan", f"\nTổng cộng {len(runs)} run")
     say("red" if leaked else "green", f"Địa chỉ email và số thẻ: {'BỊ LỘ' if leaked else 'đã được che'}. "
                                       f"Nhãn <email>: {text.count('<email>')} chỗ, nhãn <số thẻ>: {text.count('<số thẻ>')} chỗ")
-    print("Xem trên web:", next(r for r in runs if r.parent_run_id is None).url)
+    print("Xem trên web:", API_URL.replace("api.", "") + runs[0].app_path)
 
 
 if __name__ == "__main__":
