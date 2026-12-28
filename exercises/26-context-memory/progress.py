@@ -26,7 +26,7 @@ CARD = re.compile(r"\d(?:[ -]?\d){11,18}")  # dãy 12 đến 19 chữ số, có 
 
 
 def hide_cards(text):
-    """Số thẻ khách lỡ gửi thì không chép sang ghi chú hay progress file. Email gốc trong database vẫn còn."""
+    """Số thẻ khách lỡ gửi thì không chép sang thư, ghi chú hay progress file. Email gốc trong database vẫn còn."""
     return CARD.sub("[đã che số]", text)
 
 
@@ -80,7 +80,7 @@ def handle_with_progress(db, email_id, model, saves, folder, guards=(), **option
     """Như handle_saved, thêm quyền của tool, cảnh báo context dài, và progress file khi agent dừng."""
     watch = WatchContext()
     result = handle_saved(db, email_id, model, saves, guards=[Permissions(), watch, *guards], replanner=rewrite_steps, **options)
-    result = {**result, "needs_staff": [hide_cards(note) for note in result["needs_staff"]]}
+    result = {**result, "answer": result["answer"] and hide_cards(result["answer"]), "needs_staff": [hide_cards(note) for note in result["needs_staff"]]}
     if watch.gate is None:  # đã bật lại quá nhiều lần, nên agent không chạy và đã có ghi chú cho nhân viên
         return result
     with SqliteSaver.from_conn_string(str(saves)) as saver:

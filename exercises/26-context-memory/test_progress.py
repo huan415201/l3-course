@@ -17,7 +17,7 @@ class Progress(Base):
         model = FakeModel(replies=list(replies), limits=[], calls=[], before_reply=before_reply)
         traces = self.folder / f"traces-{len(list(self.folder.glob('traces-*')))}"
         try:
-            handle_with_progress(self.db, EMAIL, model, self.saves, self.folder / "progress", trace_folder=traces, planner=lambda *_: (plan, {}))
+            self.result = handle_with_progress(self.db, EMAIL, model, self.saves, self.folder / "progress", trace_folder=traces, planner=lambda *_: (plan, {}))
         except* PowerCut:
             pass
         path = self.folder / "progress" / f"{EMAIL}.md"
@@ -53,6 +53,11 @@ class Progress(Base):
     def test_plan_that_could_not_be_made(self):
         text, _ = self.run_progress(plan=Plan(steps=[step("none")] * 9))
         self.assertIn("vượt giới hạn", self.part(text, "Việc tiếp theo"))
+
+    def test_card_number_does_not_reach_the_letter_or_the_file(self):
+        text, _ = self.run_progress(LOOK, REFUND, reply("end_turn", "Shop không lưu số thẻ 4111 1111 1111 1111."))
+        self.assertEqual(self.result["answer"], "Shop không lưu số thẻ [đã che số].")
+        self.assertNotIn("4111", text)
 
     def test_only_a_long_context_is_warned_about(self):
         _, trace = self.run_progress(used(LOOK, WARN_AT), used(REFUND, WARN_AT + 1), DONE)
