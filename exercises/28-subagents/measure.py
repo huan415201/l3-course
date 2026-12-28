@@ -1,9 +1,11 @@
 """So sánh có và không có subagent bằng Claude thật. Có tốn tiền API.
 
 Cách chạy: py -B -X utf8 measure.py. 30 lần chạy, 9 lần cùng lúc, mất khoảng một phút, ghi ra results.json.
+Thêm chữ full: chạy subagent đọc tài liệu trong luồng đầy đủ, có plan, memory và giới hạn như thật. 9 lần, ghi ra full-results.json.
 """
 import json
 import os
+import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -13,6 +15,8 @@ from langchain_anthropic import ChatAnthropic
 
 from subagents import HERE, FixFinder, GuideReader, OrderLookup, handle_guarded  # thêm đường dẫn tới các bài trước, nên đứng đầu
 from first_try import say
+from memory import CustomerMemory
+from planning import make_plan
 from shop_server import database
 from test_resume import no_plan
 
@@ -27,7 +31,7 @@ def guard(task, delegated, model):
     return [OrderLookup(model)] if delegated else []
 
 
-def run(job):
+def run(job, full=False):
     case, delegated = job
     model = ChatAnthropic(model="claude-haiku-5-5", api_key=os.environ["L3_COURSE_API_KEY"], max_retries=0)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as name:
@@ -36,9 +40,9 @@ def run(job):
         database.create(db)
         with database.connect(db) as connection, connection:
             connection.execute("INSERT INTO emails VALUES (?,?,?)", (EMAIL_ID, case["sender"], case["body"]))
-        guards = guard(case["task"], delegated, model)
-        result = handle_guarded(db, EMAIL_ID, model, folder / "saves.db", folder / "progress", guards=guards, planner=no_plan,
-                                trace_folder=folder / "traces", limit_options={"seconds": 60})
+        guards = guard(case["task"], delegated, model) + ([CustomerMemory()] if full else [])
+        result = handle_guarded(db, EMAIL_ID, model, folder / "saves.db", folder / "progress", guards=guards, planner=make_plan if full else no_plan,
+                                trace_folder=folder / "traces", limit_options={} if full else {"seconds": 60})
         [path] = (folder / "traces").glob("*.jsonl")
         trace = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
     calls = [e for e in trace if e["type"] == "model" and "input_tokens" in e]
@@ -53,6 +57,15 @@ def run(job):
             "usd": trace[-1].get("usd"), "seconds": trace[-1]["seconds"],
             "tools": [f"{e.get('agent', 'main')}/{e['name']}: {e['status']}" for e in trace if e["type"] == "tool"],
             "briefs": getattr(guards[0], "briefs", []) if guards else [], "letter": letter, "needs_staff": result["needs_staff"]}
+
+
+def main_full():
+    jobs = [(case, True) for case in DATA["cases"] if case["task"] == "đọc tài liệu" for _ in range(DATA["runs"])]
+    with ThreadPoolExecutor(9) as pool:
+        rows = list(pool.map(lambda job: run(job, full=True), jobs))
+    for r in rows:
+        say("green" if r["ok"] else "red", f"{r['case']:28} {'đạt' if r['ok'] else 'không đạt'} | context cuối {r['last_input']} | {r['usd']} USD | {r['seconds']} giây")
+    (HERE / "full-results.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 def main():
@@ -73,4 +86,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main_full() if sys.argv[1:] == ["full"] else main()
