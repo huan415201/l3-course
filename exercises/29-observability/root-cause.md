@@ -30,6 +30,12 @@ Mỗi lần gọi model phải có `max_tokens` là 2.000 và `timeout` bằng s
 - Thêm `ask_structured` trong `exercises/23-agent-state/structured.py`. Hàm này gọi thẳng model nên giới hạn được gửi đi. Cả plan và replan đều dùng nó.
 - So yêu cầu trước và sau khi sửa: chỉ `max_tokens` và `timeout` thay đổi. Prompt và cấu trúc câu trả lời giữ nguyên.
 
+## Ngăn lỗi quay lại
+
+- `test_call_limits.py` chạy cùng các test khác, trước khi merge.
+- `check_traces.py` đọc trace trên LangSmith và báo mọi lần gọi model thiếu giới hạn. Người học chọn phát hiện sau khi chạy, thay vì chặn trước, để phần chặn không làm dừng email của khách.
+- Chạy thử trên ba trace đã có: báo đúng 2/17 lần gọi, đều là lần lập plan của hai trace trước khi sửa. Trace sau khi sửa không bị báo.
+
 ## Bằng chứng
 
 | | Trước khi sửa | Sau khi sửa |
@@ -42,6 +48,6 @@ Test được viết và commit khi còn hỏng (`5eb46d8`), rồi code mới đ
 
 ## Giới hạn
 
-- Test chỉ kiểm tra hai hàm đã biết. Một chỗ gọi model mới viết sau này vẫn có thể mắc lỗi tương tự.
+- Test chỉ kiểm tra hai hàm đã biết. Chỗ gọi model viết sau này thì nhờ `check_traces.py` phát hiện, nhưng chỉ sau khi đã chạy và chỉ khi có người chạy script.
 - Replan chưa được xem trong trace thật sau khi sửa, chỉ có test.
 - Ba judge ở bài 24 không đặt giới hạn nào. Chúng chỉ chạy lúc đo, không chạy khi xử lý email của khách.
