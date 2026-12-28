@@ -21,6 +21,18 @@ Số đo trên email 5 việc (`long-email.json`), 4 lần chạy không dọn.
 4. Nếu bật, code chép nguyên văn email, trạng thái plan và kết quả tool. Model chỉ viết lý do.
 5. Các giới hạn khác vẫn có tác dụng: 10 lần gọi tool, 8 việc, 20 giây, 0,005 USD, email tối đa 2.000 ký tự.
 
+## Prompt cache
+
+Đã bật cho agent chính. Mô tả tool và system prompt đứng đầu và không đổi, nên các email đến cách nhau dưới 5 phút dùng chung được phần này.
+
+| Trường hợp | Tiền mỗi email | So với không cache |
+|---|---|---|
+| Không cache | 0,00218 USD | |
+| Cache còn trống (phần lớn tính lại từ số token) | 0,00190 USD | Giảm 13% |
+| Cache đã có sẵn | 0,00140 USD | Giảm 36% |
+
+Cache chỉ giảm tiền. Nó không làm context ngắn đi, nên không thay cho việc dọn context.
+
 ## Vì sao chọn các số này
 
 - Budget đầu tiên là 8.000, bắt đầu dọn ở 6.000. Email 5 việc đã vượt mức đó, dù vẫn là email bình thường.

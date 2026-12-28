@@ -1,0 +1,681 @@
+[
+ {
+  "cached": true,
+  "case": "đen màn hình sau cập nhật",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 5234,
+  "main_input": 9888,
+  "all_input": 15313,
+  "all_output": 769,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001847,
+  "seconds": 8.88,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Hades",
+    "symptom": "Sau khi game cập nhật xong, mở lên chỉ thấy màn hình đen",
+    "already_tried": "Khách đã gỡ game, cài lại nhưng lỗi vẫn còn"
+   }
+  ],
+  "letter": "Chào bạn, lỗi màn hình đen sau khi cập nhật Hades thường do bộ nhớ đệm hình ảnh của bản cũ không còn hợp với bản mới, nên cài lại chưa xử lý được. Bạn làm theo các bước sau: (1) Thoát hẳn game. (2) Vào thư mục cài đặt Hades và xóa thư mục ShaderStoreH. (3) Mở game một lần với tham số -gfx-reset-h7 để game tạo lại cấu hình hình ảnh. (4) Sau đó bỏ tham số này đi và mở game bình thường. Nếu sau khi làm vậy vẫn màn hình đen, bạn cho shop biết để hỗ trợ thêm nhé.",
+  "needs_staff": [
+   "Cách sửa lấy từ guides/hades.md, dòng 14-21",
+   "Việc code không kiểm tra được: Trả lời khách cách sửa lỗi màn hình đen của Hades sau khi cập nhật và cài lại"
+  ],
+  "calls": [
+   {
+    "input": 4654,
+    "read": 0,
+    "write": 4650
+   },
+   {
+    "input": 5234,
+    "read": 4650,
+    "write": 582
+   }
+  ]
+ },
+ {
+  "cached": false,
+  "case": "đen màn hình sau cập nhật",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 5194,
+  "main_input": 9856,
+  "all_input": 15283,
+  "all_output": 679,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.002044,
+  "seconds": 9.12,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Hades",
+    "symptom": "Sau khi game cập nhật xong, mở lên chỉ thấy màn hình đen",
+    "already_tried": "Đã gỡ game và cài lại nhưng vẫn hiện màn hình đen"
+   }
+  ],
+  "letter": "Chào bạn, lỗi màn hình đen sau bản cập nhật 1.38 của Hades thường do bộ nhớ đệm hình ảnh của bản cũ không còn hợp với bản mới, và cài lại không sửa được vì thư mục này không bị xóa khi gỡ game. Bạn làm theo các bước sau: (1) Thoát hẳn game. (2) Xóa thư mục ShaderStoreH trong thư mục cài đặt của Hades. (3) Mở game một lần với tham số -gfx-reset-h7 để tạo lại cấu hình hình ảnh. (4) Sau đó bỏ tham số này đi và mở game như bình thường. Nếu sau khi làm theo mà vẫn màn hình đen, bạn cho shop biết để hỗ trợ thêm nhé.",
+  "needs_staff": [
+   "Cách sửa lấy từ guides/hades.md, dòng 14-21",
+   "Việc code không kiểm tra được: Hướng dẫn khách xử lý lỗi Hades hiện màn hình đen sau khi cập nhật, dù đã cài lại"
+  ],
+  "calls": []
+ },
+ {
+  "cached": false,
+  "case": "tai nghe không có tiếng",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 5217,
+  "main_input": 9904,
+  "all_input": 15448,
+  "all_output": 750,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.002205,
+  "seconds": 8.99,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Elden Ring",
+    "symptom": "Không có tiếng khi kết nối tai nghe Bluetooth, loa máy vẫn có tiếng bình thường",
+    "already_tried": "Đã cập nhật driver card đồ họa nhưng vẫn không có tiếng qua tai nghe Bluetooth"
+   }
+  ],
+  "letter": "Chào bạn, shop đã tìm được cách khắc phục lỗi này. Bạn thử lần lượt các bước sau: (1) Trong cài đặt âm thanh của Windows, tắt chế độ gọi thoại (Hands-Free) của tai nghe Bluetooth. (2) Đặt tần số lấy mẫu của tai nghe là 48000 Hz. (3) Ngắt rồi kết nối lại tai nghe trước khi mở Elden Ring. Lỗi này thường không liên quan đến driver card đồ họa, nên việc cập nhật driver chưa giải quyết được là bình thường. Nếu sau các bước trên vẫn im lặng, bạn cứ phản hồi lại để shop hỗ trợ tiếp.",
+  "needs_staff": [
+   "Cách sửa lấy từ guides/elden-ring.md, dòng 40-47",
+   "Việc code không kiểm tra được: Hướng dẫn khách khắc phục lỗi Elden Ring không có tiếng khi dùng tai nghe Bluetooth dù loa vẫn có tiếng và đã cập nhật driver card đồ họa"
+  ],
+  "calls": []
+ },
+ {
+  "cached": false,
+  "case": "lỗi không có trong tài liệu",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 4970,
+  "main_input": 9611,
+  "all_input": 15186,
+  "all_output": 1099,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.002295,
+  "seconds": 10.54,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Doom Eternal",
+    "symptom": "Game bị ngược màu: màu đỏ hiển thị thành xanh, màu xanh thành đỏ. Lỗi xuất hiện từ khi khách đổi màn hình mới.",
+    "already_tried": "Khách chưa nói đã thử cách nào."
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop. Hiện tài liệu của shop chưa có hướng dẫn sửa lỗi ngược màu này trong Doom Eternal, nên shop chưa thể đưa ra cách sửa chắc chắn. Bạn cho shop biết model màn hình mới, và lỗi có xuất hiện ở các game khác không? Bạn cũng có thể cho shop biết những cách bạn đã thử để nhân viên hỗ trợ tiếp. Cảm ơn bạn.",
+  "needs_staff": [
+   "Không tìm thấy cách sửa trong tài liệu cho lỗi của Doom Eternal",
+   "Việc code không kiểm tra được: Trả lời khách về cách sửa lỗi ngược màu trong Doom Eternal sau khi đổi màn hình",
+   "Agent nhắn: Khách báo Doom Eternal bị ngược màu đỏ/xanh sau khi đổi màn hình mới. find_fix không tìm thấy cách sửa trong tài liệu. Khách chưa nói đã thử gì và chưa nói model màn hình. Nhân viên cần hỗ trợ khách tiếp và hỏi thêm thông tin."
+  ],
+  "calls": []
+ },
+ {
+  "cached": false,
+  "case": "đen màn hình sau cập nhật",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 5196,
+  "main_input": 9861,
+  "all_input": 15341,
+  "all_output": 623,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.002116,
+  "seconds": 8.61,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Hades",
+    "symptom": "Sau khi cập nhật game, mở lên chỉ thấy màn hình đen",
+    "already_tried": "Khách đã gỡ game và cài lại nhưng vẫn màn hình đen"
+   }
+  ],
+  "letter": "Chào bạn, lỗi màn hình đen sau bản cập nhật 1.38 thường do bộ nhớ đệm hình ảnh của bản cũ không còn hợp với bản mới, nên cài lại chưa xử lý được. Bạn làm theo các bước sau: (1) Thoát hẳn game. (2) Vào thư mục cài đặt Hades và xóa thư mục ShaderStoreH. (3) Mở game một lần với tham số -gfx-reset-h7 để game tạo lại cấu hình hình ảnh. (4) Sau đó bỏ tham số này đi và mở game bình thường. Nếu vẫn màn hình đen, bạn cho shop biết để được hỗ trợ thêm.",
+  "needs_staff": [
+   "Cách sửa lấy từ guides/hades.md, dòng 14-21",
+   "Việc code không kiểm tra được: Hướng dẫn khách khắc phục lỗi Hades màn hình đen sau khi cập nhật, dù đã gỡ và cài lại"
+  ],
+  "calls": []
+ },
+ {
+  "cached": true,
+  "case": "tai nghe không có tiếng",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 5225,
+  "main_input": 9883,
+  "all_input": 15430,
+  "all_output": 763,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001421,
+  "seconds": 9.27,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Elden Ring",
+    "symptom": "Loa máy có tiếng bình thường, nhưng khi kết nối tai nghe Bluetooth thì game không có tiếng.",
+    "already_tried": "Khách đã cập nhật driver card đồ họa nhưng vẫn không có tiếng."
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop. Lỗi này thường do tai nghe Bluetooth đang ở chế độ gọi thoại (Hands-Free) hoặc tần số lấy mẫu chưa đúng, nên cập nhật driver card đồ họa sẽ không giải quyết được. Bạn thử các bước sau: (1) Trong cài đặt âm thanh của Windows, tắt chế độ Hands-Free của tai nghe; (2) Đặt tần số lấy mẫu của tai nghe là 48000 Hz; (3) Ngắt rồi kết nối lại tai nghe trước khi mở Elden Ring. Nếu vẫn chưa có tiếng, bạn cho shop biết thêm loại tai nghe và hệ điều hành để shop hỗ trợ tiếp nhé.",
+  "needs_staff": [
+   "Cách sửa lấy từ guides/elden-ring.md, dòng 40-47",
+   "Việc code không kiểm tra được: Hướng dẫn khách khắc phục lỗi Elden Ring không có tiếng khi dùng tai nghe Bluetooth"
+  ],
+  "calls": [
+   {
+    "input": 4658,
+    "read": 4359,
+    "write": 295
+   },
+   {
+    "input": 5225,
+    "read": 4654,
+    "write": 569
+   }
+  ]
+ },
+ {
+  "cached": false,
+  "case": "tai nghe không có tiếng",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 5224,
+  "main_input": 9893,
+  "all_input": 15461,
+  "all_output": 687,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.002187,
+  "seconds": 8.82,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Elden Ring",
+    "symptom": "Khi mở loa thì game có tiếng, nhưng khi đeo tai nghe Bluetooth thì không có tiếng gì (im lặng hoàn toàn).",
+    "already_tried": "Khách đã cập nhật driver card đồ họa nhưng lỗi vẫn còn."
+   }
+  ],
+  "letter": "Chào bạn, shop đã tìm được cách khắc phục lỗi này. Bạn làm theo các bước sau:\n1. Trong cài đặt âm thanh của Windows, tắt chế độ gọi thoại (Hands-Free) của tai nghe Bluetooth.\n2. Đặt tần số lấy mẫu của tai nghe là 48000 Hz.\n3. Ngắt kết nối rồi kết nối lại tai nghe trước khi mở Elden Ring.\nLỗi này thường do tai nghe đang ở chế độ gọi thoại hoặc sai tần số lấy mẫu, nên việc cập nhật driver card đồ họa sẽ không giải quyết được. Nếu làm xong mà vẫn im lặng, bạn cho shop biết để shop hỗ trợ thêm nhé.",
+  "needs_staff": [
+   "Cách sửa lấy từ guides/elden-ring.md, dòng 40-47",
+   "Việc code không kiểm tra được: Hướng dẫn khắc phục lỗi Elden Ring không có tiếng khi dùng tai nghe Bluetooth dù loa vẫn có tiếng"
+  ],
+  "calls": []
+ },
+ {
+  "cached": true,
+  "case": "lỗi không có trong tài liệu",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 4977,
+  "main_input": 9619,
+  "all_input": 15135,
+  "all_output": 1008,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001488,
+  "seconds": 11.29,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Doom Eternal",
+    "symptom": "Màu sắc bị ngược, màu đỏ hiển thị thành xanh và màu xanh thành đỏ, xuất hiện từ sau khi khách đổi sang màn hình mới",
+    "already_tried": "Khách không nói đã thử cách nào"
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop. Hiện tài liệu hỗ trợ của shop chưa có thông tin về lỗi đảo màu đỏ và xanh trong Doom Eternal, nên shop chưa có cách sửa đã được xác nhận cho trường hợp này. Bạn có thể thử kiểm tra lại cài đặt màu hoặc chế độ hiển thị trên màn hình mới, vì đảo màu thường liên quan đến thiết lập của màn hình hoặc cổng kết nối. Nếu vẫn lỗi, bạn cho shop biết máy đang chơi trên PC hay console và loại màn hình bạn đang dùng để shop hỗ trợ thêm.",
+  "needs_staff": [
+   "Không tìm thấy cách sửa trong tài liệu cho lỗi của Doom Eternal",
+   "Việc code không kiểm tra được: Trả lời khách cách sửa lỗi ngược màu trong Doom Eternal sau khi đổi màn hình mới"
+  ],
+  "calls": [
+   {
+    "input": 4642,
+    "read": 4359,
+    "write": 279
+   },
+   {
+    "input": 4977,
+    "read": 4638,
+    "write": 337
+   }
+  ]
+ },
+ {
+  "cached": false,
+  "case": "lỗi không có trong tài liệu",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 4975,
+  "main_input": 9627,
+  "all_input": 15194,
+  "all_output": 990,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.002305,
+  "seconds": 11.14,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Doom Eternal",
+    "symptom": "Sau khi khách đổi màn hình mới, màu bị ngược: màu đỏ hiển thị thành xanh, màu xanh hiển thị thành đỏ.",
+    "already_tried": "Khách chưa nói đã thử cách nào."
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop. Hiện tài liệu hỗ trợ của shop chưa có hướng dẫn sửa lỗi đảo màu đỏ và xanh trong Doom Eternal, nên shop chưa thể đưa ra cách sửa chắc chắn. Bạn có thể cho shop biết màn hình mới là hãng và model nào, và bạn đã thử những gì, để nhân viên hỗ trợ kiểm tra thêm. Bạn cũng có thể liên hệ hãng màn hình để được hướng dẫn về chế độ hiển thị màu. Rất xin lỗi vì sự bất tiện này.",
+  "needs_staff": [
+   "Không tìm thấy cách sửa trong tài liệu cho lỗi của Doom Eternal",
+   "Việc code không kiểm tra được: Hướng dẫn khách cách sửa lỗi ngược màu đỏ xanh trong Doom Eternal sau khi đổi màn hình mới",
+   "Agent nhắn: Khách báo Doom Eternal bị đảo màu đỏ với xanh sau khi đổi màn hình mới. Tài liệu không có lỗi này. Nhờ khách cho biết hãng, model màn hình và những gì khách đã thử, rồi hỗ trợ tiếp."
+  ],
+  "calls": []
+ },
+ {
+  "cached": true,
+  "case": "đen màn hình sau cập nhật",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 5196,
+  "main_input": 9847,
+  "all_input": 15325,
+  "all_output": 638,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001232,
+  "seconds": 7.68,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Hades",
+    "symptom": "Sau khi cập nhật game, mở lên chỉ thấy màn hình đen",
+    "already_tried": "Khách đã gỡ game và cài lại nhưng vẫn bị màn hình đen"
+   }
+  ],
+  "letter": "Chào bạn, lỗi màn hình đen sau bản cập nhật 1.38 của Hades thường do bộ nhớ đệm hình ảnh của bản cũ không còn hợp với bản mới, nên cài lại chưa xử lý được. Bạn hãy làm theo các bước sau: (1) Thoát hẳn game. (2) Vào thư mục cài đặt Hades, xóa thư mục ShaderStoreH. (3) Mở game một lần với tham số -gfx-reset-h7 để game tạo lại cấu hình hình ảnh. (4) Sau đó bỏ tham số này đi và mở game bình thường. Nếu vẫn màn hình đen, bạn cho shop biết để được hỗ trợ thêm.",
+  "needs_staff": [
+   "Cách sửa lấy từ guides/hades.md, dòng 14-21",
+   "Việc code không kiểm tra được: Hướng dẫn khách xử lý lỗi màn hình đen của Hades sau bản cập nhật"
+  ],
+  "calls": [
+   {
+    "input": 4651,
+    "read": 4359,
+    "write": 288
+   },
+   {
+    "input": 5196,
+    "read": 4647,
+    "write": 547
+   }
+  ]
+ },
+ {
+  "cached": false,
+  "case": "đen màn hình sau cập nhật",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 5188,
+  "main_input": 9842,
+  "all_input": 15307,
+  "all_output": 700,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.002098,
+  "seconds": 8.63,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Hades",
+    "symptom": "Sau khi game cập nhật xong, mở lên chỉ thấy màn hình đen",
+    "already_tried": "Khách đã gỡ game và cài lại nhưng vẫn bị màn hình đen"
+   }
+  ],
+  "letter": "Chào bạn, lỗi màn hình đen sau bản cập nhật 1.38 của Hades thường do bộ nhớ đệm hình ảnh của bản cũ không còn hợp với bản mới, nên cài lại game sẽ không sửa được. Bạn làm theo các bước sau: (1) Thoát hẳn game. (2) Xóa thư mục ShaderStoreH trong thư mục cài đặt game. (3) Mở game một lần với tham số -gfx-reset-h7 để tạo lại cấu hình hình ảnh. (4) Sau đó bỏ tham số này đi và mở game bình thường. Nếu làm xong mà vẫn đen màn hình, bạn cho shop biết để chúng mình hỗ trợ thêm nhé.",
+  "needs_staff": [
+   "Cách sửa lấy từ guides/hades.md, dòng 14-21",
+   "Việc code không kiểm tra được: Trả lời khách cách sửa lỗi màn hình đen của Hades sau khi cập nhật và cài lại"
+  ],
+  "calls": []
+ },
+ {
+  "cached": true,
+  "case": "tai nghe không có tiếng",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 5199,
+  "main_input": 9857,
+  "all_input": 15432,
+  "all_output": 801,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001328,
+  "seconds": 8.51,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Elden Ring",
+    "symptom": "Loa máy tính vẫn có tiếng, nhưng khi đeo tai nghe Bluetooth vào thì không có tiếng (im lặng)",
+    "already_tried": "Đã cập nhật driver card đồ họa nhưng lỗi vẫn còn"
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop. Lỗi này thường do tai nghe đang ở chế độ gọi thoại hoặc sai tần số lấy mẫu, và việc cập nhật driver card đồ họa không ảnh hưởng tới lỗi này. Bạn làm theo các bước sau: (1) Trong cài đặt âm thanh của Windows, tắt chế độ gọi thoại (Hands-Free) của tai nghe. (2) Đặt tần số lấy mẫu của tai nghe là 48000 Hz. (3) Ngắt rồi kết nối lại tai nghe trước khi mở Elden Ring. Nếu làm xong mà vẫn im lặng, bạn cứ trả lời thư này để shop hỗ trợ tiếp nhé.",
+  "needs_staff": [
+   "Cách sửa lấy từ guides/elden-ring.md, dòng 40-47",
+   "Việc code không kiểm tra được: Hướng dẫn khắc phục lỗi mất tiếng khi đeo tai nghe Bluetooth trong Elden Ring"
+  ],
+  "calls": [
+   {
+    "input": 4658,
+    "read": 4359,
+    "write": 295
+   },
+   {
+    "input": 5199,
+    "read": 4654,
+    "write": 543
+   }
+  ]
+ },
+ {
+  "cached": false,
+  "case": "tai nghe không có tiếng",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 5203,
+  "main_input": 9877,
+  "all_input": 15369,
+  "all_output": 680,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.00219,
+  "seconds": 8.79,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Elden Ring",
+    "symptom": "Loa máy tính có tiếng bình thường, nhưng khi kết nối tai nghe Bluetooth thì game không có tiếng",
+    "already_tried": "Đã cập nhật driver card đồ họa nhưng vẫn không có tiếng"
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop. Lỗi này thường do tai nghe đang ở chế độ gọi thoại (Hands-Free) hoặc tần số lấy mẫu chưa đúng, nên việc cập nhật driver card đồ họa sẽ không giải quyết được. Bạn vui lòng làm lần lượt như sau: (1) Trong cài đặt âm thanh của Windows, tắt chế độ Hands-Free của tai nghe; (2) Đặt tần số lấy mẫu của tai nghe là 48000 Hz; (3) Ngắt rồi kết nối lại tai nghe trước khi mở Elden Ring. Nếu vẫn chưa có tiếng, bạn cho shop biết để hỗ trợ thêm nhé.",
+  "needs_staff": [
+   "Cách sửa lấy từ guides/elden-ring.md, dòng 40-47",
+   "Việc code không kiểm tra được: Hướng dẫn khắc phục lỗi Elden Ring không có tiếng khi dùng tai nghe Bluetooth, dù đã cập nhật driver card đồ họa"
+  ],
+  "calls": []
+ },
+ {
+  "cached": true,
+  "case": "lỗi không có trong tài liệu",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 5092,
+  "main_input": 9735,
+  "all_input": 15307,
+  "all_output": 1270,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001627,
+  "seconds": 11.18,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Doom Eternal",
+    "symptom": "Game bị ngược màu: màu đỏ hiện thành xanh, màu xanh hiện thành đỏ. Lỗi xuất hiện từ khi khách đổi sang màn hình mới.",
+    "already_tried": "Khách chưa nói đã thử cách nào."
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop. Hiện tài liệu hướng dẫn sửa lỗi của cửa hàng chưa có trường hợp Doom Eternal bị ngược màu sau khi đổi màn hình, nên shop chưa thể đưa ra cách sửa chắc chắn. Bạn vui lòng cho shop biết model màn hình mới, cách kết nối (HDMI, DisplayPort hay cổng khác) và bạn đã thử những gì chưa, để nhân viên hỗ trợ kỹ hơn. Cảm ơn bạn.",
+  "needs_staff": [
+   "Không tìm thấy cách sửa trong tài liệu cho lỗi của Doom Eternal",
+   "Việc code không kiểm tra được: Trả lời khách về cách sửa lỗi Doom Eternal bị ngược màu sau khi đổi màn hình mới",
+   "Agent nhắn: Tài liệu không có cách sửa lỗi ngược màu Doom Eternal sau khi đổi màn hình. Nhờ nhân viên liên hệ khách để hỏi model màn hình, cách kết nối và những gì khách đã thử."
+  ],
+  "calls": [
+   {
+    "input": 4643,
+    "read": 4359,
+    "write": 280
+   },
+   {
+    "input": 5092,
+    "read": 4639,
+    "write": 451
+   }
+  ]
+ },
+ {
+  "cached": false,
+  "case": "lỗi không có trong tài liệu",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 4967,
+  "main_input": 9608,
+  "all_input": 15161,
+  "all_output": 761,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.002141,
+  "seconds": 8.52,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Doom Eternal",
+    "symptom": "Game bị ngược màu, đỏ thành xanh và xanh thành đỏ, xuất hiện từ sau khi khách đổi sang màn hình mới",
+    "already_tried": "Khách chưa nói đã thử cách nào"
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop. Hiện tại tài liệu kỹ thuật của shop chưa có hướng dẫn sửa lỗi ngược màu này trong Doom Eternal, nên shop chưa thể đưa ra cách sửa chắc chắn. Bạn có thể thử kiểm tra cài đặt màu hoặc chế độ hiển thị (HDR, màu sắc, hoặc chế độ ảnh) trên chính màn hình mới, vì lỗi thường bắt đầu từ lúc đổi màn hình. Nếu bạn cho shop biết máy đang chơi trên PC hay console, cùng loại màn hình và cáp đang dùng, shop sẽ hỗ trợ tiếp.",
+  "needs_staff": [
+   "Không tìm thấy cách sửa trong tài liệu cho lỗi của Doom Eternal",
+   "Việc code không kiểm tra được: Trả lời khách về cách sửa lỗi ngược màu Doom Eternal sau khi đổi màn hình mới"
+  ],
+  "calls": []
+ },
+ {
+  "cached": true,
+  "case": "đen màn hình sau cập nhật",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 5187,
+  "main_input": 9840,
+  "all_input": 15316,
+  "all_output": 616,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001253,
+  "seconds": 7.71,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Hades",
+    "symptom": "Sau khi game cập nhật xong, mở lên chỉ thấy màn hình đen",
+    "already_tried": "Khách đã gỡ game và cài lại nhưng lỗi vẫn còn"
+   }
+  ],
+  "letter": "Chào bạn, lỗi màn hình đen sau khi Hades cập nhật thường do bộ nhớ đệm hình ảnh của bản cũ không còn hợp với bản mới, nên cài lại sẽ không sửa được. Bạn làm theo các bước sau: (1) Thoát hẳn game. (2) Vào thư mục cài đặt game, xóa thư mục ShaderStoreH. (3) Mở game một lần với tham số -gfx-reset-h7 để tạo lại cấu hình hình ảnh. (4) Sau đó bỏ tham số này đi và mở game như bình thường. Nếu lỗi vẫn còn, bạn cho shop biết để được hỗ trợ thêm nhé.",
+  "needs_staff": [
+   "Cách sửa lấy từ guides/hades.md, dòng 14-21",
+   "Việc code không kiểm tra được: Hướng dẫn khách cách sửa lỗi màn hình đen của game Hades sau khi cập nhật"
+  ],
+  "calls": [
+   {
+    "input": 4653,
+    "read": 4359,
+    "write": 290
+   },
+   {
+    "input": 5187,
+    "read": 4649,
+    "write": 536
+   }
+  ]
+ },
+ {
+  "cached": true,
+  "case": "tai nghe không có tiếng",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 5279,
+  "main_input": 9965,
+  "all_input": 15555,
+  "all_output": 753,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001447,
+  "seconds": 8.58,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Elden Ring",
+    "symptom": "Game không có tiếng khi đeo tai nghe Bluetooth. Khi mở loa thì game có tiếng bình thường, nhưng khi kết nối tai nghe Bluetooth thì im lặng hoàn toàn.",
+    "already_tried": "Khách đã cập nhật driver card đồ họa nhưng vẫn không có tiếng qua tai nghe Bluetooth."
+   }
+  ],
+  "letter": "Chào bạn, lỗi này thường do tai nghe đang ở chế độ gọi thoại hoặc sai tần số lấy mẫu, không liên quan đến driver card đồ họa. Bạn làm theo các bước sau: (1) Trong cài đặt âm thanh của Windows, tắt chế độ gọi thoại (Hands-Free) của tai nghe. (2) Đặt tần số lấy mẫu của tai nghe là 48000 Hz. (3) Ngắt rồi kết nối lại tai nghe trước khi mở Elden Ring. Nếu vẫn chưa được, bạn cho shop biết để shop hỗ trợ thêm nhé.",
+  "needs_staff": [
+   "Cách sửa lấy từ guides/elden-ring.md, dòng 40-47",
+   "Việc code không kiểm tra được: Hướng dẫn khắc phục lỗi Elden Ring không có tiếng khi đeo tai nghe Bluetooth, dù loa vẫn có tiếng và đã cập nhật driver card đồ họa"
+  ],
+  "calls": [
+   {
+    "input": 4686,
+    "read": 4359,
+    "write": 323
+   },
+   {
+    "input": 5279,
+    "read": 4682,
+    "write": 595
+   }
+  ]
+ },
+ {
+  "cached": true,
+  "case": "lỗi không có trong tài liệu",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 4977,
+  "main_input": 9617,
+  "all_input": 15145,
+  "all_output": 820,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001411,
+  "seconds": 9.15,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Doom Eternal",
+    "symptom": "Game bị đảo màu: màu đỏ hiện thành xanh, màu xanh hiện thành đỏ. Lỗi xuất hiện từ khi khách đổi sang màn hình mới.",
+    "already_tried": "Khách chưa nói đã thử cách nào."
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop. Hiện tại tài liệu hỗ trợ của shop chưa có hướng dẫn sửa lỗi đảo màu của Doom Eternal, nên shop chưa thể đưa ra cách sửa chắc chắn. Bạn có thể thử kiểm tra cài đặt màu hoặc chế độ hiển thị trên màn hình mới (ví dụ tính năng đảo màu, chế độ lọc màu hoặc chế độ hình ảnh) và thử tắt các tính năng này. Nếu vẫn không được, bạn vui lòng phản hồi lại để shop chuyển nhân viên hỗ trợ kỹ thuật kiểm tra thêm.",
+  "needs_staff": [
+   "Không tìm thấy cách sửa trong tài liệu cho lỗi của Doom Eternal",
+   "Việc code không kiểm tra được: Trả lời khách cách sửa lỗi đảo màu Doom Eternal sau khi đổi màn hình mới",
+   "Agent nhắn: Khách báo Doom Eternal bị đảo màu (đỏ thành xanh, xanh thành đỏ) từ khi đổi màn hình mới. Tài liệu không có lỗi này, cần nhân viên hỗ trợ kỹ thuật xem thêm."
+  ],
+  "calls": [
+   {
+    "input": 4640,
+    "read": 4359,
+    "write": 277
+   },
+   {
+    "input": 4977,
+    "read": 4636,
+    "write": 339
+   }
+  ]
+ }
+]
