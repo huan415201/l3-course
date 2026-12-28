@@ -7,7 +7,7 @@ import html
 import json
 import sys
 from pathlib import Path
-from typing import Literal
+from typing import Literal, get_args
 
 from langchain.agents import create_agent
 from langchain.agents.middleware import AgentMiddleware
@@ -119,7 +119,7 @@ class Subagent(AgentMiddleware):
 class FixFinder(Subagent):
     definition = "fix-finder.md"
     schema = {"properties": {"found": {"type": "boolean"},
-                             "file": {"type": ["string", "null"], "description": "Tên game đã đưa cho read_guide. found là false thì null."},
+                             "file": {"enum": [*get_args(Game), None], "description": "Tên game đã đưa cho read_guide. found là false thì null."},
                              "first_line": {"type": ["integer", "null"]}, "last_line": {"type": ["integer", "null"]}}}
 
     def __init__(self, model):
