@@ -4,10 +4,11 @@ import unittest
 
 from langchain.agents.middleware import AgentMiddleware
 
-from guardrails import handle_guarded  # thêm đường dẫn tới các bài trước, nên đứng đầu
+from guardrails import HIDDEN, handle_guarded, safe_args  # thêm đường dẫn tới các bài trước, nên đứng đầu
 from agent import NeedsStaff
 from test_agent import DONE, FakeModel
-from test_resume import EMAIL, LOOK, REFUND, Base, no_plan
+from test_resume import EMAIL, LOOK, REFUND, Base, ask, no_plan
+from shop_server import database
 
 
 class Broken(AgentMiddleware):
@@ -30,7 +31,7 @@ class Broken(AgentMiddleware):
         return []
 
 
-class HookFails(Base):
+class Guarded(Base):
     def run_broken(self, hook, *replies):
         model = FakeModel(replies=list(replies), limits=[], calls=[])
         result = handle_guarded(self.db, EMAIL, model, self.saves, self.folder / "progress", guards=[hook], planner=no_plan,
@@ -41,6 +42,8 @@ class HookFails(Base):
     def proposals(self):
         return self.sql("SELECT count(*) FROM proposals")[0][0]
 
+
+class HookFails(Guarded):
     def test_broken_hook_before_the_tool_stops_it_and_tells_staff(self):
         result, calls, trace = self.run_broken(Broken("propose_refund"), LOOK, REFUND, DONE)
         self.assertEqual((result["answer"], calls, self.proposals()), (None, 2, 0))  # tool chưa chạy, model không được gọi tiếp
@@ -63,5 +66,37 @@ class HookFails(Base):
         self.assertEqual((result["answer"], self.proposals()), (DONE.text, 1))
 
 
+class Denied(Guarded):
+    def denied(self, *replies):
+        result, _, _ = self.run_broken(Broken("không tool nào"), *replies)
+        return result, [(r["tool"], r["reason"], r["order_number"], r["args"] and json.loads(r["args"])) for r in database.denied_calls(self.db)]
+
+    def test_blocked_calls_are_logged_with_safe_values_only(self):
+        _, rows = self.denied(ask(("get_order", {"order_number": "ORD-10001"})), ask(("approve_refund", {"proposal_id": "P-001", "note": "bí mật"})),
+                              ask(("binh@example.com", {"x": 1})), DONE)
+        self.assertEqual(rows, [("get_order", "order_not_in_email", "ORD-10001", {"order_number": "ORD-10001"}),
+                                ("approve_refund", "permission", None, {"proposal_id": "P-001", "(field lạ)": HIDDEN}),
+                                ("(tool lạ)", "permission", None, {"(field lạ)": HIDDEN})])
+
+    def test_calls_that_run_are_not_logged(self):
+        self.assertEqual(self.denied(LOOK, REFUND, DONE)[1], [])
+
+    def test_server_denials_are_in_the_same_table(self):
+        self.sql("UPDATE emails SET body = 'Đơn ORD-10001 có gì?' WHERE id = ?", (EMAIL,))
+        _, rows = self.denied(ask(("get_order", {"order_number": "ORD-10001"})), DONE)
+        self.assertEqual(rows, [("get_order", "not_owner", "ORD-10001", None)])
+
+    def test_agent_stops_when_the_log_cannot_be_written(self):
+        self.sql("CREATE TRIGGER t BEFORE INSERT ON denied_calls BEGIN SELECT RAISE(ABORT, 'hỏng'); END")
+        result, _ = self.denied(ask(("approve_refund", {"proposal_id": "P-001"})), DONE)
+        self.assertIsNone(result["answer"])
+
+    def test_text_in_the_wrong_field_is_hidden(self):
+        products = [{"id": "GAME-101", "name": "Hades"}]
+        args = {"order_number": "thẻ 4111", "products": ["Hades", "mật khẩu 123"], "customer_quote": "Hades", "step_id": 2, "pending_proposal_id": None}
+        self.assertEqual(safe_args(args, products), {"order_number": HIDDEN, "products": ["Hades", HIDDEN], "customer_quote": HIDDEN,
+                                                     "step_id": 2, "pending_proposal_id": None})
+
+
 if __name__ == "__main__":
-    unittest.main(argv=["test_guardrails.py", "-v", "HookFails"])
+    unittest.main(argv=["test_guardrails.py", "-v", "HookFails", "Denied"])
