@@ -110,8 +110,11 @@ def check(saver, email_id, tools):
     return "changed" if changed else "same", changed
 
 
-def handle_saved(db, email_id, model, saves, trace_folder=None, planner=make_plan, limit_options=None, **options):
-    """Như handle_mail của bài 22, thêm phần lưu và chạy tiếp. Mỗi email có một thread_id riêng, chính là email_id."""
+def handle_saved(db, email_id, model, saves, trace_folder=None, planner=make_plan, limit_options=None, guards=(), **options):
+    """Như handle_mail của bài 22, thêm phần lưu và chạy tiếp. Mỗi email có một thread_id riêng, chính là email_id.
+
+    guards: middleware kiểm tra thêm, ví dụ quyền của từng tool ở bài 25.
+    """
     limits = SavedLimits(saves, email_id, **(limit_options or {}))
     with Trace(email_id, trace_folder) as trace, SqliteSaver.from_conn_string(str(saves)) as saver:
         shop = SecureShop(db, email_id)
@@ -132,5 +135,5 @@ def handle_saved(db, email_id, model, saves, trace_folder=None, planner=make_pla
                 return {"answer": None, "needs_staff": reasons, "staff_note": staff_note(shop.body, reasons, shop)}
             gate = PlanGate(shop.body, shop, model, limits, trace, planner)
             result = handle(shop.body, model, tools=tools, limits=limits, shop=shop, trace=trace, checkpointer=saver,
-                            thread_id=email_id, resume=found in ("same", "acted", "finished"), extra=[gate, AnswerFields()], **options)
+                            thread_id=email_id, resume=found in ("same", "acted", "finished"), extra=[*guards, gate, AnswerFields()], **options)
             return {**result, "answer": result["answer"] and read_answer(result["answer"])[0]}

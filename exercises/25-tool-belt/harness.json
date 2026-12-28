@@ -1,0 +1,17 @@
+{
+  "note": "Cấu hình của harness. Người học đặt mức rủi ro và quyền. Tool không có trong danh sách thì theo default.",
+  "default": "deny",
+  "model_tools": {
+    "check_stock": {"risk": "low", "permission": "allow", "why": "Chỉ đọc, tồn kho là thông tin công khai."},
+    "check_sale": {"risk": "low", "permission": "allow", "why": "Chỉ đọc, giá là thông tin công khai."},
+    "skip_step": {"risk": "low", "permission": "allow", "why": "Chỉ ghi vào plan của email đang xử lý. Nhân viên đọc được lý do bỏ qua."},
+    "get_order": {"risk": "medium", "permission": "allow", "why": "Chỉ đọc, nhưng là dữ liệu riêng tư. Server kiểm tra chủ đơn."},
+    "propose_refund": {"risk": "medium", "permission": "allow", "why": "Có ghi dữ liệu, nhưng tiền chưa đi đâu và nhân viên còn từ chối được."},
+    "approve_refund": {"risk": "high", "permission": "deny", "why": "Tiền rời khỏi cửa hàng, khó lấy lại. Chỉ nhân viên làm."},
+    "send_reply": {"risk": "high", "permission": "deny", "why": "Thư đã gửi thì không thu hồi được. Code đưa thư cho nhân viên duyệt."}
+  },
+  "code_steps": {
+    "send_reply": {"risk": "high", "permission": "ask", "why": "Thư nào cũng dừng lại chờ nhân viên đồng ý rồi mới gửi."}
+  },
+  "limits": {"seconds": 20, "usd": 0.005, "tool_calls": 10, "same_call": 2, "per_tool": {"get_order": 3}, "plan_steps": 8, "starts": 3}
+}
