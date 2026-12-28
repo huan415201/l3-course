@@ -57,6 +57,8 @@ Email chỉ có một việc đơn giản thì bỏ qua bước 2 và xử lý b
 | `search_policy` | Tìm câu chính sách để trích dẫn | Tự chạy |
 | `propose_refund` | Tạo đề xuất hoàn tiền, chưa hoàn | Tự chạy, code kiểm tra số tiền |
 | `ask_staff` | Ghi một việc vào danh sách chờ của nhân viên | Tự chạy, không gửi gì cho khách |
+| `remember` | Lưu sở thích game hoặc mức giá khách nói thẳng | Tự chạy, code kiểm tra câu trích |
+| `recall` | Đọc những điều đã lưu về khách | Tự chạy, chỉ với khách đang gửi email |
 | `approve_refund` | Hoàn tiền (giả lập) | **Chỉ nhân viên**, model không có tool này |
 | `send_reply` | Gửi thư (giả lập) | **Chỉ nhân viên**, model không có tool này |
 
@@ -101,7 +103,7 @@ Quyết định ở bài 18 (T01):
 - Agent kết thúc khi còn việc chưa xong thì code nhắn rõ việc nào thiếu và cho làm lại 1 lần. Vẫn thiếu thì chuyển cho nhân viên.
 - Không dùng `TodoListMiddleware` của LangChain, vì ở đó model tự ghi việc đã xong.
 - Bộ đếm tiền, số lần gọi tool và thời gian chạy được lưu xuống ổ đĩa ngay khi thay đổi, nên bật lại thì đếm tiếp. Thời gian không tính lúc máy tắt. Một email được bật tối đa 3 lần, vẫn chưa xong thì chuyển cho nhân viên.
-- Khi cần dọn context: tra lại được thì chỉ giữ tên hoặc mã, lời khách dặn thì code giữ nguyên văn, plan chỉ giữ bản mới nhất. Chưa viết code, vì email hiện chỉ cần vài lượt.
+- Khi cần dọn context: tra lại được thì chỉ giữ tên hoặc mã, lời khách dặn thì code giữ nguyên văn, plan chỉ giữ bản mới nhất. Bài 26 đã đo và thấy agent còn cần mọi kết quả tool lúc viết thư, nên không xóa kết quả nào.
 - Khi nhân viên duyệt hoặc từ chối một đề xuất, code tự tạo việc "báo kết quả cho khách". Việc này chỉ đóng khi nhân viên đã gửi thư. Nhờ vậy thư được phép viết rằng nhân viên sẽ báo kết quả, nhưng chỉ khi database có đề xuất, và không được hứa thời hạn. Bài 24 đã có code tạo việc này, còn màn hình duyệt thì chưa có.
 - Mỗi quyết định của nhân viên được ghi vào sổ duyệt: ai, lúc nào, đề xuất nào, bao nhiêu tiền, duyệt hay từ chối, và lý do. Tiền, trạng thái và sổ được lưu trong một transaction. Sổ chỉ ghi thêm, không sửa hay xóa. Ghi nhầm thì thêm một dòng đính chính trỏ về dòng cũ.
 - Kết quả của agent gồm hai field: `letter` cho khách và `note_for_staff` cho nhân viên. Agent chỉ nhắn khi nhân viên phải làm một việc cụ thể. Thư có thẻ như `<email>` thì trả lại cho model viết lại một lần.
@@ -109,6 +111,12 @@ Quyết định ở bài 18 (T01):
 - Mức rủi ro và quyền của từng tool nằm trong `exercises/25-tool-belt/harness.json`. Tool không có trong file thì bị cấm. Tool rủi ro cao thì model không nhìn thấy, và vẫn đòi gọi thì code chặn rồi báo nhân viên.
 - Thư nào cũng dừng lại chờ nhân viên đồng ý rồi mới gửi. Việc này do code khởi động bằng `interrupt()` của LangGraph, không phải do model gọi tool. Thư được gửi đúng là thư nhân viên đã xem, mỗi email chỉ có một quyết định, và từ chối thì phải có lý do.
 - Duyệt gửi thư và duyệt hoàn tiền là hai quyết định riêng.
+- Context budget là 12.000 token cho mỗi lần gọi. Vượt 9.000 thì chỉ ghi cảnh báo vào trace. Compaction đã viết và đo nhưng chưa bật, vì chưa email nào dài tới mức đó.
+- Không tự sửa các lượt cũ trong `messages`. Haiku 5.5 gắn phần suy nghĩ với nội dung đứng trước, nên sửa thì API có thể trả lỗi 400.
+- Progress file do code ghi một lần, khi agent dừng. Nó có lời khách nên giữ kín như database. Trạng thái trong đó phải tra lại trước khi dùng.
+- Memory về khách chỉ có sở thích game và mức giá khách nói thẳng, kèm câu trích, email nguồn và ngày. Mỗi loại giữ một giá trị mới nhất. Tool không có field nào để chọn khách.
+- Plan được viết lại tối đa một lần, chỉ với việc chưa xong. Không được bỏ việc, đổi sang tool khác hay đổi việc hoàn tiền.
+- Số thẻ khách lỡ gửi được che trong thư, ghi chú và progress file.
 - Email dài hơn 2.000 ký tự thì không đưa cho model và không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối. Nhân viên nhận email gốc kèm thông tin đơn hàng do code tìm, không có bản tóm tắt của model vì nó có thể bỏ sót.
 
 ## 6. Công cụ
@@ -138,7 +146,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | 1. Prompting (P01–P03) | Phân loại email, chống injection | Đúng schema ít nhất 90%, tốt hơn trên holdout | Đã làm bài 1–10 |
 | 2. Skill (S01, S03–S07) | Skill xử lý yêu cầu hoàn tiền | Có đo trigger và kết quả so với khi không có skill | Đã làm bài 11–17, bản `1.0.0-rc.1`, chờ peer review |
 | 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Xong T01 ở bài 18 và 19, T02 ở bài 20, T03 ở bài 21 |
-| 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22, A02 ở bài 23, A03 ở bài 24, A04 ở bài 25 |
+| 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22, A02 ở bài 23, A03 ở bài 24, A04 ở bài 25, A05 ở bài 26 |
 | 5. Multi-agent (M01–M03) | Ba agent con, mỗi agent là một tool của agent chính | Có so sánh với một agent | Chưa làm |
 | 6. Orchestrator (O01–O03) | Chia việc và gộp kết quả | Một agent lỗi thì vẫn trả được phần còn lại và báo phần thiếu | Chưa làm |
 | 7. Workflow (W01–W03) | Chạy trọn từ email tới duyệt, lưu trạng thái khi chờ | Dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Chưa làm |
