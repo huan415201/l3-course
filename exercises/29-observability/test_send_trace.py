@@ -7,7 +7,7 @@ import requests
 from send_trace import handle_traced, hide, make_client  # thêm đường dẫn tới các bài trước, nên đứng đầu
 from subagents import FixFinder
 from test_agent import DONE, FakeModel
-from test_resume import EMAIL, Base, no_plan
+from test_resume import EMAIL, Base, ask, no_plan
 from test_subagents import FIND, READ, answer
 
 MAIL, CARD = "khach.quen@example.com", "4111 1111 1111 1111"
@@ -79,6 +79,25 @@ class SendTrace(Base):
         self.assertIn("find_fix", names)
         self.assertEqual(names[-1], "handle_email")
         self.assertEqual(len({r["trace_id"] for r in self.runs}), 1)
+
+    def root(self, name):
+        """Gộp lúc mở và lúc đóng của run gốc."""
+        found = [json.loads(body) for _, body in self.session.sent if body.startswith("{")]
+        return next(r[name] for r in reversed(found) if r.get("name") == "handle_email" and r.get(name))
+
+    def test_versions_are_in_the_trace(self):
+        self.run_with(FIND, READ, FOUND, DONE)
+        metadata = self.root("extra")["metadata"]
+        self.assertEqual((metadata["system_prompt"].split("@")[0], metadata["plan_prompt"].split("@")[0]), ("system.v1", "plan.v2"))
+        self.assertRegex(metadata["commit"], r"^[0-9a-f]{8}$")
+        self.assertIn(metadata["uncommitted"], (True, False))
+
+    def test_blocked_tools_and_the_stop_reason_are_in_the_trace(self):
+        self.run_with(ask(("get_order", {"order_number": "ORD-10003"})), DONE)  # mã đơn không có trong email
+        events = self.root("outputs")["events"]
+        self.assertEqual([e["blocked_by"] for e in events if e["type"] == "tool"], ["order_not_in_email"])
+        self.assertEqual((events[-1]["type"], events[-1]["result"]), ("end", "answer"))
+        self.assertNotIn("ORD-10003", json.dumps(events))
 
     def test_the_customer_still_gets_an_answer_when_langsmith_is_down(self):
         self.assertTrue(self.run_with(FIND, READ, FOUND, DONE, broken=True)["answer"])
