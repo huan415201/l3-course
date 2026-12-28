@@ -1,0 +1,26 @@
+[
+ {
+  "email_id": "MAIL-51",
+  "time": "2026-12-28T08:22:31+00:00",
+  "staff_id": "NV-01",
+  "decision": "approved",
+  "reason": "",
+  "letter_sha256": "842adc4acbe7b763cf22b7f6f628f0009f1baf43b9a2dd6c88b87da5ae0cdc17"
+ },
+ {
+  "email_id": "MAIL-52",
+  "time": "2026-12-28T08:22:31+00:00",
+  "staff_id": "NV-01",
+  "decision": "rejected",
+  "reason": "Giá trong thư không còn đúng",
+  "letter_sha256": "e1d79b9baf38dba372a9d9aedda4bd7db837ed495810386c040b45294b383437"
+ },
+ {
+  "email_id": "MAIL-53",
+  "time": "2026-12-28T08:22:31+00:00",
+  "staff_id": "NV-01",
+  "decision": "approved",
+  "reason": "Vẫn còn hàng nên thư vẫn đúng [đã xem: Elden Ring, tồn kho: 5 → 4]",
+  "letter_sha256": "b1f4d602cdb59936b26589b7868d7e8ef78792e0209307e6c585ac4ebea102e2"
+ }
+]
