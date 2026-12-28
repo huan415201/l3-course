@@ -33,12 +33,17 @@ def read_trace(client, trace_id, tries=15):
     raise SystemExit("Chưa đọc được trace này. Hãy mở LangSmith để xem.")
 
 
+def tokens(run, runs):
+    """Cộng từ các lần gọi model bên trong, vì LangSmith cần vài phút mới có tổng đúng cho run cha."""
+    return sum(r.total_tokens or 0 for r in runs if r.run_type == "llm" and run.id in (r.id, *(r.parent_run_ids or [])))
+
+
 def show(runs):
     for r in runs:
         if r.run_type in ("llm", "tool") or not r.parent_run_ids:
             seconds = (r.end_time - r.start_time).total_seconds() if r.end_time else 0
             say("red" if r.error else "green",
-                f"{'  ' * min(len(r.parent_run_ids or []), 8)}{r.run_type}: {r.name} | {seconds:.1f} giây | {r.total_tokens or 0} token")
+                f"{'  ' * min(len(r.parent_run_ids or []), 8)}{r.run_type}: {r.name} | {seconds:.1f} giây | {tokens(r, runs)} token")
     say("cyan", f"\nTổng cộng {len(runs)} run")
     root = runs[0]
     say("cyan", "\nPhiên bản")
