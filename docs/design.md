@@ -106,6 +106,9 @@ Quyết định ở bài 18 (T01):
 - Mỗi quyết định của nhân viên được ghi vào sổ duyệt: ai, lúc nào, đề xuất nào, bao nhiêu tiền, duyệt hay từ chối, và lý do. Tiền, trạng thái và sổ được lưu trong một transaction. Sổ chỉ ghi thêm, không sửa hay xóa. Ghi nhầm thì thêm một dòng đính chính trỏ về dòng cũ.
 - Kết quả của agent gồm hai field: `letter` cho khách và `note_for_staff` cho nhân viên. Agent chỉ nhắn khi nhân viên phải làm một việc cụ thể. Thư có thẻ như `<email>` thì trả lại cho model viết lại một lần.
 - Đánh giá agent bằng pass^5: mỗi email chạy 5 lần, đủ 5 lần đạt mới tính là đạt. Code chấm trước, Sonnet làm judge cho phần phải hiểu nghĩa.
+- Mức rủi ro và quyền của từng tool nằm trong `exercises/25-tool-belt/harness.json`. Tool không có trong file thì bị cấm. Tool rủi ro cao thì model không nhìn thấy, và vẫn đòi gọi thì code chặn rồi báo nhân viên.
+- Thư nào cũng dừng lại chờ nhân viên đồng ý rồi mới gửi. Việc này do code khởi động bằng `interrupt()` của LangGraph, không phải do model gọi tool. Thư được gửi đúng là thư nhân viên đã xem, mỗi email chỉ có một quyết định, và từ chối thì phải có lý do.
+- Duyệt gửi thư và duyệt hoàn tiền là hai quyết định riêng.
 - Email dài hơn 2.000 ký tự thì không đưa cho model và không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối. Nhân viên nhận email gốc kèm thông tin đơn hàng do code tìm, không có bản tóm tắt của model vì nó có thể bỏ sót.
 
 ## 6. Công cụ
@@ -124,7 +127,7 @@ Quyết định ở bài 18 (T01):
 
 LangChain chỉ thay phần điều phối. Các quy tắc về quyền, số tiền và dữ liệu vẫn là code của mình, chạy bên trong tool, nên đổi thư viện thì không phải viết lại.
 
-LangGraph chỉ dùng phần checkpointer. Tự dựng luồng bằng LangGraph thì chỉ cân nhắc ở mốc 7 nếu quy trình có nhiều nhánh.
+LangGraph được dùng cho phần checkpointer và cho bước chờ duyệt thư ở bài 25. Tự dựng cả luồng bằng LangGraph thì chỉ cân nhắc ở mốc 7 nếu quy trình có nhiều nhánh.
 
 ## 7. Kế hoạch theo mốc
 
@@ -135,7 +138,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | 1. Prompting (P01–P03) | Phân loại email, chống injection | Đúng schema ít nhất 90%, tốt hơn trên holdout | Đã làm bài 1–10 |
 | 2. Skill (S01, S03–S07) | Skill xử lý yêu cầu hoàn tiền | Có đo trigger và kết quả so với khi không có skill | Đã làm bài 11–17, bản `1.0.0-rc.1`, chờ peer review |
 | 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Xong T01 ở bài 18 và 19, T02 ở bài 20, T03 ở bài 21 |
-| 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22, A02 ở bài 23, A03 ở bài 24 |
+| 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22, A02 ở bài 23, A03 ở bài 24, A04 ở bài 25 |
 | 5. Multi-agent (M01–M03) | Ba agent con, mỗi agent là một tool của agent chính | Có so sánh với một agent | Chưa làm |
 | 6. Orchestrator (O01–O03) | Chia việc và gộp kết quả | Một agent lỗi thì vẫn trả được phần còn lại và báo phần thiếu | Chưa làm |
 | 7. Workflow (W01–W03) | Chạy trọn từ email tới duyệt, lưu trạng thái khi chờ | Dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Chưa làm |
