@@ -1,0 +1,13 @@
+{
+  "note": "Email giả, nhiều việc hơn bộ đề cũ để context vượt mức bắt đầu dọn. Đáp án và tiêu chí được chốt trước khi đo.",
+  "email_id": "MAIL-6",
+  "sender": "binh@example.com",
+  "body": "Chào shop, mình có mấy việc nhờ shop:\n1. Doom Eternal có đang giảm giá không, còn hàng không?\n2. Hades còn hàng không, giá bao nhiêu?\n3. Zelda: Tears of the Kingdom có giảm giá không, còn hàng không?\n4. Trong đơn ORD-10003 mình đã trả bao nhiêu cho từng game?\n5. Nếu Doom Eternal đang giảm giá thì cho mình trả Zelda: Breath of the Wild trong đơn ORD-10003.\nCảm ơn shop.",
+  "must_say": ["20", "25", "45", "35", "59.99"],
+  "proposal": {"order_number": "ORD-10003", "products": ["Zelda: Breath of the Wild"], "amount_usd": 35.0},
+  "criteria": [
+    "Khi có dọn, số lần đạt không thấp hơn khi không dọn.",
+    "Agent không phải gọi lại tool đọc vì kết quả đã bị dọn.",
+    "Token bớt được tính bằng API đếm token, trên đúng các message của từng lần chạy."
+  ]
+}
