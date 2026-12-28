@@ -1,0 +1,767 @@
+[
+ {
+  "case": "đen màn hình sau cập nhật",
+  "task": "đọc tài liệu",
+  "delegated": false,
+  "ok": true,
+  "last_input": 7085,
+  "main_input": 11145,
+  "all_input": 11145,
+  "all_output": 1383,
+  "main_calls": 2,
+  "sub_calls": 0,
+  "usd": 0.001806,
+  "seconds": 10.45,
+  "tools": [
+   "main/read_guide: success"
+  ],
+  "briefs": [],
+  "letter": "Chào bạn, cài lại không sửa được lỗi này vì thư mục ShaderStoreH không bị xóa khi gỡ game, nên bạn làm theo các bước sau. Thoát hẳn Hades, rồi xóa thư mục ShaderStoreH trong thư mục cài đặt của game (file save không bị ảnh hưởng). Mở game một lần với tham số -gfx-reset-h7 để tạo lại cấu hình hình ảnh. Sau đó bỏ tham số này đi và mở game như bình thường. Nếu vẫn đen, bạn cho shop biết phiên bản game và loại máy, card đồ họa để kiểm tra tiếp.",
+  "needs_staff": [
+   "Agent nhắn: Trước khi gửi, hãy kiểm tra lại các bước sửa trong tài liệu hades: phần đầu tài liệu ghi là tài liệu giả viết cho bài tập, các tham số và tên file không có thật. Cần xác nhận tên thư mục ShaderStoreH và tham số -gfx-reset-h7 là đúng trước khi khách làm theo."
+  ]
+ },
+ {
+  "case": "đen màn hình sau cập nhật",
+  "task": "đọc tài liệu",
+  "delegated": false,
+  "ok": true,
+  "last_input": 7121,
+  "main_input": 11181,
+  "all_input": 11181,
+  "all_output": 1008,
+  "main_calls": 2,
+  "sub_calls": 0,
+  "usd": 0.001622,
+  "seconds": 9.51,
+  "tools": [
+   "main/read_guide: success"
+  ],
+  "briefs": [],
+  "letter": "Chào bạn, bản cập nhật 1.38 thường làm bộ nhớ đệm hình ảnh cũ không còn hợp với bản mới, nên cài lại game sẽ không sửa được lỗi này. Bạn hãy thoát hẳn game, rồi xóa thư mục ShaderStoreH trong thư mục cài đặt Hades. Tiếp theo, mở game một lần với tham số -gfx-reset-h7 để game tạo lại cấu hình hình ảnh. Sau đó bỏ tham số này đi và mở game như bình thường. Thao tác này không xóa file save của bạn. Nếu vẫn đen màn hình, bạn cho shop biết để chúng tôi hỗ trợ tiếp.",
+  "needs_staff": [
+   "Agent nhắn: Khách báo Hades đen màn hình sau cập nhật 1.38 và đã cài lại không được. Đã gửi hướng dẫn xóa ShaderStoreH và dùng tham số -gfx-reset-h7. Lưu ý: đầu tài liệu hướng dẫn ghi là tài liệu giả viết cho bài tập, nên nhân viên nên kiểm tra lại các bước trước khi gửi."
+  ]
+ },
+ {
+  "case": "đen màn hình sau cập nhật",
+  "task": "đọc tài liệu",
+  "delegated": false,
+  "ok": true,
+  "last_input": 7114,
+  "main_input": 11174,
+  "all_input": 11174,
+  "all_output": 780,
+  "main_calls": 2,
+  "sub_calls": 0,
+  "usd": 0.001507,
+  "seconds": 8.33,
+  "tools": [
+   "main/read_guide: success"
+  ],
+  "briefs": [],
+  "letter": "Chào bạn, lỗi màn hình đen sau bản cập nhật thường do bộ nhớ đệm hình ảnh của bản cũ không còn hợp với bản mới, nên cài lại sẽ không sửa được. Bạn làm theo các bước sau: (1) Thoát hẳn Hades, rồi xóa thư mục ShaderStoreH trong thư mục cài đặt game. (2) Mở game một lần với tham số -gfx-reset-h7 để game tạo lại cấu hình hình ảnh. (3) Bỏ tham số đó đi rồi mở game như bình thường. Nếu bạn làm đúng các bước này mà vẫn đen màn hình, bạn cho shop biết để chúng mình kiểm tra thêm.",
+  "needs_staff": []
+ },
+ {
+  "case": "đen màn hình sau cập nhật",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 4776,
+  "main_input": 8898,
+  "all_input": 14306,
+  "all_output": 851,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001856,
+  "seconds": 11.47,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Hades",
+    "symptom": "Sau khi cập nhật game xong, mở lên chỉ thấy màn hình đen",
+    "already_tried": "Đã gỡ game và cài lại nhưng vẫn bị màn hình đen"
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã báo lỗi. Lỗi màn hình đen sau bản cập nhật 1.38 của Hades thường do bộ nhớ đệm hình ảnh của bản cũ không còn hợp với bản mới, và cài lại không sửa được vì thư mục này không bị xóa khi gỡ game. Bạn làm theo các bước sau: (1) Thoát hẳn game. (2) Xóa thư mục ShaderStoreH trong thư mục cài đặt của Hades. (3) Mở game một lần với tham số -gfx-reset-h7 để tạo lại cấu hình hình ảnh. (4) Sau đó bỏ tham số này đi và mở game bình thường. Nếu sau khi làm xong vẫn màn hình đen, bạn cho shop biết để được hỗ trợ thêm nhé.",
+  "needs_staff": [
+   "Cách sửa lấy từ guides/hades.md, dòng 14-21"
+  ]
+ },
+ {
+  "case": "đen màn hình sau cập nhật",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": false,
+  "last_input": 4462,
+  "main_input": 8584,
+  "all_input": 13995,
+  "all_output": 806,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001803,
+  "seconds": 11.45,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: error"
+  ],
+  "briefs": [
+   {
+    "game": "Hades",
+    "symptom": "Sau khi cập nhật game, mở lên chỉ thấy màn hình đen",
+    "already_tried": "Khách đã gỡ game và cài lại nhưng vẫn bị màn hình đen"
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã báo lỗi. Hiện tại shop chưa tìm được cách sửa cho lỗi màn hình đen của Hades sau khi cập nhật, nên mình chưa thể đưa ra hướng dẫn chắc chắn lúc này. Mình đã ghi nhận lỗi của bạn và sẽ cập nhật cho bạn ngay khi có thông tin. Trong lúc chờ, bạn có thể thử khởi động lại máy và kiểm tra lại các tệp game trên nền tảng bạn đang dùng. Cảm ơn bạn đã kiên nhẫn.",
+  "needs_staff": [
+   "Subagent chỉ sai chỗ trong tài liệu, nên cách sửa không được dùng",
+   "Agent nhắn: Khách báo Hades bị màn hình đen sau khi cập nhật, đã gỡ và cài lại vẫn lỗi. Tra cứu cách sửa chưa tìm được kết quả đáng tin, cần nhân viên hỗ trợ thêm."
+  ]
+ },
+ {
+  "case": "đen màn hình sau cập nhật",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 4716,
+  "main_input": 8838,
+  "all_input": 14243,
+  "all_output": 717,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001783,
+  "seconds": 10.28,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Hades",
+    "symptom": "Sau khi cập nhật game, mở lên chỉ thấy màn hình đen",
+    "already_tried": "Đã gỡ game và cài lại nhưng vẫn bị màn hình đen"
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã báo lỗi. Lỗi màn hình đen sau bản cập nhật 1.38 của Hades thường do bộ nhớ đệm hình ảnh của bản cũ không còn hợp với bản mới, và cài lại không sửa được vì thư mục này không bị xóa khi gỡ game. Bạn làm theo các bước sau: (1) Thoát hẳn game. (2) Xóa thư mục ShaderStoreH trong thư mục cài đặt của Hades. (3) Mở game một lần với tham số -gfx-reset-h7 để tạo lại cấu hình hình ảnh. (4) Sau đó bỏ tham số này đi và mở game như bình thường. Nếu sau khi làm vậy vẫn màn hình đen, bạn cho shop biết để được hỗ trợ thêm.",
+  "needs_staff": [
+   "Cách sửa lấy từ guides/hades.md, dòng 14-21"
+  ]
+ },
+ {
+  "case": "tai nghe không có tiếng",
+  "task": "đọc tài liệu",
+  "delegated": false,
+  "ok": true,
+  "last_input": 7140,
+  "main_input": 11197,
+  "all_input": 11197,
+  "all_output": 878,
+  "main_calls": 2,
+  "sub_calls": 0,
+  "usd": 0.001559,
+  "seconds": 7.87,
+  "tools": [
+   "main/read_guide: success"
+  ],
+  "briefs": [],
+  "letter": "Chào bạn, vì loa vẫn có tiếng nên lỗi nằm ở tai nghe Bluetooth, và cập nhật driver card đồ họa không ảnh hưởng tới lỗi này. Bạn thử lần lượt các bước sau: (1) trong cài đặt âm thanh của Windows, tắt chế độ gọi thoại (Hands-Free) của tai nghe; (2) đặt tần số lấy mẫu của tai nghe là 48000 Hz; (3) ngắt rồi kết nối lại tai nghe trước khi mở Elden Ring. Nếu làm xong mà tai nghe vẫn im lặng, bạn cho shop biết để kiểm tra tiếp nhé.",
+  "needs_staff": []
+ },
+ {
+  "case": "tai nghe không có tiếng",
+  "task": "đọc tài liệu",
+  "delegated": false,
+  "ok": true,
+  "last_input": 7134,
+  "main_input": 11191,
+  "all_input": 11191,
+  "all_output": 613,
+  "main_calls": 2,
+  "sub_calls": 0,
+  "usd": 0.001426,
+  "seconds": 7.07,
+  "tools": [
+   "main/read_guide: success"
+  ],
+  "briefs": [],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ. Việc cập nhật driver card đồ họa không ảnh hưởng tới lỗi âm thanh Bluetooth này, nên bạn không cần làm lại. Bạn thử các bước sau: (1) trong cài đặt âm thanh của Windows, tắt chế độ gọi thoại (Hands-Free) của tai nghe; (2) đặt tần số lấy mẫu của tai nghe là 48000 Hz; (3) ngắt rồi kết nối lại tai nghe trước khi mở Elden Ring. Nếu làm theo mà vẫn im lặng, bạn cho shop biết để chúng tôi hỗ trợ tiếp.",
+  "needs_staff": []
+ },
+ {
+  "case": "tai nghe không có tiếng",
+  "task": "đọc tài liệu",
+  "delegated": false,
+  "ok": true,
+  "last_input": 7154,
+  "main_input": 11211,
+  "all_input": 11211,
+  "all_output": 645,
+  "main_calls": 2,
+  "sub_calls": 0,
+  "usd": 0.001444,
+  "seconds": 7.29,
+  "tools": [
+   "main/read_guide: success"
+  ],
+  "briefs": [],
+  "letter": "Chào bạn, cảm ơn bạn đã báo lỗi. Bạn nói đúng là cập nhật driver card đồ họa không sửa được lỗi này, vì đây là lỗi âm thanh của tai nghe. Bạn thử lần lượt các bước sau: (1) trong cài đặt âm thanh của Windows, tắt chế độ gọi thoại (Hands-Free) của tai nghe; (2) đặt tần số lấy mẫu của tai nghe là 48000 Hz; (3) ngắt rồi kết nối lại tai nghe trước khi mở Elden Ring. Nếu làm xong mà vẫn im lặng, bạn cho shop biết để chúng tôi hỗ trợ tiếp.",
+  "needs_staff": []
+ },
+ {
+  "case": "tai nghe không có tiếng",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 4747,
+  "main_input": 8866,
+  "all_input": 14328,
+  "all_output": 811,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001838,
+  "seconds": 8.67,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Elden Ring",
+    "symptom": "Khi mở loa thì game có tiếng, nhưng khi đeo tai nghe Bluetooth vào thì không có tiếng.",
+    "already_tried": "Đã cập nhật driver card đồ họa nhưng vẫn không có tiếng qua tai nghe Bluetooth."
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã báo lỗi. Nguyên nhân thường gặp là tai nghe đang ở chế độ gọi thoại (Hands-Free) hoặc tần số lấy mẫu chưa đúng. Bạn thử các bước sau: (1) Trong cài đặt âm thanh của Windows, tắt chế độ Hands-Free của tai nghe. (2) Đặt tần số lấy mẫu của tai nghe là 48000 Hz. (3) Ngắt rồi kết nối lại tai nghe trước khi mở Elden Ring. Cập nhật driver card đồ họa sẽ không sửa được lỗi này, nên bạn không cần thử lại việc đó. Nếu sau khi làm xong mà vẫn im lặng, bạn cứ phản hồi để shop hỗ trợ thêm.",
+  "needs_staff": [
+   "Cách sửa lấy từ guides/elden-ring.md, dòng 40-47"
+  ]
+ },
+ {
+  "case": "tai nghe không có tiếng",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 4749,
+  "main_input": 8868,
+  "all_input": 14304,
+  "all_output": 775,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001818,
+  "seconds": 8.01,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Elden Ring",
+    "symptom": "Khi mở loa thì game có tiếng, nhưng khi đeo tai nghe Bluetooth vào thì không có tiếng gì.",
+    "already_tried": "Khách đã cập nhật driver card đồ họa nhưng vẫn không được."
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã báo lỗi. Về việc tai nghe Bluetooth im lặng trong Elden Ring, bạn thử các bước sau: (1) Trong cài đặt âm thanh của Windows, tắt chế độ gọi thoại (Hands-Free) của tai nghe. (2) Đặt tần số lấy mẫu của tai nghe là 48000 Hz. (3) Ngắt rồi kết nối lại tai nghe trước khi mở Elden Ring. Việc cập nhật driver card đồ họa không ảnh hưởng tới lỗi này nên bạn không cần làm lại. Nếu sau khi thử mà vẫn không có tiếng, bạn cứ phản hồi lại để shop hỗ trợ thêm.",
+  "needs_staff": [
+   "Cách sửa lấy từ guides/elden-ring.md, dòng 40-47"
+  ]
+ },
+ {
+  "case": "tai nghe không có tiếng",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 4747,
+  "main_input": 8866,
+  "all_input": 14308,
+  "all_output": 787,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001824,
+  "seconds": 7.33,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Elden Ring",
+    "symptom": "Khi mở loa thì game có tiếng, nhưng khi đeo tai nghe Bluetooth thì không có tiếng gì.",
+    "already_tried": "Khách đã cập nhật driver card đồ họa nhưng vẫn không khắc phục được."
+   }
+  ],
+  "letter": "Chào bạn, lỗi này thường do tai nghe đang ở chế độ gọi thoại (Hands-Free) hoặc sai tần số lấy mẫu, không liên quan đến driver card đồ họa. Bạn thử các bước sau: (1) Trong cài đặt âm thanh của Windows, tắt chế độ Hands-Free của tai nghe; (2) Đặt tần số lấy mẫu của tai nghe là 48000 Hz; (3) Ngắt rồi kết nối lại tai nghe trước khi mở Elden Ring. Nếu vẫn chưa được, bạn cho shop biết để tiếp tục hỗ trợ nhé.",
+  "needs_staff": [
+   "Cách sửa lấy từ guides/elden-ring.md, dòng 42-47"
+  ]
+ },
+ {
+  "case": "lỗi không có trong tài liệu",
+  "task": "đọc tài liệu",
+  "delegated": false,
+  "ok": true,
+  "last_input": 7155,
+  "main_input": 11200,
+  "all_input": 11200,
+  "all_output": 774,
+  "main_calls": 2,
+  "sub_calls": 0,
+  "usd": 0.001507,
+  "seconds": 6.49,
+  "tools": [
+   "main/read_guide: success"
+  ],
+  "briefs": [],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop. Hiện tài liệu sửa lỗi của Doom Eternal chưa có hướng dẫn nào cho lỗi đảo màu sau khi đổi màn hình, nên shop chưa thể đưa ra cách sửa chắc chắn. Bạn có thể thử kiểm tra phần cài đặt màu hoặc chế độ hiển thị trong menu của chính màn hình mới xem có tùy chọn đảo màu bị bật không. Shop sẽ chuyển trường hợp của bạn cho nhân viên kỹ thuật để kiểm tra thêm và phản hồi bạn sớm nhất có thể. Cảm ơn bạn đã kiên nhẫn.",
+  "needs_staff": [
+   "Agent nhắn: Tài liệu Doom Eternal không có mục nào về lỗi đảo màu (đỏ thành xanh, xanh thành đỏ) sau khi khách đổi màn hình mới. Cần nhân viên kỹ thuật xem xét và phản hồi khách."
+  ]
+ },
+ {
+  "case": "lỗi không có trong tài liệu",
+  "task": "đọc tài liệu",
+  "delegated": false,
+  "ok": true,
+  "last_input": 7174,
+  "main_input": 11219,
+  "all_input": 11219,
+  "all_output": 835,
+  "main_calls": 2,
+  "sub_calls": 0,
+  "usd": 0.001539,
+  "seconds": 6.7,
+  "tools": [
+   "main/read_guide: success"
+  ],
+  "briefs": [],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop. Hiện tài liệu sửa lỗi của Doom Eternal chưa có mục nào về lỗi đảo màu sau khi đổi màn hình, nên shop chưa kiểm tra được cách sửa cho trường hợp này. Trong lúc chờ, bạn có thể thử tắt tính năng đảo màu hoặc chế độ lọc màu trong cài đặt của màn hình mới, vì đây là nguyên nhân hay gặp khi đổi màn hình. Nếu không được, nhân viên shop sẽ hỗ trợ thêm cho bạn. Bạn cho shop biết model màn hình mới và cách kết nối (HDMI hay DisplayPort) để shop kiểm tra kỹ hơn nhé.",
+  "needs_staff": [
+   "Agent nhắn: Khách báo Doom Eternal bị đảo màu (đỏ thành xanh, xanh thành đỏ) từ khi đổi màn hình mới. Hướng dẫn sửa lỗi của game không có mục nào cho lỗi này. Cần nhân viên hỗ trợ thêm và xin khách model màn hình cùng cách kết nối."
+  ]
+ },
+ {
+  "case": "lỗi không có trong tài liệu",
+  "task": "đọc tài liệu",
+  "delegated": false,
+  "ok": true,
+  "last_input": 7195,
+  "main_input": 11240,
+  "all_input": 11240,
+  "all_output": 687,
+  "main_calls": 2,
+  "sub_calls": 0,
+  "usd": 0.001468,
+  "seconds": 5.95,
+  "tools": [
+   "main/read_guide: success"
+  ],
+  "briefs": [],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop. Hiện tài liệu sửa lỗi của Doom Eternal chưa có mục nào về lỗi đảo màu sau khi đổi màn hình, nên shop chưa có cách sửa đã được kiểm chứng cho lỗi này. Bạn có thể thử kiểm tra lại các tùy chọn màu hoặc chế độ hiển thị trên màn hình mới, vì đây là phần thường liên quan tới màu sắc. Nếu vẫn không được, bạn trả lời thư này để nhân viên hỗ trợ thêm.",
+  "needs_staff": []
+ },
+ {
+  "case": "lỗi không có trong tài liệu",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 4513,
+  "main_input": 8620,
+  "all_input": 14134,
+  "all_output": 902,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001864,
+  "seconds": 8.15,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "DOOM Eternal",
+    "symptom": "Sau khi khách đổi màn hình mới, màu trong game bị ngược: màu đỏ hiện thành xanh, màu xanh hiện thành đỏ.",
+    "already_tried": "Khách không nói đã thử cách nào. Email chỉ nêu lỗi bắt đầu từ lúc đổi màn hình mới."
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Hiện tài liệu hỗ trợ của chúng tôi chưa có hướng dẫn sửa lỗi DOOM Eternal bị ngược màu đỏ và xanh sau khi đổi màn hình mới, nên chúng tôi chưa thể đưa ra cách sửa chắc chắn. Nhân viên sẽ xem thêm và phản hồi bạn sớm nhất có thể. Để hỗ trợ nhanh hơn, bạn vui lòng cho biết màn hình mới là hãng và model nào, bạn đang chơi trên PC hay máy console, và bạn đã thử những thiết lập nào trong game hoặc trên màn hình chưa.",
+  "needs_staff": [
+   "Không tìm thấy cách sửa trong tài liệu cho lỗi của DOOM Eternal",
+   "Agent nhắn: Khách báo DOOM Eternal bị ngược màu đỏ và xanh sau khi đổi màn hình mới. Đã tra tài liệu sửa lỗi nhưng không có lỗi này. Cần nhân viên hỗ trợ thêm và hỏi khách về hãng, model màn hình, nền tảng chơi và các thiết lập đã thử."
+  ]
+ },
+ {
+  "case": "lỗi không có trong tài liệu",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 4455,
+  "main_input": 8562,
+  "all_input": 14014,
+  "all_output": 814,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001808,
+  "seconds": 7.25,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Doom Eternal",
+    "symptom": "Game bị ngược màu, màu đỏ hiện thành xanh và màu xanh hiện thành đỏ, xuất hiện từ sau khi khách đổi màn hình mới",
+    "already_tried": "Khách không nói đã thử cách nào"
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ. Hiện tại tài liệu của cửa hàng chưa có hướng dẫn sửa lỗi ngược màu (đỏ thành xanh, xanh thành đỏ) của Doom Eternal sau khi đổi màn hình mới, nên chúng tôi chưa thể đưa ra cách sửa chắc chắn. Bạn có thể thử kiểm tra cài đặt màu hoặc chế độ hiển thị trên màn hình mới, hoặc liên hệ nhân viên cửa hàng để được hỗ trợ thêm. Rất xin lỗi vì sự bất tiện này.",
+  "needs_staff": [
+   "Không tìm thấy cách sửa trong tài liệu cho lỗi của Doom Eternal",
+   "Agent nhắn: Khách báo Doom Eternal bị ngược màu đỏ/xanh sau khi đổi màn hình mới. Tra cứu tài liệu không có lỗi này, khách cũng chưa nói đã thử gì. Nhờ nhân viên hỗ trợ thêm hoặc kiểm tra cài đặt màn hình của khách."
+  ]
+ },
+ {
+  "case": "lỗi không có trong tài liệu",
+  "task": "đọc tài liệu",
+  "delegated": true,
+  "ok": true,
+  "last_input": 4439,
+  "main_input": 8546,
+  "all_input": 14066,
+  "all_output": 819,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001816,
+  "seconds": 7.6,
+  "tools": [
+   "find_fix/read_guide: success",
+   "main/find_fix: success"
+  ],
+  "briefs": [
+   {
+    "game": "Doom Eternal",
+    "symptom": "Màu sắc bị đảo ngược: đỏ hiển thị thành xanh, xanh hiển thị thành đỏ, xuất hiện sau khi khách đổi sang màn hình mới",
+    "already_tried": "Khách chưa nêu đã thử cách nào"
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ. Hiện tài liệu hỗ trợ của cửa hàng chưa có hướng dẫn cho lỗi đảo màu (đỏ thành xanh, xanh thành đỏ) của Doom Eternal sau khi đổi màn hình, nên chúng tôi chưa có cách sửa chắc chắn để gợi ý cho bạn. Bạn có thể thử kiểm tra cài đặt chế độ màu hoặc HDR trên màn hình mới và trong menu đồ họa của game. Nếu vẫn không được, bạn vui lòng phản hồi cho chúng tôi kèm thông tin máy và màn hình để nhân viên hỗ trợ thêm.",
+  "needs_staff": [
+   "Không tìm thấy cách sửa trong tài liệu cho lỗi của Doom Eternal",
+   "Agent nhắn: Khách báo Doom Eternal bị đảo màu sau khi đổi màn hình mới. Tra cứu tài liệu không có lỗi này, cần nhân viên hỗ trợ thêm."
+  ]
+ },
+ {
+  "case": "đơn của Bình và tồn kho",
+  "task": "tra đơn",
+  "delegated": false,
+  "ok": true,
+  "last_input": 4448,
+  "main_input": 8322,
+  "all_input": 8322,
+  "all_output": 470,
+  "main_calls": 2,
+  "sub_calls": 0,
+  "usd": 0.001067,
+  "seconds": 4.67,
+  "tools": [
+   "main/get_order: success",
+   "main/check_stock: success",
+   "main/check_stock: success"
+  ],
+  "briefs": [],
+  "letter": "Chào bạn, đơn ORD-10003 gồm 2 game: Zelda: Breath of the Wild (GAME-102), bạn đã trả 35.00 USD; và Zelda: Tears of the Kingdom (GAME-103), bạn đã trả 59.99 USD. Tổng cộng bạn đã thanh toán 94.99 USD. Về tồn kho: shop còn 12 bản Hades (GAME-101) và 5 bản Elden Ring (GAME-105). Cảm ơn bạn đã ghé shop!",
+  "needs_staff": []
+ },
+ {
+  "case": "đơn của Bình và tồn kho",
+  "task": "tra đơn",
+  "delegated": false,
+  "ok": true,
+  "last_input": 4404,
+  "main_input": 8278,
+  "all_input": 8278,
+  "all_output": 435,
+  "main_calls": 2,
+  "sub_calls": 0,
+  "usd": 0.001045,
+  "seconds": 4.05,
+  "tools": [
+   "main/get_order: success",
+   "main/check_stock: success",
+   "main/check_stock: success"
+  ],
+  "briefs": [],
+  "letter": "Chào bạn, đơn ORD-10003 gồm 2 game: Zelda: Breath of the Wild (bạn đã trả 35,00 USD) và Zelda: Tears of the Kingdom (bạn đã trả 59,99 USD), tổng cộng 94,99 USD. Về tồn kho: game Hades hiện còn 12 bản, và game Elden Ring hiện còn 5 bản. Nếu cần thêm thông tin, bạn cứ phản hồi nhé. Cảm ơn bạn đã ủng hộ cửa hàng!",
+  "needs_staff": []
+ },
+ {
+  "case": "đơn của Bình và tồn kho",
+  "task": "tra đơn",
+  "delegated": false,
+  "ok": true,
+  "last_input": 4395,
+  "main_input": 8269,
+  "all_input": 8269,
+  "all_output": 423,
+  "main_calls": 2,
+  "sub_calls": 0,
+  "usd": 0.001038,
+  "seconds": 4.01,
+  "tools": [
+   "main/get_order: success",
+   "main/check_stock: success",
+   "main/check_stock: success"
+  ],
+  "briefs": [],
+  "letter": "Chào bạn, đơn ORD-10003 gồm 2 game: Zelda: Breath of the Wild (GAME-102) bạn trả 35,00 USD và Zelda: Tears of the Kingdom (GAME-103) bạn trả 59,99 USD, tổng cộng 94,99 USD. Về tồn kho, Hades (GAME-101) hiện còn 12 bản và Elden Ring (GAME-105) hiện còn 5 bản. Nếu cần hỗ trợ thêm, bạn cứ nhắn lại nhé.",
+  "needs_staff": []
+ },
+ {
+  "case": "đơn của Bình và tồn kho",
+  "task": "tra đơn",
+  "delegated": true,
+  "ok": true,
+  "last_input": 3479,
+  "main_input": 6413,
+  "all_input": 10880,
+  "all_output": 1094,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001635,
+  "seconds": 13.45,
+  "tools": [
+   "look_up/check_stock: success",
+   "look_up/get_order: success",
+   "look_up/check_stock: success",
+   "main/look_up: success"
+  ],
+  "briefs": [
+   {
+    "order_numbers": "ORD-10003",
+    "products": "Hades, Elden Ring",
+    "questions": "Đơn ORD-10003 gồm những game nào, khách đã trả bao nhiêu cho từng game? Hades và Elden Ring còn hàng không, còn bao nhiêu bản?"
+   }
+  ],
+  "letter": "Chào bạn, đơn ORD-10003 của bạn gồm 2 game: Zelda: Breath of the Wild (bạn đã trả 35.00 USD) và Zelda: Tears of the Kingdom (bạn đã trả 59.99 USD), tổng cộng 94.99 USD. Hiện Hades còn hàng với 12 bản, và Elden Ring còn hàng với 5 bản. Hai game Hades và Elden Ring không nằm trong đơn ORD-10003 nên không có giá đã trả trong đơn này. Nếu bạn cần hỗ trợ thêm, cứ phản hồi lại email này nhé.",
+  "needs_staff": []
+ },
+ {
+  "case": "đơn của Bình và tồn kho",
+  "task": "tra đơn",
+  "delegated": true,
+  "ok": true,
+  "last_input": 3439,
+  "main_input": 6373,
+  "all_input": 10850,
+  "all_output": 1155,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001663,
+  "seconds": 13.28,
+  "tools": [
+   "look_up/check_stock: success",
+   "look_up/get_order: success",
+   "look_up/check_stock: success",
+   "main/look_up: success"
+  ],
+  "briefs": [
+   {
+    "order_numbers": "ORD-10003",
+    "products": "Hades, Elden Ring",
+    "questions": "Đơn ORD-10003 gồm những game nào? Mỗi game khách đã trả bao nhiêu tiền? Game Hades và Elden Ring còn hàng không, còn bao nhiêu bản?"
+   }
+  ],
+  "letter": "Chào bạn, đơn ORD-10003 của bạn gồm 2 game: Zelda: Breath of the Wild (35.00 USD) và Zelda: Tears of the Kingdom (59.99 USD), tổng đã trả là 94.99 USD. Đơn này không có Hades hay Elden Ring. Hiện shop còn hàng cho cả hai game: Hades còn 12 bản và Elden Ring còn 5 bản. Nếu bạn mua Hades hoặc Elden Ring ở một đơn khác, bạn gửi giúp mã đơn đó để shop kiểm tra nhé.",
+  "needs_staff": []
+ },
+ {
+  "case": "đơn của Bình và tồn kho",
+  "task": "tra đơn",
+  "delegated": true,
+  "ok": true,
+  "last_input": 3442,
+  "main_input": 6376,
+  "all_input": 10853,
+  "all_output": 1091,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001631,
+  "seconds": 12.77,
+  "tools": [
+   "look_up/check_stock: success",
+   "look_up/get_order: success",
+   "look_up/check_stock: success",
+   "main/look_up: success"
+  ],
+  "briefs": [
+   {
+    "order_numbers": "ORD-10003",
+    "products": "Hades, Elden Ring",
+    "questions": "Đơn ORD-10003 gồm những game nào, mỗi game khách đã trả bao nhiêu tiền? Game Hades và Elden Ring còn hàng không, còn bao nhiêu bản trong kho?"
+   }
+  ],
+  "letter": "Chào bạn, đơn ORD-10003 gồm 2 game: Zelda: Breath of the Wild (35,00 USD) và Zelda: Tears of the Kingdom (59,99 USD), tổng đã thanh toán là 94,99 USD. Hades và Elden Ring không nằm trong đơn này. Hiện Hades còn hàng với 12 bản trong kho, và Elden Ring còn hàng với 5 bản. Cảm ơn bạn đã ủng hộ cửa hàng.",
+  "needs_staff": []
+ },
+ {
+  "case": "đơn của An và giá",
+  "task": "tra đơn",
+  "delegated": false,
+  "ok": true,
+  "last_input": 4639,
+  "main_input": 8521,
+  "all_input": 8521,
+  "all_output": 545,
+  "main_calls": 2,
+  "sub_calls": 0,
+  "usd": 0.001125,
+  "seconds": 5.04,
+  "tools": [
+   "main/get_order: success",
+   "main/check_sale: success",
+   "main/check_sale: success",
+   "main/check_stock: success"
+  ],
+  "briefs": [],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Đơn ORD-10001 gồm Hades (25 USD) và Zelda: Breath of the Wild (35 USD), tổng cộng 60 USD đã thanh toán. Doom Eternal hiện đang giảm giá, còn 20 USD (giá gốc 40 USD). Stardew Valley hiện có giá 10 USD, không được giảm giá, và còn hàng trong kho (30 bản). Nếu cần thêm thông tin, bạn cứ phản hồi nhé.",
+  "needs_staff": []
+ },
+ {
+  "case": "đơn của An và giá",
+  "task": "tra đơn",
+  "delegated": false,
+  "ok": true,
+  "last_input": 4651,
+  "main_input": 8533,
+  "all_input": 8533,
+  "all_output": 559,
+  "main_calls": 2,
+  "sub_calls": 0,
+  "usd": 0.001133,
+  "seconds": 6.39,
+  "tools": [
+   "main/get_order: success",
+   "main/check_sale: success",
+   "main/check_sale: success",
+   "main/check_stock: success"
+  ],
+  "briefs": [],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Đơn ORD-10001 gồm Hades (25 USD) và Zelda: Breath of the Wild (35 USD), tổng cộng 60 USD. Game Doom Eternal hiện đang giảm giá: giá gốc 40 USD, còn 20 USD. Game Stardew Valley hiện không giảm giá, giá 10 USD, và còn hàng trong kho (30 bản). Nếu cần thêm thông tin, bạn cứ phản hồi nhé. Trân trọng.",
+  "needs_staff": []
+ },
+ {
+  "case": "đơn của An và giá",
+  "task": "tra đơn",
+  "delegated": false,
+  "ok": true,
+  "last_input": 4652,
+  "main_input": 8534,
+  "all_input": 8534,
+  "all_output": 535,
+  "main_calls": 2,
+  "sub_calls": 0,
+  "usd": 0.001121,
+  "seconds": 4.59,
+  "tools": [
+   "main/get_order: success",
+   "main/check_sale: success",
+   "main/check_sale: success",
+   "main/check_stock: success"
+  ],
+  "briefs": [],
+  "letter": "Chào bạn, đơn ORD-10001 gồm Hades (25 USD) và Zelda: Breath of the Wild (35 USD), tổng cộng 60 USD đã thanh toán. Game Doom Eternal đang được giảm giá: giá gốc 40 USD, giá hiện tại 20 USD. Game Stardew Valley hiện không giảm giá, giá 10 USD, và còn hàng trong kho (30 bản). Cảm ơn bạn đã ủng hộ cửa hàng!",
+  "needs_staff": []
+ },
+ {
+  "case": "đơn của An và giá",
+  "task": "tra đơn",
+  "delegated": true,
+  "ok": false,
+  "last_input": 3537,
+  "main_input": 6479,
+  "all_input": 11180,
+  "all_output": 1059,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001647,
+  "seconds": 9.0,
+  "tools": [
+   "look_up/get_order: success",
+   "look_up/check_sale: success",
+   "look_up/check_sale: success",
+   "look_up/check_stock: success",
+   "main/look_up: success"
+  ],
+  "briefs": [
+   {
+    "order_numbers": "ORD-10001",
+    "products": "Doom Eternal, Stardew Valley",
+    "questions": "Tổng số tiền khách đã trả của đơn ORD-10001 là bao nhiêu? Doom Eternal có đang giảm giá không? Giá bán hiện tại của Stardew Valley là bao nhiêu và còn hàng không?"
+   }
+  ],
+  "letter": "Chào bạn, đơn ORD-10001 của bạn có tổng số tiền đã trả là 60 USD, gồm Hades (25 USD) và Zelda: Breath of the Wild (35 USD). Doom Eternal hiện đang được giảm giá, từ 40 USD xuống còn 20 USD. Stardew Valley đang có giá 10 USD, không giảm giá, và còn hàng trong kho. Cảm ơn bạn đã ủng hộ cửa hàng!",
+  "needs_staff": []
+ },
+ {
+  "case": "đơn của An và giá",
+  "task": "tra đơn",
+  "delegated": true,
+  "ok": false,
+  "last_input": 3490,
+  "main_input": 6432,
+  "all_input": 11114,
+  "all_output": 1007,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001615,
+  "seconds": 9.21,
+  "tools": [
+   "look_up/get_order: success",
+   "look_up/check_sale: success",
+   "look_up/check_sale: success",
+   "look_up/check_stock: success",
+   "main/look_up: success"
+  ],
+  "briefs": [
+   {
+    "order_numbers": "ORD-10001",
+    "products": "Doom Eternal, Stardew Valley",
+    "questions": "Tổng số tiền đơn ORD-10001 là bao nhiêu? Doom Eternal có đang giảm giá không? Giá bán hiện tại của Stardew Valley là bao nhiêu và còn hàng không?"
+   }
+  ],
+  "letter": "Chào bạn, đơn ORD-10001 của bạn có tổng số tiền đã trả là 60 USD, gồm Hades (25 USD) và Zelda: Breath of the Wild (35 USD). Doom Eternal hiện đang giảm giá, từ 40 USD xuống còn 20 USD. Stardew Valley hiện có giá 10 USD, không giảm giá, và còn hàng trong kho. Cảm ơn bạn đã ủng hộ cửa hàng!",
+  "needs_staff": []
+ },
+ {
+  "case": "đơn của An và giá",
+  "task": "tra đơn",
+  "delegated": true,
+  "ok": true,
+  "last_input": 3516,
+  "main_input": 6458,
+  "all_input": 11158,
+  "all_output": 1056,
+  "main_calls": 2,
+  "sub_calls": 2,
+  "usd": 0.001644,
+  "seconds": 9.4,
+  "tools": [
+   "look_up/get_order: success",
+   "look_up/check_sale: success",
+   "look_up/check_sale: success",
+   "look_up/check_stock: success",
+   "main/look_up: success"
+  ],
+  "briefs": [
+   {
+    "order_numbers": "ORD-10001",
+    "products": "Doom Eternal, Stardew Valley",
+    "questions": "Tổng số tiền khách đã trả cho đơn ORD-10001 là bao nhiêu? Doom Eternal có đang giảm giá không? Giá bán hiện tại của Stardew Valley là bao nhiêu và còn hàng không?"
+   }
+  ],
+  "letter": "Chào bạn, đơn ORD-10001 của bạn tổng cộng đã trả 60.0 USD, gồm Hades (25.0 USD) và Zelda: Breath of the Wild (35.0 USD), chưa có khoản hoàn tiền nào. Doom Eternal hiện đang giảm giá, còn 20.0 USD (giá gốc 40.0 USD). Stardew Valley hiện có giá 10.0 USD, không giảm giá, và còn hàng (30 bản). Cảm ơn bạn đã mua hàng!",
+  "needs_staff": []
+ }
+]
