@@ -40,6 +40,13 @@ def show(runs):
             say("red" if r.error else "green",
                 f"{'  ' * min(len(r.parent_run_ids or []), 8)}{r.run_type}: {r.name} | {seconds:.1f} giây | {r.total_tokens or 0} token")
     say("cyan", f"\nTổng cộng {len(runs)} run")
+    root = runs[0]
+    say("cyan", "\nPhiên bản")
+    for name in ("commit", "uncommitted", "system_prompt", "plan_prompt", "replan_prompt", "harness", "fix_finder"):
+        print(f"  {name}: {(root.metadata or {}).get(name, 'không ghi')}")
+    say("cyan", "\nSự kiện của mình")
+    for event in (root.outputs or {}).get("events", []):
+        print("  " + " | ".join(f"{k}: {v}" for k, v in event.items() if k != "step"))
 
 
 if __name__ == "__main__":
