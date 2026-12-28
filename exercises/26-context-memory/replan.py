@@ -13,7 +13,8 @@ from pydantic import BaseModel
 HERE = Path(__file__).resolve().parent
 sys.path.append(str(HERE.parent / "25-tool-belt"))
 import permissions  # noqa: E402, F401  (thêm đường dẫn tới bài 22 và 23)
-from planning import DoneWhen  # noqa: E402
+from planning import MAX_PLAN_TOKENS, DoneWhen  # noqa: E402
+from structured import ask_structured  # noqa: E402
 from tools import plain  # noqa: E402
 
 from compaction import results  # noqa: E402
@@ -54,12 +55,11 @@ def rewrite_steps(model, email, missing, messages, timeout):
     steps = json.dumps([{k: s[k] for k in ("id", "task", "done_when")} for s in missing], ensure_ascii=False)
     found = "\n".join(f"{call}: {text}" for call, text in results(messages).items())
     try:
-        out = model.with_structured_output(Changes, include_raw=True, method="json_schema").invoke(
-            [("system", PROMPT), ("human", "\n".join([tagged("email", email), tagged("steps", steps), tagged("tool_results", found)]))],
-            timeout=timeout, max_tokens=2000)
+        changes, raw = ask_structured(model, Changes, [("system", PROMPT), ("human", "\n".join(
+            [tagged("email", email), tagged("steps", steps), tagged("tool_results", found)]))], timeout, MAX_PLAN_TOKENS)
     except anthropic.APIError:
         return {}, {}
-    usage = out["raw"].usage_metadata or {}
-    if out["parsed"] is None or out["raw"].response_metadata.get("stop_reason") != "end_turn":
+    usage = raw.usage_metadata or {}
+    if changes is None:
         return {}, usage
-    return allowed(missing, [s.model_dump() for s in out["parsed"].steps], email + "\n" + found), usage
+    return allowed(missing, [s.model_dump() for s in changes.steps], email + "\n" + found), usage
