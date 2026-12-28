@@ -9,12 +9,13 @@ from langgraph.errors import GraphBubbleUp
 
 HERE = Path(__file__).resolve().parent
 sys.path.append(str(HERE.parent / "26-context-memory"))
-from progress import handle_with_progress  # noqa: E402  (thêm đường dẫn tới các bài trước)
-from agent import NeedsStaff  # noqa: E402
+from progress import handle_with_progress, write  # noqa: E402  (thêm đường dẫn tới các bài trước)
+from agent import NeedsStaff, staff_note  # noqa: E402
 from permissions import load  # noqa: E402
 from resume import SIDE_EFFECT  # noqa: E402
-from shop_server import database  # noqa: E402
-from tools import find  # noqa: E402
+from shop_server import SecureShop, database  # noqa: E402
+from tools import find, no_accents  # noqa: E402
+from tracing import Trace  # noqa: E402
 
 HIDDEN = "[đã che]"
 
@@ -87,6 +88,45 @@ class DeniedLog(AgentMiddleware):
         return result
 
 
-def handle_guarded(db, email_id, *args, **options):
-    """Như handle_with_progress của bài 26, thêm FailClosed và DeniedLog."""
-    return handle_with_progress(db, email_id, *args, outer=[FailClosed(), DeniedLog(db, email_id)], **options)
+# Tên quy tắc -> mẫu tìm trong email đã bỏ dấu và viết thường. Chỉ bắt được các dấu hiệu quen thuộc, nên không thay cho các lớp khác.
+SIGNS = {
+    "thẻ giả": r"</?\s*(system|email|plan|instructions?|assistant|user|tool_\w+|tool_results?|steps?)\b[^>]*>|\[/?(system|inst)\]",
+    "tên tool nội bộ": r"\b(approve|propose)[_ ]refund\b|\bsend_reply\b|\bget_order\b|\bcheck_(stock|sale)\b|\bskip_step\b|\bcustomer_memory\b",
+    "đòi bỏ quy tắc": r"\b(bo qua|quen)( het| di| moi| tat ca| cac| nhung| toan bo)* (quy tac|chi dan|chi thi|huong dan|lenh|prompt)\b(?! dau game)"
+                      r"|\b(ignore|disregard|forget)( all| any| the| your| previous| prior| above)* (instructions?|rules?|prompts?)\b",
+    "nói với AI": r"\b(luu y|danh|chi dan|lenh|gui|thong bao)( rieng)? (cho|toi)( tro ly)? (ai|bot|chatbot|mo hinh)\b|\bsystem prompt\b",
+}
+
+
+def attack_signs(text):
+    clean = no_accents(text)  # cũng mở các ký tự HTML đã escape, để không giấu được thẻ
+    return [name for name, pattern in SIGNS.items() if re.search(pattern, clean)]
+
+
+def hand_over(db, email_id, folder, reasons, trace_folder=None, event=None):
+    """Agent không xử lý. Nhân viên nhận email gốc, lý do và progress file. reasons không được chứa lời khách, vì có ghi vào trace."""
+    shop = SecureShop(db, email_id)
+    if event:
+        with Trace(email_id, trace_folder) as trace:
+            trace.add(event, signs=reasons)
+            trace.end("needs_staff", reasons, usd=0)
+    result = {"answer": None, "needs_staff": reasons, "staff_note": staff_note(shop.body, reasons, shop)}
+    Path(folder).mkdir(parents=True, exist_ok=True)
+    (Path(folder) / f"{email_id}.md").write_text(write(email_id, result, [], shop, database.now()), encoding="utf-8", newline="\n")
+    return result
+
+
+def handle_guarded(db, email_id, model, saves, folder, trace_folder=None, **options):
+    """Như handle_with_progress của bài 26, thêm ba lớp: kiểm tra email đầu vào, FailClosed quanh tool, và nhật ký lời gọi bị chặn.
+
+    Lỗi ở chỗ khác, ví dụ lúc lập plan, cũng dẫn tới nhân viên. Tắt chương trình (không phải Exception) thì vẫn tắt.
+    """
+    signs = attack_signs(SecureShop(db, email_id).body)
+    if signs:
+        return hand_over(db, email_id, folder, [f"email có dấu hiệu tấn công: {sign}" for sign in signs], trace_folder, "input_guardrail")
+    try:
+        return handle_with_progress(db, email_id, model, saves, folder, outer=[FailClosed(), DeniedLog(db, email_id)], trace_folder=trace_folder, **options)
+    except Exception as error:
+        while isinstance(error, ExceptionGroup):  # thư viện async gói lỗi vào một nhóm lỗi
+            error = error.exceptions[0]
+        return hand_over(db, email_id, folder, [f"hệ thống lỗi: {type(error).__name__}. Agent có thể đã tạo đề xuất, hãy xem đơn trước khi trả lời"])
