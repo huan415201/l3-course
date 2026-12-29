@@ -103,6 +103,7 @@ py exercises/28-subagents/test_subagents.py
 py exercises/29-observability/test_send_trace.py
 py exercises/29-observability/test_call_limits.py
 py exercises/29-observability/test_check_traces.py
+py exercises/30-parallel-sessions/test_contract.py
 ```
 
 File `.mcp.json` gắn server `game-shop` của bài 20 vào Claude Code khi mở repo này.
