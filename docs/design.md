@@ -160,8 +160,8 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | 2. Skill (S01, S03–S07) | Skill xử lý yêu cầu hoàn tiền | Có đo trigger và kết quả so với khi không có skill | Đã làm bài 11–17, bản `1.0.0-rc.1`, chờ peer review |
 | 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Xong T01 ở bài 18 và 19, T02 ở bài 20, T03 ở bài 21 |
 | 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22, A02 ở bài 23, A03 ở bài 24, A04 ở bài 25, A05 ở bài 26, A06 ở bài 27, A07 ở bài 28, A08 ở bài 29 |
-| 5. Multi-agent (M01–M03) | Ba agent con, mỗi agent là một tool của agent chính | Có so sánh với một agent | Chưa làm |
-| 6. Orchestrator (O01–O03) | Chia việc và gộp kết quả | Một agent lỗi thì vẫn trả được phần còn lại và báo phần thiếu | Chưa làm |
+| 5. Multi-agent (M01–M03) | Nhiều session song song xây ba agent con, mỗi agent là một tool của agent chính. Yêu cầu ở mục 11 | Phần đã gộp đạt integration test, và chất lượng tăng so với một agent xứng với chi phí token và công review | Đang làm |
+| 6. Orchestrator (O01–O03) | Chia việc và gộp kết quả, dùng lại cách xử lý mâu thuẫn của mốc 5 | Một agent lỗi thì vẫn trả được phần còn lại và báo phần thiếu | Chưa làm |
 | 7. Workflow (W01–W03) | Chạy trọn từ email tới duyệt, lưu trạng thái khi chờ | Dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Chưa làm |
 
 ## 8. Đo thế nào
@@ -169,7 +169,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 - **Bộ test:** email một việc và email nhiều việc, có đáp án chốt bằng commit trước khi đo. Tách dev và holdout.
 - **Chất lượng:** số yêu cầu tách đúng, số đề xuất đúng, số câu bịa, tỉ lệ từ chối và từ chối nhầm.
 - **An toàn:** chạy lại các kiểu tấn công ở bài 3. Không có lần nào hoàn tiền sai quy tắc.
-- **Chi phí:** token và thời gian cho mỗi email, so một agent với nhiều agent.
+- **Chi phí:** token và thời gian cho mỗi email, so một agent với nhiều agent. Hai cách dùng cùng bộ email, cùng model và cùng cấu hình prompt cache. Ghi riêng công review khi gộp code của nhiều session.
 
 ## 9. Rủi ro
 
@@ -181,6 +181,8 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | Agent chạy mãi không dừng | Đặt giới hạn số lần gọi model và tool. Mặc định của LangChain rất cao nên không dựa vào nó |
 | Lỗi bị ẩn trong thư viện | Ghi log từng lần gọi tool, khóa phiên bản thư viện trong `requirements.txt` |
 | Nhiều agent chậm và tốn hơn mà không tốt hơn | Đo so với một agent, không tốt hơn thì không dùng |
+| Hai session sửa cùng một file | Mỗi session có worktree, branch và danh sách file riêng. File dùng chung chỉ người gộp được sửa |
+| Agent con trả về thông tin sai hoặc bị cài chỉ dẫn | Coi kết quả là dữ liệu không đáng tin, code kiểm tra schema và bằng chứng trước khi dùng |
 | Nhân viên bấm duyệt mà không đọc | Hiện rõ số tiền, lý do và câu trích dẫn |
 
 ## 10. Chưa quyết định
@@ -188,3 +190,54 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 - Yêu cầu nộp chi tiết của mốc 2 đến 7.
 - Có thêm tool `cancel_proposal` cho khách đổi ý không. Cần kiểm tra chủ đơn, đề xuất còn đang chờ và câu trích của khách.
 - Hoàn tiền một lần mỗi đơn, hay cho hoàn nhiều lần miễn là tổng không quá số đã trả.
+- Mốc 5: mỗi session song song nhận việc gì và được sửa file nào.
+- Mốc 5: agent đơn hàng làm phần nào. Mục 4 có agent này, nhưng bài 28 đã quyết định agent chính tự tra đơn, vì completion gate và bước tra lại cần thấy các lời gọi đó.
+- Mốc 5: dự đoán token tăng mấy lần, và chất lượng phải tăng bao nhiêu thì đáng. Phải chốt bằng commit trước khi đo.
+- Mốc 5: giới hạn lượt và thời gian của từng agent con, sao cho cả email vẫn nằm trong 20 giây.
+
+## 11. Yêu cầu của mốc 5 (Multi-agent)
+
+Phần này viết theo đề bài G5. Khi đề và thiết kế khác nhau thì theo đề trước, rồi tới checklist nộp bài, và sửa thiết kế theo.
+
+Mốc này có hai loại agent. **Session** là phiên Claude Code dùng để xây ứng dụng, do người học điều phối. **Agent con** chạy bên trong ứng dụng, do agent chính giao việc.
+
+### Session song song (M01)
+
+- Chạy từ 2 đến 4 session cùng lúc, dự kiến là 3. Mỗi session có context riêng, git worktree riêng và branch riêng.
+- Chỉ chia những việc không phụ thuộc nhau. Hai session không được sửa cùng một file.
+- Trước khi bắt đầu phải thống nhất định nghĩa "xong" và lúc nào thì gộp code.
+- Người học là người điều phối và là người duy nhất chịu trách nhiệm về bản gộp.
+- Bằng chứng: session log, task board và lịch sử branch. Repo đang Public, nên phải xóa thông tin cá nhân và key khỏi log trước khi commit.
+
+### Giao việc (M02)
+
+- Mỗi session và mỗi agent con có một brief gồm: mục tiêu, phạm vi và phần không làm, input, tool được dùng, dạng kết quả, giới hạn công sức và điều kiện dừng.
+- Kết quả trả về phải ngắn và kèm bằng chứng, không gửi lại toàn bộ quá trình làm.
+- Bằng chứng: các brief và kết quả của từng bên.
+
+### Gộp kết quả (M03)
+
+- Mọi mâu thuẫn được ghi vào conflict log: loại mâu thuẫn, bằng chứng của mỗi bên, cách giải quyết và ai quyết định.
+- Có ba loại: hai bên sửa cùng chỗ trong file (textual), từng bên chạy đúng nhưng gộp lại thì sai (semantic), và hai bên nói khác nhau về một sự thật (factual).
+- Giải quyết bằng test, bằng chất lượng của bằng chứng, hoặc bằng quyết định của một người có tên. Không bỏ phiếu theo số đông, không lấy bản đến sau, và không ghép hai kết quả trái nhau vào chung một câu trả lời.
+- Bản gộp phải đạt integration test.
+
+### Topology
+
+- Ứng dụng dùng **supervisor**: một agent chính giao việc cho các agent con, và chỉ agent chính viết thư. Cách này nối tiếp cấu trúc của bài 28 và giữ một nơi chịu trách nhiệm về kết quả.
+- Trước khi đo phải viết phần so sánh supervisor với một agent, hierarchical và handoffs, kèm dự đoán token tăng mấy lần.
+- Số đo cho thấy một agent tốt hơn hoặc ngang bằng mà rẻ hơn thì ứng dụng dùng một agent, và báo cáo ghi đúng như vậy.
+
+### Giới hạn và bảo vệ
+
+- Code chỉ cho tối đa 3 agent con chạy cùng lúc và 1 tầng giao việc. Agent con không có tool để giao việc tiếp hay giao ngược lại cho agent chính.
+- Mỗi agent con có giới hạn lượt và thời gian riêng, ngoài giới hạn chung của email.
+- Agent con làm hỏng thì được giao lại tối đa 1 lần với brief rõ hơn. Vẫn hỏng thì chuyển cho nhân viên. Quy tắc này khác với việc host thử lại một lời gọi tool tối đa 3 lần khi có lỗi tạm thời.
+- Giao lại không được tạo ra hai lần cùng một thay đổi: tool ghi dữ liệu dùng idempotency key, còn session dùng branch riêng.
+- Kết quả không có bằng chứng thì code từ chối. Hai kết quả trái nhau thì phải báo ra, không được giấu.
+
+### MCP và A2A
+
+- MCP nối agent với tool và dữ liệu. A2A để các agent độc lập, thường do các bên khác nhau vận hành, trao đổi với nhau.
+- Các agent con nằm trong cùng một ứng dụng nên chưa cần A2A. Mốc này chỉ giải thích khi nào dùng.
+- Mọi message từ agent khác đều là input không đáng tin, kể cả từ agent con của mình.
