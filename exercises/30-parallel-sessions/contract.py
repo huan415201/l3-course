@@ -3,9 +3,15 @@
 Agent con chỉ trả về số thứ tự, status và chỗ lấy thông tin. Code tự chép nội dung từ evidence log,
 nên câu chữ do agent con viết không đi vào context của agent chính.
 """
+import re
+import sys
+from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
+
+sys.path.append(str(Path(__file__).resolve().parent.parent / "18-tool-schemas"))
+from tools import find, normalize  # noqa: E402
 
 MAX_LINES = 12  # một mục trong tài liệu sửa lỗi dài khoảng 8 dòng
 READS_DOCUMENT = ("read_guide",)  # tool trả về cả tài liệu, nên phải chỉ rõ dòng
@@ -53,18 +59,20 @@ class EvidenceLog:
         return next((c for c in self.calls if c["call_id"] == call_id and c["agent"] == agent), None)
 
 
-def accept(report, asked, agent, log):
+def accept(report, asked, agent, log, products):
     """Đối chiếu báo cáo với evidence log. Trả về đúng một kết quả cho mỗi mục trong asked, theo thứ tự.
+
+    asked: {số thứ tự: mã đơn hoặc tên game được hỏi}. products: danh sách sản phẩm của cửa hàng.
 
     Mục nào thiếu, trùng hoặc không có bằng chứng phù hợp thì thành failed, kèm problem để biết vì sao.
     """
     results = []
-    for number in asked:
+    for number, subject in asked.items():
         answers = [i for i in report.items if i.item == number]
         if len(answers) != 1:
             results.append(failed(number, "agent con không trả lời mục này" if not answers else "agent con trả lời mục này nhiều lần"))
         else:
-            results.append(check(answers[0], agent, log))
+            results.append(check(answers[0], subject, agent, log, products))
     return results
 
 
@@ -72,7 +80,20 @@ def failed(number, problem):
     return {"item": number, "status": "failed", "sources": [], "problem": problem}
 
 
-def check(answer, agent, log):
+def same_subject(subject, call, products):
+    """Lời gọi tool có đúng là về thứ được hỏi không. So bằng mã sản phẩm, vì tên có thể được viết nhiều kiểu."""
+    input = call["input"]
+    if "order_number" in input:
+        digits = re.sub(r"\D", "", subject)
+        return bool(digits) and digits == re.sub(r"\D", "", input["order_number"])
+    used = input.get("product") or input.get("game") or ""
+    wanted, seen = ({p["id"] for p in find(text, products)} for text in (subject, used))
+    if call["tool"] in READS_DOCUMENT and seen:  # tên khách viết có thể khớp nhiều game, còn tài liệu chỉ của một game
+        return seen <= wanted
+    return seen == wanted if seen or wanted else bool(normalize(used)) and normalize(used) == normalize(subject)
+
+
+def check(answer, subject, agent, log, products):
     if answer.status == "failed":
         return failed(answer.item, "agent con báo chưa tra được")
     if not answer.evidence:
@@ -82,6 +103,8 @@ def check(answer, agent, log):
         call = log.get(source.call_id, agent)
         if call is None:
             return failed(answer.item, "bằng chứng không có trong evidence log")
+        if not same_subject(subject, call, products):
+            return failed(answer.item, "bằng chứng không nói về thứ được hỏi")
         document = call["tool"] in READS_DOCUMENT
         # Tài liệu mở được mà không có mục phù hợp thì cũng là not_found. Tool khác thì chính tool phải báo không có.
         wanted = "answered" if answer.status == "found" or document else "nothing"

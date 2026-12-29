@@ -6,6 +6,7 @@ from pydantic import ValidationError
 from contract import EvidenceLog, Report, accept
 
 STOCK_ZERO = '{"total_matches": 1, "matches": [{"id": "G-01", "name": "Hades", "stock": 0}]}'
+PRODUCTS = [{"id": "G-01", "name": "Hades"}, {"id": "G-02", "name": "DOOM Eternal"}, {"id": "G-03", "name": "DOOM 64"}]
 NO_MATCH = "Không có sản phẩm nào khớp với 'Hadess'. Hãy hỏi lại khách tên hoặc mã sản phẩm."
 
 
@@ -21,11 +22,12 @@ class Contract(unittest.TestCase):
     def setUp(self):
         self.log = EvidenceLog()
 
-    def call(self, content, is_error=False, agent="stock", tool="check_stock"):
-        return self.log.add(agent, tool, {"product": "x"}, content, is_error)
+    def call(self, content, is_error=False, agent="stock", tool="check_stock", **input):
+        return self.log.add(agent, tool, input or {"product": "Hades"}, content, is_error)
 
     def accept(self, asked, *items, agent="stock"):
-        return accept(Report(items=list(items)), asked, agent, self.log)
+        asked = asked if isinstance(asked, dict) else {number: "Hades" for number in asked}
+        return accept(Report(items=list(items)), asked, agent, self.log, PRODUCTS)
 
     def test_out_of_stock_is_found(self):
         [result] = self.accept([1], item(1, "found", source(self.call(STOCK_ZERO))))
@@ -70,6 +72,29 @@ class Contract(unittest.TestCase):
     def test_guide_without_the_problem_is_not_found(self):
         guide = self.call("một\nhai", agent="support", tool="read_guide")
         self.assertEqual(self.accept([1], item(1, "not_found", source(guide)), agent="support")[0]["status"], "not_found")
+
+    def test_evidence_about_something_else_is_rejected(self):
+        cases = [("Hades", "check_stock", {"product": "DOOM Eternal"}, "failed"), ("hades", "check_stock", {"product": "G-01"}, "found"),
+                 ("Doom", "check_stock", {"product": "DOOM 64"}, "failed"),  # hỏi chung mà chỉ tra một game
+                 ("Doom", "check_stock", {"product": "doom"}, "found"), ("ORD-10001", "get_order", {"order_number": "ORD-10002"}, "failed"),
+                 ("đơn 10001", "get_order", {"order_number": "ORD-10001"}, "found")]
+        for subject, tool, input, status in cases:
+            with self.subTest(subject=subject, input=input):
+                call = self.call(STOCK_ZERO, tool=tool, **input)
+                self.assertEqual(self.accept({1: subject}, item(1, "found", source(call)))[0]["status"], status)
+
+    def test_unknown_names_are_compared_as_text(self):
+        call = self.call(NO_MATCH, is_error=True, product="Hadess")
+        for subject, status in (("hadess", "not_found"), ("Zeldaa", "failed"), ("Hades", "failed")):
+            with self.subTest(subject=subject):
+                self.assertEqual(self.accept({1: subject}, item(1, "not_found", source(call)))[0]["status"], status)
+
+    def test_guide_must_be_for_the_right_game(self):
+        for game, status in (("doom-eternal", "found"), ("hades", "failed")):
+            with self.subTest(game=game):
+                call = self.call("một\nhai", agent="support", tool="read_guide", game=game)
+                [result] = self.accept({1: "Doom"}, item(1, "found", source(call, 1, 2)), agent="support")
+                self.assertEqual(result["status"], status)
 
     def test_agents_cannot_add_free_text(self):
         with self.assertRaises(ValidationError):
