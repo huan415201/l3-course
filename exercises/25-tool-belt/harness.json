@@ -12,6 +12,8 @@
     "read_guide": {"risk": "low", "permission": "allow", "why": "Chỉ đọc tài liệu sửa lỗi, là thông tin công khai."},
     "find_fix": {"risk": "low", "permission": "allow", "why": "Subagent chỉ được dùng read_guide."},
     "look_up": {"risk": "medium", "permission": "allow", "why": "Subagent chỉ đọc, nhưng là dữ liệu riêng tư. Vẫn kiểm tra chủ đơn và mã đơn như agent chính."},
+    "look_up_order": {"risk": "medium", "permission": "allow", "why": "Agent con chỉ được dùng get_order. Chỉ đọc, nhưng là dữ liệu riêng tư."},
+    "look_up_stock": {"risk": "low", "permission": "allow", "why": "Agent con chỉ được dùng check_stock và check_sale, là thông tin công khai."},
     "approve_refund": {"risk": "high", "permission": "deny", "why": "Tiền rời khỏi cửa hàng, khó lấy lại. Chỉ nhân viên làm."},
     "send_reply": {"risk": "high", "permission": "deny", "why": "Thư đã gửi thì không thu hồi được. Code đưa thư cho nhân viên duyệt."}
   },

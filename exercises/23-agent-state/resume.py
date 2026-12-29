@@ -18,6 +18,7 @@ from shop_server import SecureShop, server_tools  # noqa: E402
 from tracing import Trace  # noqa: E402
 
 from answer import AnswerFields, read_answer  # noqa: E402
+from calls import finished_calls  # noqa: E402
 from planning import PlanGate, make_plan  # noqa: E402
 
 READ_ONLY = ("get_order", "check_stock", "check_sale")  # chỉ xem, nên gọi lại bao nhiêu lần cũng vô hại
@@ -79,12 +80,10 @@ def changed_tools(messages, tools, ignore=()):
             return message.content
 
     tools = {t.name: t for t in tools}
-    results = {m.tool_call_id: m for m in messages if isinstance(m, ToolMessage)}
     changed = []
-    for call in [c for m in messages for c in getattr(m, "tool_calls", [])]:
-        old = results.get(call["id"])
-        if call["name"] not in READ_ONLY or old is None or (old.artifact or {}).get("blocked_by"):
-            continue  # không gọi lại tool có side effect, tool chưa có kết quả, hoặc tool đã bị chặn
+    for call, old in finished_calls(messages):  # không có tool chưa có kết quả hoặc đã bị chặn
+        if call["name"] not in READ_ONLY:
+            continue  # không gọi lại tool có side effect
         new = tools[call["name"]].invoke({**call, "type": "tool_call"})
         if (content(new), new.status) != (content(old), old.status) and call["name"] not in changed:
             changed.append(call["name"])

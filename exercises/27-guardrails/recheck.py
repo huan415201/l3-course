@@ -2,8 +2,8 @@
 import json
 
 from guardrails import HERE, database  # noqa: F401  (thêm đường dẫn tới các bài trước, nên đứng đầu)
-from langchain_core.messages import ToolMessage
 from langgraph.checkpoint.sqlite import SqliteSaver
+from calls import finished_calls
 from resume import READ_ONLY, saved_messages
 from send_reply import Refused, answer_prompt
 from shop_server import SecureShop
@@ -53,12 +53,10 @@ def find_changes(db, saves, email_id):
     if not messages:  # không có gì để so thì không được coi là không đổi
         raise Refused("không tìm thấy những gì agent đã tra, nên không kiểm tra lại được")
     shop = SecureShop(db, email_id)
-    calls = {c["id"]: c for m in messages for c in getattr(m, "tool_calls", [])}
     with database.connect(db) as connection:
         proposals = {p["proposal_id"]: p for p in database.load_proposals(connection).values()}
     changes, proposed = [], {}
-    for message in [m for m in messages if isinstance(m, ToolMessage) and not (m.artifact or {}).get("blocked_by")]:
-        call = calls[message.tool_call_id]
+    for call, message in finished_calls(messages):
         if call["name"] == "propose_refund" and message.status == "success":
             proposed[parsed(message.content)["proposal_id"]] = parsed(message.content)  # lần sau thay lần trước
         elif call["name"] in READ_ONLY and (message.status == "success" or call["name"] != "get_order"):  # đơn bị từ chối thì không hỏi lại

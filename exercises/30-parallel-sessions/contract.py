@@ -76,6 +76,15 @@ def accept(report, asked, agent, log, products):
     return results
 
 
+def cited(results, log):
+    """Các lời gọi tool đứng sau những kết quả được nhận. Đưa vào artifact để completion gate và bước tra lại đọc.
+
+    Lời gọi không được dùng thì không tính, vì agent chính chưa nhận được thông tin đó.
+    """
+    ids = {s["call_id"] for r in results for s in r["sources"]}
+    return [c for c in log.calls if c["call_id"] in ids]
+
+
 def failed(number, problem):
     return {"item": number, "status": "failed", "sources": [], "problem": problem}
 

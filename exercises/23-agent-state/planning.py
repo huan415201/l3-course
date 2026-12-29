@@ -12,7 +12,7 @@ from typing import Literal, NotRequired
 
 from langchain.agents.middleware import AgentMiddleware, AgentState, hook_config
 from langchain.tools import tool
-from langchain_core.messages import HumanMessage, ToolMessage
+from langchain_core.messages import HumanMessage
 from pydantic import BaseModel
 
 sys.path.append(str(Path(__file__).resolve().parent.parent / "22-agent-loop"))
@@ -21,6 +21,7 @@ from tools import find  # noqa: E402
 from tracing import cost  # noqa: E402
 
 from answer import read_answer  # noqa: E402
+from calls import finished_calls  # noqa: E402
 from structured import ask_structured  # noqa: E402
 
 PROMPT = (Path(__file__).resolve().parent / "plan.v2.md").read_text(encoding="utf-8")
@@ -118,9 +119,7 @@ class PlanGate(AgentMiddleware):
             result = self.shop.run("get_order", {"order_number": f"ORD-{digits(want['order_number'])}"})
             pending = None if result["is_error"] else json.loads(result["content"])["pending_proposal"]
             return bool(pending and want["products"]) and self.ids(pending["products"]) == self.ids(want["products"])
-        results = {m.tool_call_id: m for m in messages if isinstance(m, ToolMessage)}
-        calls = [c["args"] for m in messages for c in getattr(m, "tool_calls", [])
-                 if c["name"] == want["tool"] and c["id"] in results and self.answered(results[c["id"]])]
+        calls = [c["args"] for c, result in finished_calls(messages) if c["name"] == want["tool"] and self.answered(result)]
         if want["tool"] == "get_order":
             return any(digits(args.get("order_number")) == digits(want["order_number"]) for args in calls)
         wanted, seen = self.ids(want["products"]), [self.ids([args.get("product", "")]) for args in calls]
