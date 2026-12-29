@@ -32,11 +32,11 @@ Email khách
 1. Phân loại, tách từng yêu cầu
    |
 2. Orchestrator chia việc
-   |-- Agent đơn hàng: tra đơn, đề xuất hoàn tiền
+   |-- Agent đơn hàng: tra đơn
    |-- Agent kho:      tồn kho, khuyến mãi
    |-- Agent hỗ trợ:   tìm cách sửa lỗi game
    |
-3. Gộp kết quả, soạn thư trả lời
+3. Gộp kết quả, đề xuất hoàn tiền, soạn thư trả lời
    |
 4. Code kiểm tra quyền, số tiền, dữ liệu
    |
@@ -126,7 +126,7 @@ Quyết định ở bài 18 (T01):
 - Email có dấu hiệu tấn công thì không đưa cho model, chuyển thẳng cho nhân viên. Phần này còn bỏ sót, nên các lớp phía sau vẫn bắt buộc.
 - Khi nhân viên đồng ý gửi thư, code tra lại những gì agent đã tra. Có gì đổi thì chưa gửi. Muốn vẫn gửi thì nhân viên phải xem đúng các thay đổi và ghi lý do.
 - Việc đọc tài liệu sửa lỗi được giao cho subagent `find_fix`. Nó chỉ trả về file và số dòng, còn code chép nội dung. Bản này đắt hơn agent chính tự đọc, và được giữ để có đủ luồng cho các mốc sau. Xem `exercises/28-subagents/subagent-report.md`.
-- Tra đơn do agent chính tự làm, vì completion gate và bước tra lại cần thấy các lời gọi đó.
+- Từ mốc 5, việc tra đơn, tra kho và khuyến mãi được giao cho agent con. Quyết định này thay cho quyết định ở bài 28 là agent chính tự tra. Completion gate và bước tra lại chỉ thấy tool của agent chính, nên code phải ghi mọi lời gọi tool của agent con vào evidence log để hai bước đó đọc. Xem mục 11.
 - Subagent dùng chung giới hạn, trace và các lớp kiểm tra với agent chính.
 - Gọi model để lấy câu trả lời có cấu trúc thì dùng `ask_structured` của bài 23, vì `with_structured_output` của LangChain có thể bỏ mất `max_tokens` và `timeout`. `check_traces.py` của bài 29 báo những lần gọi thiếu giới hạn.
 - Email dài hơn 2.000 ký tự thì không đưa cho model và không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối. Nhân viên nhận email gốc kèm thông tin đơn hàng do code tìm, không có bản tóm tắt của model vì nó có thể bỏ sót.
@@ -191,7 +191,6 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 - Có thêm tool `cancel_proposal` cho khách đổi ý không. Cần kiểm tra chủ đơn, đề xuất còn đang chờ và câu trích của khách.
 - Hoàn tiền một lần mỗi đơn, hay cho hoàn nhiều lần miễn là tổng không quá số đã trả.
 - Mốc 5: mỗi session song song nhận việc gì và được sửa file nào.
-- Mốc 5: agent đơn hàng làm phần nào. Mục 4 có agent này, nhưng bài 28 đã quyết định agent chính tự tra đơn, vì completion gate và bước tra lại cần thấy các lời gọi đó.
 - Mốc 5: dự đoán token tăng mấy lần, và chất lượng phải tăng bao nhiêu thì đáng. Phải chốt bằng commit trước khi đo.
 - Mốc 5: giới hạn lượt và thời gian của từng agent con, sao cho cả email vẫn nằm trong 20 giây.
 
@@ -200,6 +199,15 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 Phần này viết theo đề bài G5. Khi đề và thiết kế khác nhau thì theo đề trước, rồi tới checklist nộp bài, và sửa thiết kế theo.
 
 Mốc này có hai loại agent. **Session** là phiên Claude Code dùng để xây ứng dụng, do người học điều phối. **Agent con** chạy bên trong ứng dụng, do agent chính giao việc.
+
+### Các agent con
+
+- **Agent đơn hàng:** chỉ tra đơn, bằng `get_order`.
+- **Agent kho:** tra tồn kho và khuyến mãi, bằng `check_stock` và `check_sale`.
+- **Agent hỗ trợ:** tìm cách sửa lỗi game trong tài liệu, bằng `read_guide`. Nâng cấp từ `find_fix` của bài 28.
+- Cả ba chỉ đọc. Chỉ agent chính được gọi `propose_refund`, để một nơi duy nhất ghi dữ liệu về tiền.
+- **Evidence log:** code ghi mỗi lời gọi tool của agent con, gồm tên tool, input và kết quả. Completion gate và bước tra lại đọc thêm danh sách này. Nó có dữ liệu khách nên giữ kín như checkpoint. Phần này phải xong trước khi mở các session.
+- Bài 28 đo được rằng giao việc tra đơn làm tiền tăng khoảng 50%. Số đo của mốc 5 quyết định có giữ các agent con hay không.
 
 ### Session song song (M01)
 
