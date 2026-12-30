@@ -26,9 +26,10 @@ SYSTEM = (LESSON_18 / "system.v1.md").read_text(encoding="utf-8")
 MAX_TOKENS = 2000        # một lá thư bình thường dùng khoảng 124 token
 MAX_LENGTH_RETRIES = 1   # số lần gọi lại khi bị cắt, với max_tokens gấp đôi. Vẫn bị cắt thì thường là có gì bất thường
 MAX_UNKNOWN_RETRIES = 1  # số lần gọi lại khi gặp stop_reason mà code không biết
-MAX_TOOL_USES = 10       # cho mỗi email. Email ba việc cần khoảng 4
+MAX_TOOL_USES = 15       # cho mỗi email. Bài 30 tăng từ 10, vì mỗi lần giao việc cho agent con cũng tính là một lần
 MAX_PER_TOOL = {"get_order": 3}  # giới hạn riêng cho từng tool, để model không thử hết mã đơn này tới mã khác
 MAX_SAME = 2             # cùng tool và cùng input
+MAY_REPEAT = ("read_guide",)  # bài 30: mỗi lỗi một agent con mới, nên phải đọc lại cùng tài liệu. Vẫn tính vào MAX_TOOL_USES
 MAX_SECONDS = 20         # cho cả email, tính từ lúc bắt đầu xử lý. Bài 22 đo với 15 giây, bài 23 có thêm plan nên tăng lên
 MAX_USD = 0.005          # cho mỗi email. Email ba việc ở bài 18 tốn khoảng 0,0013 USD
 PRICES = (0.10, 0.50)    # USD cho một triệu token vào và ra của Haiku 5.5, với prompt dưới 100.000 token
@@ -122,8 +123,9 @@ class Limits(AgentMiddleware):
             settings = {**request.model_settings, "timeout": self.time_left()}  # một lần gọi bị treo cũng không vượt giờ
             try:
                 response = handler(request.override(model_settings=settings))
-                self.spent += cost(response.result[-1].usage_metadata or {}, self.prices)
-                self.save()
+                with self.lock:  # từ bài 30, nhiều agent con gọi model cùng lúc
+                    self.spent += cost(response.result[-1].usage_metadata or {}, self.prices)
+                    self.save()
                 return response
             except anthropic.APIError as error:
                 status = getattr(error, "status_code", None)
@@ -148,7 +150,7 @@ class Limits(AgentMiddleware):
                 self.reasons.append(f"{call['name']} bị gọi quá {most} lần")
             if self.used == MAX_TOOL_USES:
                 self.reasons.append(f"chạm giới hạn {MAX_TOOL_USES} lần gọi tool")
-            over, same = self.used > MAX_TOOL_USES, self.seen[key] > MAX_SAME
+            over, same = self.used > MAX_TOOL_USES, self.seen[key] > MAX_SAME and call["name"] not in MAY_REPEAT
             self.save()
         if over or same or count > most:
             text = ("Chưa chạy vì đã hết lượt dùng tool." if over else

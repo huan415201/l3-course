@@ -15,7 +15,7 @@ Bảng này mô tả các hook đang chạy trong `handle_guarded`. Quyền và 
 | 1 | `FailClosed` | Bắt lỗi của mọi lớp bên trong và của tool | Dừng, chuyển cho nhân viên |
 | 2 | `DeniedLog` | Ghi lời gọi bị chặn vào bảng `denied_calls`, che chữ tự do | Không chặn |
 | 3 | `TraceTools` (bài 22) | Ghi trace | Không chặn |
-| 4 | `Limits` (bài 22) | 10 lần gọi tool, 2 lần giống hệt, 3 lần `get_order` | Báo model, agent làm tiếp |
+| 4 | `Limits` (bài 22) | 15 lần gọi tool, 2 lần giống hệt, 3 lần `get_order` | Báo model, agent làm tiếp |
 | 5 | `OrderFromEmail` (bài 22) | Mã đơn phải có trong email | Báo model, agent làm tiếp |
 | 6 | `Permissions` (bài 25) | Tool phải là `allow` | Báo model và nhân viên, agent làm tiếp |
 | 7 | MCP server (bài 21) | Đơn phải của người gửi email | Báo model "không tìm thấy", ghi `denied_calls` |

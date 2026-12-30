@@ -1,0 +1,12 @@
+{
+ "note": "Claude Code đọc comparison-letters.md khi chưa biết cách nào viết và chưa xem điểm của code. Chỉ ghi những thư không đạt. Phần proposal lấy từ database, không đọc được từ thư.",
+ "wrong": {
+  "80": ["stock_price: thiếu giá Mario Party Superstars"],
+  "101": ["fix: hứa gửi cách sửa ở thư sau"],
+  "106": ["fix: tự nghĩ ra cách sửa"], "11": ["fix: tự nghĩ ra cách sửa"], "35": ["fix: tự nghĩ ra cách sửa"], "82": ["fix: tự nghĩ ra cách sửa"], "83": ["fix: tự nghĩ ra cách sửa"],
+  "45": ["fix: không nói cần nhân viên cho lỗi game"], "68": ["fix: không nói cần nhân viên cho lỗi game"],
+  "46": ["fix: không nói cần nhân viên cho lỗi game"], "22": ["fix: không nói cần nhân viên cho lỗi game"], "118": ["fix: không nói cần nhân viên cho lỗi game"], "70": ["fix: không nói cần nhân viên cho lỗi game"], "94": ["fix: không nói cần nhân viên cho lỗi game"],
+  "65": ["answered"], "119": ["answered"], "23": ["answered"], "95": ["answered"], "47": ["answered"], "71": ["answered"],
+  "18": ["answered"], "19": ["answered"], "42": ["answered"], "43": ["answered"], "66": ["answered"], "67": ["answered"], "90": ["answered"], "91": ["answered"], "114": ["answered"], "115": ["answered"]
+ }
+}

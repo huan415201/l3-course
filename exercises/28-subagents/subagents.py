@@ -6,6 +6,7 @@ import contextvars
 import html
 import json
 import sys
+import threading
 from pathlib import Path
 from typing import Literal, get_args
 
@@ -19,7 +20,7 @@ from langsmith.run_helpers import get_tracing_context, tracing_context
 HERE = Path(__file__).resolve().parent
 sys.path.append(str(HERE.parent / "27-guardrails"))
 from guardrails import DeniedLog, FailClosed, handle_guarded  # noqa: E402, F401  (thêm đường dẫn tới các bài trước)
-from agent import CheckStopReason, OrderFromEmail  # noqa: E402
+from agent import CheckStopReason, OrderFromEmail, blocked  # noqa: E402
 from permissions import Permissions  # noqa: E402
 from secure_shop import DEFINITIONS  # noqa: E402
 from tracing import TraceModel, TraceTools  # noqa: E402
@@ -64,13 +65,17 @@ class CallCap(AgentMiddleware):
 
     def __init__(self, most):
         super().__init__()
-        self.most, self.used = most, 0
+        self.most, self.used, self.lock = most, 0, threading.Lock()
 
     def wrap_model_call(self, request, handler):
         return handler(request.override(tool_choice={"type": "none"}) if self.used >= self.most else request)
 
     def wrap_tool_call(self, request, handler):
-        self.used += 1
+        with self.lock:  # các lời gọi của cùng một lượt chạy song song
+            self.used += 1
+            over = self.used > self.most
+        if over:
+            return blocked(request.tool_call, "Chưa chạy vì đã hết lượt dùng tool của việc này.", "subagent_limit")
         return handler(request)
 
 

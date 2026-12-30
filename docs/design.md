@@ -32,11 +32,11 @@ Email khách
 1. Phân loại, tách từng yêu cầu
    |
 2. Orchestrator chia việc
-   |-- Agent đơn hàng: tra đơn, đề xuất hoàn tiền
+   |-- Agent đơn hàng: tra đơn
    |-- Agent kho:      tồn kho, khuyến mãi
    |-- Agent hỗ trợ:   tìm cách sửa lỗi game
    |
-3. Gộp kết quả, soạn thư trả lời
+3. Gộp kết quả, đề xuất hoàn tiền, soạn thư trả lời
    |
 4. Code kiểm tra quyền, số tiền, dữ liệu
    |
@@ -78,7 +78,7 @@ Quyết định ở bài 18 (T01):
 - Tool ghi dữ liệu cần idempotency key do host tạo. Cùng key thì trả về kết quả của lần đầu.
 - Mỗi đơn chỉ có một đề xuất. Yêu cầu sau có game khác thì cập nhật đề xuất cũ, miễn là nhân viên chưa mở ra xem. Đã mở thì không sửa, chuyển yêu cầu mới cho nhân viên.
 - `products` luôn là danh sách đầy đủ. Muốn cập nhật, model phải ghi đúng `pending_proposal_id`, mã chỉ có trong kết quả của `get_order` hoặc trong lời báo lỗi. Thiếu hoặc sai mã thì tool không sửa gì.
-- Mỗi email được tối đa 10 `tool_use`, vì email mẫu ba việc cần 4. Cùng tool và cùng input thì tối đa 2 lần. Chạm giới hạn thì gọi model lần cuối với `tool_choice: none` và báo nhân viên.
+- Mỗi email được tối đa 15 `tool_use`. Trước bài 30 là 10, vì email mẫu ba việc cần 4. Từ khi có agent con, mỗi lần giao việc cũng tính là một lần. Cùng tool và cùng input thì tối đa 2 lần. Chạm giới hạn thì gọi model lần cuối với `tool_choice: none` và báo nhân viên.
 - Lỗi tạm thời thì host thử lại tối đa 3 lần. Lỗi quyền thì không thử lại, báo người phụ trách.
 - Bài 19 đo chọn tool với mô tả v6 (`exercises/19-tool-selection/tools.v6.json`): đạt ngưỡng ở lần holdout thứ ba. Đây là bộ mô tả dùng cho các bài sau.
 - MCP server ở bài 20 chỉ có ba tool đọc. `propose_refund` chỉ được thêm khi server tự lấy được email gốc để kiểm tra câu trích.
@@ -91,7 +91,7 @@ Quyết định ở bài 18 (T01):
 - `stop_reason` là `max_tokens` thì bỏ câu trả lời, tăng gấp đôi giới hạn và gọi lại 1 lần. Vẫn bị cắt thì chuyển cho nhân viên. Lúc đầu chọn 3 lần, sau đó giảm vì giới hạn đầu là 2.000 token, trong khi một lá thư thật chỉ dùng khoảng 300 token.
 - `stop_reason` là `refusal` thì chuyển ngay cho nhân viên kèm lý do, không gọi lại. Chỉ thêm model dự phòng khi số liệu cho thấy bị từ chối nhiều.
 - `stop_reason` mà code không biết, kể cả `pause_turn`, thì gọi lại một lần. Vẫn lạ thì dừng, ghi lại giá trị đó và chuyển cho nhân viên. Chỉ `end_turn` và `tool_use` mới được dùng câu trả lời.
-- Mỗi email được xử lý tối đa 20 giây, tính cả thời gian gọi lại. Hết giờ thì dừng và chuyển cho nhân viên. Ban đầu là 15 giây. Bài 23 tăng lên 20, vì có plan thì email mất 5,8 đến 10,2 giây, và lần chạy có mất điện mất 14,0 giây. Ngân sách mỗi email là 0,005 USD, gấp khoảng 4 lần email ba việc ở bài 18. Hai giới hạn 10 `tool_use` và 2 lần trùng nhau giữ như bài 18. Riêng `get_order` tối đa 3 lần mỗi email, để model không thử hết mã đơn này tới mã khác.
+- Mỗi email được xử lý tối đa 20 giây, tính cả thời gian gọi lại. Hết giờ thì dừng và chuyển cho nhân viên. Ban đầu là 15 giây. Bài 23 tăng lên 20, vì có plan thì email mất 5,8 đến 10,2 giây, và lần chạy có mất điện mất 14,0 giây. Ngân sách mỗi email là 0,005 USD, gấp khoảng 4 lần email ba việc ở bài 18. Giới hạn 2 lần trùng nhau giữ như bài 18. Riêng `get_order` tối đa 3 lần mỗi email, để model không thử hết mã đơn này tới mã khác.
 - Tool có `order_number` chỉ chạy khi phần số của mã đó có trong email của khách. Việc này chặn model đoán mã, nhưng không chặn khách ghi mã đơn của người khác. Phần đó do MCP server của bài 21 kiểm tra.
 - Agent nối với MCP server của bài 21 bằng thư viện `mcp`, qua đoạn nối `shop_server.py`. Chưa dùng `langchain[mcp]` vì phần đó đang beta và kéo theo hơn 20 thư viện.
 - Trace chính nằm trên LangSmith (region APAC), từ bài 29. Địa chỉ email và số thẻ được thay bằng nhãn trước khi gửi, còn nội dung khác vẫn được gửi. Cách này chỉ dùng cho email giả. Có khách thật thì phải ẩn toàn bộ input và output. Xem `exercises/29-observability/trace-schema.md`.
@@ -125,8 +125,8 @@ Quyết định ở bài 18 (T01):
 - Lời gọi tool bị chặn được ghi vào `denied_calls`. Chỉ ghi giá trị mà code nhận ra, còn lại che.
 - Email có dấu hiệu tấn công thì không đưa cho model, chuyển thẳng cho nhân viên. Phần này còn bỏ sót, nên các lớp phía sau vẫn bắt buộc.
 - Khi nhân viên đồng ý gửi thư, code tra lại những gì agent đã tra. Có gì đổi thì chưa gửi. Muốn vẫn gửi thì nhân viên phải xem đúng các thay đổi và ghi lý do.
-- Việc đọc tài liệu sửa lỗi được giao cho subagent `find_fix`. Nó chỉ trả về file và số dòng, còn code chép nội dung. Bản này đắt hơn agent chính tự đọc, và được giữ để có đủ luồng cho các mốc sau. Xem `exercises/28-subagents/subagent-report.md`.
-- Tra đơn do agent chính tự làm, vì completion gate và bước tra lại cần thấy các lời gọi đó.
+- Từ bài 28 tới bài 30, việc đọc tài liệu sửa lỗi được giao cho subagent `find_fix`. Nó chỉ trả về file và số dòng, còn code chép nội dung. Bản này đắt hơn agent chính tự đọc, nên theo số đo của bài 30, agent tự đọc tài liệu. Xem `exercises/28-subagents/subagent-report.md`.
+- Ứng dụng dùng một agent tự tra và tự đọc tài liệu, theo số đo của bài 30 (mục 11). Bản nhiều agent chỉ còn để học và so sánh. Trong bản đó, việc tra đơn, tra kho và khuyến mãi được giao cho agent con. Completion gate và bước tra lại chỉ thấy tool của agent chính, nên code phải ghi mọi lời gọi tool của agent con vào evidence log để hai bước đó đọc. Xem mục 11.
 - Subagent dùng chung giới hạn, trace và các lớp kiểm tra với agent chính.
 - Gọi model để lấy câu trả lời có cấu trúc thì dùng `ask_structured` của bài 23, vì `with_structured_output` của LangChain có thể bỏ mất `max_tokens` và `timeout`. `check_traces.py` của bài 29 báo những lần gọi thiếu giới hạn.
 - Email dài hơn 2.000 ký tự thì không đưa cho model và không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối. Nhân viên nhận email gốc kèm thông tin đơn hàng do code tìm, không có bản tóm tắt của model vì nó có thể bỏ sót.
@@ -160,7 +160,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | 2. Skill (S01, S03–S07) | Skill xử lý yêu cầu hoàn tiền | Có đo trigger và kết quả so với khi không có skill | Đã làm bài 11–17, bản `1.0.0-rc.1`, chờ peer review |
 | 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Xong T01 ở bài 18 và 19, T02 ở bài 20, T03 ở bài 21 |
 | 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22, A02 ở bài 23, A03 ở bài 24, A04 ở bài 25, A05 ở bài 26, A06 ở bài 27, A07 ở bài 28, A08 ở bài 29 |
-| 5. Multi-agent (M01–M03) | Nhiều session song song xây ba agent con, mỗi agent là một tool của agent chính. Yêu cầu ở mục 11 | Phần đã gộp đạt integration test, và chất lượng tăng so với một agent xứng với chi phí token và công review | Đang làm |
+| 5. Multi-agent (M01–M03) | Nhiều session song song xây ba agent con, mỗi agent là một tool của agent chính. Yêu cầu ở mục 11 | Phần đã gộp đạt integration test, và chất lượng tăng so với một agent xứng với chi phí token và công review | Xong, kết luận dùng một agent |
 | 6. Orchestrator (O01–O03) | Chia việc và gộp kết quả, dùng lại cách xử lý mâu thuẫn của mốc 5 | Một agent lỗi thì vẫn trả được phần còn lại và báo phần thiếu | Chưa làm |
 | 7. Workflow (W01–W03) | Chạy trọn từ email tới duyệt, lưu trạng thái khi chờ | Dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Chưa làm |
 
@@ -190,10 +190,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 - Yêu cầu nộp chi tiết của mốc 2 đến 7.
 - Có thêm tool `cancel_proposal` cho khách đổi ý không. Cần kiểm tra chủ đơn, đề xuất còn đang chờ và câu trích của khách.
 - Hoàn tiền một lần mỗi đơn, hay cho hoàn nhiều lần miễn là tổng không quá số đã trả.
-- Mốc 5: mỗi session song song nhận việc gì và được sửa file nào.
-- Mốc 5: agent đơn hàng làm phần nào. Mục 4 có agent này, nhưng bài 28 đã quyết định agent chính tự tra đơn, vì completion gate và bước tra lại cần thấy các lời gọi đó.
 - Mốc 5: dự đoán token tăng mấy lần, và chất lượng phải tăng bao nhiêu thì đáng. Phải chốt bằng commit trước khi đo.
-- Mốc 5: giới hạn lượt và thời gian của từng agent con, sao cho cả email vẫn nằm trong 20 giây.
 
 ## 11. Yêu cầu của mốc 5 (Multi-agent)
 
@@ -201,11 +198,29 @@ Phần này viết theo đề bài G5. Khi đề và thiết kế khác nhau th�
 
 Mốc này có hai loại agent. **Session** là phiên Claude Code dùng để xây ứng dụng, do người học điều phối. **Agent con** chạy bên trong ứng dụng, do agent chính giao việc.
 
+### Các agent con
+
+- **Agent đơn hàng:** chỉ tra đơn, bằng `get_order`.
+- **Agent kho:** tra tồn kho và khuyến mãi, bằng `check_stock` và `check_sale`.
+- **Agent hỗ trợ:** tìm cách sửa lỗi game trong tài liệu, bằng `read_guide`. Nâng cấp từ `find_fix` của bài 28.
+- Cả ba chỉ đọc. Chỉ agent chính được gọi `propose_refund`, để một nơi duy nhất ghi dữ liệu về tiền.
+- **Evidence log:** code ghi mỗi lời gọi tool của agent con, gồm tên tool, input và kết quả. Completion gate và bước tra lại đọc thêm danh sách này. Nó có dữ liệu khách nên giữ kín như checkpoint. Phần này phải xong trước khi mở các session.
+- Bài 28 đo được rằng giao việc tra đơn làm tiền tăng khoảng 50%. Số đo của mốc 5 quyết định có giữ các agent con hay không.
+
+### Interface giữa agent chính và agent con
+
+- Agent chính giao từng mục gồm `subject` (mã đơn, hoặc tên hay mã game chép như khách viết) và `need` (`order`, `stock`, `sale` hoặc `fix`).
+- Agent con trả về một phần tử cho mỗi mục, gồm `item`, `status` và `evidence`. Không có field chữ tự do.
+- `status` là `found`, `not_found` hoặc `failed`. Hết hàng vẫn là `found`. `failed` nghĩa là chưa tra được, nên thư không được nói là không có.
+- Code kiểm tra bằng chứng có thật, đúng loại thông tin và đúng game hay đúng đơn, rồi tự chép nội dung cho agent chính. Không đạt thì mục đó thành `failed`.
+- Code nằm trong `exercises/30-parallel-sessions/contract.py` và `reader.py`.
+
 ### Session song song (M01)
 
 - Chạy từ 2 đến 4 session cùng lúc, dự kiến là 3. Mỗi session có context riêng, git worktree riêng và branch riêng.
 - Chỉ chia những việc không phụ thuộc nhau. Hai session không được sửa cùng một file.
-- Trước khi bắt đầu phải thống nhất định nghĩa "xong" và lúc nào thì gộp code.
+- Trước khi bắt đầu phải thống nhất định nghĩa "xong" và lúc nào thì gộp code. Xem `exercises/30-parallel-sessions/working-agreement.md`.
+- Mỗi session xây một agent con, và chỉ sửa file trong một thư mục riêng.
 - Người học là người điều phối và là người duy nhất chịu trách nhiệm về bản gộp.
 - Bằng chứng: session log, task board và lịch sử branch. Repo đang Public, nên phải xóa thông tin cá nhân và key khỏi log trước khi commit.
 
@@ -224,14 +239,16 @@ Mốc này có hai loại agent. **Session** là phiên Claude Code dùng để 
 
 ### Topology
 
-- Ứng dụng dùng **supervisor**: một agent chính giao việc cho các agent con, và chỉ agent chính viết thư. Cách này nối tiếp cấu trúc của bài 28 và giữ một nơi chịu trách nhiệm về kết quả.
+- **Quyết định ngày 2026-12-30: ứng dụng dùng một agent.** Bản supervisor không đạt mức tăng 10 điểm phần trăm đã chốt trước khi đo, và tốn tiền gấp 1,6 đến 1,9 lần. Số đo và giới hạn nằm trong `exercises/30-parallel-sessions/comparison-criteria.md`.
+- Email rất nhiều việc có thể hết giờ ở cả hai cách. Người học giữ giới hạn 20 giây, và nhân viên xử lý những email đó.
+- Bản được đem so là **supervisor**: một agent chính giao việc cho các agent con, và chỉ agent chính viết thư. Cách này nối tiếp cấu trúc của bài 28 và giữ một nơi chịu trách nhiệm về kết quả.
 - Trước khi đo phải viết phần so sánh supervisor với một agent, hierarchical và handoffs, kèm dự đoán token tăng mấy lần.
 - Số đo cho thấy một agent tốt hơn hoặc ngang bằng mà rẻ hơn thì ứng dụng dùng một agent, và báo cáo ghi đúng như vậy.
 
 ### Giới hạn và bảo vệ
 
 - Code chỉ cho tối đa 3 agent con chạy cùng lúc và 1 tầng giao việc. Agent con không có tool để giao việc tiếp hay giao ngược lại cho agent chính.
-- Mỗi agent con có giới hạn lượt và thời gian riêng, ngoài giới hạn chung của email.
+- Mỗi lần giao việc, agent con có tối đa 8 giây, và số lần gọi tool tối đa là 3 cho đơn hàng, 6 cho kho, 2 cho hỗ trợ. Các lần này vẫn tính vào giới hạn chung 15 lần của email. Agent con hết giờ hoặc bị từ chối thì chỉ việc đó thành `failed`, còn agent chính vẫn viết thư.
 - Agent con làm hỏng thì được giao lại tối đa 1 lần với brief rõ hơn. Vẫn hỏng thì chuyển cho nhân viên. Quy tắc này khác với việc host thử lại một lời gọi tool tối đa 3 lần khi có lỗi tạm thời.
 - Giao lại không được tạo ra hai lần cùng một thay đổi: tool ghi dữ liệu dùng idempotency key, còn session dùng branch riêng.
 - Kết quả không có bằng chứng thì code từ chối. Hai kết quả trái nhau thì phải báo ra, không được giấu.

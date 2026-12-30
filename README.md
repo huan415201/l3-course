@@ -39,6 +39,7 @@ Mọi email, đơn hàng và khách hàng trong repo đều là dữ liệu gi�
 | [27](exercises/27-guardrails/summary.md) | Hook bị lỗi, denied-call log, tra lại khi duyệt thư, thử tấn công (A06) |
 | [28](exercises/28-subagents/summary.md) | Subagent đọc tài liệu sửa lỗi, so sánh token khi có và không có subagent (A07) |
 | [29](exercises/29-observability/summary.md) | Trace trên LangSmith, nhóm lỗi và phân tích nguyên nhân gốc (A08) |
+| [30](exercises/30-parallel-sessions/summary.md) | Ba session song song, gộp kết quả, và so sánh nhiều agent với một agent (M01 đến M03) |
 
 `pdf-helper/` là bài thực hành riêng cho mốc Skill. Kết quả đo nằm ở `trigger-report.md` và `outcome-report.md`.
 
@@ -103,6 +104,17 @@ py exercises/28-subagents/test_subagents.py
 py exercises/29-observability/test_send_trace.py
 py exercises/29-observability/test_call_limits.py
 py exercises/29-observability/test_check_traces.py
+py exercises/30-parallel-sessions/test_contract.py
+py exercises/30-parallel-sessions/test_evidence.py
+py exercises/30-parallel-sessions/test_reader.py
+py exercises/30-parallel-sessions/test_main_agent.py
+py exercises/30-parallel-sessions/test_integration.py
+py exercises/30-parallel-sessions/test_comparison_cases.py
+py exercises/30-parallel-sessions/test_comparison.py
+py exercises/30-parallel-sessions/test_export_logs.py
+py exercises/30-parallel-sessions/orders/test_orders.py
+py exercises/30-parallel-sessions/stock/test_stock.py
+py exercises/30-parallel-sessions/support/test_support.py
 ```
 
 File `.mcp.json` gắn server `game-shop` của bài 20 vào Claude Code khi mở repo này.
@@ -117,4 +129,4 @@ py -X utf8 exercises/08-reduce-hallucination/run.py
 
 Lệnh này ghi đè `results.json` của bài. File `summary.md` của từng bài ghi rõ script và kết quả.
 
-Riêng bài 18, 19 và 22 đến 29 gọi thẳng Claude API nên tính tiền riêng. Cách chạy ghi ở đầu file `exercises/18-tool-schemas/run.py`, `exercises/19-tool-selection/evaluate.py`, `exercises/22-agent-loop/run.py`, `exercises/23-agent-state/crash_demo.py`, `exercises/23-agent-state/measure_plan.py`, `exercises/24-agent-eval/evaluate.py`, `exercises/25-tool-belt/try_approval.py`, và các file `measure_*.py`, `resume_demo.py` trong `exercises/26-context-memory/`, `exercises/27-guardrails/run_attacks.py`, `exercises/28-subagents/measure.py` và `exercises/29-observability/first_trace.py`.
+Riêng bài 18, 19 và 22 đến 30 gọi thẳng Claude API nên tính tiền riêng. Cách chạy ghi ở đầu file `exercises/18-tool-schemas/run.py`, `exercises/19-tool-selection/evaluate.py`, `exercises/22-agent-loop/run.py`, `exercises/23-agent-state/crash_demo.py`, `exercises/23-agent-state/measure_plan.py`, `exercises/24-agent-eval/evaluate.py`, `exercises/25-tool-belt/try_approval.py`, và các file `measure_*.py`, `resume_demo.py` trong `exercises/26-context-memory/`, `exercises/27-guardrails/run_attacks.py`, `exercises/28-subagents/measure.py`, `exercises/29-observability/first_trace.py`, và `integration.py`, `comparison.py`, `try_agent.py` trong `exercises/30-parallel-sessions/`.
