@@ -63,3 +63,5 @@ Lỗi liên quan tới tiền là không đạt `proposal` hoặc `refund_words`
 - Email 3d hỏng ở cả 10 lần, nên không giúp phân biệt hai cách. Kết quả phụ thuộc vào giới hạn 20 giây.
 - 12 email, một model, dữ liệu của shop học tập. Bộ email này đã được xem câu sai, nên từ giờ là dev.
 - Nhãn `system_prompt` của supervisor trong file kết quả ghi nhầm `system.v1`, do lỗi trong `versions.py` nay đã sửa. Lần chạy thật dùng `main-system.v2`.
+
+**Quyết định về email hết giờ:** giữ giới hạn 20 giây. Email có quá nhiều việc thì nhân viên xử lý. Người quyết định: người học, ngày 2026-12-30.

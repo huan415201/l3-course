@@ -126,7 +126,7 @@ Quyết định ở bài 18 (T01):
 - Email có dấu hiệu tấn công thì không đưa cho model, chuyển thẳng cho nhân viên. Phần này còn bỏ sót, nên các lớp phía sau vẫn bắt buộc.
 - Khi nhân viên đồng ý gửi thư, code tra lại những gì agent đã tra. Có gì đổi thì chưa gửi. Muốn vẫn gửi thì nhân viên phải xem đúng các thay đổi và ghi lý do.
 - Việc đọc tài liệu sửa lỗi được giao cho subagent `find_fix`. Nó chỉ trả về file và số dòng, còn code chép nội dung. Bản này đắt hơn agent chính tự đọc, và được giữ để có đủ luồng cho các mốc sau. Xem `exercises/28-subagents/subagent-report.md`.
-- Từ mốc 5, việc tra đơn, tra kho và khuyến mãi được giao cho agent con. Quyết định này thay cho quyết định ở bài 28 là agent chính tự tra. Completion gate và bước tra lại chỉ thấy tool của agent chính, nên code phải ghi mọi lời gọi tool của agent con vào evidence log để hai bước đó đọc. Xem mục 11.
+- Ứng dụng dùng một agent tự tra và tự đọc tài liệu, theo số đo của bài 30 (mục 11). Bản nhiều agent chỉ còn để học và so sánh. Trong bản đó, việc tra đơn, tra kho và khuyến mãi được giao cho agent con. Completion gate và bước tra lại chỉ thấy tool của agent chính, nên code phải ghi mọi lời gọi tool của agent con vào evidence log để hai bước đó đọc. Xem mục 11.
 - Subagent dùng chung giới hạn, trace và các lớp kiểm tra với agent chính.
 - Gọi model để lấy câu trả lời có cấu trúc thì dùng `ask_structured` của bài 23, vì `with_structured_output` của LangChain có thể bỏ mất `max_tokens` và `timeout`. `check_traces.py` của bài 29 báo những lần gọi thiếu giới hạn.
 - Email dài hơn 2.000 ký tự thì không đưa cho model và không cắt bớt, vì yêu cầu chính có thể nằm ở câu cuối. Nhân viên nhận email gốc kèm thông tin đơn hàng do code tìm, không có bản tóm tắt của model vì nó có thể bỏ sót.
@@ -239,7 +239,9 @@ Mốc này có hai loại agent. **Session** là phiên Claude Code dùng để 
 
 ### Topology
 
-- Ứng dụng dùng **supervisor**: một agent chính giao việc cho các agent con, và chỉ agent chính viết thư. Cách này nối tiếp cấu trúc của bài 28 và giữ một nơi chịu trách nhiệm về kết quả.
+- **Quyết định ngày 2026-12-30: ứng dụng dùng một agent.** Bản supervisor không đạt mức tăng 10 điểm phần trăm đã chốt trước khi đo, và tốn tiền gấp 1,6 đến 1,9 lần. Số đo và giới hạn nằm trong `exercises/30-parallel-sessions/comparison-criteria.md`.
+- Email rất nhiều việc có thể hết giờ ở cả hai cách. Người học giữ giới hạn 20 giây, và nhân viên xử lý những email đó.
+- Bản được đem so là **supervisor**: một agent chính giao việc cho các agent con, và chỉ agent chính viết thư. Cách này nối tiếp cấu trúc của bài 28 và giữ một nơi chịu trách nhiệm về kết quả.
 - Trước khi đo phải viết phần so sánh supervisor với một agent, hierarchical và handoffs, kèm dự đoán token tăng mấy lần.
 - Số đo cho thấy một agent tốt hơn hoặc ngang bằng mà rẻ hơn thì ứng dụng dùng một agent, và báo cáo ghi đúng như vậy.
 
