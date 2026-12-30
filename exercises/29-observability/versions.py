@@ -35,5 +35,5 @@ def versions(system=SYSTEM, files=None):
     commit, changed = git("rev-parse", "--short=8", "HEAD"), git("status", "--porcelain", "--", ".")
     return {"commit": commit or "không rõ",
             "uncommitted": "không rõ" if changed is None else bool(changed),  # True thì mã commit không cho biết đúng code đã chạy
-            "system_prompt": prompt_version(SYSTEM), "plan_prompt": prompt_version(PLAN), "replan_prompt": prompt_version(REPLAN),
+            "system_prompt": prompt_version(system), "plan_prompt": prompt_version(PLAN), "replan_prompt": prompt_version(REPLAN),
             **{name: short_hash((EXERCISES / path).read_text(encoding="utf-8")) for name, path in (files or FILES).items()}}

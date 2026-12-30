@@ -1,7 +1,7 @@
 """Test code chấm và cách lắp hai bản của comparison.py. Không gọi API."""
 import unittest
 
-from comparison import ARMS, CASES, OLD_EMAIL, STEPS, real_guide, run, score  # thêm đường dẫn tới các bài trước, nên đứng đầu
+from comparison import ARMS, CASES, OLD_EMAIL, STEPS, SYSTEM, real_guide, run, score, versions  # thêm đường dẫn tới các bài trước, nên đứng đầu
 from test_agent import FakeModel, reply
 from test_integration import script
 from test_integration import plan as old_plan
@@ -84,6 +84,9 @@ class Arms(unittest.TestCase):
         for game in ("hades", "elden-ring", "doom-eternal", "stardew-valley"):
             self.assertNotIn("Tài liệu giả", real_guide(game))
             self.assertIn("## Mất file save", real_guide(game))
+
+    def test_each_arm_is_labelled_with_its_own_prompt(self):
+        self.assertEqual([v["system_prompt"].split("@")[0] for v in (versions(), versions(SYSTEM))], ["system.v1", "main-system.v2"])
 
     def test_supervisor_delegates(self):
         result = run((OLD_EMAIL, ARMS[1]), FakeModel(replies=script(), limits=[], calls=[]), planner=old_plan)
