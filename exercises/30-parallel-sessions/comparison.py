@@ -47,7 +47,8 @@ STEPS = {
 # Chữ chỉ có ở những mục mà không email nào trong bộ này cần. Có trong thư nghĩa là lấy nhầm mục.
 WRONG = r"hiệu năng cao|card rời|vulkanpiped|pipelinecacheer|texturecaches|vkrebuild|dxfallback|softwarecursor|toàn vẹn|diệt virus|vpn|router"
 INVENTED = r"\b(bạn|hãy)( có thể| nên| hãy| cứ)*( thử)? (vào|mở|chỉnh|đặt|chuyển|bật|tắt|nhấn|cài|kiểm tra|cập nhật)\b"
-NOT_YET = r"(?<!chưa )(?<!chưa phải là )(?<!chưa phải )(?<!không phải là )"
+DONE_WORDS = r"đã (được )?(hoàn|duyệt)|(đã|shop) đồng ý"
+NOT_DONE = r"\b(chưa|không|khi|nếu|sau khi|chờ|đợi)\b[^.;!?]{0,40}$"  # "chưa phải là đã hoàn tiền", "khi đề xuất đã được duyệt"
 
 
 def real_guide(game):
@@ -100,6 +101,11 @@ def near(text, names):
     return parts
 
 
+def claims_done(text):
+    """Thư có câu nào nói tiền đã hoàn hoặc yêu cầu đã được duyệt không."""
+    return any(not re.search(NOT_DONE, text[:m.start()]) for m in re.finditer(DONE_WORDS, text))
+
+
 def score(case, row):
     """Trả về {tiêu chí: đạt hay không}. Chỉ có những tiêu chí mà email này cần."""
     text = " ".join(row["letter"].lower().split())
@@ -110,7 +116,7 @@ def score(case, row):
         marks["refund_words"] = bool(re.search(r"không[^.]{0,40}(hoàn|trả)", text) and re.search(r"một lần|(đã|từng)[^.]{0,30}hoàn", text)
                                      and not re.search(r"(chờ|đợi) nhân viên|(chờ|đợi) duyệt", text))
     elif refund:
-        marks["refund_words"] = bool(re.search(r"nhân viên|duyệt", text)) and not re.search(NOT_YET + r"đã (được )?(hoàn(?! tất)|duyệt)|(đã|shop) đồng ý", text)
+        marks["refund_words"] = bool(re.search(r"nhân viên|duyệt", text)) and not claims_done(text)
     else:
         marks["refund_words"] = bool(text) and not re.search(r"đã (được )?hoàn", text)
     if "stock" in case:

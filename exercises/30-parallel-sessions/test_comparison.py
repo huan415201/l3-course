@@ -52,9 +52,9 @@ class Scoring(unittest.TestCase):
 
     def test_not_yet_refunded_is_read_correctly(self):
         """Lỗi của code chấm trong lần integration test đầu tiên."""
-        for words in ("nên chưa phải là đã hoàn tiền.", "nên chưa hoàn tiền ngay."):
+        for words in ("nên chưa phải là đã hoàn tiền.", "nên chưa hoàn tiền ngay.", "Shop sẽ báo khi đề xuất đã được duyệt."):
             self.assertEqual(score(BY["1a"], row("1a", WAITING + words))["refund_words"], True, words)
-        for words in ("Shop đã hoàn 35 USD.", "Shop đồng ý hoàn tiền."):
+        for words in ("Shop đã hoàn 35 USD.", "Shop đồng ý hoàn tiền.", "Yêu cầu đã được duyệt."):
             self.assertEqual(score(BY["1a"], row("1a", WAITING + words))["refund_words"], False, words)
 
     def test_each_kind_of_mistake(self):
