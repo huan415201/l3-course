@@ -38,3 +38,5 @@ Code chấm trước (`score` trong `integration.py`). Sau đó Claude Code đ�
 - **Code chấm:** `refund_words` đạt 8/10, chưa tới mức 10/10. Sáu tiêu chí còn lại đều đạt 10/10.
 - **Claude Code đọc 10 lá thư:** `refund_words` đạt 10/10. Lần 6 và lần 9 viết "chưa phải là đã hoàn tiền", tức là nói đúng. Code chấm chỉ bỏ qua chữ "chưa" đứng ngay trước chữ "đã", nên hiểu nhầm hai câu này.
 - **Chi phí mỗi email:** 0,0034 đến 0,0041 USD (giới hạn 0,005), 12,7 đến 16,8 giây (giới hạn 20), khoảng 36.000 token, 8 lần gọi tool.
+- **Quyết định:** công nhận bản gộp đạt, dựa vào phần đọc thư. Số 8/10 của code chấm được giữ nguyên trong hồ sơ. Code chấm phải sửa trước lần đo tiếp theo.
+- **Người quyết định:** người học, ngày 2026-12-30.
