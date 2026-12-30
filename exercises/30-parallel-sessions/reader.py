@@ -31,7 +31,7 @@ from contract import READS_DOCUMENT, TOOL_FOR, Ask, EvidenceLog, Report, accept,
 
 MAX_WORKERS = 3       # số agent con chạy cùng lúc cho một email
 WORKER_SECONDS = 8    # cho mỗi lần giao việc. Người học chọn
-MAX_ATTEMPTS = 2      # lần đầu và một lần giao lại
+MAX_FAILURES = 2      # hỏng lần đầu thì được giao lại một lần
 RULES = (HERE / "report-rules.md").read_text(encoding="utf-8")
 NOT_FOUND = {"order": "Không tìm thấy đơn này của khách. Đừng thử mã khác. Hãy nhờ khách kiểm tra lại mã đơn.",
              "stock": "Không có sản phẩm nào khớp. Hãy hỏi lại khách tên hoặc mã sản phẩm.",
@@ -81,23 +81,23 @@ class WorkerErrors(AgentMiddleware):
 
 
 class Team:
-    """Dùng chung cho mọi agent con của một email: giới hạn số agent chạy cùng lúc và số lần giao cho mỗi mục."""
+    """Dùng chung cho mọi agent con của một email: giới hạn số agent chạy cùng lúc và số lần hỏng của mỗi mục.
+
+    Đếm lần hỏng, không đếm lần giao: ba lỗi khác nhau của một game đều được tra. Không phân biệt theo lời mô tả lỗi,
+    vì khi giao lại agent chính viết rõ hơn, và mỗi cách viết mới sẽ được tính là một việc mới.
+    """
 
     def __init__(self, seconds=WORKER_SECONDS, clock=time.monotonic):
         self.seconds, self.clock = seconds, clock
-        self.slots, self.lock, self.attempts = threading.BoundedSemaphore(MAX_WORKERS), threading.Lock(), {}
+        self.slots, self.lock, self.failures = threading.BoundedSemaphore(MAX_WORKERS), threading.Lock(), {}
 
-    def start(self, ask):
-        """Tính một lần giao. Trả về False nếu mục này đã hết lượt."""
+    def can_start(self, ask):
+        return self.failures.get((normalize(ask.subject), ask.need), 0) < MAX_FAILURES
+
+    def failed(self, ask):
         key = (normalize(ask.subject), ask.need)
         with self.lock:
-            if self.attempts.get(key, 0) >= MAX_ATTEMPTS:
-                return False
-            self.attempts[key] = self.attempts.get(key, 0) + 1
-            return True
-
-    def can_retry(self, ask):
-        return self.attempts.get((normalize(ask.subject), ask.need), 0) < MAX_ATTEMPTS
+            self.failures[key] = self.failures.get(key, 0) + 1
 
 
 def read_definition(path):
@@ -142,13 +142,16 @@ class Reader(AgentMiddleware):
         if not requests:
             raise ToolException("Chưa giao việc nào vì danh sách đang trống.")
         asked = {n: ask for n, (ask, _) in enumerate(requests, 1)}
-        allowed = {n: ask for n, ask in asked.items() if self.team.start(ask)}
+        allowed = {n: ask for n, ask in asked.items() if self.team.can_start(ask)}
         log = EvidenceLog()
         results = {n: failed(n, "đã giao đủ số lần cho phép") for n in asked}
         if allowed:
             for result in self.run(allowed, {n: requests[n - 1][1] for n in allowed}, log):
                 results[result["item"]] = result
-        items = [{"subject": ask.subject, "need": ask.need, "status": results[n]["status"], "problem": results[n]["problem"]} for n, ask in asked.items()]
+                if result["status"] == "failed":
+                    self.team.failed(asked[result["item"]])
+        items = [{"subject": ask.subject, "need": ask.need, "symptom": requests[n - 1][1].get("symptom", ""),
+                  "status": results[n]["status"], "problem": results[n]["problem"]} for n, ask in asked.items()]
         self.trace.add("delegation", agent=self.spec["name"], needs=[i["need"] for i in items], statuses=[i["status"] for i in items],
                        problems=[i["problem"] for i in items if i["problem"]])
         content = [self.show(ask, results[n]) for n, ask in asked.items()]
@@ -200,17 +203,21 @@ class Reader(AgentMiddleware):
             return {**shown, "content": [parsed(s["content"]) for s in result["sources"]]}
         if result["status"] == "not_found":
             return {**shown, "note": NOT_FOUND[ask.need]}
-        again = "Được giao lại một lần, hãy ghi rõ hơn." if self.team.can_retry(ask) else "Đừng giao lại."
+        again = "Được giao lại một lần, hãy ghi rõ hơn." if self.team.can_start(ask) else "Đừng giao lại."
         return {**shown, "note": f"Chưa tra được: {result['problem']}. {again} Nếu vẫn chưa có kết quả thì nói với khách là chưa kiểm tra được và nhân viên sẽ xem."}
 
     def staff_notes(self, state):
-        """Đọc từ các message đã lưu, nên bật lại chương trình thì ghi chú vẫn còn. Mỗi mục chỉ tính lần cuối."""
+        """Đọc từ các message đã lưu, nên bật lại chương trình thì ghi chú vẫn còn. Mỗi mục chỉ tính lần cuối.
+
+        Hai lỗi khác nhau của một game là hai mục. Lần giao lại có mô tả khác thì ghi chú cũ vẫn còn, để thừa còn hơn mất.
+        """
         last = {}
         for m in state["messages"]:
             if getattr(m, "name", None) == self.spec["name"]:
                 for i in (getattr(m, "artifact", None) or {}).get("items", []):
-                    last[normalize(i["subject"]), i["need"]] = i
-        return [f"Agent con chưa tra được {i['need']} của {i['subject']}: {i['problem']}" for i in last.values() if i["status"] == "failed"]
+                    last[normalize(i["subject"]), i["need"], normalize(i.get("symptom", ""))] = i
+        return [f"Agent con chưa tra được {i['need']} của {i['subject']}{' (' + i['symptom'] + ')' if i.get('symptom') else ''}: {i['problem']}"
+                for i in last.values() if i["status"] == "failed"]
 
 
 def parsed(text):

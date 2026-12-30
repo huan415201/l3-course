@@ -55,6 +55,23 @@ class Support(Base):
         self.assertNotIn("Tay cầm", self.seen())
         self.assertEqual(result["needs_staff"], [])
 
+    def test_three_problems_of_one_game_are_all_looked_up(self):
+        replies = [m for symptom in ("đen màn hình", "mất tiếng", "tay cầm không nhận") for m in (give(symptom=symptom), read(), report("found", 14, 22))]
+        result = self.run_with(*replies, DONE)
+        self.assertEqual([e["statuses"] for e in self.events if e["type"] == "delegation"], [["found"]] * 3)
+        self.assertEqual(result["needs_staff"], [])
+
+    def test_new_wording_does_not_give_extra_retries(self):
+        bad = report("found", 14, 22, call_id="E9")
+        result = self.run_with(give(symptom="lỗi"), bad, give(symptom="lỗi màn hình"), bad, give(symptom="lỗi màn hình đen"), DONE)
+        self.assertIn("Đừng giao lại", self.seen())
+        self.assertEqual(len(result["needs_staff"]), 3)
+
+    def test_staff_still_see_the_first_problem_that_failed(self):
+        result = self.run_with(give(symptom="mất tiếng"), report("failed"), give(symptom="đen màn hình"), read(), report("found", 14, 22), DONE)
+        [note] = result["needs_staff"]
+        self.assertIn("Hades (mất tiếng)", note)
+
     def test_worker_gets_the_brief_and_numbered_lines(self):
         self.run_with(give(), read(), report("found", 14, 22), DONE)
         for text in ('"subject": "Hades"', '"symptom": "đen màn hình sau khi cập nhật"', '"already_tried": "cài lại"'):

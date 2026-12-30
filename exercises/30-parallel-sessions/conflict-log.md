@@ -21,3 +21,13 @@ Loại: textual (sửa cùng chỗ trong file), semantic (từng bên đúng, gh
 - **Giải quyết:** viết phiên bản mới cho bản nhiều agent: `main-system.v2.md` và `propose-refund.v7.json`, chỉ khác tên tool. `main_agent.py` đổi tên trong hai câu do code viết. Bản một agent giữ nguyên phần chữ cũ. `test_main_agent.py` kiểm tra agent chính không còn thấy tên cũ, trừ khi chính khách viết ra.
 - **Người quyết định:** người học, ngày 2026-12-30.
 - **Còn lại:** `versions.py` (bài 29) vẫn ghi prompt của agent chính là `system.v1`, nên phải sửa trước khi đo bản nhiều agent.
+
+## 3. Hai kết quả tồn kho khác nhau trong cùng một email
+
+- **Loại:** factual. Đây là tình huống giả định khi học, chưa xảy ra trong lần chạy nào.
+- **Bên thứ nhất:** agent con 1 đọc kho lúc 10:00:01, thấy còn 3 bản. Báo cáo đến sau.
+- **Bên thứ hai:** agent con 2 đọc kho lúc 10:00:06, thấy đã hết. Báo cáo đến trước.
+- **Bằng chứng:** cả hai cùng nguồn là `check_stock`, nên so giờ đọc database, không so giờ báo cáo đến. Kết quả đọc muộn hơn được tin hơn, và tra lại một lần là cách phân định chắc nhất.
+- **Giải quyết:** chưa thêm code phát hiện lúc viết thư. Dựa vào `recheck.py` (bài 27): khi nhân viên đồng ý gửi, code tra lại mọi thứ agent đã tra, có gì đổi thì giữ thư lại và báo nhân viên.
+- **Giới hạn đã biết:** thư có thể ghi số cũ và nhân viên phải sửa. Evidence log chưa ghi giờ đọc. Bước tra lại không đọc lá thư, nên có thể báo thừa.
+- **Người quyết định:** người học, ngày 2026-12-30.

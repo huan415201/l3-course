@@ -30,6 +30,17 @@ class Stock(Base):
         self.shown = json.loads(self.model.calls[-1]["last_message"])  # điều agent chính nhận được
         return result
 
+    def test_calls_over_the_limit_in_one_turn_do_not_run(self):
+        """Giao 8 mục, agent con gọi cả 8 tool trong một lượt. Chỉ 6 lời gọi được chạy, và 2 mục còn lại được giao lại."""
+        names = [f"GAME-10{n}" for n in range(1, 5)]
+        asks = [(name, need) for need in ("stock", "sale") for name in names]
+        calls = ask(*[("check_stock" if need == "stock" else "check_sale", {"product": name}) for name, need in asks])
+        self.run_with(give(*asks), calls, report(*[("failed", None)] * 8), DONE)
+        [path] = (self.folder / "traces").glob("*.jsonl")
+        tools = [e for e in map(json.loads, path.read_text(encoding="utf-8").splitlines()) if e["type"] == "tool" and e.get("agent")]
+        self.assertEqual(sorted(e.get("blocked_by", "chạy") for e in tools), ["chạy"] * 6 + ["subagent_limit"] * 2)
+        self.assertTrue(all("Được giao lại một lần" in i["note"] for i in self.shown))
+
     def test_sold_out_is_found(self):
         result = self.run_with(give(("GAME-103", "stock")), ask(("check_stock", {"product": "GAME-103"})), report(("found", "E1")), DONE)
         [item] = self.shown

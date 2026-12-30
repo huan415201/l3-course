@@ -104,6 +104,8 @@ def same_subject(subject, call, products):
     if "order_number" in input:
         return bool(ORDER.fullmatch(subject)) and subject == input["order_number"]
     used = input.get("product") or input.get("game") or ""
+    if not isinstance(used, str):  # model gửi sai kiểu
+        return False
     wanted, seen = ({p["id"] for p in find(text, products)} for text in (subject, used))
     if call["tool"] in READS_DOCUMENT and seen:  # tên khách viết có thể khớp nhiều game, còn tài liệu chỉ của một game
         return seen <= wanted
@@ -142,8 +144,10 @@ def check(answer, ask, agent, log, products):
 
 
 def cut(text, source):
-    """Chép đúng những dòng được chỉ. Chỗ không có thật, trống hoặc quá dài thì trả về None."""
+    """Chép đúng những dòng được chỉ. Chỗ không có thật, trống, quá dài hoặc lấn sang mục sau thì trả về None."""
     first, last, lines = source.first_line, source.last_line, text.splitlines()
     if first is None or last is None or not 1 <= first <= last <= len(lines) or last - first >= MAX_LINES:
+        return None
+    if any(line.startswith("#") for line in lines[first:last]):  # tiêu đề chỉ được nằm ở dòng đầu
         return None
     return "\n".join(lines[first - 1:last]) if "".join(lines[first - 1:last]).strip() else None

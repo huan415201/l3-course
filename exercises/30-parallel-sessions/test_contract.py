@@ -55,6 +55,16 @@ class Contract(unittest.TestCase):
         results = self.accept([1, 2], found, found)
         self.assertEqual([r["status"] for r in results], ["failed", "failed"])
 
+    def test_wrong_type_from_the_model_is_failed_not_a_crash(self):
+        for tool, field in (("check_stock", "product"), ("read_guide", "game")):
+            call = self.call("Input sai", is_error=True, tool=tool, **{field: 5})
+            self.assertEqual(self.accept([1], item(1, "found", source(call)))[0]["status"], "failed")
+
+    def test_lines_that_run_into_the_next_section_are_rejected(self):
+        call = self.call("# Hades\n## A\ncách A\n\n## B\ncách B", tool="read_guide", game="Hades")
+        for first, last, status in ((2, 4, "found"), (3, 3, "found"), (2, 5, "failed"), (3, 6, "failed"), (1, 3, "failed")):
+            self.assertEqual(self.accept([1], item(1, "found", source(call, first, last)))[0]["status"], status, (first, last))
+
     def test_items_nobody_asked_for_are_dropped(self):
         call = self.call(STOCK_ZERO)
         self.assertEqual([r["item"] for r in self.accept([1], item(1, "found", source(call)), item(9, "found", source(call)))], [1])
