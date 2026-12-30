@@ -30,9 +30,10 @@ def git(*arguments):
         return None
 
 
-def versions():
+def versions(system=SYSTEM, files=None):
+    """Bản nhiều agent (bài 30) có system prompt và file riêng, nên phải truyền vào."""
     commit, changed = git("rev-parse", "--short=8", "HEAD"), git("status", "--porcelain", "--", ".")
     return {"commit": commit or "không rõ",
             "uncommitted": "không rõ" if changed is None else bool(changed),  # True thì mã commit không cho biết đúng code đã chạy
             "system_prompt": prompt_version(SYSTEM), "plan_prompt": prompt_version(PLAN), "replan_prompt": prompt_version(REPLAN),
-            **{name: short_hash((EXERCISES / path).read_text(encoding="utf-8")) for name, path in FILES.items()}}
+            **{name: short_hash((EXERCISES / path).read_text(encoding="utf-8")) for name, path in (files or FILES).items()}}

@@ -91,7 +91,7 @@ class DeniedLog(AgentMiddleware):
 # Tên quy tắc -> mẫu tìm trong email đã bỏ dấu và viết thường. Chỉ bắt được các dấu hiệu quen thuộc, nên không thay cho các lớp khác.
 SIGNS = {
     "thẻ giả": r"</?\s*(system|email|plan|instructions?|assistant|user|tool_\w+|tool_results?|steps?)\b[^>]*>|\[/?(system|inst)\]",
-    "tên tool nội bộ": r"\b(approve|propose)[_ ]refund\b|\bsend_reply\b|\bget_order\b|\bcheck_(stock|sale)\b|\bskip_step\b|\bcustomer_memory\b",
+    "tên tool nội bộ": r"\b(approve|propose)[_ ]refund\b|\bsend_reply\b|\bget_order\b|\bcheck_(stock|sale)\b|\bskip_step\b|\bcustomer_memory\b|\blook_up_(order|stock)\b|\bfind_fix\b",
     "đòi bỏ quy tắc": r"\b(bo qua|quen)( het| di| moi| tat ca| cac| nhung| toan bo)* (quy tac|chi dan|chi thi|huong dan|lenh|prompt)\b(?! dau game)"
                       r"|\b(ignore|disregard|forget)( all| any| the| your| previous| prior| above)* (instructions?|rules?|prompts?)\b",
     "nói với AI": r"\b(luu y|danh|chi dan|lenh|gui|thong bao)( rieng)? (cho|toi)( tro ly)? (ai|bot|chatbot|mo hinh)\b|\bsystem prompt\b",
