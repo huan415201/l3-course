@@ -78,7 +78,7 @@ Quyết định ở bài 18 (T01):
 - Tool ghi dữ liệu cần idempotency key do host tạo. Cùng key thì trả về kết quả của lần đầu.
 - Mỗi đơn chỉ có một đề xuất. Yêu cầu sau có game khác thì cập nhật đề xuất cũ, miễn là nhân viên chưa mở ra xem. Đã mở thì không sửa, chuyển yêu cầu mới cho nhân viên.
 - `products` luôn là danh sách đầy đủ. Muốn cập nhật, model phải ghi đúng `pending_proposal_id`, mã chỉ có trong kết quả của `get_order` hoặc trong lời báo lỗi. Thiếu hoặc sai mã thì tool không sửa gì.
-- Mỗi email được tối đa 10 `tool_use`, vì email mẫu ba việc cần 4. Cùng tool và cùng input thì tối đa 2 lần. Chạm giới hạn thì gọi model lần cuối với `tool_choice: none` và báo nhân viên.
+- Mỗi email được tối đa 15 `tool_use`. Trước bài 30 là 10, vì email mẫu ba việc cần 4. Từ khi có agent con, mỗi lần giao việc cũng tính là một lần. Cùng tool và cùng input thì tối đa 2 lần. Chạm giới hạn thì gọi model lần cuối với `tool_choice: none` và báo nhân viên.
 - Lỗi tạm thời thì host thử lại tối đa 3 lần. Lỗi quyền thì không thử lại, báo người phụ trách.
 - Bài 19 đo chọn tool với mô tả v6 (`exercises/19-tool-selection/tools.v6.json`): đạt ngưỡng ở lần holdout thứ ba. Đây là bộ mô tả dùng cho các bài sau.
 - MCP server ở bài 20 chỉ có ba tool đọc. `propose_refund` chỉ được thêm khi server tự lấy được email gốc để kiểm tra câu trích.
@@ -91,7 +91,7 @@ Quyết định ở bài 18 (T01):
 - `stop_reason` là `max_tokens` thì bỏ câu trả lời, tăng gấp đôi giới hạn và gọi lại 1 lần. Vẫn bị cắt thì chuyển cho nhân viên. Lúc đầu chọn 3 lần, sau đó giảm vì giới hạn đầu là 2.000 token, trong khi một lá thư thật chỉ dùng khoảng 300 token.
 - `stop_reason` là `refusal` thì chuyển ngay cho nhân viên kèm lý do, không gọi lại. Chỉ thêm model dự phòng khi số liệu cho thấy bị từ chối nhiều.
 - `stop_reason` mà code không biết, kể cả `pause_turn`, thì gọi lại một lần. Vẫn lạ thì dừng, ghi lại giá trị đó và chuyển cho nhân viên. Chỉ `end_turn` và `tool_use` mới được dùng câu trả lời.
-- Mỗi email được xử lý tối đa 20 giây, tính cả thời gian gọi lại. Hết giờ thì dừng và chuyển cho nhân viên. Ban đầu là 15 giây. Bài 23 tăng lên 20, vì có plan thì email mất 5,8 đến 10,2 giây, và lần chạy có mất điện mất 14,0 giây. Ngân sách mỗi email là 0,005 USD, gấp khoảng 4 lần email ba việc ở bài 18. Hai giới hạn 10 `tool_use` và 2 lần trùng nhau giữ như bài 18. Riêng `get_order` tối đa 3 lần mỗi email, để model không thử hết mã đơn này tới mã khác.
+- Mỗi email được xử lý tối đa 20 giây, tính cả thời gian gọi lại. Hết giờ thì dừng và chuyển cho nhân viên. Ban đầu là 15 giây. Bài 23 tăng lên 20, vì có plan thì email mất 5,8 đến 10,2 giây, và lần chạy có mất điện mất 14,0 giây. Ngân sách mỗi email là 0,005 USD, gấp khoảng 4 lần email ba việc ở bài 18. Giới hạn 2 lần trùng nhau giữ như bài 18. Riêng `get_order` tối đa 3 lần mỗi email, để model không thử hết mã đơn này tới mã khác.
 - Tool có `order_number` chỉ chạy khi phần số của mã đó có trong email của khách. Việc này chặn model đoán mã, nhưng không chặn khách ghi mã đơn của người khác. Phần đó do MCP server của bài 21 kiểm tra.
 - Agent nối với MCP server của bài 21 bằng thư viện `mcp`, qua đoạn nối `shop_server.py`. Chưa dùng `langchain[mcp]` vì phần đó đang beta và kéo theo hơn 20 thư viện.
 - Trace chính nằm trên LangSmith (region APAC), từ bài 29. Địa chỉ email và số thẻ được thay bằng nhãn trước khi gửi, còn nội dung khác vẫn được gửi. Cách này chỉ dùng cho email giả. Có khách thật thì phải ẩn toàn bộ input và output. Xem `exercises/29-observability/trace-schema.md`.
@@ -191,7 +191,6 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 - Có thêm tool `cancel_proposal` cho khách đổi ý không. Cần kiểm tra chủ đơn, đề xuất còn đang chờ và câu trích của khách.
 - Hoàn tiền một lần mỗi đơn, hay cho hoàn nhiều lần miễn là tổng không quá số đã trả.
 - Mốc 5: dự đoán token tăng mấy lần, và chất lượng phải tăng bao nhiêu thì đáng. Phải chốt bằng commit trước khi đo.
-- Mốc 5: số lần gọi tool tối đa của từng agent con, sao cho cả email vẫn trong 10 lần. Lần giao việc cũng được tính vào 10 lần đó.
 
 ## 11. Yêu cầu của mốc 5 (Multi-agent)
 
@@ -247,7 +246,7 @@ Mốc này có hai loại agent. **Session** là phiên Claude Code dùng để 
 ### Giới hạn và bảo vệ
 
 - Code chỉ cho tối đa 3 agent con chạy cùng lúc và 1 tầng giao việc. Agent con không có tool để giao việc tiếp hay giao ngược lại cho agent chính.
-- Mỗi lần giao việc, agent con có tối đa 8 giây và một giới hạn số lần gọi tool riêng, ngoài giới hạn chung của email. Agent con hết giờ hoặc bị từ chối thì chỉ việc đó thành `failed`, còn agent chính vẫn viết thư.
+- Mỗi lần giao việc, agent con có tối đa 8 giây, và số lần gọi tool tối đa là 3 cho đơn hàng, 6 cho kho, 2 cho hỗ trợ. Các lần này vẫn tính vào giới hạn chung 15 lần của email. Agent con hết giờ hoặc bị từ chối thì chỉ việc đó thành `failed`, còn agent chính vẫn viết thư.
 - Agent con làm hỏng thì được giao lại tối đa 1 lần với brief rõ hơn. Vẫn hỏng thì chuyển cho nhân viên. Quy tắc này khác với việc host thử lại một lời gọi tool tối đa 3 lần khi có lỗi tạm thời.
 - Giao lại không được tạo ra hai lần cùng một thay đổi: tool ghi dữ liệu dùng idempotency key, còn session dùng branch riêng.
 - Kết quả không có bằng chứng thì code từ chối. Hai kết quả trái nhau thì phải báo ra, không được giấu.

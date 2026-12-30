@@ -19,7 +19,7 @@ Số đo trên email 5 việc (`long-email.json`), 4 lần chạy không dọn.
 2. Không tự dọn context. Hai cách dọn đã được đo và chưa cách nào có lợi (xem dưới).
 3. Trace cho thấy email thật hay vượt 9.000 thì mới bật `compaction.py`.
 4. Nếu bật, code chép nguyên văn email, trạng thái plan và kết quả tool. Model chỉ viết lý do.
-5. Các giới hạn khác vẫn có tác dụng: 10 lần gọi tool, 8 việc, 20 giây, 0,005 USD, email tối đa 2.000 ký tự.
+5. Các giới hạn khác vẫn có tác dụng: 15 lần gọi tool, 8 việc, 20 giây, 0,005 USD, email tối đa 2.000 ký tự.
 
 ## Prompt cache
 

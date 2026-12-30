@@ -26,7 +26,7 @@ SYSTEM = (LESSON_18 / "system.v1.md").read_text(encoding="utf-8")
 MAX_TOKENS = 2000        # một lá thư bình thường dùng khoảng 124 token
 MAX_LENGTH_RETRIES = 1   # số lần gọi lại khi bị cắt, với max_tokens gấp đôi. Vẫn bị cắt thì thường là có gì bất thường
 MAX_UNKNOWN_RETRIES = 1  # số lần gọi lại khi gặp stop_reason mà code không biết
-MAX_TOOL_USES = 10       # cho mỗi email. Email ba việc cần khoảng 4
+MAX_TOOL_USES = 15       # cho mỗi email. Bài 30 tăng từ 10, vì mỗi lần giao việc cho agent con cũng tính là một lần
 MAX_PER_TOOL = {"get_order": 3}  # giới hạn riêng cho từng tool, để model không thử hết mã đơn này tới mã khác
 MAX_SAME = 2             # cùng tool và cùng input
 MAX_SECONDS = 20         # cho cả email, tính từ lúc bắt đầu xử lý. Bài 22 đo với 15 giây, bài 23 có thêm plan nên tăng lên
