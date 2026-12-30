@@ -122,8 +122,9 @@ class Limits(AgentMiddleware):
             settings = {**request.model_settings, "timeout": self.time_left()}  # một lần gọi bị treo cũng không vượt giờ
             try:
                 response = handler(request.override(model_settings=settings))
-                self.spent += cost(response.result[-1].usage_metadata or {}, self.prices)
-                self.save()
+                with self.lock:  # từ bài 30, nhiều agent con gọi model cùng lúc
+                    self.spent += cost(response.result[-1].usage_metadata or {}, self.prices)
+                    self.save()
                 return response
             except anthropic.APIError as error:
                 status = getattr(error, "status_code", None)

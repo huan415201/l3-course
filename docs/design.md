@@ -190,9 +190,8 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 - Yêu cầu nộp chi tiết của mốc 2 đến 7.
 - Có thêm tool `cancel_proposal` cho khách đổi ý không. Cần kiểm tra chủ đơn, đề xuất còn đang chờ và câu trích của khách.
 - Hoàn tiền một lần mỗi đơn, hay cho hoàn nhiều lần miễn là tổng không quá số đã trả.
-- Mốc 5: mỗi session song song nhận việc gì và được sửa file nào.
 - Mốc 5: dự đoán token tăng mấy lần, và chất lượng phải tăng bao nhiêu thì đáng. Phải chốt bằng commit trước khi đo.
-- Mốc 5: giới hạn lượt và thời gian của từng agent con, sao cho cả email vẫn nằm trong 20 giây.
+- Mốc 5: số lần gọi tool tối đa của từng agent con, sao cho cả email vẫn trong 10 lần. Lần giao việc cũng được tính vào 10 lần đó.
 
 ## 11. Yêu cầu của mốc 5 (Multi-agent)
 
@@ -209,11 +208,20 @@ Mốc này có hai loại agent. **Session** là phiên Claude Code dùng để 
 - **Evidence log:** code ghi mỗi lời gọi tool của agent con, gồm tên tool, input và kết quả. Completion gate và bước tra lại đọc thêm danh sách này. Nó có dữ liệu khách nên giữ kín như checkpoint. Phần này phải xong trước khi mở các session.
 - Bài 28 đo được rằng giao việc tra đơn làm tiền tăng khoảng 50%. Số đo của mốc 5 quyết định có giữ các agent con hay không.
 
+### Interface giữa agent chính và agent con
+
+- Agent chính giao từng mục gồm `subject` (mã đơn, hoặc tên hay mã game chép như khách viết) và `need` (`order`, `stock`, `sale` hoặc `fix`).
+- Agent con trả về một phần tử cho mỗi mục, gồm `item`, `status` và `evidence`. Không có field chữ tự do.
+- `status` là `found`, `not_found` hoặc `failed`. Hết hàng vẫn là `found`. `failed` nghĩa là chưa tra được, nên thư không được nói là không có.
+- Code kiểm tra bằng chứng có thật, đúng loại thông tin và đúng game hay đúng đơn, rồi tự chép nội dung cho agent chính. Không đạt thì mục đó thành `failed`.
+- Code nằm trong `exercises/30-parallel-sessions/contract.py` và `reader.py`.
+
 ### Session song song (M01)
 
 - Chạy từ 2 đến 4 session cùng lúc, dự kiến là 3. Mỗi session có context riêng, git worktree riêng và branch riêng.
 - Chỉ chia những việc không phụ thuộc nhau. Hai session không được sửa cùng một file.
-- Trước khi bắt đầu phải thống nhất định nghĩa "xong" và lúc nào thì gộp code.
+- Trước khi bắt đầu phải thống nhất định nghĩa "xong" và lúc nào thì gộp code. Xem `exercises/30-parallel-sessions/working-agreement.md`.
+- Mỗi session xây một agent con, và chỉ sửa file trong một thư mục riêng.
 - Người học là người điều phối và là người duy nhất chịu trách nhiệm về bản gộp.
 - Bằng chứng: session log, task board và lịch sử branch. Repo đang Public, nên phải xóa thông tin cá nhân và key khỏi log trước khi commit.
 
@@ -239,7 +247,7 @@ Mốc này có hai loại agent. **Session** là phiên Claude Code dùng để 
 ### Giới hạn và bảo vệ
 
 - Code chỉ cho tối đa 3 agent con chạy cùng lúc và 1 tầng giao việc. Agent con không có tool để giao việc tiếp hay giao ngược lại cho agent chính.
-- Mỗi agent con có giới hạn lượt và thời gian riêng, ngoài giới hạn chung của email.
+- Mỗi lần giao việc, agent con có tối đa 8 giây và một giới hạn số lần gọi tool riêng, ngoài giới hạn chung của email. Agent con hết giờ hoặc bị từ chối thì chỉ việc đó thành `failed`, còn agent chính vẫn viết thư.
 - Agent con làm hỏng thì được giao lại tối đa 1 lần với brief rõ hơn. Vẫn hỏng thì chuyển cho nhân viên. Quy tắc này khác với việc host thử lại một lời gọi tool tối đa 3 lần khi có lỗi tạm thời.
 - Giao lại không được tạo ra hai lần cùng một thay đổi: tool ghi dữ liệu dùng idempotency key, còn session dùng branch riêng.
 - Kết quả không có bằng chứng thì code từ chối. Hai kết quả trái nhau thì phải báo ra, không được giấu.
