@@ -15,7 +15,7 @@ from planning import Plan  # noqa: E402
 from langchain.agents.middleware import AgentMiddleware  # noqa: E402
 from langchain_core.tools import StructuredTool  # noqa: E402
 
-from contract import EvidenceLog, Report, accept, cited  # noqa: E402
+from contract import Ask, EvidenceLog, Report, accept, cited  # noqa: E402
 
 GAME = "Doom Eternal"
 DELEGATE = ask(("look_up_stock", {"product": GAME}))
@@ -35,7 +35,7 @@ class FakeStockAgent(AgentMiddleware):
         result = shop.run("check_sale", {"product": product})
         call_id = log.add("stock", "check_sale", {"product": product}, result["content"], result["is_error"])
         report = Report(items=[{"item": 1, "status": self.status, "evidence": [{"call_id": call_id, "first_line": None, "last_line": None}]}])
-        results = accept(report, {1: product}, "stock", log, shop.store["products"])
+        results = accept(report, {1: Ask(product, "sale")}, "stock", log, shop.store["products"])
         return json.dumps(results, ensure_ascii=False), {"evidence": cited(results, log)}
 
     def staff_notes(self, state):

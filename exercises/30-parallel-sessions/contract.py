@@ -6,7 +6,7 @@ nên câu chữ do agent con viết không đi vào context của agent chính.
 import re
 import sys
 from pathlib import Path
-from typing import Literal
+from typing import Literal, NamedTuple
 
 from pydantic import BaseModel, ConfigDict
 
@@ -15,6 +15,8 @@ from tools import find, normalize  # noqa: E402
 
 MAX_LINES = 12  # một mục trong tài liệu sửa lỗi dài khoảng 8 dòng
 READS_DOCUMENT = ("read_guide",)  # tool trả về cả tài liệu, nên phải chỉ rõ dòng
+# Agent chính cần biết gì -> tool phải làm bằng chứng cho điều đó
+TOOL_FOR = {"order": "get_order", "stock": "check_stock", "sale": "check_sale", "fix": "read_guide"}
 NOTHING_FOUND = ("Không tìm thấy đơn", "Không có sản phẩm nào khớp")  # tool đã trả lời: không có
 
 
@@ -40,6 +42,12 @@ class Report(Strict):
     items: list[Item]
 
 
+class Ask(NamedTuple):
+    """Một mục agent chính giao. subject: mã đơn, hoặc tên hay mã game chép như khách viết. need: một khóa của TOOL_FOR."""
+    subject: str
+    need: str
+
+
 class EvidenceLog:
     """Mọi lời gọi tool của agent con trong một email. Chỉ code được ghi. Có dữ liệu khách nên giữ kín như checkpoint."""
 
@@ -62,17 +70,17 @@ class EvidenceLog:
 def accept(report, asked, agent, log, products):
     """Đối chiếu báo cáo với evidence log. Trả về đúng một kết quả cho mỗi mục trong asked, theo thứ tự.
 
-    asked: {số thứ tự: mã đơn hoặc tên game được hỏi}. products: danh sách sản phẩm của cửa hàng.
+    asked: {số thứ tự: Ask}. products: danh sách sản phẩm của cửa hàng.
 
     Mục nào thiếu, trùng hoặc không có bằng chứng phù hợp thì thành failed, kèm problem để biết vì sao.
     """
     results = []
-    for number, subject in asked.items():
+    for number, ask in asked.items():
         answers = [i for i in report.items if i.item == number]
         if len(answers) != 1:
             results.append(failed(number, "agent con không trả lời mục này" if not answers else "agent con trả lời mục này nhiều lần"))
         else:
-            results.append(check(answers[0], subject, agent, log, products))
+            results.append(check(answers[0], ask, agent, log, products))
     return results
 
 
@@ -102,7 +110,7 @@ def same_subject(subject, call, products):
     return seen == wanted if seen or wanted else bool(normalize(used)) and normalize(used) == normalize(subject)
 
 
-def check(answer, subject, agent, log, products):
+def check(answer, ask, agent, log, products):
     if answer.status == "failed":
         return failed(answer.item, "agent con báo chưa tra được")
     if not answer.evidence:
@@ -112,7 +120,9 @@ def check(answer, subject, agent, log, products):
         call = log.get(source.call_id, agent)
         if call is None:
             return failed(answer.item, "bằng chứng không có trong evidence log")
-        if not same_subject(subject, call, products):
+        if call["tool"] != TOOL_FOR[ask.need]:
+            return failed(answer.item, f"cần {ask.need} nhưng bằng chứng lấy từ {call['tool']}")
+        if not same_subject(ask.subject, call, products):
             return failed(answer.item, "bằng chứng không nói về thứ được hỏi")
         document = call["tool"] in READS_DOCUMENT
         # Tài liệu mở được mà không có mục phù hợp thì cũng là not_found. Tool khác thì chính tool phải báo không có.

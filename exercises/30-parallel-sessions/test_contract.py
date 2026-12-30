@@ -3,10 +3,11 @@ import unittest
 
 from pydantic import ValidationError
 
-from contract import EvidenceLog, Report, accept
+from contract import TOOL_FOR, Ask, EvidenceLog, Report, accept
 
 STOCK_ZERO = '{"total_matches": 1, "matches": [{"id": "G-01", "name": "Hades", "stock": 0}]}'
 PRODUCTS = [{"id": "G-01", "name": "Hades"}, {"id": "G-02", "name": "DOOM Eternal"}, {"id": "G-03", "name": "DOOM 64"}]
+NEED_OF = {tool: need for need, tool in TOOL_FOR.items()}
 NO_MATCH = "Không có sản phẩm nào khớp với 'Hadess'. Hãy hỏi lại khách tên hoặc mã sản phẩm."
 
 
@@ -26,7 +27,10 @@ class Contract(unittest.TestCase):
         return self.log.add(agent, tool, input or {"product": "Hades"}, content, is_error)
 
     def accept(self, asked, *items, agent="stock"):
+        """asked là danh sách số thì mỗi mục hỏi về Hades, và cần đúng thứ mà tool gọi gần nhất trả lời."""
+        need = NEED_OF[self.log.calls[-1]["tool"]] if self.log.calls else "stock"
         asked = asked if isinstance(asked, dict) else {number: "Hades" for number in asked}
+        asked = {n: a if isinstance(a, Ask) else Ask(a, need) for n, a in asked.items()}
         return accept(Report(items=list(items)), asked, agent, self.log, PRODUCTS)
 
     def test_out_of_stock_is_found(self):
@@ -82,6 +86,12 @@ class Contract(unittest.TestCase):
             with self.subTest(subject=subject, input=input):
                 call = self.call(STOCK_ZERO, tool=tool, **input)
                 self.assertEqual(self.accept({1: subject}, item(1, "found", source(call)))[0]["status"], status)
+
+    def test_evidence_must_answer_what_was_needed(self):
+        call = self.call(STOCK_ZERO, tool="check_sale")
+        for need, status in (("sale", "found"), ("stock", "failed")):  # đúng game, nhưng khuyến mãi không trả lời được tồn kho
+            with self.subTest(need=need):
+                self.assertEqual(self.accept({1: Ask("Hades", need)}, item(1, "found", source(call)))[0]["status"], status)
 
     def test_unknown_names_are_compared_as_text(self):
         call = self.call(NO_MATCH, is_error=True, product="Hadess")
