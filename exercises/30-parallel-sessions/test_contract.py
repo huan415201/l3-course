@@ -81,7 +81,8 @@ class Contract(unittest.TestCase):
         cases = [("Hades", "check_stock", {"product": "DOOM Eternal"}, "failed"), ("hades", "check_stock", {"product": "G-01"}, "found"),
                  ("Doom", "check_stock", {"product": "DOOM 64"}, "failed"),  # hỏi chung mà chỉ tra một game
                  ("Doom", "check_stock", {"product": "doom"}, "found"), ("ORD-10001", "get_order", {"order_number": "ORD-10002"}, "failed"),
-                 ("đơn 10001", "get_order", {"order_number": "ORD-10001"}, "found")]
+                 ("ORD-10001", "get_order", {"order_number": "ORD-10001"}, "found"),
+                 ("10001", "get_order", {"order_number": "ORD-10001"}, "failed")]
         for subject, tool, input, status in cases:
             with self.subTest(subject=subject, input=input):
                 call = self.call(STOCK_ZERO, tool=tool, **input)

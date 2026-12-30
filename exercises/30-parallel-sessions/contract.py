@@ -17,6 +17,7 @@ MAX_LINES = 12  # một mục trong tài liệu sửa lỗi dài khoảng 8 dòn
 READS_DOCUMENT = ("read_guide",)  # tool trả về cả tài liệu, nên phải chỉ rõ dòng
 # Agent chính cần biết gì -> tool phải làm bằng chứng cho điều đó
 TOOL_FOR = {"order": "get_order", "stock": "check_stock", "sale": "check_sale", "fix": "read_guide"}
+ORDER = re.compile(r"ORD-[0-9]{5}")  # agent chính phải giao mã đủ dạng, code của agent đơn hàng lo việc thêm phần chữ
 NOTHING_FOUND = ("Không tìm thấy đơn", "Không có sản phẩm nào khớp")  # tool đã trả lời: không có
 
 
@@ -101,8 +102,7 @@ def same_subject(subject, call, products):
     """Lời gọi tool có đúng là về thứ được hỏi không. So bằng mã sản phẩm, vì tên có thể được viết nhiều kiểu."""
     input = call["input"]
     if "order_number" in input:
-        digits = re.sub(r"\D", "", subject)
-        return bool(digits) and digits == re.sub(r"\D", "", input["order_number"])
+        return bool(ORDER.fullmatch(subject)) and subject == input["order_number"]
     used = input.get("product") or input.get("game") or ""
     wanted, seen = ({p["id"] for p in find(text, products)} for text in (subject, used))
     if call["tool"] in READS_DOCUMENT and seen:  # tên khách viết có thể khớp nhiều game, còn tài liệu chỉ của một game

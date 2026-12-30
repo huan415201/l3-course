@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from orders import OrderReader  # thêm đường dẫn tới các bài trước, nên đứng đầu
+from orders import OrderReader, full_number  # thêm đường dẫn tới các bài trước, nên đứng đầu
 from reader import Team
 from resume import handle_saved
 from shop_server import SecureShop, database
@@ -89,12 +89,23 @@ class Orders(Base):
         self.assertEqual((item["status"], "content" in item), ("failed", False))
 
     def test_short_number_needs_the_full_form(self):
-        """Khách viết thiếu chữ ORD. Agent con phải thêm vào, và code vẫn nhận ra đó là cùng một đơn."""
-        for used, status in (("ORD-10003", "found"), ("10003", "failed")):
-            with self.subTest(used=used):
-                self.setUp()
-                _, [item] = self.run_with("Đơn 10003 gồm gì?", give("10003"), look(used), report((status, "E1")))
-                self.assertEqual((item["subject"], item["status"]), ("10003", status))
+        """Khách viết thiếu chữ ORD. Code thêm vào trước khi giao, nên agent con luôn nhận mã đủ dạng."""
+        _, [item] = self.run_with("Đơn 10003 gồm gì?", give("10003"), look("ORD-10003"), report(("found", "E1")))
+        self.assertEqual((item["subject"], item["status"]), ("ORD-10003", "found"))
+        self.assertIn('"subject": "ORD-10003"', self.model.calls[1]["last_message"])
+
+    def test_only_the_letters_are_added(self):
+        for text in ("10003", "#10003", "ord 10003", "ORD10003", " ORD-10003 ", "đơn 10003"):
+            self.assertEqual(full_number(text), "ORD-10003", text)
+        for text in ("1003", "100034", "ORD-1000", "ABC-10003", "10003 và 10004", ""):
+            self.assertIsNone(full_number(text), text)
+
+    def test_wrong_format_is_refused_before_the_worker_runs(self):
+        self.sql("UPDATE emails SET body = ? WHERE id = ?", ("Đơn 1003 gồm gì?", EMAIL))
+        self.model = FakeModel(replies=[give("1003"), DONE], limits=[], calls=[])
+        handle_saved(self.db, EMAIL, self.model, self.saves, planner=no_plan, guards=[OrderReader(self.model, Team())])
+        self.assertIn("sai định dạng: 1003", self.model.calls[-1]["last_message"])
+        self.assertEqual(len(self.model.limits), 2)  # agent con không được gọi
 
     def test_only_get_order_with_three_calls(self):
         spec = OrderReader(FakeModel(replies=[]), Team()).spec
