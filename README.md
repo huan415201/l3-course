@@ -107,6 +107,7 @@ py exercises/30-parallel-sessions/test_contract.py
 py exercises/30-parallel-sessions/test_evidence.py
 py exercises/30-parallel-sessions/test_reader.py
 py exercises/30-parallel-sessions/test_main_agent.py
+py exercises/30-parallel-sessions/test_integration.py
 py exercises/30-parallel-sessions/orders/test_orders.py
 py exercises/30-parallel-sessions/stock/test_stock.py
 py exercises/30-parallel-sessions/support/test_support.py
