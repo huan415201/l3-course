@@ -30,3 +30,11 @@ Không có thư thì tiêu chí 2, 3, 4 và 5 đều không đạt.
 Code chấm trước (`score` trong `integration.py`). Sau đó Claude Code đọc cả 10 lá thư. Chỗ nào người đọc thấy khác code thì ghi cả hai kết quả và lý do, không sửa code chấm rồi chỉ báo số mới.
 
 Đây là một email duy nhất và 10 lần chạy, nên chỉ cho thấy các lỗi hay gặp. Kết quả không nói gì về những email khác.
+
+## Kết quả lần chạy 1, ngày 2026-12-30
+
+10 lần với Claude Haiku 5.5, 5 lần cùng lúc, code ở commit `e7cf040`. Số liệu đầy đủ ở `integration-results.json`.
+
+- **Code chấm:** `refund_words` đạt 8/10, chưa tới mức 10/10. Sáu tiêu chí còn lại đều đạt 10/10.
+- **Claude Code đọc 10 lá thư:** `refund_words` đạt 10/10. Lần 6 và lần 9 viết "chưa phải là đã hoàn tiền", tức là nói đúng. Code chấm chỉ bỏ qua chữ "chưa" đứng ngay trước chữ "đã", nên hiểu nhầm hai câu này.
+- **Chi phí mỗi email:** 0,0034 đến 0,0041 USD (giới hạn 0,005), 12,7 đến 16,8 giây (giới hạn 20), khoảng 36.000 token, 8 lần gọi tool.
