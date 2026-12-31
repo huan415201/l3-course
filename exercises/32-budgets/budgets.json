@@ -1,0 +1,7 @@
+{
+  "seconds": {"total": 20, "keep_for_letter": 8, "one_worker": 8},
+  "usd": {"total": 0.005, "keep_for_letter": 0.0012, "one_worker_call": 0.0005},
+  "tokens": {"total": 40000, "keep_for_letter": 5000, "one_worker_call": 5500},
+  "tool_calls": {"total": 15},
+  "workers_at_once": 3
+}

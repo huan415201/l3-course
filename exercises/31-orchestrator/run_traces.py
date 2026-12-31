@@ -28,7 +28,7 @@ EMAILS = {
 }
 
 
-def run(name, title, sender, body, model, into="traces", **options):
+def run(name, title, sender, body, model, into="traces", handle=handle_email, save_in=HERE, **options):
     say("cyan", f"\n=== {title}\n{body}")
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
         folder = Path(temporary)
@@ -36,24 +36,25 @@ def run(name, title, sender, body, model, into="traces", **options):
         database.create(db)
         with database.connect(db) as connection, connection:
             connection.execute("INSERT INTO emails VALUES (?,?,?)", (EMAIL_ID, sender, body))
-        result = handle_email(db, EMAIL_ID, model, folder / "saves.db", folder / "progress", folder / "traces", **options)
+        result = handle(db, EMAIL_ID, model, folder / "saves.db", folder / "progress", folder / "traces", **options)
         files = sorted((folder / "traces").glob("*.jsonl"), key=lambda p: p.stat().st_mtime)
         lines = [line for path in files for line in path.read_text(encoding="utf-8").splitlines()]
         with database.connect(db) as connection:
             proposals = [f"{p['order_number']}: {', '.join(p['products'])}, {float(p['amount_usd'])} USD, {p['status']}"
                          for p in database.load_proposals(connection).values()]
-    (HERE / into / f"{name}.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    (save_in / into / f"{name}.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     events = [json.loads(line) for line in lines]
     for e in events:
         fields = {k: v for k, v in e.items() if k not in ("run", "step", "type", "agent", "max_tokens")}
         say("gray", f"{e['step']:>2} {e['type']:<10} {e.get('agent', ''):<15} {json.dumps(fields, ensure_ascii=False)}")
     ends = [e for e in events if e["type"] == "end"]
     seconds, usd = round(sum(e["seconds"] for e in ends), 2), ends[-1].get("usd")
-    say("green" if result["answer"] else "red", f"Đường xử lý: {result['route']}. {seconds} giây, {usd} USD.\nTHƯ: {result['answer']}")
+    status = f" Trạng thái: `{result['status']}`." if "status" in result else ""
+    say("green" if result["answer"] else "red", f"Đường xử lý: {result['route']}.{status} {seconds} giây, {usd} USD.\nTHƯ: {result['answer']}")
     if result.get("failed_tasks"):
         say("red", f"FAILED_TASKS: {json.dumps(result['failed_tasks'], ensure_ascii=False)}")
     say("yellow", f"CHO NHÂN VIÊN: {result['needs_staff']}\nĐỀ XUẤT: {proposals}")
-    parts = [f"## {title}", f"Trace từng bước: `{into}/{name}.jsonl`. Đường xử lý: `{result['route']}`. {seconds} giây, {usd} USD.", f"**Email:** {body}"]
+    parts = [f"## {title}", f"Trace từng bước: `{into}/{name}.jsonl`. Đường xử lý: `{result['route']}`.{status} {seconds} giây, {usd} USD.", f"**Email:** {body}"]
     if result.get("tasks"):
         parts += ["**Danh sách việc do model viết:**", "\n".join(f"{n}. `{t.need}` {t.subject or '(không có)'}: {t.details}" for n, t in enumerate(result.get("tasks", []), 1))]
     if "results" in result:

@@ -95,6 +95,7 @@ class CheckStopReason(AgentMiddleware):
 
 class Limits(AgentMiddleware):
     """Giới hạn cho một email: thời gian, tiền, số lần gọi tool, và số lần lặp lại y hệt."""
+    max_tool_uses, last_turn = MAX_TOOL_USES, LAST_TURN  # bài 32 đổi hai giá trị này trong lớp con
 
     def __init__(self, seconds=MAX_SECONDS, usd=MAX_USD, prices=PRICES, per_tool=MAX_PER_TOOL, clock=time.monotonic, sleep=time.sleep):
         super().__init__()
@@ -115,8 +116,8 @@ class Limits(AgentMiddleware):
         return left
 
     def wrap_model_call(self, request, handler):
-        if self.used >= MAX_TOOL_USES:  # hết lượt: không cho gọi tool nữa, chỉ được viết thư
-            request = request.override(messages=[*request.messages, HumanMessage(LAST_TURN)], tool_choice={"type": "none"})
+        if self.used >= self.max_tool_uses:  # hết lượt: không cho gọi tool nữa, chỉ được viết thư
+            request = request.override(messages=[*request.messages, HumanMessage(self.last_turn)], tool_choice={"type": "none"})
         if self.spent >= self.max_usd:  # chỉ biết sau khi đã tiêu, nên số thật có thể vượt bằng giá của một lần gọi
             raise NeedsStaff(f"hết ngân sách {self.max_usd} USD, đã tiêu {self.spent:.4f} USD")
         for attempt in range(MAX_API_RETRIES + 1):
@@ -145,12 +146,12 @@ class Limits(AgentMiddleware):
             self.used += 1
             self.seen[key] = self.seen.get(key, 0) + 1
             count = self.tool_count[call["name"]] = self.tool_count.get(call["name"], 0) + 1
-            most = self.per_tool.get(call["name"], MAX_TOOL_USES)
+            most = self.per_tool.get(call["name"], self.max_tool_uses)
             if call["name"] in self.per_tool and count == most + 1:
                 self.reasons.append(f"{call['name']} bị gọi quá {most} lần")
-            if self.used == MAX_TOOL_USES:
-                self.reasons.append(f"chạm giới hạn {MAX_TOOL_USES} lần gọi tool")
-            over, same = self.used > MAX_TOOL_USES, self.seen[key] > MAX_SAME and call["name"] not in MAY_REPEAT
+            if self.used == self.max_tool_uses:
+                self.reasons.append(f"chạm giới hạn {self.max_tool_uses} lần gọi tool")
+            over, same = self.used > self.max_tool_uses, self.seen[key] > MAX_SAME and call["name"] not in MAY_REPEAT
             self.save()
         if over or same or count > most:
             text = ("Chưa chạy vì đã hết lượt dùng tool." if over else

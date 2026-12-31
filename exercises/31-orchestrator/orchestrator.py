@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.append(str(HERE.parent / "30-parallel-sessions"))
 from main_agent import OrderReader, StockReader, SupportReader  # noqa: E402  (thêm đường dẫn tới các bài trước, nên đứng đầu)
 from comparison import GuideReaderWithNote  # noqa: E402
-from reader import MAX_WORKERS, Ask, Team  # noqa: E402
+from reader import MAX_WORKERS, Ask, Team  # noqa: E402, F401
 from agent import MAX_EMAIL_CHARS, Limits, NeedsStaff  # noqa: E402
 from guardrails import DeniedLog, attack_signs, hand_over, handle_guarded  # noqa: E402
 from memory import CustomerMemory  # noqa: E402
@@ -93,7 +93,7 @@ class Run:
     def __init__(self, db, email_id, model, trace, limits=None, team=None):
         self.model, self.trace, self.limits, self.team = model, trace, limits or Limits(), team or Team()
         self.shop, self.usage = SecureShop(db, email_id), {}
-        self.staff, self.failed_tasks = [], []
+        self.staff, self.failed_tasks, self.results = [], [], []
         DeniedLog(db, email_id)  # thêm cột còn thiếu vào database một lần, trước khi các worker cùng mở nó
 
     def ask(self, role, schema, system, user, max_tokens):
@@ -152,10 +152,16 @@ class Run:
         """Giao mọi việc cùng lúc. Trả về {số thứ tự: kết quả}. Team giới hạn số worker chạy cùng lúc."""
         jobs, results = self.jobs(tasks), {}
         self.trace.add("dispatch", workers=[worker.agent for worker, _, _ in jobs], tasks=[[n + 1 for n in numbers] for _, numbers, _ in jobs])
-        with ThreadPoolExecutor(MAX_WORKERS) as pool:
-            for (_, numbers, _), (content, artifact) in zip(jobs, pool.map(lambda job: job[0].look_up(job[2]), jobs)):
-                results.update({n: {**shown, "problem": item["problem"]} for n, shown, item in zip(numbers, json.loads(content), artifact["items"])})
+        with ThreadPoolExecutor(self.team.workers) as pool:
+            for part in pool.map(self.do_job, jobs):
+                results.update(part)
         return results
+
+    def do_job(self, job):
+        """Một lần giao việc. Trả về {số thứ tự: kết quả}."""
+        worker, numbers, requests = job
+        content, artifact = worker.look_up(requests)
+        return {n: {**shown, "problem": item["problem"]} for n, shown, item in zip(numbers, json.loads(content), artifact["items"])}
 
     def finish(self, task, result):
         """Kết quả cuối của một việc. Danh sách việc là chuẩn: việc nào không có kết quả thì thành failed, không biến mất."""
@@ -219,7 +225,7 @@ class Run:
 
     def orchestrate(self, tasks):
         found = self.delegate(tasks)
-        results = [self.finish(task, found.get(n)) for n, task in enumerate(tasks)]
+        results = self.results = [self.finish(task, found.get(n)) for n, task in enumerate(tasks)]
         self.trace.add("results", needs=[r["need"] for r in results], statuses=[r["status"] for r in results])
         for n, (task, r) in enumerate(zip(tasks, results), 1):
             if r["status"] == "failed":
@@ -267,7 +273,9 @@ def handle_email(db, email_id, model, saves, folder, trace_folder=None, limits=N
             reason = str(error) if isinstance(error, NeedsStaff) else f"hệ thống lỗi: {type(error).__name__}"  # nội dung lỗi có thể có lời khách
             reasons = [*run.limits.reasons, reason]
             trace.end("needs_staff", reasons, usd=round(run.limits.spent, 6))
-            notes = [hide_cards(n) for n in (*reasons, *run.staff, "Có thể đã có đề xuất hoàn tiền, hãy xem đơn trước khi trả lời")]
+            known = [f"Đã tra được việc {n}: {r['need']} {r['subject']}: {json.dumps(r['content'], ensure_ascii=False)}"
+                     for n, r in enumerate(run.results, 1) if r["status"] == "found"]  # đã trả tiền để có, nên không bắt nhân viên tra lại
+            notes = [hide_cards(n) for n in (*reasons, *run.staff, *known, "Có thể đã có đề xuất hoàn tiền, hãy xem đơn trước khi trả lời")]
             return {"route": route, **hand_over(db, email_id, folder, notes), "failed_tasks": run.failed_tasks}
         trace.end("one_agent", usd=round(run.limits.spent, 6))
     # Một agent chạy tiếp với phần thời gian còn lại. Tiền của bước lập danh sách được PlanGate cộng vào giới hạn mới qua usage.

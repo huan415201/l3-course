@@ -87,9 +87,9 @@ class Team:
     vì khi giao lại agent chính viết rõ hơn, và mỗi cách viết mới sẽ được tính là một việc mới.
     """
 
-    def __init__(self, seconds=WORKER_SECONDS, clock=time.monotonic):
-        self.seconds, self.clock = seconds, clock
-        self.slots, self.lock, self.failures = threading.BoundedSemaphore(MAX_WORKERS), threading.Lock(), {}
+    def __init__(self, seconds=WORKER_SECONDS, clock=time.monotonic, workers=MAX_WORKERS):
+        self.seconds, self.clock, self.workers = seconds, clock, workers
+        self.slots, self.lock, self.failures = threading.BoundedSemaphore(workers), threading.Lock(), {}
 
     def can_start(self, ask):
         return self.failures.get((normalize(ask.subject), ask.need), 0) < MAX_FAILURES
