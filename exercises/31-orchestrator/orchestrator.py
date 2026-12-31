@@ -28,15 +28,18 @@ from planning import DoneWhen, Plan, Step, has_tags  # noqa: E402
 from progress import hide_cards  # noqa: E402
 from shop_server import SecureShop  # noqa: E402
 from structured import ask_structured  # noqa: E402
-from tools import normalize  # noqa: E402
+from tools import find, normalize, plain  # noqa: E402
 from tracing import Trace, cost  # noqa: E402
 
 LIST_TASKS = (HERE / "list-tasks.v1.md").read_text(encoding="utf-8")
-WRITE_LETTER = (HERE / "write-letter.v1.md").read_text(encoding="utf-8")
+WRITE_LETTER = (HERE / "write-letter.v2.md").read_text(encoding="utf-8")
 MANY_FROM = 2        # từ mấy yêu cầu thì dùng orchestrator. Số tạm, người học chốt trước khi đo ở bài 34
-MAX_TASKS = 12       # nhiều hơn thì chuyển cho nhân viên
+MAX_TASKS = 12       # giới hạn tổng số việc, nên cũng giới hạn tổng số lần giao. Nhiều hơn thì chuyển cho nhân viên
 MAX_LIST_TOKENS, MAX_LETTER_TOKENS = 2000, 2000
 OLD_TOOL = {"order": "get_order", "stock": "check_stock", "sale": "check_sale", "refund": "propose_refund", "fix": "none", "other": "none"}
+# Câu báo cho khách, do code viết. Không có lý do kỹ thuật, vì khách không cần biết worker hết giờ hay API lỗi.
+UNCHECKED = {"order": "thông tin đơn {}", "stock": "{} còn hàng hay không", "sale": "giá và khuyến mãi của {}",
+             "refund": "yêu cầu trả game trong đơn {}", "fix": "cách sửa lỗi của {}"}
 
 
 class Task(BaseModel):
@@ -90,7 +93,7 @@ class Run:
     def __init__(self, db, email_id, model, trace, limits=None, team=None):
         self.model, self.trace, self.limits, self.team = model, trace, limits or Limits(), team or Team()
         self.shop, self.usage = SecureShop(db, email_id), {}
-        self.staff = []
+        self.staff, self.failed_tasks = [], []
         DeniedLog(db, email_id)  # thêm cột còn thiếu vào database một lần, trước khi các worker cùng mở nó
 
     def ask(self, role, schema, system, user, max_tokens):
@@ -150,22 +153,22 @@ class Run:
         jobs, results = self.jobs(tasks), {}
         self.trace.add("dispatch", workers=[worker.agent for worker, _, _ in jobs], tasks=[[n + 1 for n in numbers] for _, numbers, _ in jobs])
         with ThreadPoolExecutor(MAX_WORKERS) as pool:
-            for (_, numbers, _), (content, _) in zip(jobs, pool.map(lambda job: job[0].look_up(job[2]), jobs)):
-                results.update(zip(numbers, json.loads(content)))
+            for (_, numbers, _), (content, artifact) in zip(jobs, pool.map(lambda job: job[0].look_up(job[2]), jobs)):
+                results.update({n: {**shown, "problem": item["problem"]} for n, shown, item in zip(numbers, json.loads(content), artifact["items"])})
         return results
 
     def finish(self, task, result):
         """Kết quả cuối của một việc. Danh sách việc là chuẩn: việc nào không có kết quả thì thành failed, không biến mất."""
         shown = {"need": task.need, "subject": task.subject}
         if task.need == "other":
-            return {**shown, "status": "failed", "note": f"Không tool nào làm được: {task.details}"}
+            return {**shown, "status": "staff", "note": task.details}  # không phải worker hỏng, mà là việc chỉ nhân viên làm được
         if result is None and (not task.subject or task.need in ("order", "refund")):
             what = "mã đơn, có dạng ORD-10001" if task.need in ("order", "refund") else "tên game"
             return {**shown, "status": "need_info", "note": f"Khách chưa cho biết {what}."}
         if result is None:
-            return {**shown, "status": "failed", "note": "Worker không trả kết quả."}
-        if result["status"] == "failed":  # bỏ câu dặn "giao lại" của bài 30, vì ở đây không có agent chính để đọc nó
-            return {**shown, "status": "failed", "note": "Chưa kiểm tra được."}
+            return {**shown, "status": "failed", "reason": "worker không trả kết quả"}
+        if result["status"] == "failed":
+            return {**shown, "status": "failed", "reason": result["problem"]}
         if task.need == "refund" and result["status"] == "found":
             return {**shown, **self.refund(task, result["content"][0])}
         return {**shown, **{k: result[k] for k in ("status", "content", "note") if k in result}}
@@ -184,38 +187,71 @@ class Run:
         self.trace.add("refund", status="error" if result["is_error"] else "proposed")
         if result["is_error"]:
             self.staff.append(f"Chưa tạo được đề xuất hoàn tiền cho {order['order_number']}: {result['content']}")
-            return {"status": "failed", "note": "Chưa tạo được đề xuất hoàn tiền. Nhân viên sẽ xem."}
+            return {"status": "failed", "reason": "chưa tạo được đề xuất hoàn tiền"}
         return {"status": "found", "content": [{"proposal": json.loads(result["content"]), "note": "Đã tạo đề xuất, đang chờ nhân viên duyệt."}]}
 
-    def write_letter(self, results):
+    def name_of(self, failed):
+        """Tên để ghi vào thư. Ưu tiên tên trong database. Chữ do model viết chỉ được dùng khi có thật trong email."""
+        subject = failed["subject"]
+        if failed["need"] in ("order", "refund"):
+            return full_number(subject)
+        games = find(subject, self.shop.store["products"])
+        if len(games) == 1:
+            return games[0]["name"]
+        return subject if plain(subject) in plain(self.shop.body) else "game bạn hỏi"
+
+    def unchecked(self, failed_tasks):
+        """Câu cho khách, viết từ failed_tasks, nên hai chỗ không thể nói khác nhau. Không có việc hỏng thì trả về chuỗi rỗng."""
+        if not failed_tasks:
+            return ""
+        parts = dict.fromkeys(UNCHECKED[f["need"]].format(self.name_of(f)) for f in failed_tasks)
+        return f"Shop chưa kiểm tra được: {'; '.join(parts)}. Nhân viên sẽ xem lại phần này."
+
+    def write_letter(self, results, unchecked):
+        """Model chỉ thấy việc có kết quả. Việc hỏng do code thêm vào cuối thư."""
         lines = "\n".join(json.dumps(r, ensure_ascii=False) for r in results)
-        answer = self.ask("viết thư", Letter, WRITE_LETTER, tagged("email", self.shop.body) + "\n" + tagged("results", lines), MAX_LETTER_TOKENS)
-        if not answer.letter.strip() or has_tags(answer.letter):
+        user = "\n".join([tagged("email", self.shop.body), tagged("results", lines), tagged("not_checked", unchecked or "không có")])
+        answer = self.ask("viết thư", Letter, WRITE_LETTER, user, MAX_LETTER_TOKENS)
+        letter = "\n\n".join(part for part in (answer.letter.strip(), unchecked) if part)
+        if not answer.letter.strip() or has_tags(letter):
             raise NeedsStaff("thư trống hoặc còn thẻ")
-        return answer
+        return answer, letter
 
     def orchestrate(self, tasks):
         found = self.delegate(tasks)
         results = [self.finish(task, found.get(n)) for n, task in enumerate(tasks)]
         self.trace.add("results", needs=[r["need"] for r in results], statuses=[r["status"] for r in results])
-        for task, r in zip(tasks, results):
-            if r["status"] == "failed" or (task.need == "fix" and r["status"] == "not_found"):
+        for n, (task, r) in enumerate(zip(tasks, results), 1):
+            if r["status"] == "failed":
+                self.failed_tasks.append({"task": n, "need": task.need, "subject": task.subject, "reason": r["reason"]})
+                self.staff.append(f"Chưa làm được việc {n}: {task.need} {task.subject}. {task.details} Lý do: {r['reason']}")
+            elif r["status"] == "staff" or (task.need == "fix" and r["status"] == "not_found"):
                 self.staff.append(f"Việc cần nhân viên xem: {task.need} {task.subject}. {task.details}".replace("  ", " "))
-        answer = self.write_letter(results)
+        done = [r for r in results if r["status"] != "failed"]
+        if not done:  # không có gì để viết, nên không gọi model
+            raise NeedsStaff("mọi việc trong email đều chưa làm được")
+        answer, letter = self.write_letter(done, self.unchecked(self.failed_tasks))
+        known = {normalize(self.name_of(r)) for r in done if r["need"] not in ("other", "refund", "order") and r["subject"]}
+        for name in {self.name_of(f) for f in self.failed_tasks if f["need"] not in ("refund", "order")}:
+            if normalize(name) not in known and normalize(name) in normalize(answer.letter):
+                self.staff.append(f"Model có viết về {name} dù việc đó chưa kiểm tra được, hãy đọc kỹ thư")
         if answer.note_for_staff.strip():
             self.staff.append(f"Agent nhắn: {answer.note_for_staff.strip()}")
-        return {"answer": answer.letter.strip(), "tasks": tasks, "results": results}
+        return {"answer": letter, "failed_tasks": self.failed_tasks, "tasks": tasks, "results": results}
 
 
-def handle_email(db, email_id, model, saves, folder, trace_folder=None, limits=None, team=None, **options):
-    """Lớp ngoài cùng. Trả về {"route", "answer", "needs_staff", ...}. Lỗi bất ngờ thì chuyển cho nhân viên (fail closed)."""
+def handle_email(db, email_id, model, saves, folder, trace_folder=None, limits=None, team=None, make_run=Run, **options):
+    """Lớp ngoài cùng. Trả về {"route", "answer", "needs_staff", ...}. Lỗi bất ngờ thì chuyển cho nhân viên (fail closed).
+
+    failed_tasks: những việc chưa làm được, do code điền từ trạng thái của từng việc. Chỉ có ở đường orchestrator.
+    """
     shop = SecureShop(db, email_id)
     signs = attack_signs(shop.body)
     if signs:
         return {"route": None, **hand_over(db, email_id, folder, [f"email có dấu hiệu tấn công: {s}" for s in signs], trace_folder, "input_guardrail")}
     route = None
     with Trace(email_id, trace_folder) as trace:
-        run = Run(db, email_id, model, trace, limits, team)
+        run = make_run(db, email_id, model, trace, limits, team)
         try:
             if len(shop.body) > MAX_EMAIL_CHARS:
                 raise NeedsStaff(f"email dài {len(shop.body)} ký tự, vượt giới hạn {MAX_EMAIL_CHARS}")
@@ -231,7 +267,8 @@ def handle_email(db, email_id, model, saves, folder, trace_folder=None, limits=N
             reason = str(error) if isinstance(error, NeedsStaff) else f"hệ thống lỗi: {type(error).__name__}"  # nội dung lỗi có thể có lời khách
             reasons = [*run.limits.reasons, reason]
             trace.end("needs_staff", reasons, usd=round(run.limits.spent, 6))
-            return {"route": route, **hand_over(db, email_id, folder, [*reasons, "Có thể đã có đề xuất hoàn tiền, hãy xem đơn trước khi trả lời"])}
+            notes = [hide_cards(n) for n in (*reasons, *run.staff, "Có thể đã có đề xuất hoàn tiền, hãy xem đơn trước khi trả lời")]
+            return {"route": route, **hand_over(db, email_id, folder, notes), "failed_tasks": run.failed_tasks}
         trace.end("one_agent", usd=round(run.limits.spent, 6))
     # Một agent chạy tiếp với phần thời gian còn lại. Tiền của bước lập danh sách được PlanGate cộng vào giới hạn mới qua usage.
     result = handle_guarded(db, email_id, model, saves, folder, trace_folder=trace_folder, guards=[GuideReaderWithNote(), CustomerMemory()],
