@@ -45,7 +45,7 @@ Email khách
 6. Có kết quả của đề xuất -> nhân viên gửi thư báo kết quả (giả lập)
 ```
 
-Email chỉ có một việc đơn giản thì bỏ qua bước 2 và xử lý bằng một lần gọi model.
+Email chỉ có một việc thì bỏ qua bước 2, do một agent xử lý. Hiện nay ứng dụng dùng một agent cho mọi email (mục 11). Mốc 6 thử orchestrator ở bước 2 cho email nhiều việc, và chỉ giữ khi số đo tốt hơn (mục 12).
 
 ## 5. Tool và quyền
 
@@ -161,7 +161,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Xong T01 ở bài 18 và 19, T02 ở bài 20, T03 ở bài 21 |
 | 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22, A02 ở bài 23, A03 ở bài 24, A04 ở bài 25, A05 ở bài 26, A06 ở bài 27, A07 ở bài 28, A08 ở bài 29 |
 | 5. Multi-agent (M01–M03) | Nhiều session song song xây ba agent con, mỗi agent là một tool của agent chính. Yêu cầu ở mục 11 | Phần đã gộp đạt integration test, và chất lượng tăng so với một agent xứng với chi phí token và công review | Xong, kết luận dùng một agent |
-| 6. Orchestrator (O01–O03) | Chia việc và gộp kết quả, dùng lại cách xử lý mâu thuẫn của mốc 5 | Một agent lỗi thì vẫn trả được phần còn lại và báo phần thiếu | Chưa làm |
+| 6. Orchestrator (O01–O03) | Orchestrator cho email nhiều việc, giới hạn chung, evaluator. Yêu cầu ở mục 12 | Tốt hơn một agent trên email mới mà không vượt giới hạn, và khi cố ý làm hỏng worker thì vẫn trả được phần còn lại, báo phần thiếu | Đang làm |
 | 7. Workflow (W01–W03) | Chạy trọn từ email tới duyệt, lưu trạng thái khi chờ | Dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Chưa làm |
 
 ## 8. Đo thế nào
@@ -183,6 +183,8 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | Nhiều agent chậm và tốn hơn mà không tốt hơn | Đo so với một agent, không tốt hơn thì không dùng |
 | Hai session sửa cùng một file | Mỗi session có worktree, branch và danh sách file riêng. File dùng chung chỉ người gộp được sửa |
 | Agent con trả về thông tin sai hoặc bị cài chỉ dẫn | Coi kết quả là dữ liệu không đáng tin, code kiểm tra schema và bằng chứng trước khi dùng |
+| Gọi lại lồng trong gọi lại làm số lần gọi nhân lên | Mỗi đường gọi chỉ có một nơi được gọi lại, và cả email có chung một hạn mức gọi lại |
+| Evaluator chấm khác người | So với 30 đến 50 điểm do người chấm trước khi tin điểm của nó |
 | Nhân viên bấm duyệt mà không đọc | Hiện rõ số tiền, lý do và câu trích dẫn |
 
 ## 10. Chưa quyết định
@@ -191,6 +193,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 - Có thêm tool `cancel_proposal` cho khách đổi ý không. Cần kiểm tra chủ đơn, đề xuất còn đang chờ và câu trích của khách.
 - Hoàn tiền một lần mỗi đơn, hay cho hoàn nhiều lần miễn là tổng không quá số đã trả.
 - Mốc 5: dự đoán token tăng mấy lần, và chất lượng phải tăng bao nhiêu thì đáng. Phải chốt bằng commit trước khi đo.
+- Mốc 6: từ mấy việc thì gọi là email nhiều việc, các giới hạn cho email đi qua orchestrator, ngưỡng đạt của rubric, và mức phải hơn một agent. Phải chốt bằng commit trước khi đo.
 
 ## 11. Yêu cầu của mốc 5 (Multi-agent)
 
@@ -258,3 +261,53 @@ Mốc này có hai loại agent. **Session** là phiên Claude Code dùng để 
 - MCP nối agent với tool và dữ liệu. A2A để các agent độc lập, thường do các bên khác nhau vận hành, trao đổi với nhau.
 - Các agent con nằm trong cùng một ứng dụng nên chưa cần A2A. Mốc này chỉ giải thích khi nào dùng.
 - Mọi message từ agent khác đều là input không đáng tin, kể cả từ agent con của mình.
+
+## 12. Yêu cầu của mốc 6 (Orchestrator)
+
+Phần này viết theo đề bài G6. Khi đề và thiết kế khác nhau thì theo đề trước, rồi tới checklist nộp bài, và sửa thiết kế theo. Các yêu cầu dưới đây chưa có trong code, trừ chỗ ghi là đã có từ bài trước.
+
+### Hướng đã chọn
+
+- **Quyết định của người học, ngày 2026-12-31:** giữ nguyên bài toán email khách, và chỉ thử orchestrator với email nhiều việc. Không thêm tính năng mới để có chỗ dùng orchestrator.
+- Email một việc vẫn do một agent xử lý. Ứng dụng dùng một agent cho mọi email tới khi số đo của bài 34 cho thấy orchestrator tốt hơn.
+- Lý do thử ở nhóm này: các việc trong email độc lập nên có thể chạy song song, và ở bài 30 có một email ba việc làm một agent hết 20 giây ở cả 5 lần chạy. Supervisor của bài 30 cũng hỏng cả 5 lần với email đó, nên chưa biết trước kết quả.
+- Khác với supervisor của bài 30: model lập danh sách việc một lần, code giao việc cho các worker chạy song song, rồi model viết thư một lần.
+- Hướng không chọn: làm bài toán mới là điều tra nhiều email khiếu nại (cần dữ liệu mới và nằm ngoài phạm vi), và giữ nguyên supervisor của bài 30 (đã không đạt điều kiện).
+
+### Routing và orchestrator (O01, bài 31)
+
+- Viết lý do chọn routing hay orchestrator trước khi viết code.
+- Worker dùng lại ba agent con chỉ đọc của mốc 5. Chỉ một nơi được tạo đề xuất hoàn tiền. Orchestrator không tự làm lại việc của worker.
+- Giữ giới hạn đã có từ bài 30: tối đa 3 worker cùng lúc, 1 tầng giao việc, 8 giây mỗi lần giao, và giới hạn số lần gọi tool của từng worker. Orchestrator không gọi được chính nó.
+- Worker trả về kết quả ngắn kèm bằng chứng. Thư chỉ dùng thông tin có trong kết quả của worker.
+- Việc bị hỏng phải được nêu tên trong thư, và code kiểm tra điều này.
+- Bằng chứng: bản mô tả kiến trúc và trace của orchestrator.
+
+### Gọi lại và giới hạn (O02, bài 32)
+
+- Một bộ giới hạn chung cho cả email, tính cả mọi worker: thời gian, số bước, token, tiền và số worker. Mỗi giới hạn ghi rõ khi chạm thì làm gì.
+- Lỗi tạm thời (429, 529, 5xx, hết giờ) thì được gọi lại, thời gian chờ tăng dần có phần ngẫu nhiên, và làm theo `retry-after`. Lỗi cố định (400, 401, 403, 404) thì không gọi lại y nguyên.
+- Mỗi đường gọi chỉ có một nơi được gọi lại. Số lần gọi thêm của cả email vào khoảng 10 đến 20%. Quy tắc này thay cho cách của bài 30, nơi gọi lại API và giao lại việc có thể nhân nhau.
+- Circuit breaker ngừng gọi một worker khi nó hỏng liên tiếp.
+- Tool ghi dữ liệu phải có idempotency key, không có thì không được gọi lại.
+- Hết giới hạn thì trả về kết quả tốt nhất đang có kèm trạng thái.
+- Bằng chứng: file cấu hình và trace của những lần cố ý làm hỏng worker.
+
+### Evaluator (O03, bài 33)
+
+- Evaluator chấm thư theo rubric có trọng số và ngưỡng đạt, mỗi điểm phải kèm lý do. Nó dùng prompt hoặc model khác với phần viết thư, và không thấy phần suy nghĩ của phần viết thư.
+- Sửa tối đa 3 vòng và dừng sớm khi điểm không tăng. Kết quả là bản có điểm cao nhất, không phải bản cuối.
+- So evaluator với 30 đến 50 điểm do người học tự chấm. Điểm đọc thư của bài 30 do Claude Code chấm nên không dùng thay được.
+- Evaluator kiểm tra thư có khớp với kết quả của worker không. Kết quả không chắc chắn thì phải ghi rõ, không được viết thành chắc chắn.
+- Quyền, số tiền và quy tắc nghiệp vụ vẫn do code kiểm tra, và nhân viên vẫn duyệt thư.
+- Bằng chứng: rubric và trace trước, sau khi sửa.
+
+### So với một agent (bài 34)
+
+- Hai cách dùng cùng email mới, cùng model và cùng giới hạn. Email, đáp án, số lần chạy và mức phải hơn được chốt bằng commit trước khi đo.
+- Kết luận chỉ áp dụng cho nhóm email đã đo. Chưa có email khách thật nên không biết email nhiều việc xuất hiện thường xuyên đến đâu.
+- Orchestrator không hơn một agent thì ứng dụng tiếp tục dùng một agent, và báo cáo ghi đúng như vậy.
+
+### Chia PR
+
+Mỗi checkpoint là một bài, và checkpoint lớn được tách thành nhiều PR nhỏ. Tổng cộng 8 PR: thiết kế (1), bài 31 (2), bài 32 (2), bài 33 (2) và bài 34 (1).
