@@ -173,9 +173,10 @@ class Reader(AgentMiddleware):
         shop = SecureShop(self.gate.shop.db_path, self.gate.shop.email_id)  # riêng cho mỗi lần chạy, vì Shop không dùng chung giữa các luồng được
         trace = SubTrace(self.trace, self.spec["name"])
         worker = create_agent(self.model, tools=self.worker_tools(shop, log), system_prompt=f"{self.spec['prompt']}\n\n{RULES}", middleware=[
-            FailClosed(), DeniedLog(shop.db_path, shop.email_id), TraceTools(trace), WorkerErrors(self.limits), CheckStopReason(), self.limits,
+            FailClosed(), DeniedLog(shop.db_path, shop.email_id), TraceTools(trace), WorkerErrors(self.limits), CheckStopReason(),
+            CallCap(self.spec["max_tool_calls"]), self.limits,  # CallCap đứng trước, để lời gọi bị limits chặn vẫn tính vào lượt của worker (bài 31)
             OrderFromEmail(shop.body), WorkerClock(self.team.seconds, self.team.clock), TraceModel(trace, self.limits.prices), Permissions(),
-            CallCap(self.spec["max_tool_calls"]), Output(Report.model_json_schema())])
+            Output(Report.model_json_schema())])
         lines = [json.dumps({"item": n, "need": ask.need, "subject": ask.subject, **details[n]}, ensure_ascii=False) for n, ask in asked.items()]
         question = {"messages": [{"role": "user", "content": "<brief>\n" + html.escape("\n".join(lines), quote=False) + "\n</brief>"}]}
         # Chạy trong context Python trống, vì nếu không LangGraph coi đây là một phần của agent chính. Lý do đầy đủ ở bài 28.

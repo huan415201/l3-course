@@ -1,4 +1,4 @@
-# Bài 31, phần 1: routing hay orchestrator (O01)
+# Bài 31: routing hay orchestrator, và giới hạn của worker (O01)
 
 **Yêu cầu:** chọn giữa routing và orchestrator-workers, viết ra lý do, rồi cho thấy orchestrator chạy từng bước thế nào.
 
@@ -35,6 +35,14 @@ Việc phụ thuộc nhau, như "nếu đang giảm giá thì trả giúp mình"
 ### 3. Lỗi tìm được khi viết test
 - Ba worker cùng mở database lần đầu và cùng thêm một cột, nên hai worker sau bị lỗi. Đã sửa bằng cách thêm cột một lần trước khi giao việc.
 
+### 4. Giới hạn worker và việc bị hỏng (phần 2)
+- **Mình trả lời đúng** rằng concurrency cap không làm giảm tiền, vì cuối cùng số lần chạy vẫn như nhau. Vì vậy cần thêm giới hạn tổng số việc.
+- Timeout bắt worker bị treo. Step cap bắt worker làm quá nhiều bước. Thiếu một cái thì bỏ lọt một kiểu hỏng.
+- **Mình chỉ ra** rằng tên việc bị hỏng phải nằm ở một field riêng của output, không chỉ trong thư. Vì vậy có thêm field `failed_tasks`.
+- **Mình chọn** để code tự viết câu báo phần chưa kiểm tra được, thay vì nhờ model nhớ.
+- Test tìm ra một lỗ hổng của bài 30: worker gọi lại cùng một câu thì lời gọi bị chặn trước khi được đếm, nên worker đó có thể dùng hết lượt của cả email. Đã sửa bằng cách đếm trước rồi mới kiểm tra trùng.
+- Bảng đầy đủ các giới hạn nằm ở `worker-limits.md`.
+
 ## Kết quả chạy thử
 
 | Email | Đường xử lý | Thời gian | Tiền |
@@ -44,7 +52,12 @@ Việc phụ thuộc nhau, như "nếu đang giảm giá thì trả giúp mình"
 | Năm yêu cầu, email từng hết giờ ở bài 30 | orchestrator | 17,47 giây | 0,00438 USD |
 | Hai việc phụ thuộc nhau | một agent | 10,26 giây | 0,00137 USD |
 
-Email, danh sách việc và thư nằm ở `coordinator-traces.md`. Từng bước nằm trong `traces/`.
+Email, danh sách việc và thư nằm ở `coordinator-traces.md`. Từng bước nằm trong `traces/`. Bốn lần chạy này dùng `write-letter.v1.md`.
+
+**Khi cố ý cho worker kho hết giờ** (0,5 giây, dùng `write-letter.v2.md`, xem `failed-worker-traces.md`):
+
+- Email ba yêu cầu: vẫn có thư sau 12,91 giây. Thư trả lời việc trả game và lỗi tai nghe, rồi ghi "Shop chưa kiểm tra được: giá và khuyến mãi của Elden Ring; Elden Ring còn hàng hay không."
+- Email chỉ hỏi kho: không việc nào có kết quả, nên không viết thư và chuyển cho nhân viên.
 
 ## Giới hạn
 
@@ -55,18 +68,23 @@ Email, danh sách việc và thư nằm ở `coordinator-traces.md`. Từng bư�
 - Mốc "từ 2 yêu cầu thì là nhiều việc" (`MANY_FROM`) là số tạm.
 - Email một việc phải trả thêm một lần gọi model để lập danh sách. Danh sách này được dùng luôn làm plan nên không lập plan lần hai.
 - Đường orchestrator chưa có checkpoint, memory về khách, prompt cache và trace trên LangSmith.
-- Gọi lại khi API lỗi, giới hạn chung và cách xử lý khi worker hỏng hẳn thuộc bài 32. Kiểm tra thư có nêu tên việc hỏng thuộc phần 2 của bài 31.
+- Gọi lại khi API lỗi, giới hạn chung và cách xử lý khi worker hỏng hẳn thuộc bài 32.
+- Mới thử một kiểu hỏng với Claude thật là hết giờ, mỗi email một lần. Các kiểu hỏng khác thuộc bài 32.
+- Model vẫn có thể lỡ viết về việc bị hỏng. Code chỉ cảnh báo cho nhân viên khi thấy tên game đó, và không cảnh báo nếu một việc khác của cùng game đã có kết quả.
 
 ## Ý cần nhớ
 
 - Nhãn cho biết email có **loại** việc nào. Danh sách của orchestrator cho biết **từng việc** phải làm.
 - Có danh sách thì code mới so được để biết việc nào thiếu.
 - Chạy song song không phải là lý do để chọn orchestrator, vì routing nhiều nhãn cũng chạy song song được.
+- Concurrency cap chặn quá tải tại một thời điểm. Giới hạn tổng số việc chặn chi phí.
+- "Chưa tra được" khác với "không có". Viết lẫn hai điều này là báo sai cho khách.
 - Việc nào phải chờ kết quả của việc khác thì không được giao cùng lúc.
 
 ## File
 
 - `architecture.md`: lý do chọn kiến trúc.
-- `orchestrator.py`: routing, giao việc và gộp kết quả. `list-tasks.v1.md`, `write-letter.v1.md`: hai prompt.
-- `test_orchestrator.py`: 14 test bằng model giả. Chạy: `py -B -X utf8 test_orchestrator.py`.
+- `orchestrator.py`: routing, giao việc và gộp kết quả. `list-tasks.v1.md`, `write-letter.v2.md`: hai prompt đang dùng.
+- `worker-limits.md`: các giới hạn của worker. `run_failed_worker.py`: cố ý làm hỏng worker kho.
+- `test_orchestrator.py`: 21 test bằng model giả. Chạy: `py -B -X utf8 test_orchestrator.py`.
 - `run_traces.py`: chạy với Claude thật, khoảng 0,01 USD. Ghi ra `traces/` và `coordinator-traces.md`.
