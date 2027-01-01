@@ -3,6 +3,8 @@
 Cách chạy:
   py -B -X utf8 calibrate.py dev v1    chấm 16 lá dev bằng hai model, mỗi lá 3 lần, để chỉnh prompt và chọn model
   py -B -X utf8 calibrate.py test v1 claude-sonnet-5-6    đo MỘT LẦN trên 24 lá test. Đã có kết quả thì không chạy lại
+  py -B -X utf8 calibrate.py seen v2 claude-sonnet-5-6    thử prompt mới trên cả 40 lá đã xem, không phải phép đo
+  py -B -X utf8 calibrate.py round-2 v2 claude-sonnet-5-6    đo MỘT LẦN trên 24 lá thư mới
 """
 import json
 import os
@@ -23,13 +25,17 @@ def load(name):
     return json.loads((HERE / name).read_text(encoding="utf-8"))
 
 
-def human_scores():
-    """Điểm chuẩn: "Đúng với kết quả" lấy từ lần chấm thứ hai, ba tiêu chí còn lại lấy từ lần đầu."""
+def human_scores(group=""):
+    """Điểm chuẩn: "Đúng với kết quả" lấy từ lần chấm thứ hai, ba tiêu chí còn lại lấy từ lần đầu. Bộ round-2 chỉ chấm một lần."""
+    if group == "round-2":
+        return {name: rating["scores"] for name, rating in load("round-2/human-ratings.json").items()}
     first, second = load("human-ratings.json"), load("human-ratings.second.json")
     return {name: {**first[name]["scores"], "correct": second[name]["scores"]["correct"]} for name in first}
 
 
 def letters(group):
+    if group in ("seen", "round-2"):
+        return load("letters.json" if group == "seen" else "round-2/letters.json")
     wanted = {x["id"] for x in load("letters-key.json")["letters"] if x["group"] == group}
     return [x for x in load("letters.json") if x["id"] in wanted]
 
@@ -73,13 +79,13 @@ def show(rows, human):
 
 
 def main(group, version, *names):
-    path = HERE / f"calibration-{group}.{version}.json"
-    if group == "test" and path.exists():
-        sys.exit("Nhóm test chỉ được đo một lần, và đã đo rồi.")
+    path, once = HERE / f"calibration-{group}.{version}.json", group in ("test", "round-2")
+    if once and list(HERE.glob(f"calibration-{group}.*.json")):
+        sys.exit("Nhóm này chỉ được đo một lần, và đã đo rồi.")
     names, turns = names or tuple(PRICES), 3 if group == "dev" else 1
-    if group == "test" and len(names) != 1:
-        sys.exit("Nhóm test chỉ đo một model, chọn từ trước.")
-    human = human_scores()
+    if once and len(names) != 1:
+        sys.exit("Mỗi phép đo chỉ dùng một model, chọn từ trước.")
+    human = human_scores(group)
     with ThreadPoolExecutor(9) as pool:
         rows = list(pool.map(run_one, [(name, version, turn, item) for name in names for turn in range(1, turns + 1) for item in letters(group)]))
     summary = []
@@ -88,14 +94,14 @@ def main(group, version, *names):
             part = [r for r in rows if r["model"] == name and r["turn"] == turn]
             result = {"model": name, "turn": turn, **compare(part, human), "usd": round(sum(r["usd"] for r in part), 6),
                       "seconds_mean": round(sum(r["seconds"] for r in part) / len(part), 2), "seconds_max": max(r["seconds"] for r in part)}
-            if group == "test":
+            if once:
                 result["meets_targets"] = meets_targets(result)
             summary.append(result)
             print(json.dumps(result, ensure_ascii=False))
     path.write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     for name in names:
         print("\n=====", name)
-        show([r for r in rows if r["model"] == name and (r["turn"] == 1 or group == "test")], human)
+        show([r for r in rows if r["model"] == name and (r["turn"] == 1)], human)
 
 
 if __name__ == "__main__":

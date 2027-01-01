@@ -18,7 +18,7 @@ LETTERS = json.loads((FOLDER / "letters.json").read_text(encoding="utf-8"))
 RUBRIC = json.loads((HERE / "rubric.json").read_text(encoding="utf-8"))
 HINT = ""
 if ROUND_2:
-    HINT = "Dò từng con số, tên game, trạng thái và lời hứa trong thư với kết quả của worker, rồi mới chấm."
+    HINT = "Dò từng con số, tên game, trạng thái và lời hứa trong thư với kết quả của worker, rồi mới chấm. Quy tắc cho tiêu chí Đúng với kết quả:"
 if SECOND:
     RUBRIC["criteria"] = [c for c in RUBRIC["criteria"] if c["id"] == "correct"]
     HINT = "Chấm lần hai: dò từng con số, tên game và trạng thái (còn hàng, hết hàng, không tìm thấy, chờ duyệt) trong thư với kết quả của worker."
@@ -50,7 +50,7 @@ class Page(BaseHTTPRequestHandler):
         if self.path == "/":
             self.answer(200, (HERE / "rate.html").read_text(encoding="utf-8"), "text/html")
         elif self.path == "/data":
-            self.answer(200, json.dumps({"letters": LETTERS, "rubric": RUBRIC, "ratings": ratings(), "hint": HINT}, ensure_ascii=False))
+            self.answer(200, json.dumps({"letters": LETTERS, "rubric": RUBRIC, "ratings": ratings(), "hint": HINT, "rules": RUBRIC["correct_rules"] if ROUND_2 else []}, ensure_ascii=False))
         else:
             self.answer(404, "{}")
 

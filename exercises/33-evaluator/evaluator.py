@@ -38,11 +38,12 @@ class Review(BaseModel):
     readable: Mark
 
 
-def prompt(version="v1"):
+def prompt(version="v2"):
     """Mô tả các mức điểm lấy từ rubric.json, nên người học và evaluator luôn dùng cùng một rubric."""
     levels = "\n".join(f"- `{c['id']}` ({c['name']}): " + " ".join(f"{n} = {text}." for n, text in enumerate(c["levels"]))
                        for c in RUBRIC["criteria"] if c["id"] != "correct")
-    return (HERE / f"evaluator.{version}.md").read_text(encoding="utf-8").replace("{levels}", levels)
+    rules = "\n".join(f"- Mức {r['score']}: {r['when']}." for r in RUBRIC["correct_rules"])
+    return (HERE / f"evaluator.{version}.md").read_text(encoding="utf-8").replace("{levels}", levels).replace("{rules}", rules)
 
 
 def total(scores):
@@ -72,7 +73,7 @@ def judge(review, letter):
     return {"ok": True, "why": "", "scores": scores, "total": total(scores), "passed": passed(scores), "reasons": reasons}
 
 
-def evaluate(model, email, results, letter, timeout=30, version="v1"):
+def evaluate(model, email, results, letter, timeout=30, version="v2"):
     """Chấm một lá thư. results là các câu đã viết bằng describe() trong build_letters.py. Trả về (kết quả, usage)."""
     def tag(name, text):
         return f"<{name}>\n{html.escape(text, quote=False)}\n</{name}>"

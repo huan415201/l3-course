@@ -20,3 +20,13 @@ Evaluator được chỉnh trên 16 lá nhóm dev, rồi đo **một lần** tr�
 ## Chọn trước khi đo trên nhóm test
 
 Chọn `claude-sonnet-5-6` với `evaluator.v1.md`, dựa trên 16 lá dev, mỗi lá chấm 3 lần (`calibration-dev.v1.json`). Sonnet cùng kết luận với người học 14/16 ở cả 3 lần và không cho đạt lá sai nào. Haiku 5.5 rẻ hơn nhiều nhưng chỉ được 11 đến 12/16, và có một lần cho đạt L28. Prompt v1 không bị sửa sau khi chạy dev.
+
+## Lần đo thứ hai, trên bộ thư `round-2`
+
+Lần đo thứ nhất chưa đạt: 18/24 cùng kết luận và 16/24 cùng điểm "Đúng với kết quả" (`calibration-test.v1.json`). Phần lớn khác biệt nằm ở lời hứa, vì rubric chưa nói rõ lời hứa nào được phép.
+
+- Ba điều kiện **giữ nguyên**, áp dụng cho 24 lá mới, từ 12 email mới.
+- Evaluator dùng `claude-sonnet-5-6` với `evaluator.v2.md`. Cả hai được khóa bằng commit trước khi người học chấm lá đầu tiên.
+- Người học chấm cả bốn tiêu chí, một lần, và thấy bảng quy tắc trên trang chấm.
+- 40 lá cũ đã bị xem nên chỉ dùng để thử prompt (`calibration-seen.v2.json`). Chúng được chấm trước khi có quy tắc mới, nên số giống nhau ở đó không phải phép đo.
+- Prompt v2 có thêm ba điều không nằm trong bảng của người học: nói thật là chưa có thông tin thì không phải lỗi, "tổng" của đơn là số đã thanh toán, và bỏ sót hẳn một game là 0 ở "Đủ ý".
