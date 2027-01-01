@@ -117,8 +117,12 @@ class PlanGate(AgentMiddleware):
         """So done_when với kết quả thật."""
         if want["tool"] == "propose_refund":  # có side effect, nên hỏi thẳng database
             result = self.shop.run("get_order", {"order_number": f"ORD-{digits(want['order_number'])}"})
-            pending = None if result["is_error"] else json.loads(result["content"])["pending_proposal"]
-            return bool(pending and want["products"]) and self.ids(pending["products"]) == self.ids(want["products"])
+            order = {} if result["is_error"] else json.loads(result["content"])
+            if not order.get("pending_proposal"):
+                return False
+            # Khách trả cả đơn mà không kể tên thì plan không có game nào. Khi đó đề xuất phải gồm mọi game trong đơn
+            wanted = want["products"] or [item["name"] for item in order["items"]]
+            return self.ids(order["pending_proposal"]["products"]) == self.ids(wanted)
         calls = [c["args"] for c, result in finished_calls(messages) if c["name"] == want["tool"] and self.answered(result)]
         if want["tool"] == "get_order":
             return any(digits(args.get("order_number")) == digits(want["order_number"]) for args in calls)
