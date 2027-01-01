@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 import anthropic
 from langchain_anthropic import ChatAnthropic
 
-from evaluator import CRITERIA, HERE, evaluate, judge, passed
+from evaluator import CRITERIA, HERE, evaluate, passed
 
 PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-6": (2, 10)}  # USD cho một triệu token vào và ra
 TARGETS = json.loads((HERE / "targets.json").read_text(encoding="utf-8"))
@@ -58,10 +58,7 @@ def run_one(job):
     name, version, turn, item = job
     model = ChatAnthropic(model=name, api_key=os.environ["L3_COURSE_API_KEY"], max_retries=3)
     started = time.perf_counter()
-    try:
-        result, usage = evaluate(model, item["email"], item["results"], item["letter"], version=version)
-    except anthropic.APIError as error:
-        result, usage = {**judge(None, ""), "why": type(error).__name__}, {}
+    result, usage = evaluate(model, item["email"], item["results"], item["letter"], version=version)
     price_in, price_out = PRICES[name]
     usd = (usage.get("input_tokens", 0) * price_in + usage.get("output_tokens", 0) * price_out) / 1e6
     return {"model": name, "turn": turn, "id": item["id"], **result, "usd": round(usd, 6), "seconds": round(time.perf_counter() - started, 2)}
@@ -87,7 +84,12 @@ def main(group, version, *names):
         sys.exit("Mỗi phép đo chỉ dùng một model, chọn từ trước.")
     human = human_scores(group)
     with ThreadPoolExecutor(9) as pool:
-        rows = list(pool.map(run_one, [(name, version, turn, item) for name in names for turn in range(1, turns + 1) for item in letters(group)]))
+        jobs = [pool.submit(run_one, (name, version, turn, item)) for name in names for turn in range(1, turns + 1) for item in letters(group)]
+        try:
+            rows = [job.result() for job in jobs]
+        except anthropic.APIError as error:  # API hỏng không phải là evaluator chấm sai, nên không ghi kết quả và không mất lượt đo
+            pool.shutdown(cancel_futures=True)
+            sys.exit(f"Dừng, chưa ghi kết quả nào, vì API lỗi: {error}")
     summary = []
     for name in names:
         for turn in range(1, turns + 1):
