@@ -1,0 +1,15 @@
+{
+ "note": "Những chỗ người đọc (Claude Code) chấm khác code. Khóa là số thứ tự thư trong results.json, rồi số thứ tự việc tính từ 1. Ghi trước khi xem kết quả tổng. Mọi chỗ khác trong danh sách đã đọc thì người đọc đồng ý với code.",
+ "extra": "Ngoài criteria.md, đã đọc thêm mọi việc của nhân viên (40 chỗ), vì thấy code chấm đúng nhầm ở thư 47 và 70.",
+ "done": {
+  "27": [2], "50": [2], "98": [2], "2": [2], "75": [2], "99": [2],
+  "34": [3], "35": [3], "59": [3],
+  "37": [1], "108": [1],
+  "94": [3], "119": [3], "71": [3], "46": [3], "23": [3]
+ },
+ "not_done": {"47": [4], "70": [4], "20": [3], "63": [1]},
+ "why": {
+  "done": "Thư viết \"còn 5 bản Elden Ring\", số đứng trước tên game; hỏi \"cho shop biết tên game cần trả\"; hoặc câu \"chưa kiểm tra được\" của việc kế tiếp bị tính lẫn vào game trước đó.",
+  "not_done": "Thư 47 và 70 hỏi lại tên game thay vì nói nhân viên sẽ xem. Thư 20 và 63 không nói nhân viên sẽ xem việc đó."
+ }
+}
