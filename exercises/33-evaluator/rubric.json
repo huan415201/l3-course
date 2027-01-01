@@ -4,7 +4,7 @@
   "criteria": [
     {"id": "correct", "name": "Đúng với kết quả", "weight": 40, "levels": [
       "Có thông tin sai, hoặc gán nhầm game",
-      "Đúng, nhưng có câu chắc chắn hơn kết quả",
+      "Không có thông tin sai, nhưng thư nói chắc chắn trong khi kết quả chỉ nói 'có thể' hoặc 'chưa rõ'",
       "Mọi câu đều khớp với kết quả của worker"]},
     {"id": "complete", "name": "Đủ ý", "weight": 30, "levels": [
       "Bỏ sót hẳn một việc khách hỏi",
