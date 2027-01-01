@@ -1,0 +1,25 @@
+{
+  "note": "20 email giả, viết riêng để tạo thư cho người học chấm. Không dùng lại để so orchestrator với một agent ở bài 34. lost: loại việc bị mất kết nối ở lần chạy thứ hai.",
+  "emails": [
+    {"id": "m01", "sender": "an@example.com", "body": "Shop cho mình trả Hades trong đơn ORD-10001 nhé. Tiện cho hỏi Mario Kart 8 Deluxe giá bao nhiêu, còn hàng không?"},
+    {"id": "m02", "sender": "binh@example.com", "body": "Zelda: Tears of the Kingdom giờ còn bán không shop, giá nhiêu? Với lại Elden Ring của mình không nhận tay cầm, sửa sao?", "lost": "fix"},
+    {"id": "m03", "sender": "an@example.com", "body": "Mình mở Stardew Valley là game tự thoát ngay, làm sao bây giờ? Và Doom Eternal có đang giảm giá không shop?"},
+    {"id": "m04", "sender": "chi@example.com", "body": "Cho mình trả Elden Ring trong đơn ORD-10002. Hades với Super Mario Odyssey còn hàng không, mỗi game bao nhiêu tiền?"},
+    {"id": "m05", "sender": "binh@example.com", "body": "Doom Eternal của mình giật quá, chỉnh gì cho mượt hơn vậy? Mình cũng muốn biết Mario Party Superstars còn hàng không."},
+    {"id": "m06", "sender": "an@example.com", "body": "Đơn ORD-10001 của mình có những gì nhỉ? Shop xem giúp luôn Super Mario Bros. Wonder còn mấy bản và giá bao nhiêu.", "lost": "stock"},
+    {"id": "m07", "sender": "binh@example.com", "body": "Hades của mình mất hết file save rồi, cứu được không shop? Nếu tiện thì báo giá Zelda: Breath of the Wild và Stardew Valley giúp mình."},
+    {"id": "m08", "sender": "chi@example.com", "body": "Mình muốn trả lại Stardew Valley trong đơn ORD-10002. Doom Eternal của mình tự nhiên hiện toàn tiếng nước ngoài, đổi lại kiểu gì?"},
+    {"id": "m09", "sender": "an@example.com", "body": "Shop có bán Hollow Knight không? Còn Elden Ring thì giá bao nhiêu, còn hàng chứ?"},
+    {"id": "m10", "sender": "binh@example.com", "body": "Mình trả Zelda: Breath of the Wild trong đơn ORD-10003 nha. Elden Ring của mình cập nhật cứ đứng một chỗ không chạy tiếp, giúp mình với. Hades còn mấy bản?", "lost": "fix"},
+    {"id": "m11", "sender": "an@example.com", "body": "Stardew Valley của mình hát được tiếng ra loa nhưng chữ trong game bị nhòe, có cách nào không? Super Mario Odyssey đang bán bao nhiêu vậy?"},
+    {"id": "m12", "sender": "binh@example.com", "body": "Mình muốn trả một game trong đơn ORD-10003. Với lại Mario Kart 8 Deluxe có đang giảm giá không?"},
+    {"id": "m13", "sender": "chi@example.com", "body": "Hades báo xung đột đám mây, mình nên chọn bản nào? Zelda: Tears of the Kingdom bao giờ có hàng lại vậy shop?"},
+    {"id": "m14", "sender": "an@example.com", "body": "Cho mình hỏi giá Doom Eternal, Elden Ring với Hades. Mình còn muốn trả Zelda: Breath of the Wild trong đơn ORD-10001 nữa.", "lost": "sale"},
+    {"id": "m15", "sender": "binh@example.com", "body": "Elden Ring của mình không vào được chế độ chơi mạng, làm thế nào shop? Shop có xuất hóa đơn công ty cho đơn ORD-10003 được không?"},
+    {"id": "m16", "sender": "chi@example.com", "body": "Super Mario Bros. Wonder và Mario Party Superstars còn hàng không shop? Hades của mình mở lên lần đầu đã đen thui, chưa chơi được phút nào."},
+    {"id": "m17", "sender": "an@example.com", "body": "Mình mua nhầm, cho mình trả cả đơn ORD-10001. Doom Eternal đeo tai nghe Bluetooth không có tiếng thì sửa sao?"},
+    {"id": "m18", "sender": "binh@example.com", "body": "Zelda: Breath of the Wild còn hàng không? Stardew Valley của mình cắm loa mà im lặng, mình đã khởi động lại máy rồi vẫn vậy. Với lại trả giúp mình Zelda: Tears of the Kingdom trong đơn ORD-10003."},
+    {"id": "m19", "sender": "chi@example.com", "body": "Shop giao hàng ra Đà Nẵng mất mấy ngày? Mario Kart 8 Deluxe giá bao nhiêu, mình muốn mua 2 bản thì có đủ không?"},
+    {"id": "m20", "sender": "an@example.com", "body": "Doom Eternal cập nhật xong là đen màn hình, mình bực quá. Sửa gấp giúp mình. Mà Stardew Valley giá bao nhiêu để mình mua cho em mình?"}
+  ]
+}

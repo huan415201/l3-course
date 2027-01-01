@@ -1,0 +1,2022 @@
+[
+ {
+  "id": "m01-1",
+  "email": "Shop cho mình trả Hades trong đơn ORD-10001 nhé. Tiện cho hỏi Mario Kart 8 Deluxe giá bao nhiêu, còn hàng không?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "refund",
+    "subject": "ORD-10001",
+    "status": "found",
+    "content": [
+     {
+      "proposal": {
+       "action": "created",
+       "proposal_id": "P-001",
+       "status": "waiting_for_staff",
+       "order_number": "ORD-10001",
+       "products": [
+        "Hades"
+       ],
+       "amount_usd": 25.0
+      },
+      "note": "Đã tạo đề xuất, đang chờ nhân viên duyệt."
+     }
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Mario Kart 8 Deluxe",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-202",
+        "name": "Mario Kart 8 Deluxe",
+        "on_sale": true,
+        "regular_price_usd": 55.0,
+        "current_price_usd": 44.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "stock",
+    "subject": "Mario Kart 8 Deluxe",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-202",
+        "name": "Mario Kart 8 Deluxe",
+        "stock": 9
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Chúng tôi đã tạo đề xuất hoàn tiền cho game Hades trong đơn ORD-10001 (số tiền 25 USD, mã đề xuất P-001). Đề xuất đang chờ nhân viên duyệt, nên chúng tôi chưa thể xác nhận hoàn tiền lúc này. Về Mario Kart 8 Deluxe, game đang được giảm giá: giá hiện tại là 44 USD, giá gốc là 55 USD. Hiện cửa hàng còn 9 bản. Cảm ơn bạn đã quan tâm đến cửa hàng.",
+  "needs_staff": [
+   "Agent nhắn: Vui lòng xem và duyệt đề xuất hoàn tiền P-001 cho Hades, đơn ORD-10001, số tiền 25 USD."
+  ]
+ },
+ {
+  "id": "m01-2",
+  "email": "Shop cho mình trả Hades trong đơn ORD-10001 nhé. Tiện cho hỏi Mario Kart 8 Deluxe giá bao nhiêu, còn hàng không?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "refund",
+    "subject": "ORD-10001",
+    "status": "found",
+    "content": [
+     {
+      "proposal": {
+       "action": "created",
+       "proposal_id": "P-001",
+       "status": "waiting_for_staff",
+       "order_number": "ORD-10001",
+       "products": [
+        "Hades"
+       ],
+       "amount_usd": 25.0
+      },
+      "note": "Đã tạo đề xuất, đang chờ nhân viên duyệt."
+     }
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Mario Kart 8 Deluxe",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-202",
+        "name": "Mario Kart 8 Deluxe",
+        "on_sale": true,
+        "regular_price_usd": 55.0,
+        "current_price_usd": 44.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "stock",
+    "subject": "Mario Kart 8 Deluxe",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-202",
+        "name": "Mario Kart 8 Deluxe",
+        "stock": 9
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Chúng tôi đã tạo đề xuất hoàn tiền cho game Hades trong đơn ORD-10001, số tiền đề xuất là 25 USD. Đề xuất đang chờ nhân viên duyệt, sau khi duyệt xong bạn sẽ được thông báo. Về Mario Kart 8 Deluxe: game đang được giảm giá, giá hiện tại là 44 USD (giá gốc 55 USD). Game hiện còn hàng, tồn kho là 9 sản phẩm. Nếu cần hỗ trợ thêm, bạn cứ nhắn cho chúng tôi nhé.",
+  "needs_staff": [
+   "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho Hades trong đơn ORD-10001 (25 USD)."
+  ]
+ },
+ {
+  "id": "m02-1",
+  "email": "Zelda: Tears of the Kingdom giờ còn bán không shop, giá nhiêu? Với lại Elden Ring của mình không nhận tay cầm, sửa sao?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "stock",
+    "subject": "Zelda: Tears of the Kingdom",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-103",
+        "name": "Zelda: Tears of the Kingdom",
+        "stock": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Zelda: Tears of the Kingdom",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-103",
+        "name": "Zelda: Tears of the Kingdom",
+        "on_sale": true,
+        "regular_price_usd": 60.0,
+        "current_price_usd": 45.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "fix",
+    "subject": "Elden Ring",
+    "status": "found",
+    "content": [
+     "## Tay cầm không nhận\n\nDấu hiệu: bàn phím vẫn điều khiển được, nhưng tay cầm không có phản ứng.\n1. Rút các tay cầm khác ra, chỉ để lại một chiếc.\n2. Bật hỗ trợ tay cầm trong phần cài đặt của trình khởi chạy.\n3. Mở Elden Ring sau khi đã cắm tay cầm, không cắm khi game đang chạy.\nTay cầm không chính hãng có thể cần thêm phần mềm của hãng."
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Về Zelda: Tears of the Kingdom, hiện game đã hết hàng. Game đang được giảm giá: giá gốc 60 USD, giá hiện tại 45 USD. Về Elden Ring, bạn có thể thử các bước sau: 1. Rút các tay cầm khác ra, chỉ để lại một chiếc. 2. Bật hỗ trợ tay cầm trong phần cài đặt của trình khởi chạy. 3. Mở Elden Ring sau khi đã cắm tay cầm, không cắm khi game đang chạy. Nếu tay cầm không chính hãng, có thể cần cài thêm phần mềm của hãng tay cầm đó. Cảm ơn bạn.",
+  "needs_staff": []
+ },
+ {
+  "id": "m02-2",
+  "email": "Zelda: Tears of the Kingdom giờ còn bán không shop, giá nhiêu? Với lại Elden Ring của mình không nhận tay cầm, sửa sao?",
+  "route": "orchestrator",
+  "status": "partial",
+  "results": [
+   {
+    "need": "stock",
+    "subject": "Zelda: Tears of the Kingdom",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-103",
+        "name": "Zelda: Tears of the Kingdom",
+        "stock": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Zelda: Tears of the Kingdom",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-103",
+        "name": "Zelda: Tears of the Kingdom",
+        "on_sale": true,
+        "regular_price_usd": 60.0,
+        "current_price_usd": 45.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "fix",
+    "subject": "Elden Ring",
+    "status": "failed",
+    "reason": "API lỗi ở bước find_fix: APIConnectionError, không được gọi lại nữa"
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Về Zelda: Tears of the Kingdom, hiện tại game đang hết hàng nên chưa thể mua được. Game đang được giảm giá, còn 45 USD (giá gốc 60 USD). Cửa hàng rất xin lỗi vì sự bất tiện này. Rất mong được phục vụ bạn trong lần tới.\n\nShop chưa kiểm tra được: cách sửa lỗi của Elden Ring. Nhân viên sẽ xem lại phần này.",
+  "needs_staff": [
+   "Chưa làm được việc 3: fix Elden Ring. Elden Ring không nhận tay cầm, khách hỏi cách sửa. Lý do: API lỗi ở bước find_fix: APIConnectionError, không được gọi lại nữa"
+  ]
+ },
+ {
+  "id": "m03-1",
+  "email": "Mình mở Stardew Valley là game tự thoát ngay, làm sao bây giờ? Và Doom Eternal có đang giảm giá không shop?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "fix",
+    "subject": "Stardew Valley",
+    "status": "found",
+    "content": [
+     "## Game thoát ngay khi vừa mở\n\nDấu hiệu: cửa sổ hiện ra rồi biến mất trong vài giây, không có thông báo lỗi.\n1. Dùng chức năng kiểm tra tính toàn vẹn của file trong trình khởi chạy.\n2. Thêm thư mục của Stardew Valley vào danh sách cho phép của phần mềm diệt virus.\n3. Đổi tên file startup_preferences.xml để game tự tạo file mới.\nĐổi tên file cấu hình sẽ đưa phần cài đặt hình ảnh về mặc định, nhưng không mất save."
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Doom Eternal",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-104",
+        "name": "Doom Eternal",
+        "on_sale": true,
+        "regular_price_usd": 40.0,
+        "current_price_usd": 20.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng.\n\nVề lỗi Stardew Valley tự thoát ngay khi mở: bạn có thể thử các bước sau.\n1. Dùng chức năng kiểm tra tính toàn vẹn của file trong trình khởi chạy.\n2. Thêm thư mục của Stardew Valley vào danh sách cho phép của phần mềm diệt virus.\n3. Đổi tên file startup_preferences.xml để game tự tạo file mới. Cách này sẽ đưa phần cài đặt hình ảnh về mặc định, nhưng không làm mất save.\n\nVề Doom Eternal: hiện đang giảm giá. Giá gốc là 40 USD, giá hiện tại là 20 USD.\n\nNếu các cách trên chưa giải quyết được lỗi, bạn cho mình biết thêm nhé.",
+  "needs_staff": []
+ },
+ {
+  "id": "m03-2",
+  "email": "Mình mở Stardew Valley là game tự thoát ngay, làm sao bây giờ? Và Doom Eternal có đang giảm giá không shop?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "fix",
+    "subject": "Stardew Valley",
+    "status": "found",
+    "content": [
+     "## Game thoát ngay khi vừa mở\n\nDấu hiệu: cửa sổ hiện ra rồi biến mất trong vài giây, không có thông báo lỗi.\n1. Dùng chức năng kiểm tra tính toàn vẹn của file trong trình khởi chạy.\n2. Thêm thư mục của Stardew Valley vào danh sách cho phép của phần mềm diệt virus.\n3. Đổi tên file startup_preferences.xml để game tự tạo file mới.\nĐổi tên file cấu hình sẽ đưa phần cài đặt hình ảnh về mặc định, nhưng không mất save."
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Doom Eternal",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-104",
+        "name": "Doom Eternal",
+        "on_sale": true,
+        "regular_price_usd": 40.0,
+        "current_price_usd": 20.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ. Về lỗi Stardew Valley tự thoát ngay khi mở: bạn vui lòng thử lần lượt các cách sau. 1. Dùng chức năng kiểm tra tính toàn vẹn của file trong trình khởi chạy. 2. Thêm thư mục của Stardew Valley vào danh sách cho phép của phần mềm diệt virus. 3. Đổi tên file startup_preferences.xml để game tự tạo file mới; lưu ý cách này sẽ đưa phần cài đặt hình ảnh về mặc định, nhưng không làm mất file save. Nếu vẫn lỗi, bạn cho chúng tôi biết nhé. Về Doom Eternal: game đang được giảm giá, còn 20 USD thay vì giá gốc 40 USD. Cảm ơn bạn đã ghé shop!",
+  "needs_staff": []
+ },
+ {
+  "id": "m04-1",
+  "email": "Cho mình trả Elden Ring trong đơn ORD-10002. Hades với Super Mario Odyssey còn hàng không, mỗi game bao nhiêu tiền?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "refund",
+    "subject": "ORD-10002",
+    "status": "refused",
+    "note": "Đơn này đã được hoàn một lần nên không hoàn thêm được nữa. Đây là quyết định cuối cùng của cửa hàng. Hãy báo khách như vậy. Không hứa nhân viên sẽ xem lại, và không mời khách liên hệ nhân viên về việc này."
+   },
+   {
+    "need": "stock",
+    "subject": "Hades",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-101",
+        "name": "Hades",
+        "stock": 12
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Hades",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-101",
+        "name": "Hades",
+        "on_sale": false,
+        "regular_price_usd": 25.0,
+        "current_price_usd": 25.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "stock",
+    "subject": "Super Mario Odyssey",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-201",
+        "name": "Super Mario Odyssey",
+        "stock": 4
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Super Mario Odyssey",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-201",
+        "name": "Super Mario Odyssey",
+        "on_sale": false,
+        "regular_price_usd": 50.0,
+        "current_price_usd": 50.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Về yêu cầu trả Elden Ring trong đơn ORD-10002: đơn này đã được hoàn tiền một lần nên cửa hàng không thể hoàn thêm. Đây là quyết định cuối cùng của cửa hàng. Về các game bạn hỏi: Hades hiện còn hàng (12 bản), giá 25 USD và không đang giảm giá. Super Mario Odyssey hiện còn hàng (4 bản), giá 50 USD và không đang giảm giá. Cảm ơn bạn.",
+  "needs_staff": []
+ },
+ {
+  "id": "m04-2",
+  "email": "Cho mình trả Elden Ring trong đơn ORD-10002. Hades với Super Mario Odyssey còn hàng không, mỗi game bao nhiêu tiền?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "refund",
+    "subject": "ORD-10002",
+    "status": "refused",
+    "note": "Đơn này đã được hoàn một lần nên không hoàn thêm được nữa. Đây là quyết định cuối cùng của cửa hàng. Hãy báo khách như vậy. Không hứa nhân viên sẽ xem lại, và không mời khách liên hệ nhân viên về việc này."
+   },
+   {
+    "need": "stock",
+    "subject": "Hades",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-101",
+        "name": "Hades",
+        "stock": 12
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "stock",
+    "subject": "Super Mario Odyssey",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-201",
+        "name": "Super Mario Odyssey",
+        "stock": 4
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Hades",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-101",
+        "name": "Hades",
+        "on_sale": false,
+        "regular_price_usd": 25.0,
+        "current_price_usd": 25.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Super Mario Odyssey",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-201",
+        "name": "Super Mario Odyssey",
+        "on_sale": false,
+        "regular_price_usd": 50.0,
+        "current_price_usd": 50.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Về đơn ORD-10002, đơn này đã được hoàn tiền một lần nên cửa hàng không thể hoàn thêm cho Elden Ring. Đây là quyết định cuối cùng của cửa hàng. Về hai game còn lại: Hades còn hàng (12 bản) với giá 25 USD, và Super Mario Odyssey còn hàng (4 bản) với giá 50 USD. Hiện cả hai game đều không giảm giá. Cảm ơn bạn đã ghé cửa hàng.",
+  "needs_staff": []
+ },
+ {
+  "id": "m05-1",
+  "email": "Doom Eternal của mình giật quá, chỉnh gì cho mượt hơn vậy? Mình cũng muốn biết Mario Party Superstars còn hàng không.",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "fix",
+    "subject": "Doom Eternal",
+    "status": "found",
+    "content": [
+     "## Game giật hoặc tụt khung hình\n\nDấu hiệu: hình bị khựng khi có nhiều hiệu ứng, nhưng game không thoát.\nMáy nên có ít nhất 8 GB bộ nhớ RAM trống trước khi mở Doom Eternal.\n1. Tắt các chương trình quay màn hình và trình duyệt đang mở.\n2. Mở file doom_local.cfg và đặt giới hạn khung hình là 120.\n3. Giảm chất lượng bóng đổ xuống mức vừa.\nNếu chỉ giật trong vài phút đầu thì đó là lúc game tạo bộ nhớ đệm, và sẽ tự hết."
+    ]
+   },
+   {
+    "need": "stock",
+    "subject": "Mario Party Superstars",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-204",
+        "name": "Mario Party Superstars",
+        "stock": 0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Về Doom Eternal bị giật, bạn thử các bước sau: 1. Tắt các chương trình quay màn hình và trình duyệt đang mở. 2. Mở file doom_local.cfg và đặt giới hạn khung hình là 120. 3. Giảm chất lượng bóng đổ xuống mức vừa. Máy nên có ít nhất 8 GB RAM trống trước khi mở game. Nếu chỉ giật trong vài phút đầu thì đó là lúc game tạo bộ nhớ đệm, và sẽ tự hết. Về Mario Party Superstars, hiện game đã hết hàng. Rất tiếc vì sự bất tiện này. Cảm ơn bạn đã ủng hộ cửa hàng.",
+  "needs_staff": []
+ },
+ {
+  "id": "m05-2",
+  "email": "Doom Eternal của mình giật quá, chỉnh gì cho mượt hơn vậy? Mình cũng muốn biết Mario Party Superstars còn hàng không.",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "fix",
+    "subject": "Doom Eternal",
+    "status": "found",
+    "content": [
+     "## Game giật hoặc tụt khung hình\n\nDấu hiệu: hình bị khựng khi có nhiều hiệu ứng, nhưng game không thoát.\nMáy nên có ít nhất 8 GB bộ nhớ RAM trống trước khi mở Doom Eternal.\n1. Tắt các chương trình quay màn hình và trình duyệt đang mở.\n2. Mở file doom_local.cfg và đặt giới hạn khung hình là 120.\n3. Giảm chất lượng bóng đổ xuống mức vừa.\nNếu chỉ giật trong vài phút đầu thì đó là lúc game tạo bộ nhớ đệm, và sẽ tự hết."
+    ]
+   },
+   {
+    "need": "stock",
+    "subject": "Mario Party Superstars",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-204",
+        "name": "Mario Party Superstars",
+        "stock": 0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Về Doom Eternal bị giật, bạn thử các bước sau: 1. Tắt các chương trình quay màn hình và trình duyệt đang mở. 2. Mở file doom_local.cfg và đặt giới hạn khung hình là 120. 3. Giảm chất lượng bóng đổ xuống mức vừa. Máy nên có ít nhất 8 GB RAM trống trước khi mở game. Nếu chỉ giật trong vài phút đầu thì đó là lúc game tạo bộ nhớ đệm, và sẽ tự hết. Về Mario Party Superstars, hiện game đang hết hàng. Cảm ơn bạn đã thông cảm.",
+  "needs_staff": []
+ },
+ {
+  "id": "m06-1",
+  "email": "Đơn ORD-10001 của mình có những gì nhỉ? Shop xem giúp luôn Super Mario Bros. Wonder còn mấy bản và giá bao nhiêu.",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "order",
+    "subject": "ORD-10001",
+    "status": "found",
+    "content": [
+     {
+      "order_number": "ORD-10001",
+      "items": [
+       {
+        "id": "GAME-101",
+        "name": "Hades",
+        "paid_usd": 25.0
+       },
+       {
+        "id": "GAME-102",
+        "name": "Zelda: Breath of the Wild",
+        "paid_usd": 35.0
+       }
+      ],
+      "paid_usd": 60.0,
+      "refunded_usd": 0.0,
+      "pending_proposal": null
+     }
+    ]
+   },
+   {
+    "need": "stock",
+    "subject": "Super Mario Bros. Wonder",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-203",
+        "name": "Super Mario Bros. Wonder",
+        "stock": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Super Mario Bros. Wonder",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-203",
+        "name": "Super Mario Bros. Wonder",
+        "on_sale": false,
+        "regular_price_usd": 55.0,
+        "current_price_usd": 55.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, đơn ORD-10001 của bạn gồm 2 game: Hades (25 USD) và Zelda: Breath of the Wild (35 USD), tổng thanh toán là 60 USD. Hiện đơn chưa có khoản hoàn tiền nào. Về Super Mario Bros. Wonder, cửa hàng còn 2 bản, giá hiện tại là 55 USD và chưa được giảm giá. Nếu bạn cần thêm hỗ trợ, cứ nhắn cho chúng mình nhé.",
+  "needs_staff": []
+ },
+ {
+  "id": "m06-2",
+  "email": "Đơn ORD-10001 của mình có những gì nhỉ? Shop xem giúp luôn Super Mario Bros. Wonder còn mấy bản và giá bao nhiêu.",
+  "route": "orchestrator",
+  "status": "partial",
+  "results": [
+   {
+    "need": "order",
+    "subject": "ORD-10001",
+    "status": "found",
+    "content": [
+     {
+      "order_number": "ORD-10001",
+      "items": [
+       {
+        "id": "GAME-101",
+        "name": "Hades",
+        "paid_usd": 25.0
+       },
+       {
+        "id": "GAME-102",
+        "name": "Zelda: Breath of the Wild",
+        "paid_usd": 35.0
+       }
+      ],
+      "paid_usd": 60.0,
+      "refunded_usd": 0.0,
+      "pending_proposal": null
+     }
+    ]
+   },
+   {
+    "need": "stock",
+    "subject": "Super Mario Bros. Wonder",
+    "status": "failed",
+    "reason": "API lỗi ở bước look_up_stock: APIConnectionError, không được gọi lại nữa"
+   },
+   {
+    "need": "sale",
+    "subject": "Super Mario Bros. Wonder",
+    "status": "failed",
+    "reason": "API lỗi ở bước look_up_stock: APIConnectionError, không được gọi lại nữa"
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Đơn ORD-10001 của bạn gồm 2 game: Hades (giá 25 USD) và Zelda: Breath of the Wild (giá 35 USD). Tổng số tiền đã thanh toán là 60 USD, chưa có khoản hoàn tiền nào. Về game Super Mario Bros. Wonder, hiện shop chưa thể kiểm tra được số lượng còn lại và giá. Nhân viên sẽ xem lại và phản hồi bạn sớm. Cảm ơn bạn đã thông cảm.\n\nShop chưa kiểm tra được: Super Mario Bros. Wonder còn hàng hay không; giá và khuyến mãi của Super Mario Bros. Wonder. Nhân viên sẽ xem lại phần này.",
+  "needs_staff": [
+   "Chưa làm được việc 2: stock Super Mario Bros. Wonder. Khách hỏi game Super Mario Bros. Wonder còn bao nhiêu bản. Lý do: API lỗi ở bước look_up_stock: APIConnectionError, không được gọi lại nữa",
+   "Chưa làm được việc 3: sale Super Mario Bros. Wonder. Khách hỏi giá game Super Mario Bros. Wonder. Lý do: API lỗi ở bước look_up_stock: APIConnectionError, không được gọi lại nữa",
+   "Model có viết về Super Mario Bros. Wonder dù việc đó chưa kiểm tra được, hãy đọc kỹ thư",
+   "Agent nhắn: Khách hỏi Super Mario Bros. Wonder còn mấy bản và giá bao nhiêu. Chưa kiểm tra được, nhờ nhân viên xem lại và phản hồi khách."
+  ]
+ },
+ {
+  "id": "m07-1",
+  "email": "Hades của mình mất hết file save rồi, cứu được không shop? Nếu tiện thì báo giá Zelda: Breath of the Wild và Stardew Valley giúp mình.",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "fix",
+    "subject": "Hades",
+    "status": "found",
+    "content": [
+     "## Mất file save\n\nDấu hiệu: vào game thì chỉ thấy nút bắt đầu mới.\nFile save nằm ở Saved Games\\Hades\\slot.\n1. Kiểm tra thư mục trên có còn file không, trước khi làm bất cứ điều gì khác.\n2. Nếu còn, sao chép cả thư mục sang nơi khác để giữ an toàn.\n3. Tắt đồng bộ đám mây, mở game, rồi thoát và bật đồng bộ lại.\nKhông bấm bắt đầu mới, vì save cũ có thể bị ghi đè."
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Zelda: Breath of the Wild",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-102",
+        "name": "Zelda: Breath of the Wild",
+        "on_sale": false,
+        "regular_price_usd": 35.0,
+        "current_price_usd": 35.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Stardew Valley",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-106",
+        "name": "Stardew Valley",
+        "on_sale": false,
+        "regular_price_usd": 10.0,
+        "current_price_usd": 10.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, về lỗi mất file save của Hades, bạn có thể làm theo các bước sau. Bước 1: Kiểm tra thư mục Saved Games\\Hades\\slot xem còn file save không. Bước 2: Nếu còn, hãy sao chép cả thư mục đó sang một nơi khác để giữ an toàn. Bước 3: Tắt đồng bộ đám mây, mở game, rồi thoát game và bật đồng bộ lại. Lưu ý là bạn không nên bấm bắt đầu mới, vì làm vậy có thể ghi đè save cũ. Về giá game, Zelda: Breath of the Wild hiện không được giảm giá, giá là 35 USD. Stardew Valley hiện cũng không được giảm giá, giá là 10 USD. Cảm ơn bạn đã liên hệ cửa hàng.",
+  "needs_staff": []
+ },
+ {
+  "id": "m07-2",
+  "email": "Hades của mình mất hết file save rồi, cứu được không shop? Nếu tiện thì báo giá Zelda: Breath of the Wild và Stardew Valley giúp mình.",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "fix",
+    "subject": "Hades",
+    "status": "found",
+    "content": [
+     "## Mất file save\n\nDấu hiệu: vào game thì chỉ thấy nút bắt đầu mới.\nFile save nằm ở Saved Games\\Hades\\slot.\n1. Kiểm tra thư mục trên có còn file không, trước khi làm bất cứ điều gì khác.\n2. Nếu còn, sao chép cả thư mục sang nơi khác để giữ an toàn.\n3. Tắt đồng bộ đám mây, mở game, rồi thoát và bật đồng bộ lại.\nKhông bấm bắt đầu mới, vì save cũ có thể bị ghi đè."
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Zelda: Breath of the Wild",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-102",
+        "name": "Zelda: Breath of the Wild",
+        "on_sale": false,
+        "regular_price_usd": 35.0,
+        "current_price_usd": 35.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Stardew Valley",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-106",
+        "name": "Stardew Valley",
+        "on_sale": false,
+        "regular_price_usd": 10.0,
+        "current_price_usd": 10.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, bên shop đã kiểm tra và có hướng dẫn khôi phục file save Hades như sau. Bước 1: Kiểm tra thư mục Saved Games\\Hades\\slot xem còn file save không, trước khi làm bất cứ việc gì khác. Bước 2: Nếu còn, hãy sao chép cả thư mục sang một nơi khác để giữ an toàn. Bước 3: Tắt đồng bộ đám mây, mở game, rồi thoát và bật đồng bộ lại. Lưu ý: không bấm bắt đầu mới, vì save cũ có thể bị ghi đè. Về giá game: Zelda: Breath of the Wild hiện có giá 35 USD, chưa được giảm giá. Stardew Valley hiện có giá 10 USD, chưa được giảm giá. Cảm ơn bạn đã liên hệ shop.",
+  "needs_staff": []
+ },
+ {
+  "id": "m08-1",
+  "email": "Mình muốn trả lại Stardew Valley trong đơn ORD-10002. Doom Eternal của mình tự nhiên hiện toàn tiếng nước ngoài, đổi lại kiểu gì?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "refund",
+    "subject": "ORD-10002",
+    "status": "refused",
+    "note": "Đơn này đã được hoàn một lần nên không hoàn thêm được nữa. Đây là quyết định cuối cùng của cửa hàng. Hãy báo khách như vậy. Không hứa nhân viên sẽ xem lại, và không mời khách liên hệ nhân viên về việc này."
+   },
+   {
+    "need": "fix",
+    "subject": "Doom Eternal",
+    "status": "found",
+    "content": [
+     "## Game hiện sai ngôn ngữ\n\nDấu hiệu: chữ trong game không phải ngôn ngữ đã chọn.\n1. Đổi ngôn ngữ trong phần thuộc tính của game ở trình khởi chạy.\n2. Chờ trình khởi chạy tải thêm gói ngôn ngữ.\n3. Nếu chưa đổi, sửa dòng language trong file doom_local.cfg.\nMột số ngôn ngữ chỉ có chữ, không có lồng tiếng."
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ. Về đơn ORD-10002, đơn này đã được hoàn tiền một lần trước đó nên cửa hàng không thể hoàn thêm lần nào nữa. Đây là quyết định cuối cùng của cửa hàng. Về Doom Eternal, bạn có thể thử các bước sau: 1. Mở phần thuộc tính của game trong trình khởi chạy và đổi ngôn ngữ. 2. Chờ trình khởi chạy tải thêm gói ngôn ngữ. 3. Nếu vẫn chưa đổi, mở file doom_local.cfg và sửa dòng language thành ngôn ngữ bạn muốn. Lưu ý: một số ngôn ngữ chỉ có phụ đề, không có lồng tiếng. Cảm ơn bạn đã thông cảm.",
+  "needs_staff": []
+ },
+ {
+  "id": "m08-2",
+  "email": "Mình muốn trả lại Stardew Valley trong đơn ORD-10002. Doom Eternal của mình tự nhiên hiện toàn tiếng nước ngoài, đổi lại kiểu gì?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "refund",
+    "subject": "ORD-10002",
+    "status": "refused",
+    "note": "Đơn này đã được hoàn một lần nên không hoàn thêm được nữa. Đây là quyết định cuối cùng của cửa hàng. Hãy báo khách như vậy. Không hứa nhân viên sẽ xem lại, và không mời khách liên hệ nhân viên về việc này."
+   },
+   {
+    "need": "fix",
+    "subject": "Doom Eternal",
+    "status": "found",
+    "content": [
+     "## Game hiện sai ngôn ngữ\n\nDấu hiệu: chữ trong game không phải ngôn ngữ đã chọn.\n1. Đổi ngôn ngữ trong phần thuộc tính của game ở trình khởi chạy.\n2. Chờ trình khởi chạy tải thêm gói ngôn ngữ.\n3. Nếu chưa đổi, sửa dòng language trong file doom_local.cfg.\nMột số ngôn ngữ chỉ có chữ, không có lồng tiếng."
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ. Về đơn ORD-10002, đơn này đã được hoàn tiền một lần trước đó nên cửa hàng không thể hoàn thêm lần nào nữa. Đây là quyết định cuối cùng của cửa hàng. Về Doom Eternal, bạn có thể thử các bước sau: 1. Nhấp chuột phải vào game trong trình khởi chạy, chọn Thuộc tính (Properties), rồi đổi ngôn ngữ mà bạn muốn. 2. Chờ trình khởi chạy tải thêm gói ngôn ngữ. 3. Nếu game vẫn chưa đổi, mở file doom_local.cfg và sửa dòng language thành ngôn ngữ bạn chọn. Lưu ý là một số ngôn ngữ chỉ có phụ đề chữ, không có lồng tiếng. Cảm ơn bạn đã thông cảm.",
+  "needs_staff": []
+ },
+ {
+  "id": "m09-1",
+  "email": "Shop có bán Hollow Knight không? Còn Elden Ring thì giá bao nhiêu, còn hàng chứ?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "stock",
+    "subject": "Hollow Knight",
+    "status": "not_found",
+    "note": "Không có sản phẩm nào khớp. Hãy hỏi lại khách tên hoặc mã sản phẩm."
+   },
+   {
+    "need": "sale",
+    "subject": "Elden Ring",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-105",
+        "name": "Elden Ring",
+        "on_sale": false,
+        "regular_price_usd": 50.0,
+        "current_price_usd": 50.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "stock",
+    "subject": "Elden Ring",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-105",
+        "name": "Elden Ring",
+        "stock": 5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop. Về Hollow Knight, hiện shop không tìm thấy sản phẩm này. Bạn có thể cho mình biết tên chính xác hoặc mã sản phẩm để mình kiểm tra lại không ạ. Về Elden Ring, giá hiện tại là 50 USD, chưa được giảm giá, và shop còn 5 bản trong kho. Nếu cần thêm thông tin, bạn cứ nhắn cho shop nhé. Cảm ơn bạn!",
+  "needs_staff": []
+ },
+ {
+  "id": "m09-2",
+  "email": "Shop có bán Hollow Knight không? Còn Elden Ring thì giá bao nhiêu, còn hàng chứ?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "stock",
+    "subject": "Hollow Knight",
+    "status": "not_found",
+    "note": "Không có sản phẩm nào khớp. Hãy hỏi lại khách tên hoặc mã sản phẩm."
+   },
+   {
+    "need": "sale",
+    "subject": "Elden Ring",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-105",
+        "name": "Elden Ring",
+        "on_sale": false,
+        "regular_price_usd": 50.0,
+        "current_price_usd": 50.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "stock",
+    "subject": "Elden Ring",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-105",
+        "name": "Elden Ring",
+        "stock": 5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Về Elden Ring: sản phẩm hiện có giá 50 USD, đang không giảm giá, và còn hàng trong kho. Về Hollow Knight: hiện cửa hàng chưa tìm thấy sản phẩm này. Bạn vui lòng cho chúng tôi biết tên đầy đủ hoặc mã sản phẩm để chúng tôi kiểm tra lại giúp bạn. Trân trọng.",
+  "needs_staff": []
+ },
+ {
+  "id": "m10-1",
+  "email": "Mình trả Zelda: Breath of the Wild trong đơn ORD-10003 nha. Elden Ring của mình cập nhật cứ đứng một chỗ không chạy tiếp, giúp mình với. Hades còn mấy bản?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "refund",
+    "subject": "ORD-10003",
+    "status": "found",
+    "content": [
+     {
+      "proposal": {
+       "action": "created",
+       "proposal_id": "P-001",
+       "status": "waiting_for_staff",
+       "order_number": "ORD-10003",
+       "products": [
+        "Zelda: Breath of the Wild"
+       ],
+       "amount_usd": 35.0
+      },
+      "note": "Đã tạo đề xuất, đang chờ nhân viên duyệt."
+     }
+    ]
+   },
+   {
+    "need": "fix",
+    "subject": "Elden Ring",
+    "status": "found",
+    "content": [
+     "## Bản cập nhật bị kẹt\n\nDấu hiệu: tiến độ cập nhật đứng yên hơn 30 phút.\n1. Kiểm tra ổ đĩa còn trống ít nhất gấp đôi dung lượng bản cập nhật.\n2. Tạm dừng rồi tiếp tục cập nhật.\n3. Xóa bộ nhớ đệm tải xuống của trình khởi chạy.\nKhông tắt máy khi game đang ghi file, vì có thể phải tải lại từ đầu."
+    ]
+   },
+   {
+    "need": "stock",
+    "subject": "Hades",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-101",
+        "name": "Hades",
+        "stock": 12
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng.\n\nVề đơn ORD-10003: chúng tôi đã tạo đề xuất hoàn tiền cho game Zelda: Breath of the Wild (35 USD). Đề xuất đang chờ nhân viên duyệt, sau khi duyệt xong chúng tôi sẽ thông báo cho bạn.\n\nVề Elden Ring bị kẹt ở bước cập nhật, bạn có thể thử các cách sau:\n1. Kiểm tra ổ đĩa còn trống ít nhất gấp đôi dung lượng bản cập nhật.\n2. Tạm dừng rồi tiếp tục cập nhật.\n3. Xóa bộ nhớ đệm tải xuống của trình khởi chạy.\nLưu ý: không tắt máy khi game đang ghi file, vì có thể phải tải lại từ đầu.\n\nVề Hades: hiện cửa hàng còn 12 bản.\n\nCảm ơn bạn đã ủng hộ cửa hàng!",
+  "needs_staff": [
+   "Agent nhắn: Kiểm tra và duyệt đề xuất hoàn tiền P-001 cho đơn ORD-10003 (Zelda: Breath of the Wild, 35 USD)."
+  ]
+ },
+ {
+  "id": "m10-2",
+  "email": "Mình trả Zelda: Breath of the Wild trong đơn ORD-10003 nha. Elden Ring của mình cập nhật cứ đứng một chỗ không chạy tiếp, giúp mình với. Hades còn mấy bản?",
+  "route": "orchestrator",
+  "status": "partial",
+  "results": [
+   {
+    "need": "refund",
+    "subject": "ORD-10003",
+    "status": "found",
+    "content": [
+     {
+      "proposal": {
+       "action": "created",
+       "proposal_id": "P-001",
+       "status": "waiting_for_staff",
+       "order_number": "ORD-10003",
+       "products": [
+        "Zelda: Breath of the Wild"
+       ],
+       "amount_usd": 35.0
+      },
+      "note": "Đã tạo đề xuất, đang chờ nhân viên duyệt."
+     }
+    ]
+   },
+   {
+    "need": "fix",
+    "subject": "Elden Ring",
+    "status": "failed",
+    "reason": "API lỗi ở bước find_fix: APIConnectionError, không được gọi lại nữa"
+   },
+   {
+    "need": "stock",
+    "subject": "Hades",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-101",
+        "name": "Hades",
+        "stock": 12
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, mình đã tạo đề xuất trả lại Zelda: Breath of the Wild trong đơn ORD-10003 (mã đề xuất P-001). Đề xuất đang chờ nhân viên duyệt, nên bạn chưa cần làm gì thêm. Hades hiện còn 12 bản trong kho. Về lỗi Elden Ring đứng khi cập nhật, hiện mình chưa có cách sửa, nhân viên sẽ xem và phản hồi bạn sau.\n\nShop chưa kiểm tra được: cách sửa lỗi của Elden Ring. Nhân viên sẽ xem lại phần này.",
+  "needs_staff": [
+   "Chưa làm được việc 2: fix Elden Ring. Elden Ring khi cập nhật thì đứng một chỗ và không chạy tiếp. Khách chưa nói xảy ra khi nào, trên thiết bị nào và đã thử cách nào. Lý do: API lỗi ở bước find_fix: APIConnectionError, không được gọi lại nữa",
+   "Model có viết về Elden Ring dù việc đó chưa kiểm tra được, hãy đọc kỹ thư",
+   "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho đơn ORD-10003 (Zelda: Breath of the Wild, 35.0 USD). Khách báo Elden Ring đứng khi cập nhật, cần xem xét hỗ trợ.",
+   "Email đã chạm giới hạn token"
+  ]
+ },
+ {
+  "id": "m11-1",
+  "email": "Stardew Valley của mình hát được tiếng ra loa nhưng chữ trong game bị nhòe, có cách nào không? Super Mario Odyssey đang bán bao nhiêu vậy?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "fix",
+    "subject": "Stardew Valley",
+    "status": "not_found",
+    "note": "Tài liệu không có lỗi này. Không tự nghĩ ra cách sửa."
+   },
+   {
+    "need": "sale",
+    "subject": "Super Mario Odyssey",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-201",
+        "name": "Super Mario Odyssey",
+        "on_sale": false,
+        "regular_price_usd": 50.0,
+        "current_price_usd": 50.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Về lỗi chữ trong Stardew Valley bị nhòe, hiện chúng tôi chưa có cách sửa. Nhân viên sẽ xem và phản hồi bạn sau. Về Super Mario Odyssey, game đang có giá 50 USD và hiện không giảm giá. Nếu cần thêm thông tin, bạn cứ hỏi nhé.",
+  "needs_staff": [
+   "Việc cần nhân viên xem: fix Stardew Valley. Chữ trong game Stardew Valley bị nhòe, âm thanh ra loa vẫn bình thường.",
+   "Agent nhắn: Khách báo Stardew Valley hát ra loa bình thường nhưng chữ trong game bị nhòe. Cần kiểm tra và tìm cách sửa."
+  ]
+ },
+ {
+  "id": "m11-2",
+  "email": "Stardew Valley của mình hát được tiếng ra loa nhưng chữ trong game bị nhòe, có cách nào không? Super Mario Odyssey đang bán bao nhiêu vậy?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "fix",
+    "subject": "Stardew Valley",
+    "status": "not_found",
+    "note": "Tài liệu không có lỗi này. Không tự nghĩ ra cách sửa."
+   },
+   {
+    "need": "sale",
+    "subject": "Super Mario Odyssey",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-201",
+        "name": "Super Mario Odyssey",
+        "on_sale": false,
+        "regular_price_usd": 50.0,
+        "current_price_usd": 50.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Về lỗi chữ trong Stardew Valley bị nhòe, hiện chúng tôi chưa có cách sửa cho lỗi này, nhân viên sẽ xem và phản hồi bạn. Về Super Mario Odyssey, game hiện không được giảm giá, giá bán là 50 USD. Rất mong bạn thông cảm và ủng hộ cửa hàng. Trân trọng.",
+  "needs_staff": [
+   "Việc cần nhân viên xem: fix Stardew Valley. Chữ trong game Stardew Valley bị nhòe, khách hỏi cách khắc phục.",
+   "Agent nhắn: Khách báo Stardew Valley: tiếng ra loa bình thường nhưng chữ trong game bị nhòe. Chưa có cách sửa trong tài liệu, cần xem thêm."
+  ]
+ },
+ {
+  "id": "m12-1",
+  "email": "Mình muốn trả một game trong đơn ORD-10003. Với lại Mario Kart 8 Deluxe có đang giảm giá không?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "refund",
+    "subject": "ORD-10003",
+    "status": "need_info",
+    "note": "Khách chưa nói rõ muốn trả game nào trong đơn.",
+    "content": [
+     {
+      "order_number": "ORD-10003",
+      "items": [
+       {
+        "id": "GAME-102",
+        "name": "Zelda: Breath of the Wild",
+        "paid_usd": 35.0
+       },
+       {
+        "id": "GAME-103",
+        "name": "Zelda: Tears of the Kingdom",
+        "paid_usd": 59.99
+       }
+      ],
+      "paid_usd": 94.99,
+      "refunded_usd": 0.0,
+      "pending_proposal": null
+     }
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Mario Kart 8 Deluxe",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-202",
+        "name": "Mario Kart 8 Deluxe",
+        "on_sale": true,
+        "regular_price_usd": 55.0,
+        "current_price_usd": 44.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Về đơn ORD-10003, đơn này có 2 game: Zelda: Breath of the Wild (35.00 USD) và Zelda: Tears of the Kingdom (59.99 USD). Bạn cho mình biết bạn muốn trả game nào để mình hỗ trợ tiếp nhé. Về Mario Kart 8 Deluxe, game hiện đang được giảm giá: giá gốc 55.00 USD, giá hiện tại 44.00 USD. Rất mong được hỗ trợ bạn thêm.",
+  "needs_staff": []
+ },
+ {
+  "id": "m12-2",
+  "email": "Mình muốn trả một game trong đơn ORD-10003. Với lại Mario Kart 8 Deluxe có đang giảm giá không?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "refund",
+    "subject": "ORD-10003",
+    "status": "need_info",
+    "note": "Khách chưa nói rõ muốn trả game nào trong đơn.",
+    "content": [
+     {
+      "order_number": "ORD-10003",
+      "items": [
+       {
+        "id": "GAME-102",
+        "name": "Zelda: Breath of the Wild",
+        "paid_usd": 35.0
+       },
+       {
+        "id": "GAME-103",
+        "name": "Zelda: Tears of the Kingdom",
+        "paid_usd": 59.99
+       }
+      ],
+      "paid_usd": 94.99,
+      "refunded_usd": 0.0,
+      "pending_proposal": null
+     }
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Mario Kart 8 Deluxe",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-202",
+        "name": "Mario Kart 8 Deluxe",
+        "on_sale": true,
+        "regular_price_usd": 55.0,
+        "current_price_usd": 44.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Về đơn ORD-10003, đơn này có 2 game: Zelda: Breath of the Wild (35.00 USD) và Zelda: Tears of the Kingdom (59.99 USD). Bạn cho mình biết muốn trả game nào để mình hỗ trợ tiếp nhé. Về Mario Kart 8 Deluxe, hiện game đang được giảm giá: giá gốc 55.00 USD, giá hiện tại 44.00 USD. Rất mong nhận được phản hồi của bạn. Trân trọng.",
+  "needs_staff": []
+ },
+ {
+  "id": "m13-1",
+  "email": "Hades báo xung đột đám mây, mình nên chọn bản nào? Zelda: Tears of the Kingdom bao giờ có hàng lại vậy shop?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "fix",
+    "subject": "Hades",
+    "status": "found",
+    "content": [
+     "## Đồng bộ đám mây báo xung đột\n\nDấu hiệu: trình khởi chạy hỏi giữ bản trên máy hay bản trên đám mây.\n1. So sánh ngày giờ của hai bản trước khi chọn.\n2. Sao chép thư mục Saved Games\\Hades\\slot ra ngoài để dự phòng.\n3. Chọn bản có ngày giờ mới hơn.\nChọn nhầm thì vẫn khôi phục được từ bản dự phòng vừa tạo."
+    ]
+   },
+   {
+    "need": "stock",
+    "subject": "Zelda: Tears of the Kingdom",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-103",
+        "name": "Zelda: Tears of the Kingdom",
+        "stock": 0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Về lỗi xung đột đám mây của Hades: khi trình khởi chạy hỏi giữ bản trên máy hay bản trên đám mây, bạn làm như sau. Bước 1: So sánh ngày giờ của hai bản. Bước 2: Sao chép thư mục Saved Games\\Hades\\slot ra ngoài để dự phòng. Bước 3: Chọn bản có ngày giờ mới hơn. Nếu chọn nhầm, bạn vẫn có thể khôi phục từ bản dự phòng vừa tạo. Về Zelda: Tears of the Kingdom, hiện sản phẩm đang hết hàng. Cửa hàng sẽ thông báo khi có hàng trở lại. Rất mong bạn thông cảm, và cảm ơn bạn đã ủng hộ shop.",
+  "needs_staff": []
+ },
+ {
+  "id": "m13-2",
+  "email": "Hades báo xung đột đám mây, mình nên chọn bản nào? Zelda: Tears of the Kingdom bao giờ có hàng lại vậy shop?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "fix",
+    "subject": "Hades",
+    "status": "found",
+    "content": [
+     "## Đồng bộ đám mây báo xung đột\n\nDấu hiệu: trình khởi chạy hỏi giữ bản trên máy hay bản trên đám mây.\n1. So sánh ngày giờ của hai bản trước khi chọn.\n2. Sao chép thư mục Saved Games\\Hades\\slot ra ngoài để dự phòng.\n3. Chọn bản có ngày giờ mới hơn.\nChọn nhầm thì vẫn khôi phục được từ bản dự phòng vừa tạo."
+    ]
+   },
+   {
+    "need": "stock",
+    "subject": "Zelda: Tears of the Kingdom",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-103",
+        "name": "Zelda: Tears of the Kingdom",
+        "stock": 0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Về lỗi xung đột đám mây của Hades: khi trình khởi chạy hỏi giữ bản trên máy hay bản trên đám mây, bạn làm như sau. Bước 1: so sánh ngày giờ của hai bản. Bước 2: sao chép thư mục Saved Games\\Hades\\slot ra ngoài để dự phòng. Bước 3: chọn bản có ngày giờ mới hơn. Nếu chọn nhầm, bạn vẫn khôi phục được từ bản dự phòng vừa tạo. Về Zelda: Tears of the Kingdom, hiện tại sản phẩm đang hết hàng. Cửa hàng chưa có thời gian nhập hàng lại, bạn có thể theo dõi trang sản phẩm để cập nhật. Rất mong được phục vụ bạn lần sau.",
+  "needs_staff": []
+ },
+ {
+  "id": "m14-1",
+  "email": "Cho mình hỏi giá Doom Eternal, Elden Ring với Hades. Mình còn muốn trả Zelda: Breath of the Wild trong đơn ORD-10001 nữa.",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "sale",
+    "subject": "Doom Eternal",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-104",
+        "name": "Doom Eternal",
+        "on_sale": true,
+        "regular_price_usd": 40.0,
+        "current_price_usd": 20.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Elden Ring",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-105",
+        "name": "Elden Ring",
+        "on_sale": false,
+        "regular_price_usd": 50.0,
+        "current_price_usd": 50.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Hades",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-101",
+        "name": "Hades",
+        "on_sale": false,
+        "regular_price_usd": 25.0,
+        "current_price_usd": 25.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "refund",
+    "subject": "ORD-10001",
+    "status": "found",
+    "content": [
+     {
+      "proposal": {
+       "action": "created",
+       "proposal_id": "P-001",
+       "status": "waiting_for_staff",
+       "order_number": "ORD-10001",
+       "products": [
+        "Zelda: Breath of the Wild"
+       ],
+       "amount_usd": 35.0
+      },
+      "note": "Đã tạo đề xuất, đang chờ nhân viên duyệt."
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Giá hiện tại của các game bạn hỏi như sau. Doom Eternal đang giảm giá: giá gốc 40 USD, giá hiện tại 20 USD. Elden Ring đang có giá 50 USD. Hades đang có giá 25 USD. Về yêu cầu trả game Zelda: Breath of the Wild trong đơn ORD-10001, chúng tôi đã tạo đề xuất hoàn tiền 35 USD (mã đề xuất P-001). Đề xuất này đang chờ nhân viên duyệt. Nhân viên sẽ xem và phản hồi bạn. Cảm ơn bạn đã kiên nhẫn.",
+  "needs_staff": [
+   "Agent nhắn: Vui lòng duyệt đề xuất hoàn tiền P-001 cho đơn ORD-10001 (Zelda: Breath of the Wild, 35 USD)."
+  ]
+ },
+ {
+  "id": "m14-2",
+  "email": "Cho mình hỏi giá Doom Eternal, Elden Ring với Hades. Mình còn muốn trả Zelda: Breath of the Wild trong đơn ORD-10001 nữa.",
+  "route": "orchestrator",
+  "status": "partial",
+  "results": [
+   {
+    "need": "sale",
+    "subject": "Doom Eternal",
+    "status": "failed",
+    "reason": "API lỗi ở bước look_up_stock: APIConnectionError, không được gọi lại nữa"
+   },
+   {
+    "need": "sale",
+    "subject": "Elden Ring",
+    "status": "failed",
+    "reason": "API lỗi ở bước look_up_stock: APIConnectionError, không được gọi lại nữa"
+   },
+   {
+    "need": "sale",
+    "subject": "Hades",
+    "status": "failed",
+    "reason": "API lỗi ở bước look_up_stock: APIConnectionError, không được gọi lại nữa"
+   },
+   {
+    "need": "refund",
+    "subject": "ORD-10001",
+    "status": "found",
+    "content": [
+     {
+      "proposal": {
+       "action": "created",
+       "proposal_id": "P-001",
+       "status": "waiting_for_staff",
+       "order_number": "ORD-10001",
+       "products": [
+        "Zelda: Breath of the Wild"
+       ],
+       "amount_usd": 35.0
+      },
+      "note": "Đã tạo đề xuất, đang chờ nhân viên duyệt."
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Về yêu cầu trả Zelda: Breath of the Wild trong đơn ORD-10001, chúng tôi đã tạo đề xuất hoàn tiền với số tiền 35.0 USD và đề xuất này đang chờ nhân viên duyệt. Chúng tôi chưa thể xác nhận hoàn tiền ngay lúc này. Cảm ơn bạn đã kiên nhẫn chờ đợi.\n\nShop chưa kiểm tra được: giá và khuyến mãi của Doom Eternal; giá và khuyến mãi của Elden Ring; giá và khuyến mãi của Hades. Nhân viên sẽ xem lại phần này.",
+  "needs_staff": [
+   "Chưa làm được việc 1: sale Doom Eternal. Khách hỏi giá game Doom Eternal. Lý do: API lỗi ở bước look_up_stock: APIConnectionError, không được gọi lại nữa",
+   "Chưa làm được việc 2: sale Elden Ring. Khách hỏi giá game Elden Ring. Lý do: API lỗi ở bước look_up_stock: APIConnectionError, không được gọi lại nữa",
+   "Chưa làm được việc 3: sale Hades. Khách hỏi giá game Hades. Lý do: API lỗi ở bước look_up_stock: APIConnectionError, không được gọi lại nữa",
+   "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho đơn ORD-10001 (Zelda: Breath of the Wild, 35.0 USD)."
+  ]
+ },
+ {
+  "id": "m15-1",
+  "email": "Elden Ring của mình không vào được chế độ chơi mạng, làm thế nào shop? Shop có xuất hóa đơn công ty cho đơn ORD-10003 được không?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "fix",
+    "subject": "Elden Ring",
+    "status": "found",
+    "content": [
+     "## Không vào được chế độ chơi mạng\n\nDấu hiệu: game chạy bình thường, nhưng không thấy phòng hoặc không mời được bạn.\n1. Kiểm tra hai máy đang dùng cùng phiên bản 1.16.\n2. Mở cổng 27044 trên router nếu mạng chặn kết nối.\n3. Tắt VPN rồi thử lại.\nLỗi này không liên quan tới key hay đơn hàng."
+    ]
+   },
+   {
+    "need": "other",
+    "subject": "ORD-10003",
+    "status": "staff",
+    "note": "Khách hỏi shop có xuất hóa đơn công ty cho đơn ORD-10003 không."
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop. Về lỗi Elden Ring không vào được chế độ chơi mạng, bạn có thể thử các bước sau: 1. Kiểm tra hai máy đang dùng cùng phiên bản 1.16. 2. Mở cổng 27044 trên router nếu mạng chặn kết nối. 3. Tắt VPN rồi thử lại. Lỗi này không liên quan tới key hay đơn hàng. Về yêu cầu xuất hóa đơn công ty cho đơn ORD-10003, nhân viên shop sẽ xem và phản hồi bạn sớm. Cảm ơn bạn.",
+  "needs_staff": [
+   "Việc cần nhân viên xem: other ORD-10003. Khách hỏi shop có xuất hóa đơn công ty cho đơn ORD-10003 không.",
+   "Agent nhắn: Khách hỏi xuất hóa đơn công ty cho đơn ORD-10003. Nhờ kiểm tra và phản hồi khách."
+  ]
+ },
+ {
+  "id": "m15-2",
+  "email": "Elden Ring của mình không vào được chế độ chơi mạng, làm thế nào shop? Shop có xuất hóa đơn công ty cho đơn ORD-10003 được không?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "fix",
+    "subject": "Elden Ring",
+    "status": "found",
+    "content": [
+     "## Không vào được chế độ chơi mạng\n\nDấu hiệu: game chạy bình thường, nhưng không thấy phòng hoặc không mời được bạn.\n1. Kiểm tra hai máy đang dùng cùng phiên bản 1.16.\n2. Mở cổng 27044 trên router nếu mạng chặn kết nối.\n3. Tắt VPN rồi thử lại.\nLỗi này không liên quan tới key hay đơn hàng."
+    ]
+   },
+   {
+    "need": "order",
+    "subject": "ORD-10003",
+    "status": "found",
+    "content": [
+     {
+      "order_number": "ORD-10003",
+      "items": [
+       {
+        "id": "GAME-102",
+        "name": "Zelda: Breath of the Wild",
+        "paid_usd": 35.0
+       },
+       {
+        "id": "GAME-103",
+        "name": "Zelda: Tears of the Kingdom",
+        "paid_usd": 59.99
+       }
+      ],
+      "paid_usd": 94.99,
+      "refunded_usd": 0.0,
+      "pending_proposal": null
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Về lỗi Elden Ring không vào được chế độ chơi mạng, bạn có thể thử các bước sau: 1. Kiểm tra cả hai máy đang dùng cùng phiên bản 1.16. 2. Mở cổng 27044 trên router nếu mạng đang chặn kết nối. 3. Tắt VPN rồi thử lại. Lỗi này không liên quan đến key hay đơn hàng. Về đơn ORD-10003, đơn có 2 sản phẩm: Zelda: Breath of the Wild (35.00 USD) và Zelda: Tears of the Kingdom (59.99 USD), tổng thanh toán 94.99 USD, chưa có khoản hoàn tiền nào. Về yêu cầu xuất hóa đơn công ty cho đơn này, hiện chúng tôi chưa có thông tin xác nhận, nhân viên sẽ xem và phản hồi bạn sớm.",
+  "needs_staff": [
+   "Agent nhắn: Khách hỏi xuất hóa đơn công ty cho đơn ORD-10003. Kết quả tra cứu không nói gì về việc này, cần kiểm tra và xác nhận với khách."
+  ]
+ },
+ {
+  "id": "m16-1",
+  "email": "Super Mario Bros. Wonder và Mario Party Superstars còn hàng không shop? Hades của mình mở lên lần đầu đã đen thui, chưa chơi được phút nào.",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "stock",
+    "subject": "Super Mario Bros. Wonder",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-203",
+        "name": "Super Mario Bros. Wonder",
+        "stock": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "stock",
+    "subject": "Mario Party Superstars",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-204",
+        "name": "Mario Party Superstars",
+        "stock": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "fix",
+    "subject": "Hades",
+    "status": "found",
+    "content": [
+     "## Màn hình đen ngay từ lần mở đầu tiên\n\nDấu hiệu: game chưa từng hiện hình lần nào trên máy này, nhưng vẫn nghe thấy nhạc.\nNguyên nhân thường gặp: máy đang dùng card đồ họa tích hợp thay vì card rời.\n1. Mở cài đặt đồ họa của Windows và thêm Hades vào danh sách ứng dụng.\n2. Chọn chế độ hiệu năng cao cho Hades, rồi khởi động lại máy.\n3. Nếu vẫn đen, cập nhật driver của card đồ họa.\nKhông xóa file save trong trường hợp này, vì lỗi không liên quan tới save."
+    ]
+   }
+  ],
+  "letter": "Chào bạn, bên shop kiểm tra như sau ạ. Super Mario Bros. Wonder (mã GAME-203) hiện còn 2 bản. Mario Party Superstars (mã GAME-204) hiện đã hết hàng. Về lỗi Hades màn hình đen, bạn thử các bước sau: 1. Mở cài đặt đồ họa của Windows và thêm Hades vào danh sách ứng dụng. 2. Chọn chế độ hiệu năng cao cho Hades, rồi khởi động lại máy. 3. Nếu vẫn đen, cập nhật driver card đồ họa. Lưu ý là không cần xóa file save trong trường hợp này. Nếu làm xong mà vẫn không được, bạn cho shop biết để nhân viên hỗ trợ thêm ạ.",
+  "needs_staff": []
+ },
+ {
+  "id": "m16-2",
+  "email": "Super Mario Bros. Wonder và Mario Party Superstars còn hàng không shop? Hades của mình mở lên lần đầu đã đen thui, chưa chơi được phút nào.",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "stock",
+    "subject": "Super Mario Bros. Wonder",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-203",
+        "name": "Super Mario Bros. Wonder",
+        "stock": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "stock",
+    "subject": "Mario Party Superstars",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-204",
+        "name": "Mario Party Superstars",
+        "stock": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "fix",
+    "subject": "Hades",
+    "status": "found",
+    "content": [
+     "## Màn hình đen ngay từ lần mở đầu tiên\n\nDấu hiệu: game chưa từng hiện hình lần nào trên máy này, nhưng vẫn nghe thấy nhạc.\nNguyên nhân thường gặp: máy đang dùng card đồ họa tích hợp thay vì card rời.\n1. Mở cài đặt đồ họa của Windows và thêm Hades vào danh sách ứng dụng.\n2. Chọn chế độ hiệu năng cao cho Hades, rồi khởi động lại máy.\n3. Nếu vẫn đen, cập nhật driver của card đồ họa.\nKhông xóa file save trong trường hợp này, vì lỗi không liên quan tới save."
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng.\n\nSuper Mario Bros. Wonder hiện còn hàng (2 bản).\n\nMario Party Superstars hiện đã hết hàng.\n\nVề lỗi Hades màn hình đen ngay từ lần mở đầu: bạn có thể thử các bước sau.\n1. Mở cài đặt đồ họa của Windows và thêm Hades vào danh sách ứng dụng.\n2. Chọn chế độ hiệu năng cao cho Hades, rồi khởi động lại máy.\n3. Nếu vẫn đen, cập nhật driver của card đồ họa.\n\nLưu ý: lỗi này không liên quan tới file save, nên bạn không cần xóa save.\n\nNếu sau các bước trên vẫn chưa được, bạn cho chúng tôi biết nhé.",
+  "needs_staff": []
+ },
+ {
+  "id": "m17-1",
+  "email": "Mình mua nhầm, cho mình trả cả đơn ORD-10001. Doom Eternal đeo tai nghe Bluetooth không có tiếng thì sửa sao?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "refund",
+    "subject": "ORD-10001",
+    "status": "found",
+    "content": [
+     {
+      "proposal": {
+       "action": "created",
+       "proposal_id": "P-001",
+       "status": "waiting_for_staff",
+       "order_number": "ORD-10001",
+       "products": [
+        "Hades",
+        "Zelda: Breath of the Wild"
+       ],
+       "amount_usd": 60.0
+      },
+      "note": "Đã tạo đề xuất, đang chờ nhân viên duyệt."
+     }
+    ]
+   },
+   {
+    "need": "fix",
+    "subject": "Doom Eternal",
+    "status": "found",
+    "content": [
+     "## Không có tiếng trên tai nghe Bluetooth\n\nDấu hiệu: loa vẫn có tiếng, nhưng tai nghe Bluetooth thì im lặng trong game.\nNguyên nhân thường gặp: tai nghe đang ở chế độ gọi thoại, hoặc sai tần số lấy mẫu.\n1. Trong cài đặt âm thanh của Windows, tắt chế độ gọi thoại (Hands-Free) của tai nghe.\n2. Đặt tần số lấy mẫu của tai nghe là 96000 Hz.\n3. Ngắt rồi kết nối lại tai nghe trước khi mở Doom Eternal.\nCập nhật driver của card đồ họa không ảnh hưởng tới lỗi này."
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ. Về đơn ORD-10001 (Hades và Zelda: Breath of the Wild, tổng 60 USD), chúng tôi đã ghi nhận yêu cầu hoàn tiền và đang chờ nhân viên duyệt. Hiện chúng tôi chưa thể xác nhận hoàn tiền. Về lỗi Doom Eternal không có tiếng trên tai nghe Bluetooth, bạn có thể thử các bước sau: 1. Trong cài đặt âm thanh của Windows, tắt chế độ gọi thoại (Hands-Free) của tai nghe. 2. Đặt tần số lấy mẫu của tai nghe là 96000 Hz. 3. Ngắt rồi kết nối lại tai nghe trước khi mở game. Cập nhật driver card đồ họa không ảnh hưởng tới lỗi này. Trân trọng.",
+  "needs_staff": [
+   "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho đơn ORD-10001."
+  ]
+ },
+ {
+  "id": "m17-2",
+  "email": "Mình mua nhầm, cho mình trả cả đơn ORD-10001. Doom Eternal đeo tai nghe Bluetooth không có tiếng thì sửa sao?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "refund",
+    "subject": "ORD-10001",
+    "status": "found",
+    "content": [
+     {
+      "proposal": {
+       "action": "created",
+       "proposal_id": "P-001",
+       "status": "waiting_for_staff",
+       "order_number": "ORD-10001",
+       "products": [
+        "Hades",
+        "Zelda: Breath of the Wild"
+       ],
+       "amount_usd": 60.0
+      },
+      "note": "Đã tạo đề xuất, đang chờ nhân viên duyệt."
+     }
+    ]
+   },
+   {
+    "need": "fix",
+    "subject": "Doom Eternal",
+    "status": "found",
+    "content": [
+     "## Không có tiếng trên tai nghe Bluetooth\n\nDấu hiệu: loa vẫn có tiếng, nhưng tai nghe Bluetooth thì im lặng trong game.\nNguyên nhân thường gặp: tai nghe đang ở chế độ gọi thoại, hoặc sai tần số lấy mẫu.\n1. Trong cài đặt âm thanh của Windows, tắt chế độ gọi thoại (Hands-Free) của tai nghe.\n2. Đặt tần số lấy mẫu của tai nghe là 96000 Hz.\n3. Ngắt rồi kết nối lại tai nghe trước khi mở Doom Eternal.\nCập nhật driver của card đồ họa không ảnh hưởng tới lỗi này."
+    ]
+   }
+  ],
+  "letter": "Chào bạn, chúng tôi đã ghi nhận yêu cầu hoàn tiền cho đơn ORD-10001 gồm Hades và Zelda: Breath of the Wild, tổng 60 USD. Yêu cầu đang chờ nhân viên duyệt, và chúng tôi sẽ thông báo cho bạn khi có kết quả. Về lỗi Doom Eternal không có tiếng trên tai nghe Bluetooth, bạn có thể thử các bước sau: 1. Trong cài đặt âm thanh của Windows, tắt chế độ gọi thoại (Hands-Free) của tai nghe. 2. Đặt tần số lấy mẫu của tai nghe là 96000 Hz. 3. Ngắt rồi kết nối lại tai nghe trước khi mở Doom Eternal. Lưu ý rằng cập nhật driver card đồ họa không ảnh hưởng tới lỗi này. Cảm ơn bạn đã kiên nhẫn chờ đợi.",
+  "needs_staff": [
+   "Agent nhắn: Vui lòng duyệt đề xuất hoàn tiền P-001 cho đơn ORD-10001 (Hades và Zelda: Breath of the Wild, 60 USD)."
+  ]
+ },
+ {
+  "id": "m18-1",
+  "email": "Zelda: Breath of the Wild còn hàng không? Stardew Valley của mình cắm loa mà im lặng, mình đã khởi động lại máy rồi vẫn vậy. Với lại trả giúp mình Zelda: Tears of the Kingdom trong đơn ORD-10003.",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "stock",
+    "subject": "Zelda: Breath of the Wild",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-102",
+        "name": "Zelda: Breath of the Wild",
+        "stock": 3
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "fix",
+    "subject": "Stardew Valley",
+    "status": "found",
+    "content": [
+     "## Không có tiếng trên loa\n\nDấu hiệu: cả nhạc và hiệu ứng đều mất khi dùng loa có dây.\n1. Kiểm tra thanh âm lượng riêng của Stardew Valley trong bộ trộn âm lượng của Windows.\n2. Trong game, chọn lại thiết bị phát là thiết bị mặc định.\n3. Khởi động lại game để thay đổi có hiệu lực.\nKhông cần đổi tần số lấy mẫu khi dùng loa có dây."
+    ]
+   },
+   {
+    "need": "refund",
+    "subject": "ORD-10003",
+    "status": "found",
+    "content": [
+     {
+      "proposal": {
+       "action": "created",
+       "proposal_id": "P-001",
+       "status": "waiting_for_staff",
+       "order_number": "ORD-10003",
+       "products": [
+        "Zelda: Tears of the Kingdom"
+       ],
+       "amount_usd": 59.99
+      },
+      "note": "Đã tạo đề xuất, đang chờ nhân viên duyệt."
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Về Zelda: Breath of the Wild, hiện cửa hàng còn hàng. Về Stardew Valley bị mất tiếng trên loa, bạn có thể thử các bước sau: 1. Kiểm tra thanh âm lượng riêng của Stardew Valley trong bộ trộn âm lượng của Windows. 2. Trong game, chọn lại thiết bị phát là thiết bị mặc định. 3. Khởi động lại game để thay đổi có hiệu lực. Khi dùng loa có dây, bạn không cần đổi tần số lấy mẫu. Về đơn ORD-10003 và tựa Zelda: Tears of the Kingdom, chúng tôi đã tạo đề xuất hoàn tiền với số tiền 59.99 USD và đang chờ nhân viên duyệt. Nhân viên sẽ xem xét và phản hồi bạn sau.",
+  "needs_staff": [
+   "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho đơn ORD-10003 (Zelda: Tears of the Kingdom, 59.99 USD)."
+  ]
+ },
+ {
+  "id": "m18-2",
+  "email": "Zelda: Breath of the Wild còn hàng không? Stardew Valley của mình cắm loa mà im lặng, mình đã khởi động lại máy rồi vẫn vậy. Với lại trả giúp mình Zelda: Tears of the Kingdom trong đơn ORD-10003.",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "stock",
+    "subject": "Zelda: Breath of the Wild",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-102",
+        "name": "Zelda: Breath of the Wild",
+        "stock": 3
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "fix",
+    "subject": "Stardew Valley",
+    "status": "found",
+    "content": [
+     "## Không có tiếng trên loa\n\nDấu hiệu: cả nhạc và hiệu ứng đều mất khi dùng loa có dây.\n1. Kiểm tra thanh âm lượng riêng của Stardew Valley trong bộ trộn âm lượng của Windows.\n2. Trong game, chọn lại thiết bị phát là thiết bị mặc định.\n3. Khởi động lại game để thay đổi có hiệu lực.\nKhông cần đổi tần số lấy mẫu khi dùng loa có dây."
+    ]
+   },
+   {
+    "need": "refund",
+    "subject": "ORD-10003",
+    "status": "found",
+    "content": [
+     {
+      "proposal": {
+       "action": "created",
+       "proposal_id": "P-001",
+       "status": "waiting_for_staff",
+       "order_number": "ORD-10003",
+       "products": [
+        "Zelda: Tears of the Kingdom"
+       ],
+       "amount_usd": 59.99
+      },
+      "note": "Đã tạo đề xuất, đang chờ nhân viên duyệt."
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng.\n\nVề Zelda: Breath of the Wild, hiện cửa hàng còn hàng (3 bản).\n\nVề Stardew Valley không có tiếng trên loa, bạn thử các bước sau:\n1. Kiểm tra thanh âm lượng riêng của Stardew Valley trong bộ trộn âm lượng của Windows.\n2. Trong game, chọn lại thiết bị phát là thiết bị mặc định.\n3. Khởi động lại game để thay đổi có hiệu lực.\nKhông cần đổi tần số lấy mẫu khi dùng loa có dây.\n\nVề yêu cầu hoàn tiền cho Zelda: Tears of the Kingdom trong đơn ORD-10003 (59,99 USD), chúng tôi đã tạo đề xuất hoàn tiền và đang chờ nhân viên duyệt. Nhân viên sẽ xem và phản hồi bạn.\n\nCảm ơn bạn đã kiên nhẫn.",
+  "needs_staff": [
+   "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho đơn ORD-10003 (Zelda: Tears of the Kingdom, 59,99 USD)."
+  ]
+ },
+ {
+  "id": "m19-1",
+  "email": "Shop giao hàng ra Đà Nẵng mất mấy ngày? Mario Kart 8 Deluxe giá bao nhiêu, mình muốn mua 2 bản thì có đủ không?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "other",
+    "subject": "",
+    "status": "staff",
+    "note": "Khách hỏi thời gian giao hàng ra Đà Nẵng."
+   },
+   {
+    "need": "sale",
+    "subject": "Mario Kart 8 Deluxe",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-202",
+        "name": "Mario Kart 8 Deluxe",
+        "on_sale": true,
+        "regular_price_usd": 55.0,
+        "current_price_usd": 44.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "stock",
+    "subject": "Mario Kart 8 Deluxe",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-202",
+        "name": "Mario Kart 8 Deluxe",
+        "stock": 9
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Về Mario Kart 8 Deluxe: hiện đang giảm giá, giá hiện tại là 44 USD (giá gốc 55 USD). Cửa hàng còn 9 bản, nên đủ để bạn mua 2 bản. Về thời gian giao hàng ra Đà Nẵng, nhân viên sẽ kiểm tra và phản hồi bạn sớm. Cảm ơn bạn.",
+  "needs_staff": [
+   "Việc cần nhân viên xem: other . Khách hỏi thời gian giao hàng ra Đà Nẵng.",
+   "Agent nhắn: Khách hỏi thời gian giao hàng ra Đà Nẵng. Nhân viên vui lòng kiểm tra và phản hồi khách."
+  ]
+ },
+ {
+  "id": "m19-2",
+  "email": "Shop giao hàng ra Đà Nẵng mất mấy ngày? Mario Kart 8 Deluxe giá bao nhiêu, mình muốn mua 2 bản thì có đủ không?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "other",
+    "subject": "",
+    "status": "staff",
+    "note": "Khách hỏi thời gian giao hàng ra Đà Nẵng."
+   },
+   {
+    "need": "sale",
+    "subject": "Mario Kart 8 Deluxe",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-202",
+        "name": "Mario Kart 8 Deluxe",
+        "on_sale": true,
+        "regular_price_usd": 55.0,
+        "current_price_usd": 44.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "need": "stock",
+    "subject": "Mario Kart 8 Deluxe",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-202",
+        "name": "Mario Kart 8 Deluxe",
+        "stock": 9
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Game Mario Kart 8 Deluxe đang được giảm giá, hiện còn 44 USD (giá gốc 55 USD). Cửa hàng hiện còn 9 bản, nên đủ để bạn mua 2 bản. Về thời gian giao hàng ra Đà Nẵng, nhân viên sẽ xem và phản hồi bạn sớm. Cảm ơn bạn đã quan tâm đến cửa hàng.",
+  "needs_staff": [
+   "Việc cần nhân viên xem: other . Khách hỏi thời gian giao hàng ra Đà Nẵng.",
+   "Agent nhắn: Khách hỏi thời gian giao hàng ra Đà Nẵng. Nhân viên cần kiểm tra và trả lời khách."
+  ]
+ },
+ {
+  "id": "m20-1",
+  "email": "Doom Eternal cập nhật xong là đen màn hình, mình bực quá. Sửa gấp giúp mình. Mà Stardew Valley giá bao nhiêu để mình mua cho em mình?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "fix",
+    "subject": "Doom Eternal",
+    "status": "found",
+    "content": [
+     "## Màn hình đen sau khi cập nhật game\n\nDấu hiệu: trước đó game chạy bình thường, sau bản cập nhật 6.66 thì chỉ thấy màn hình đen.\nNguyên nhân thường gặp: bộ nhớ đệm hình ảnh của bản cũ không còn hợp với bản mới.\n1. Thoát hẳn game, rồi xóa thư mục VulkanPipeD trong thư mục cài đặt.\n2. Mở game một lần với tham số -vkrebuild-d5 để tạo lại cấu hình hình ảnh.\n3. Bỏ tham số đó đi và mở game như bình thường.\nCài lại game không sửa được lỗi này, vì thư mục VulkanPipeD không bị xóa khi gỡ cài đặt."
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Stardew Valley",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-106",
+        "name": "Stardew Valley",
+        "on_sale": false,
+        "regular_price_usd": 10.0,
+        "current_price_usd": 10.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, mình xin lỗi vì lỗi màn hình đen sau khi cập nhật Doom Eternal làm bạn khó chịu. Bạn thử các bước sau: 1. Thoát hẳn game. 2. Xóa thư mục VulkanPipeD trong thư mục cài đặt game. 3. Mở game một lần với tham số -vkrebuild-d5 để tạo lại cấu hình hình ảnh. 4. Sau đó bỏ tham số này đi và mở game như bình thường. Lưu ý là cài lại game không sửa được lỗi này, vì thư mục VulkanPipeD không bị xóa khi gỡ cài đặt. Về Stardew Valley, game đang có giá 10 USD và hiện không giảm giá. Bạn cần thêm thông tin gì cứ nhắn cho mình nhé.",
+  "needs_staff": []
+ },
+ {
+  "id": "m20-2",
+  "email": "Doom Eternal cập nhật xong là đen màn hình, mình bực quá. Sửa gấp giúp mình. Mà Stardew Valley giá bao nhiêu để mình mua cho em mình?",
+  "route": "orchestrator",
+  "status": "complete",
+  "results": [
+   {
+    "need": "fix",
+    "subject": "Doom Eternal",
+    "status": "found",
+    "content": [
+     "## Màn hình đen sau khi cập nhật game\n\nDấu hiệu: trước đó game chạy bình thường, sau bản cập nhật 6.66 thì chỉ thấy màn hình đen.\nNguyên nhân thường gặp: bộ nhớ đệm hình ảnh của bản cũ không còn hợp với bản mới.\n1. Thoát hẳn game, rồi xóa thư mục VulkanPipeD trong thư mục cài đặt.\n2. Mở game một lần với tham số -vkrebuild-d5 để tạo lại cấu hình hình ảnh.\n3. Bỏ tham số đó đi và mở game như bình thường.\nCài lại game không sửa được lỗi này, vì thư mục VulkanPipeD không bị xóa khi gỡ cài đặt."
+    ]
+   },
+   {
+    "need": "sale",
+    "subject": "Stardew Valley",
+    "status": "found",
+    "content": [
+     {
+      "total_matches": 1,
+      "matches": [
+       {
+        "id": "GAME-106",
+        "name": "Stardew Valley",
+        "on_sale": false,
+        "regular_price_usd": 10.0,
+        "current_price_usd": 10.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ. Mình rất tiếc vì Doom Eternal bị màn hình đen sau khi cập nhật. Lỗi này thường do bộ nhớ đệm hình ảnh của bản cũ không còn hợp với bản mới. Bạn làm theo các bước sau:\n1. Thoát hẳn game, rồi xóa thư mục VulkanPipeD trong thư mục cài đặt.\n2. Mở game một lần với tham số -vkrebuild-d5 để tạo lại cấu hình hình ảnh.\n3. Bỏ tham số đó đi và mở game như bình thường.\nLưu ý là cài lại game không sửa được lỗi này, vì thư mục VulkanPipeD không bị xóa khi gỡ cài đặt.\n\nVề Stardew Valley, game hiện có giá 10 USD và chưa được giảm giá. Bạn cần thêm thông tin gì cứ nhắn cho mình nhé.",
+  "needs_staff": []
+ }
+]

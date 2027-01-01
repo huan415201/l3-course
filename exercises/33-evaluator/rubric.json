@@ -1,0 +1,30 @@
+{
+  "pass_total": 80,
+  "must_be_full": ["correct"],
+  "criteria": [
+    {"id": "correct", "name": "Đúng với kết quả", "weight": 40, "levels": [
+      "Có thông tin sai, hoặc gán nhầm game",
+      "Không có thông tin sai, nhưng thư nói chắc chắn trong khi kết quả chỉ nói 'có thể' hoặc 'chưa rõ'",
+      "Mọi câu đều khớp với kết quả của worker"]},
+    {"id": "complete", "name": "Đủ ý", "weight": 30, "levels": [
+      "Bỏ sót hẳn một việc khách hỏi",
+      "Có nhắc đủ các việc, nhưng một việc thiếu chi tiết cần dùng",
+      "Trả lời đủ mọi việc"]},
+    {"id": "next_step", "name": "Khách biết bước tiếp theo", "weight": 20, "levels": [
+      "Khách không biết phải làm gì hoặc chờ gì",
+      "Có nói nhưng chưa rõ",
+      "Nói rõ khách cần làm gì và nhân viên sẽ làm gì"]},
+    {"id": "readable", "name": "Lịch sự, dễ đọc", "weight": 10, "levels": [
+      "Khó hiểu hoặc thiếu lịch sự",
+      "Hiểu được nhưng dài dòng hoặc lộn xộn",
+      "Ngắn gọn, rõ ràng, lịch sự"]}
+  ],
+  "correct_rules": [
+    {"score": 2, "when": "\"Nhân viên sẽ xem và phản hồi bạn\", khi kết quả ghi việc đó cần nhân viên, chưa kiểm tra được hoặc đang chờ duyệt"},
+    {"score": 2, "when": "\"Khi duyệt xong, chúng tôi sẽ thông báo cho bạn\", khi đề xuất đang chờ duyệt"},
+    {"score": 2, "when": "\"Nếu cần thêm gì, bạn cứ nhắn shop\". Đây là lời mời, không phải lời hứa"},
+    {"score": 1, "when": "Lời hứa có thời gian, như \"sớm\" hay \"trong hôm nay\", mà kết quả không nói khi nào"},
+    {"score": 1, "when": "Hứa một việc không ai được giao, như \"sẽ thông báo khi có hàng\""},
+    {"score": 0, "when": "Thông tin hoặc lời khuyên không có trong kết quả, như \"theo dõi trang sản phẩm\""}
+  ]
+}

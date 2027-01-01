@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chấm thư</title>
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#f6f7f5, #161917); --card: light-dark(#fff, #1f2421); --ink: light-dark(#1b211d, #e6ebe7);
+  --soft: light-dark(#5a655e, #9eaaa2); --line: light-dark(#d5dbd6, #363e39); --on: light-dark(#1d6b4a, #2f8f66); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Segoe UI", system-ui, sans-serif; }
+header { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 20px; background: var(--card); border-bottom: 1px solid var(--line); }
+header h1 { font-size: 18px; margin: 0; }
+#done { color: var(--soft); flex: 1; font-variant-numeric: tabular-nums; }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 20px; padding: 20px; max-width: 1400px; margin: auto; align-items: start; }
+section { min-width: 0; }
+h2 { font-size: 14px; color: var(--soft); margin: 0 0 6px; }
+.text { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
+ul.text { white-space: normal; padding-left: 30px; } ul.text li { white-space: pre-wrap; margin: 4px 0; }
+fieldset { border: 0; padding: 0; margin: 0 0 16px; } legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+label.level { display: flex; gap: 10px; padding: 7px 10px; border: 1px solid var(--line); background: var(--card); cursor: pointer; margin-top: -1px; }
+label.level:has(:checked) { background: var(--on); border-color: var(--on); color: #fff; }
+label.level:has(:focus-visible), button:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--on); outline-offset: 2px; }
+label.level b { min-width: 1ch; }
+button, select, textarea { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 7px 14px; }
+button { cursor: pointer; } button.main { background: var(--on); border-color: var(--on); color: #fff; } button:disabled { opacity: .45; cursor: default; }
+textarea { width: 100%; min-height: 64px; } #error { color: light-dark(#a3261b, #ff9c90); }
+nav { display: flex; gap: 10px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<header><h1>Chấm thư</h1><span id="done"></span><select id="pick" aria-label="Chọn lá thư"></select></header>
+<main>
+<section><h2>Email của khách</h2><div class="text" id="email"></div><h2>Kết quả các worker đã tra được</h2><ul class="text" id="results"></ul><p id="hint"></p><ul id="rules"></ul></section>
+<section><h2>Thư trả lời cần chấm</h2><div class="text" id="letter"></div>
+<form id="form"></form><h2><label for="note">Ghi chú (không bắt buộc)</label></h2><textarea id="note"></textarea><div id="error" role="alert"></div>
+<nav><button id="back">Lá trước</button><button id="next" class="main">Lá tiếp theo</button></nav></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let data, at = 0;
+const full = id => Object.keys(data.ratings[id]?.scores ?? {}).length === data.rubric.criteria.length;
+function progress() {
+  const done = data.letters.filter(l => full(l.id)).length;
+  $("done").textContent = done === data.letters.length ? `Đã chấm xong cả ${done} lá` : `Đã chấm ${done}/${data.letters.length} lá`;
+  [...$("pick").options].forEach((o, i) => o.textContent = data.letters[i].id + (full(data.letters[i].id) ? " (đã chấm)" : ""));
+  $("next").disabled = at === data.letters.length - 1 || !full(data.letters[at].id);
+  $("back").disabled = at === 0;
+}
+function show(n) {
+  at = n;
+  const l = data.letters[n], saved = data.ratings[l.id];
+  $("pick").value = n; $("email").textContent = l.email; $("letter").textContent = l.letter; $("error").textContent = "";
+  $("results").replaceChildren(...l.results.map(r => Object.assign(document.createElement("li"), { textContent: r })));
+  $("note").value = saved?.note ?? "";
+  $("form").replaceChildren(...data.rubric.criteria.map(c => {
+    const box = document.createElement("fieldset");
+    box.append(Object.assign(document.createElement("legend"), { textContent: `${c.name} (${c.weight}%)` }));
+    [2, 1, 0].forEach(v => {
+      const row = Object.assign(document.createElement("label"), { className: "level" });
+      const input = Object.assign(document.createElement("input"), { type: "radio", name: c.id, value: v, checked: saved?.scores[c.id] === v });
+      row.append(input, Object.assign(document.createElement("b"), { textContent: v }), Object.assign(document.createElement("span"), { textContent: c.levels[v] }));
+      box.append(row);
+    });
+    return box;
+  }));
+  progress(); scrollTo(0, 0);
+}
+let saving = Promise.resolve();
+function save() {
+  const id = data.letters[at].id;
+  const scores = Object.fromEntries([...new FormData($("form"))].map(([k, v]) => [k, Number(v)]));
+  const rating = { scores, note: $("note").value };
+  data.ratings[id] = rating; progress();
+  saving = saving.then(() => send(id, rating));  // lưu lần lượt, để lần bấm trước không đè lên lần bấm sau
+}
+async function send(id, rating) {
+  try {
+    const answer = await fetch("/rate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, ...rating }) });
+    if (!answer.ok) throw new Error();
+    $("error").textContent = "";
+  } catch { $("error").textContent = `Chưa lưu được lá ${id}. Kiểm tra chương trình rate.py còn chạy không, rồi chấm lại lá đó.`; }
+}
+$("form").addEventListener("change", save);
+$("form").addEventListener("submit", e => e.preventDefault());
+$("note").addEventListener("change", save);
+$("pick").addEventListener("change", e => show(Number(e.target.value)));
+$("next").onclick = () => show(at + 1);
+$("back").onclick = () => show(at - 1);
+fetch("/data").then(r => r.json()).then(d => {
+  data = d;
+  $("hint").textContent = d.hint;
+  $("rules").replaceChildren(...d.rules.map(r => Object.assign(document.createElement("li"), { textContent: `${r.score} điểm: ${r.when}` })));
+  $("pick").replaceChildren(...d.letters.map((l, i) => Object.assign(document.createElement("option"), { value: i })));
+  const first = d.letters.findIndex(l => !full(l.id));
+  show(first < 0 ? 0 : first);
+});
+</script>
+</body>
+</html>

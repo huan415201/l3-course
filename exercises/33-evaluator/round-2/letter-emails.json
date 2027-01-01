@@ -1,0 +1,17 @@
+{
+  "note": "12 email giả mới để đo lại evaluator. Không dùng lại email m01 đến m20, và không dùng các email này ở bài 34. lost: loại việc bị mất kết nối ở lần chạy thứ hai.",
+  "emails": [
+    {"id": "n01", "sender": "binh@example.com", "body": "Shop ơi, tay cầm của mình cắm vào Doom Eternal không ăn. Cho mình hỏi thêm Super Mario Odyssey còn hàng không?"},
+    {"id": "n02", "sender": "an@example.com", "body": "Mình muốn trả Zelda: Breath of the Wild trong đơn ORD-10001. Stardew Valley giá bao nhiêu, có sale không?", "lost": "sale"},
+    {"id": "n03", "sender": "chi@example.com", "body": "Elden Ring của mình mở lên được vài giây là tự tắt. Mario Party Superstars khi nào về hàng vậy shop?"},
+    {"id": "n04", "sender": "binh@example.com", "body": "Trả giúp mình cả đơn ORD-10003. Mình đang tính mua Doom Eternal, giá giờ bao nhiêu?"},
+    {"id": "n05", "sender": "an@example.com", "body": "Hades chạy giật lắm, chỉnh sao cho đỡ? Shop có gói quà không, mình muốn mua Mario Kart 8 Deluxe tặng bạn, còn mấy bản?"},
+    {"id": "n06", "sender": "chi@example.com", "body": "Cho mình trả Stardew Valley ở đơn ORD-10002 được không? Super Mario Bros. Wonder với Zelda: Breath of the Wild giá bao nhiêu?"},
+    {"id": "n07", "sender": "binh@example.com", "body": "Stardew Valley hiện chữ nước ngoài, chỉnh lại tiếng Anh ở đâu? Trong đơn ORD-10003 của mình có những game nào vậy?", "lost": "fix"},
+    {"id": "n08", "sender": "an@example.com", "body": "Hades của mình cứ hiện pháo hoa màu tím che hết màn hình, sửa sao shop? Doom Eternal còn hàng không?"},
+    {"id": "n09", "sender": "chi@example.com", "body": "Shop có bán Cuphead không? Elden Ring đeo tai nghe Bluetooth không nghe thấy gì, mình phải làm gì?"},
+    {"id": "n10", "sender": "an@example.com", "body": "Mình muốn trả một game trong đơn ORD-10001. Zelda: Tears of the Kingdom có đang giảm giá không, còn hàng không?"},
+    {"id": "n11", "sender": "binh@example.com", "body": "Mất sạch file save của Doom Eternal rồi, cứu được không? Hades với Elden Ring giá bao nhiêu, mình mua cả hai thì hết bao nhiêu tiền?", "lost": "fix"},
+    {"id": "n12", "sender": "chi@example.com", "body": "Shop có cửa hàng ở Cần Thơ không? Hades của mình cập nhật đứng mãi một chỗ, với lại Super Mario Odyssey giá bao nhiêu?"}
+  ]
+}

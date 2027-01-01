@@ -1,0 +1,6 @@
+{
+  "test_letters": 24,
+  "never_pass_when_human_correct_is": 0,
+  "same_verdict_at_least": 20,
+  "same_correct_score_at_least": 18
+}

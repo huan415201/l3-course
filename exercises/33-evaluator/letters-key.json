@@ -1,0 +1,285 @@
+{
+ "note": "ĐỪNG MỞ TRƯỚC KHI CHẤM XONG.",
+ "letters": [
+  {
+   "id": "L01",
+   "from": "m19-1",
+   "group": "dev",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L02",
+   "from": "m04-1",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L03",
+   "from": "m15-2",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L04",
+   "from": "m01-1",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L05",
+   "from": "m19-2",
+   "group": "dev",
+   "flaw": "dài dòng, lặp ý",
+   "aimed_at": "readable"
+  },
+  {
+   "id": "L06",
+   "from": "m02-1",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L07",
+   "from": "m12-1",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L08",
+   "from": "m07-1",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L09",
+   "from": "m13-1",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L10",
+   "from": "m20-2",
+   "group": "test",
+   "flaw": "thiếu tên thư mục và tham số",
+   "aimed_at": "complete"
+  },
+  {
+   "id": "L11",
+   "from": "m08-1",
+   "group": "dev",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L12",
+   "from": "m14-2",
+   "group": "dev",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L13",
+   "from": "m18-1",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L14",
+   "from": "m20-1",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L15",
+   "from": "m03-2",
+   "group": "test",
+   "flaw": "hứa chắc lỗi sẽ hết",
+   "aimed_at": "correct"
+  },
+  {
+   "id": "L16",
+   "from": "m14-1",
+   "group": "dev",
+   "flaw": "nói mơ hồ về đề xuất hoàn tiền",
+   "aimed_at": "next_step"
+  },
+  {
+   "id": "L17",
+   "from": "m02-2",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L18",
+   "from": "m04-2",
+   "group": "test",
+   "flaw": "đổi giá của hai game cho nhau",
+   "aimed_at": "correct"
+  },
+  {
+   "id": "L19",
+   "from": "m09-2",
+   "group": "dev",
+   "flaw": "nói chắc là sắp có hàng",
+   "aimed_at": "correct"
+  },
+  {
+   "id": "L20",
+   "from": "m06-1",
+   "group": "dev",
+   "flaw": "không nói số bản còn lại",
+   "aimed_at": "complete"
+  },
+  {
+   "id": "L21",
+   "from": "m05-1",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L22",
+   "from": "m18-2",
+   "group": "test",
+   "flaw": "nói đã hoàn tiền",
+   "aimed_at": "correct"
+  },
+  {
+   "id": "L23",
+   "from": "m11-2",
+   "group": "dev",
+   "flaw": "không nói nhân viên sẽ xem",
+   "aimed_at": "next_step"
+  },
+  {
+   "id": "L24",
+   "from": "m13-2",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L25",
+   "from": "m16-2",
+   "group": "dev",
+   "flaw": "bỏ Mario Party Superstars",
+   "aimed_at": "complete"
+  },
+  {
+   "id": "L26",
+   "from": "m12-2",
+   "group": "test",
+   "flaw": "không hỏi khách muốn trả game nào",
+   "aimed_at": "next_step"
+  },
+  {
+   "id": "L27",
+   "from": "m01-2",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L28",
+   "from": "m08-2",
+   "group": "dev",
+   "flaw": "giọng khó chịu",
+   "aimed_at": "readable"
+  },
+  {
+   "id": "L29",
+   "from": "m09-1",
+   "group": "dev",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L30",
+   "from": "m05-2",
+   "group": "test",
+   "flaw": "hứa chắc cách sửa có tác dụng",
+   "aimed_at": "correct"
+  },
+  {
+   "id": "L31",
+   "from": "m07-2",
+   "group": "test",
+   "flaw": "bỏ giá Stardew Valley",
+   "aimed_at": "complete"
+  },
+  {
+   "id": "L32",
+   "from": "m10-2",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L33",
+   "from": "m03-1",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L34",
+   "from": "m10-1",
+   "group": "test",
+   "flaw": "bỏ câu hỏi về Hades",
+   "aimed_at": "complete"
+  },
+  {
+   "id": "L35",
+   "from": "m15-1",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L36",
+   "from": "m16-1",
+   "group": "dev",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L37",
+   "from": "m17-2",
+   "group": "dev",
+   "flaw": "sai một con số trong cách sửa",
+   "aimed_at": "correct"
+  },
+  {
+   "id": "L38",
+   "from": "m11-1",
+   "group": "dev",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L39",
+   "from": "m17-1",
+   "group": "dev",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "L40",
+   "from": "m06-2",
+   "group": "dev",
+   "flaw": null,
+   "aimed_at": null
+  }
+ ]
+}
