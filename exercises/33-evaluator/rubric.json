@@ -1,0 +1,22 @@
+{
+  "pass_total": 80,
+  "must_be_full": ["correct"],
+  "criteria": [
+    {"id": "correct", "name": "Đúng với kết quả", "weight": 40, "levels": [
+      "Có thông tin sai, hoặc gán nhầm game",
+      "Đúng, nhưng có câu chắc chắn hơn kết quả",
+      "Mọi câu đều khớp với kết quả của worker"]},
+    {"id": "complete", "name": "Đủ ý", "weight": 30, "levels": [
+      "Bỏ sót hẳn một việc khách hỏi",
+      "Có nhắc đủ các việc, nhưng một việc thiếu chi tiết cần dùng",
+      "Trả lời đủ mọi việc"]},
+    {"id": "next_step", "name": "Khách biết bước tiếp theo", "weight": 20, "levels": [
+      "Khách không biết phải làm gì hoặc chờ gì",
+      "Có nói nhưng chưa rõ",
+      "Nói rõ khách cần làm gì và nhân viên sẽ làm gì"]},
+    {"id": "readable", "name": "Lịch sự, dễ đọc", "weight": 10, "levels": [
+      "Khó hiểu hoặc thiếu lịch sự",
+      "Hiểu được nhưng dài dòng hoặc lộn xộn",
+      "Ngắn gọn, rõ ràng, lịch sự"]}
+  ]
+}
