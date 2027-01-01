@@ -1,0 +1,22 @@
+{"run": "20270101-065915-a48a27", "step": 1, "type": "start", "email_id": "MAIL-93", "time": "2027-01-01T06:59:15+00:00"}
+{"run": "20270101-065915-a48a27", "step": 2, "type": "model", "agent": "lập danh sách", "max_tokens": 2000, "stop_reason": "end_turn", "input_tokens": 1596, "output_tokens": 946, "usd": 0.000633, "seconds": 5.22}
+{"run": "20270101-065915-a48a27", "step": 3, "type": "route", "to": "orchestrator", "why": "nhiều yêu cầu độc lập", "needs": ["refund", "sale", "stock", "fix"], "requests": 3}
+{"run": "20270101-065915-a48a27", "step": 4, "type": "dispatch", "workers": ["support", "orders", "stock"], "tasks": [[4], [1], [2, 3]]}
+{"run": "20270101-065915-a48a27", "step": 5, "type": "model", "agent": "find_fix", "max_tokens": 2000, "error": "APIConnectionError", "seconds": 0.0}
+{"run": "20270101-065915-a48a27", "step": 6, "type": "retry", "agent": "find_fix", "problem": "APIConnectionError", "wait": 1.37}
+{"run": "20270101-065915-a48a27", "step": 7, "type": "model", "agent": "look_up_stock", "max_tokens": 2000, "stop_reason": "tool_use", "input_tokens": 2908, "output_tokens": 134, "usd": 0.000358, "seconds": 1.36}
+{"run": "20270101-065915-a48a27", "step": 8, "type": "tool", "agent": "look_up_stock", "name": "check_sale", "status": "success", "seconds": 0.0}
+{"run": "20270101-065915-a48a27", "step": 9, "type": "tool", "agent": "look_up_stock", "name": "check_stock", "status": "success", "seconds": 0.0}
+{"run": "20270101-065915-a48a27", "step": 10, "type": "model", "agent": "find_fix", "max_tokens": 2000, "error": "APIConnectionError", "seconds": 0.0}
+{"run": "20270101-065915-a48a27", "step": 11, "type": "delegation", "agent": "find_fix", "needs": ["fix"], "statuses": ["failed"], "problems": ["API lỗi ở bước find_fix: APIConnectionError, không được gọi lại nữa"]}
+{"run": "20270101-065915-a48a27", "step": 12, "type": "model", "agent": "look_up_order", "max_tokens": 2000, "stop_reason": "tool_use", "input_tokens": 2187, "output_tokens": 54, "usd": 0.000246, "seconds": 0.99}
+{"run": "20270101-065915-a48a27", "step": 13, "type": "tool", "agent": "look_up_order", "name": "get_order", "status": "success", "seconds": 0.0}
+{"run": "20270101-065915-a48a27", "step": 14, "type": "model", "agent": "look_up_stock", "max_tokens": 2000, "stop_reason": "end_turn", "input_tokens": 3294, "output_tokens": 138, "usd": 0.000398, "seconds": 1.48}
+{"run": "20270101-065915-a48a27", "step": 15, "type": "delegation", "agent": "look_up_stock", "needs": ["sale", "stock"], "statuses": ["found", "found"], "problems": []}
+{"run": "20270101-065915-a48a27", "step": 16, "type": "model", "agent": "look_up_order", "max_tokens": 2000, "stop_reason": "end_turn", "input_tokens": 2390, "output_tokens": 54, "usd": 0.000266, "seconds": 0.89}
+{"run": "20270101-065915-a48a27", "step": 17, "type": "delegation", "agent": "look_up_order", "needs": ["order"], "statuses": ["found"], "problems": []}
+{"run": "20270101-065915-a48a27", "step": 18, "type": "refund", "status": "proposed"}
+{"run": "20270101-065915-a48a27", "step": 19, "type": "results", "needs": ["refund", "sale", "stock", "fix"], "statuses": ["found", "found", "found", "failed"]}
+{"run": "20270101-065915-a48a27", "step": 20, "type": "model", "agent": "viết thư", "max_tokens": 2000, "stop_reason": "end_turn", "input_tokens": 1509, "output_tokens": 283, "usd": 0.000292, "seconds": 2.12}
+{"run": "20270101-065915-a48a27", "step": 21, "type": "budget", "used": {"seconds": 10.61, "usd": 0.002193, "tokens": 15493, "tool_calls": 3, "retries": 1}, "hit": ["usd"]}
+{"run": "20270101-065915-a48a27", "step": 22, "type": "end", "result": "answer", "reasons": [], "seconds": 10.61, "usd": 0.002193}

@@ -161,7 +161,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Xong T01 ở bài 18 và 19, T02 ở bài 20, T03 ở bài 21 |
 | 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22, A02 ở bài 23, A03 ở bài 24, A04 ở bài 25, A05 ở bài 26, A06 ở bài 27, A07 ở bài 28, A08 ở bài 29 |
 | 5. Multi-agent (M01–M03) | Nhiều session song song xây ba agent con, mỗi agent là một tool của agent chính. Yêu cầu ở mục 11 | Phần đã gộp đạt integration test, và chất lượng tăng so với một agent xứng với chi phí token và công review | Xong, kết luận dùng một agent |
-| 6. Orchestrator (O01–O03) | Orchestrator cho email nhiều việc, giới hạn chung, evaluator. Yêu cầu ở mục 12 | Tốt hơn một agent trên email mới mà không vượt giới hạn, và khi cố ý làm hỏng worker thì vẫn trả được phần còn lại, báo phần thiếu | Đang làm. Xong O01 ở bài 31, và phần budget của O02 ở bài 32 |
+| 6. Orchestrator (O01–O03) | Orchestrator cho email nhiều việc, giới hạn chung, evaluator. Yêu cầu ở mục 12 | Tốt hơn một agent trên email mới mà không vượt giới hạn, và khi cố ý làm hỏng worker thì vẫn trả được phần còn lại, báo phần thiếu | Đang làm. Xong O01 ở bài 31, O02 ở bài 32 |
 | 7. Workflow (W01–W03) | Chạy trọn từ email tới duyệt, lưu trạng thái khi chờ | Dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Chưa làm |
 
 ## 8. Đo thế nào
@@ -292,6 +292,9 @@ Phần này viết theo đề bài G6. Khi đề và thiết kế khác nhau th�
 - Để dành cho bước viết thư: 8 giây (người học chọn), 0,0012 USD và 5.000 token. Hết phần của worker thì các việc chưa xong thành `failed`, và thư vẫn được viết từ kết quả đã có.
 - Worker chỉ được gọi tool khi còn đủ tiền và token cho cả bước báo cáo sau đó. Nếu không, kết quả đã trả tiền sẽ bị mất.
 - Kết quả có `status`: `complete`, `partial` hoặc `needs_staff`. Trường hợp cuối gửi kèm những kết quả đã tra được cho nhân viên.
+- Chỉ code của ta được gọi lại, SDK thì không. Cả email có 1 lượt gọi lại, bước nào cần trước thì dùng trước (người học chọn). Chỉ gọi lại khi lỗi có thể tự hết, như mất kết nối hoặc server quá tải.
+- Circuit breaker dùng chung cho mọi email: 3 lỗi tạm thời liên tiếp thì ngừng gọi API 30 giây và chuyển email cho nhân viên, rồi cho một lời gọi đi thử. Quy định nằm trong `exercises/32-budgets/failures.md`.
+- Retry không tạo đề xuất hoàn tiền trùng, vì chỉ lời gọi model được gọi lại. Tool tạo đề xuất do code gọi, sau khi worker đã xong.
 - Bằng chứng: bản mô tả kiến trúc và trace của orchestrator.
 
 ### Gọi lại và giới hạn (O02, bài 32)

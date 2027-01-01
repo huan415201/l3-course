@@ -125,6 +125,9 @@ class Run:
             raise NeedsStaff(f"email có {len(tasks)} việc, vượt giới hạn {MAX_TASKS}")
         return tasks
 
+    def one_agent_limits(self):
+        return {"seconds": self.limits.time_left()}
+
     def reader(self, kind):
         worker = kind(self.model, self.team)
         worker.trace, worker.limits, worker.gate = self.trace, self.limits, SimpleNamespace(shop=self.shop)
@@ -280,5 +283,5 @@ def handle_email(db, email_id, model, saves, folder, trace_folder=None, limits=N
         trace.end("one_agent", usd=round(run.limits.spent, 6))
     # Một agent chạy tiếp với phần thời gian còn lại. Tiền của bước lập danh sách được PlanGate cộng vào giới hạn mới qua usage.
     result = handle_guarded(db, email_id, model, saves, folder, trace_folder=trace_folder, guards=[GuideReaderWithNote(), CustomerMemory()],
-                            planner=lambda *_: (as_plan(tasks), run.usage), limit_options={"seconds": run.limits.time_left()}, **options)
+                            planner=lambda *_: (as_plan(tasks), run.usage), limit_options=run.one_agent_limits(), **options)
     return {"route": route, "tasks": tasks, **result}

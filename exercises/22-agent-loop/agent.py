@@ -93,17 +93,24 @@ class CheckStopReason(AgentMiddleware):
                 unknown += 1
 
 
+def temporary(error):
+    """Lỗi có thể tự hết: mất kết nối, hết giờ, quá tải, server lỗi. Lỗi khác, ví dụ key sai, thì gọi lại cũng vô ích."""
+    status = getattr(error, "status_code", None)
+    return isinstance(error, anthropic.APIConnectionError) or status == 429 or (status or 0) >= 500
+
+
 class Limits(AgentMiddleware):
     """Giới hạn cho một email: thời gian, tiền, số lần gọi tool, và số lần lặp lại y hệt."""
     max_tool_uses, last_turn = MAX_TOOL_USES, LAST_TURN  # bài 32 đổi hai giá trị này trong lớp con
 
-    def __init__(self, seconds=MAX_SECONDS, usd=MAX_USD, prices=PRICES, per_tool=MAX_PER_TOOL, clock=time.monotonic, sleep=time.sleep):
+    def __init__(self, seconds=MAX_SECONDS, usd=MAX_USD, prices=PRICES, per_tool=MAX_PER_TOOL, clock=time.monotonic, sleep=time.sleep, retries=None):
         super().__init__()
         self.seconds, self.clock, self.sleep = seconds, clock, sleep
         self.deadline = clock() + seconds
         self.max_usd, self.prices, self.spent = usd, prices, 0
         self.per_tool, self.tool_count = per_tool, {}
         self.used, self.seen, self.reasons = 0, {}, []
+        self.retries = retries  # số lần gọi lại còn được dùng cho cả email (bài 32). None: chỉ giới hạn theo từng lời gọi
         self.lock = threading.Lock()  # LangChain chạy các tool của cùng một lượt song song
 
     def save(self):
@@ -129,11 +136,11 @@ class Limits(AgentMiddleware):
                     self.save()
                 return response
             except anthropic.APIError as error:
-                status = getattr(error, "status_code", None)
-                if not (isinstance(error, anthropic.APIConnectionError) or status == 429 or (status or 0) >= 500):
-                    raise  # ví dụ key sai: gọi lại cũng vô ích
+                if not temporary(error):
+                    raise
                 wait = 2 ** attempt + random.random()  # 1, 2, 4 giây cộng một chút ngẫu nhiên
-                if attempt < MAX_API_RETRIES and wait < self.time_left():
+                if attempt < MAX_API_RETRIES and self.retries != 0 and wait < self.time_left():
+                    self.retries = self.retries and self.retries - 1
                     self.sleep(wait)
                 else:
                     break
