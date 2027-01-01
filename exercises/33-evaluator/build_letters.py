@@ -5,6 +5,7 @@ Hai lá thư của cùng một email luôn ở cùng một nhóm: dev để ch�
 """
 import json
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -60,6 +61,14 @@ def describe(result, show_staff=True):
     return " ".join([f"{title}.", *([result["note"]] if "note" in result else []), *parts])
 
 
+def lay_out(letter):
+    """Xuống dòng cho mỗi ý và mỗi bước, không đổi chữ nào. Chỉ dùng cho round-2, vì thư được viết trước khi prompt v3 yêu cầu xuống dòng."""
+    new = re.sub(r"(?<=[.:]) (?=(?:\d\.|Bước \d:) )", "\n", letter)
+    new = re.sub(r"(?<=[.?!]) (?=(?:Về|Đơn ORD|Lưu ý|Bạn lưu ý|Chúng tôi đã|Hiện Hades|Cảm ơn|Rất mong|Trân trọng|Nếu cần|Nếu bạn cần|Bạn cần thêm)\b)", "\n\n", new)
+    assert new.split() == letter.split()
+    return new
+
+
 def build(folder=""):
     raw, flaws = load("raw-letters.json", folder), {f["id"]: f for f in load("flaws.json", folder)["flaws"]}
     dice = random.Random(33)
@@ -72,6 +81,7 @@ def build(folder=""):
         for old, new in flaw["edits"] if flaw else []:
             assert letter.count(old) == 1, (r["id"], old)
             letter = letter.replace(old, new)
+        letter = lay_out(letter) if folder else letter
         letters.append({"id": f"{prefix}{n:02}", "email": r["email"], "results": [describe(x, show_staff=bool(folder)) for x in r["results"]], "letter": letter})
         key.append({"id": f"{prefix}{n:02}", "from": r["id"], "group": "dev" if r["id"].split("-")[0] in dev else "test", "flaw": flaw and flaw["what"], "aimed_at": flaw and flaw["aimed_at"]})
     return letters, key

@@ -30,3 +30,4 @@ Lần đo thứ nhất chưa đạt: 18/24 cùng kết luận và 16/24 cùng đ
 - Người học chấm cả bốn tiêu chí, một lần, và thấy bảng quy tắc trên trang chấm.
 - 40 lá cũ đã bị xem nên chỉ dùng để thử prompt (`calibration-seen.v2.json`, chỉ có sau khi chạy lại, vì lần đầu bị dừng giữa chừng do tài khoản API hết tiền). Chúng được chấm trước khi có quy tắc mới, nên số giống nhau ở đó không phải phép đo.
 - Prompt v2 có thêm ba điều không nằm trong bảng của người học: nói thật là chưa có thông tin thì không phải lỗi, "tổng" của đơn là số đã thanh toán, và bỏ sót hẳn một game là 0 ở "Đủ ý".
+- Trước khi chấm lá đầu tiên, người học muốn mỗi ý xuống một dòng riêng cho dễ đọc. Code xuống dòng cho 24 lá mà không đổi chữ nào, và prompt viết thư có bản v3 với yêu cầu này. Evaluator đọc cùng bản đã xuống dòng.

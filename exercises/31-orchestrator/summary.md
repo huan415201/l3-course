@@ -84,7 +84,7 @@ Email, danh sách việc và thư nằm ở `coordinator-traces.md`. Từng bư�
 ## File
 
 - `architecture.md`: lý do chọn kiến trúc.
-- `orchestrator.py`: routing, giao việc và gộp kết quả. `list-tasks.v1.md`, `write-letter.v2.md`: hai prompt đang dùng.
+- `orchestrator.py`: routing, giao việc và gộp kết quả. `list-tasks.v1.md`, `write-letter.v3.md`: hai prompt đang dùng. Bản v3 được thêm ở bài 33, yêu cầu mỗi ý xuống một đoạn riêng.
 - `worker-limits.md`: các giới hạn của worker. `run_failed_worker.py`: cố ý làm hỏng worker kho.
 - `test_orchestrator.py`: 21 test bằng model giả. Chạy: `py -B -X utf8 test_orchestrator.py`.
 - `run_traces.py`: chạy với Claude thật, khoảng 0,01 USD. Ghi ra `traces/` và `coordinator-traces.md`.
