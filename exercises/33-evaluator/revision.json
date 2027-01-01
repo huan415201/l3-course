@@ -1,0 +1,7 @@
+{
+  "review_when": ["refund", "staff", "unchecked", "code_found_a_problem"],
+  "max_reviews": 3,
+  "usd": 0.04,
+  "seconds": 30,
+  "one_round": {"usd": 0.013, "seconds": 10}
+}
