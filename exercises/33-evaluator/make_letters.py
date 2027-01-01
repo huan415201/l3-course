@@ -1,6 +1,6 @@
 """Cho orchestrator viết thư cho 20 email giả, mỗi email hai lần, bằng Claude thật. Có tốn tiền API, khoảng 0,12 USD. Mất khoảng 3 phút.
 
-Cách chạy: py -B -X utf8 make_letters.py. Ghi ra raw-letters.json. Không có thư (đường một agent, hoặc chuyển nhân viên) thì ghi lại lý do.
+Cách chạy: py -B -X utf8 make_letters.py, hoặc thêm round-2 cho 12 email của lần đo lại. Ghi ra raw-letters.json. Không có thư (đường một agent, hoặc chuyển nhân viên) thì ghi lại lý do.
 """
 import json
 import sys
@@ -45,8 +45,9 @@ def write(job):
 
 
 if __name__ == "__main__":
-    emails = json.loads((HERE / "letter-emails.json").read_text(encoding="utf-8"))["emails"]
+    folder = HERE.joinpath(*sys.argv[1:])
+    emails = json.loads((folder / "letter-emails.json").read_text(encoding="utf-8"))["emails"]
     with ThreadPoolExecutor(4) as pool:
         letters = list(pool.map(write, [(email, turn) for email in emails for turn in (1, 2)]))
-    (HERE / "raw-letters.json").write_text(json.dumps(letters, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    (folder / "raw-letters.json").write_text(json.dumps(letters, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     say("cyan", f"Có thư: {sum(bool(r['letter']) for r in letters)}/{len(letters)}")

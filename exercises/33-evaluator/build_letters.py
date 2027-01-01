@@ -1,31 +1,35 @@
 """Đưa lỗi trong flaws.json vào thư, trộn thứ tự, rồi ghi letters.json cho người chấm và evaluator. Không gọi API.
 
-Cách chạy: py -B -X utf8 build_letters.py. letters.json không cho biết lá nào bị cố ý làm hỏng. Bảng đối chiếu nằm trong letters-key.json.
-Hai lá thư của cùng một email luôn ở cùng một nhóm: dev để chỉnh evaluator, test chỉ dùng để đo một lần.
+Cách chạy: py -B -X utf8 build_letters.py, hoặc thêm round-2 cho bộ thư của lần đo lại. letters.json không cho biết lá nào bị cố ý làm hỏng. Bảng đối chiếu nằm trong letters-key.json.
+Hai lá thư của cùng một email luôn ở cùng một nhóm: dev để chỉnh evaluator, test chỉ dùng để đo một lần. Mọi lá của round-2 đều thuộc nhóm test.
 """
 import json
 import random
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DEV_EMAILS = 8
+DEV_EMAILS = {"": 8, "round-2": 0}
 NAMES = {"refund": "Trả game", "order": "Xem đơn", "sale": "Giá", "stock": "Tồn kho", "fix": "Cách sửa lỗi", "other": "Việc khác"}
 
 
-def load(name):
-    return json.loads((HERE / name).read_text(encoding="utf-8"))
+def load(name, folder=""):
+    return json.loads((HERE / folder / name).read_text(encoding="utf-8"))
 
 
-def save(name, data):
-    (HERE / name).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+def save(name, data, folder=""):
+    (HERE / folder / name).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 def usd(value):
     return f"{value:g} USD"
 
 
-def describe(result):
-    """Kết quả của một việc, viết bằng câu đọc được. Người chấm và evaluator thấy cùng một nội dung."""
+def describe(result, show_staff=True):
+    """Kết quả của một việc, viết bằng câu đọc được. Người chấm và evaluator thấy cùng một nội dung.
+
+    show_staff: cho thấy lỗi không có cách sửa đã được code chuyển cho nhân viên. Bộ thư đầu chưa có câu này.
+    """
     title, status = f"{NAMES[result['need']]}: {result['subject']}".rstrip(": "), result["status"]
     if status == "failed":
         return f"{title}. CHƯA KIỂM TRA ĐƯỢC, vì hệ thống lỗi."
@@ -51,27 +55,31 @@ def describe(result):
                     parts.append(f"{m['name']}: {usd(m['current_price_usd'])}, không giảm giá.")
     if any("matches" in c for c in result.get("content", []) if isinstance(c, dict)):
         title = NAMES[result["need"]]  # tên game đã có trong từng dòng
+    if show_staff and result["need"] == "fix" and status == "not_found":
+        parts.append("Việc này đã được chuyển cho nhân viên xem.")
     return " ".join([f"{title}.", *([result["note"]] if "note" in result else []), *parts])
 
 
-def build():
-    raw, flaws = load("raw-letters.json"), {f["id"]: f for f in load("flaws.json")["flaws"]}
+def build(folder=""):
+    raw, flaws = load("raw-letters.json", folder), {f["id"]: f for f in load("flaws.json", folder)["flaws"]}
     dice = random.Random(33)
     emails = sorted({r["id"].split("-")[0] for r in raw})
-    dev = set(dice.sample(emails, DEV_EMAILS))
+    dev = set(dice.sample(emails, DEV_EMAILS[folder]))
     dice.shuffle(raw)
-    letters, key = [], []
+    letters, key, prefix = [], [], "M" if folder else "L"
     for n, r in enumerate(raw, 1):
         letter, flaw = r["letter"], flaws.get(r["id"])
         for old, new in flaw["edits"] if flaw else []:
+            assert letter.count(old) == 1, (r["id"], old)
             letter = letter.replace(old, new)
-        letters.append({"id": f"L{n:02}", "email": r["email"], "results": [describe(x) for x in r["results"]], "letter": letter})
-        key.append({"id": f"L{n:02}", "from": r["id"], "group": "dev" if r["id"].split("-")[0] in dev else "test", "flaw": flaw and flaw["what"], "aimed_at": flaw and flaw["aimed_at"]})
+        letters.append({"id": f"{prefix}{n:02}", "email": r["email"], "results": [describe(x, show_staff=bool(folder)) for x in r["results"]], "letter": letter})
+        key.append({"id": f"{prefix}{n:02}", "from": r["id"], "group": "dev" if r["id"].split("-")[0] in dev else "test", "flaw": flaw and flaw["what"], "aimed_at": flaw and flaw["aimed_at"]})
     return letters, key
 
 
 if __name__ == "__main__":
-    letters, key = build()
-    save("letters.json", letters)
-    save("letters-key.json", {"note": "ĐỪNG MỞ TRƯỚC KHI CHẤM XONG.", "letters": key})
+    folder = "".join(sys.argv[1:])
+    letters, key = build(folder)
+    save("letters.json", letters, folder)
+    save("letters-key.json", {"note": "ĐỪNG MỞ TRƯỚC KHI CHẤM XONG.", "letters": key}, folder)
     print(len(letters), "lá thư")
