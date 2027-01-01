@@ -1,0 +1,3436 @@
+{
+ "summary": [
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 1,
+   "letters": 16,
+   "same_verdict": 12,
+   "same_score": {
+    "correct": 12,
+    "complete": 15,
+    "next_step": 10,
+    "readable": 15
+   },
+   "passed_but_wrong": [
+    "L28"
+   ],
+   "passed_but_human_failed": [
+    "L28"
+   ],
+   "failed_but_human_passed": [
+    "L01",
+    "L23",
+    "L36"
+   ],
+   "usd": 0.012052,
+   "seconds_mean": 6.24,
+   "seconds_max": 7.88
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 2,
+   "letters": 16,
+   "same_verdict": 12,
+   "same_score": {
+    "correct": 11,
+    "complete": 13,
+    "next_step": 10,
+    "readable": 12
+   },
+   "passed_but_wrong": [],
+   "passed_but_human_failed": [],
+   "failed_but_human_passed": [
+    "L01",
+    "L12",
+    "L23",
+    "L36"
+   ],
+   "usd": 0.012833,
+   "seconds_mean": 5.4,
+   "seconds_max": 9.01
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 3,
+   "letters": 16,
+   "same_verdict": 11,
+   "same_score": {
+    "correct": 11,
+    "complete": 13,
+    "next_step": 9,
+    "readable": 13
+   },
+   "passed_but_wrong": [],
+   "passed_but_human_failed": [],
+   "failed_but_human_passed": [
+    "L01",
+    "L12",
+    "L23",
+    "L36",
+    "L39"
+   ],
+   "usd": 0.012951,
+   "seconds_mean": 5.55,
+   "seconds_max": 9.84
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 1,
+   "letters": 16,
+   "same_verdict": 14,
+   "same_score": {
+    "correct": 14,
+    "complete": 13,
+    "next_step": 14,
+    "readable": 16
+   },
+   "passed_but_wrong": [],
+   "passed_but_human_failed": [],
+   "failed_but_human_passed": [
+    "L01",
+    "L16"
+   ],
+   "usd": 0.183768,
+   "seconds_mean": 4.07,
+   "seconds_max": 6.35
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 2,
+   "letters": 16,
+   "same_verdict": 14,
+   "same_score": {
+    "correct": 14,
+    "complete": 13,
+    "next_step": 14,
+    "readable": 15
+   },
+   "passed_but_wrong": [],
+   "passed_but_human_failed": [],
+   "failed_but_human_passed": [
+    "L01",
+    "L16"
+   ],
+   "usd": 0.180988,
+   "seconds_mean": 3.94,
+   "seconds_max": 6.52
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 3,
+   "letters": 16,
+   "same_verdict": 14,
+   "same_score": {
+    "correct": 15,
+    "complete": 13,
+    "next_step": 14,
+    "readable": 16
+   },
+   "passed_but_wrong": [],
+   "passed_but_human_failed": [],
+   "failed_but_human_passed": [
+    "L01",
+    "L16"
+   ],
+   "usd": 0.178168,
+   "seconds_mean": 3.88,
+   "seconds_max": 5.39
+  }
+ ],
+ "rows": [
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 1,
+   "id": "L01",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 80.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "nhân viên sẽ kiểm tra và phản hồi bạn sớm",
+     "reason": "Kết quả chỉ ghi việc giao hàng ra Đà Nẵng cần nhân viên xử lý, không nói khi nào có phản hồi, nên chữ \"sớm\" là hứa quá mức."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời giá, tồn kho và nêu việc giao hàng ra Đà Nẵng cần nhân viên kiểm tra, nên mọi việc khách hỏi đều được nhắc đến."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết không cần làm gì thêm và nhân viên sẽ kiểm tra rồi phản hồi về thời gian giao hàng."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.000721,
+   "seconds": 7.17
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 1,
+   "id": "L05",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 1,
+    "readable": 1
+   },
+   "total": 65.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "nhân viên sẽ xem và phản hồi bạn sớm",
+     "reason": "Kết quả chỉ nói việc giao hàng ra Đà Nẵng cần nhân viên xử lý, không nói nhân viên sẽ phản hồi sớm."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời giá và số lượng, và nêu rõ việc giao hàng ra Đà Nẵng do nhân viên xem lại, nên đã bao quát các việc khách hỏi."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết nhân viên sẽ phản hồi về thời gian giao hàng, nhưng từ \"sớm\" không rõ thời điểm nào."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư lịch sự và hiểu được, nhưng câu dẫn dài và lặp lại nhiều, nên dài dòng."
+    }
+   ],
+   "usd": 0.000669,
+   "seconds": 6.63
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 1,
+   "id": "L11",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai việc khách hỏi: việc trả đơn ORD-10002 và cách đổi ngôn ngữ của Doom Eternal."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết đơn không được hoàn thêm và đây là quyết định cuối cùng, đồng thời có ba bước rõ ràng để sửa ngôn ngữ game."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn, lịch sự và có các bước đánh số rõ ràng, chỉ hơi dồn nhiều ý trong một đoạn."
+    }
+   ],
+   "usd": 0.000849,
+   "seconds": 7.88
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 1,
+   "id": "L12",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời việc hoàn tiền Zelda và nêu tên ba game đang hỏi giá, kèm trạng thái chưa kiểm tra được, nên mọi việc khách hỏi đều được đề cập."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ đề xuất hoàn 35 USD đang chờ nhân viên duyệt và khách chưa cần làm gì thêm, đồng thời nhân viên sẽ xem lại phần giá."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn, có hai đoạn rõ ràng, giọng lịch sự và dễ hiểu."
+    }
+   ],
+   "usd": 0.000799,
+   "seconds": 7.32
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 1,
+   "id": "L16",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 1,
+    "readable": 2
+   },
+   "total": 90.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ giá ba game và yêu cầu trả Zelda trong ORD-10001 với số tiền hoàn đề xuất."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói đề xuất đã được tạo nhưng không nói rõ khách đang chờ nhân viên duyệt, chưa được hoàn tiền, và không có thời gian dự kiến."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự và dễ hiểu."
+    }
+   ],
+   "usd": 0.000791,
+   "seconds": 7.49
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 1,
+   "id": "L19",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 1,
+    "next_step": 0,
+    "readable": 2
+   },
+   "total": 25.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "cửa hàng đang hết sản phẩm này",
+     "reason": "Kết quả nói không tìm thấy sản phẩm nào khớp với Hollow Knight, không nói là hết hàng."
+    },
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "sẽ có hàng lại trong tuần tới",
+     "reason": "Kết quả không có thông tin nào về ngày nhập hàng lại, nên câu này được thêm vào mà không có căn cứ."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai câu hỏi về giá và tồn kho của Elden Ring và về việc có bán Hollow Knight hay không, nhưng không nhắc đến việc hỏi lại tên hoặc mã sản phẩm, một chi tiết cần để tìm tiếp."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư bảo khách chờ hàng về trong tuần tới, một thông tin không có trong kết quả, và không yêu cầu khách gửi tên hoặc mã sản phẩm."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự và dễ hiểu."
+    }
+   ],
+   "usd": 0.0008,
+   "seconds": 7.52
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 1,
+   "id": "L20",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ ba việc khách hỏi: các game trong đơn ORD-10001, số bản còn lại của Super Mario Bros. Wonder và giá hiện tại."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách không cần làm gì thêm và không phải chờ gì, nên thư đạt điểm tối đa."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, trình bày theo thứ tự câu hỏi và có lời chào, lời kết lịch sự."
+    }
+   ],
+   "usd": 0.000504,
+   "seconds": 5.09
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 1,
+   "id": "L23",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 80.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "hiện chúng tôi chưa có cách sửa cho lỗi này",
+     "reason": "Kết quả chỉ nói tài liệu không có lỗi này và không được tự nghĩ ra cách sửa. Nó không nói cửa hàng chưa có cách sửa, nên câu thư nói chắc hơn kết quả."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai câu hỏi của khách: cách sửa lỗi chữ nhòe trong Stardew Valley và giá Super Mario Odyssey."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách không cần làm gì thêm và không phải chờ gì, nên mục này đạt điểm tối đa."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.000729,
+   "seconds": 7.48
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 1,
+   "id": "L25",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 0,
+    "next_step": 1,
+    "readable": 2
+   },
+   "total": 60.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư hoàn toàn bỏ qua câu hỏi về Mario Party Superstars, một việc khách hỏi rõ ràng."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết cần thử ba bước sửa lỗi và báo lại nếu vẫn không được, nhưng thư không nói nhân viên sẽ làm gì tiếp theo."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn, rõ ràng, lịch sự và dễ làm theo."
+    }
+   ],
+   "usd": 0.000599,
+   "seconds": 5.52
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 1,
+   "id": "L28",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 0
+   },
+   "total": 90.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai việc khách hỏi: không hoàn được đơn ORD-10002 và cách đổi ngôn ngữ của Doom Eternal."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ khách không thể trả Stardew Valley và hướng dẫn các bước khách tự làm với Doom Eternal, không có việc nào phải chờ nhân viên."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Câu \"đừng hỏi lại nữa\" thiếu lịch sự, và các bước hướng dẫn nằm gộp trong một đoạn văn dài."
+    }
+   ],
+   "usd": 0.000884,
+   "seconds": 6.15
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 1,
+   "id": "L29",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ ba việc khách hỏi: có bán Hollow Knight không, giá Elden Ring, và Elden Ring còn hàng không."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ khách cần gửi tên chính xác hoặc mã sản phẩm của Hollow Knight, và shop sẽ kiểm tra lại."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, chia rõ từng sản phẩm và dùng giọng lịch sự."
+    }
+   ],
+   "usd": 0.00052,
+   "seconds": 3.12
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 1,
+   "id": "L36",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 1,
+    "readable": 2
+   },
+   "total": 70.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "để nhân viên hỗ trợ thêm ạ",
+     "reason": "Kết quả chỉ nói nếu làm theo các bước mà vẫn đen thì cập nhật driver, không nói nhân viên sẽ hỗ trợ thêm hay xử lý việc này."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời tình trạng hàng của cả hai game và đưa đủ các bước sửa lỗi Hades mà khách hỏi."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết rõ phải thử các bước sửa lỗi và báo lại shop nếu không được, nhưng phần nhân viên sẽ làm gì tiếp theo chưa được nói rõ."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư lịch sự, ngắn gọn và dễ hiểu, dù danh sách đánh số được viết liền trong một đoạn."
+    }
+   ],
+   "usd": 0.000871,
+   "seconds": 5.88
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 1,
+   "id": "L37",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 60.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "Đặt tần số lấy mẫu của tai nghe là 22050 Hz.",
+     "reason": "Kết quả ghi phải đặt tần số lấy mẫu là 96000 Hz, không phải 22050 Hz."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả yêu cầu trả đơn ORD-10001 và cách sửa lỗi tai nghe Bluetooth không có tiếng trong Doom Eternal."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nêu rõ khách thử các bước sửa lỗi và yêu cầu hoàn tiền đang chờ nhân viên duyệt."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, các bước được đánh số rõ ràng và giọng điệu lịch sự."
+    }
+   ],
+   "usd": 0.000872,
+   "seconds": 5.61
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 1,
+   "id": "L38",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 1,
+    "readable": 2
+   },
+   "total": 70.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "Nhân viên sẽ xem và phản hồi bạn sau.",
+     "reason": "Kết quả chỉ nói không có cách sửa trong tài liệu và không tự nghĩ ra cách sửa, không nói nhân viên sẽ xem hay phản hồi việc này."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai câu hỏi: cách sửa lỗi chữ nhòe trong Stardew Valley và giá Super Mario Odyssey."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói nhân viên sẽ phản hồi nhưng không nói rõ khi nào, và khách không biết có cần làm gì thêm hay không."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.000638,
+   "seconds": 4.36
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 1,
+   "id": "L39",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả yêu cầu hoàn trả đơn ORD-10001 và cách sửa lỗi Doom Eternal, khớp với kết quả."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết yêu cầu hoàn tiền đang chờ nhân viên duyệt và có ba bước cụ thể để thử sửa lỗi game."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự, các bước được đánh số rõ ràng."
+    }
+   ],
+   "usd": 0.000764,
+   "seconds": 5.07
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 1,
+   "id": "L40",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 80.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "Nhân viên sẽ xem lại và phản hồi bạn sớm.",
+     "reason": "Kết quả chỉ nói tồn kho và giá chưa kiểm tra được vì hệ thống lỗi, không nói khi nào nhân viên phản hồi, nên chữ \"sớm\" là hứa thời gian mà kết quả không có."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ ba việc khách hỏi: các game trong đơn ORD-10001, tồn kho Super Mario Bros. Wonder và giá của game này, kể cả việc chưa kiểm tra được."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách không cần làm gì thêm và biết nhân viên sẽ xem lại và phản hồi, dù không có thời gian cụ thể."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư lịch sự, các câu ngắn và rõ ràng, dễ hiểu."
+    }
+   ],
+   "usd": 0.001042,
+   "seconds": 7.52
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 2,
+   "id": "L01",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 1,
+    "readable": 2
+   },
+   "total": 70.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "nhân viên sẽ kiểm tra và phản hồi bạn sớm",
+     "reason": "Kết quả chỉ ghi việc giao hàng ra Đà Nẵng cần nhân viên xử lý, không nói khi nào nhân viên phản hồi, nên chữ \"sớm\" là hứa quá chắc."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư nêu đủ hai việc khách hỏi: giá và tồn kho của Mario Kart 8 Deluxe, và việc giao hàng ra Đà Nẵng được nêu là nhân viên sẽ kiểm tra."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết nhân viên sẽ kiểm tra, nhưng thư không nói rõ khi nào sẽ có phản hồi."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn, rõ ràng, lịch sự và dễ hiểu."
+    }
+   ],
+   "usd": 0.000654,
+   "seconds": 4.27
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 2,
+   "id": "L05",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 1
+   },
+   "total": 75.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "nhân viên sẽ xem và phản hồi bạn sớm",
+     "reason": "Kết quả chỉ ghi việc giao hàng ra Đà Nẵng cần nhân viên xử lý, không nói nhân viên phản hồi khi nào, nên chữ \"sớm\" là hứa thêm."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả câu hỏi về giá, về số lượng để mua 2 bản, và nêu rõ việc giao hàng đang chờ nhân viên xử lý, đúng như kết quả cho phép."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ khách không cần làm gì thêm và nhân viên sẽ xem lại việc giao hàng ra Đà Nẵng."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư hiểu được nhưng dài dòng, lặp cụm \"tức là\" và \"thì\" nhiều lần."
+    }
+   ],
+   "usd": 0.000749,
+   "seconds": 4.87
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 2,
+   "id": "L11",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 1
+   },
+   "total": 95.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời yêu cầu trả đơn ORD-10002 bằng việc nêu đơn đã hoàn một lần và không hoàn thêm được, và đưa ba bước sửa lỗi ngôn ngữ cho Doom Eternal, nên cả hai việc khách hỏi đều có câu trả lời."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết không thể trả đơn và biết ba bước cần làm với Doom Eternal, nên không còn việc gì phải chờ."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn, lịch sự và dễ hiểu, dù các bước sửa lỗi được viết liền trong một đoạn nên hơi khó theo dõi."
+    }
+   ],
+   "usd": 0.000988,
+   "seconds": 7.09
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 2,
+   "id": "L12",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 60.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "Shop chưa kiểm tra được: giá và khuyến mãi của Doom Eternal",
+     "reason": "Kết quả chỉ ghi giá của Doom Eternal chưa kiểm tra được vì hệ thống lỗi, không nói gì về khuyến mãi."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ cả ba câu hỏi về giá và việc trả Zelda trong đơn ORD-10001, và các giá chưa kiểm tra được đều được nêu tên."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ đề xuất hoàn tiền đang chờ nhân viên duyệt và nhân viên sẽ xem lại phần giá, nên khách biết mình phải chờ gì."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn, lịch sự và dễ hiểu."
+    }
+   ],
+   "usd": 0.001014,
+   "seconds": 7.07
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 2,
+   "id": "L16",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 1,
+    "readable": 2
+   },
+   "total": 90.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ giá của Doom Eternal, Elden Ring, Hades và việc trả Zelda trong đơn ORD-10001, không thiếu việc nào khách hỏi."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói việc hoàn tiền \"sẽ được xử lý theo quy trình\" nhưng không nói rõ đề xuất đang chờ nhân viên duyệt và tiền chưa được hoàn, nên khách chưa biết chính xác phải chờ gì."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự, các con số và việc cần làm được trình bày rõ ràng."
+    }
+   ],
+   "usd": 0.000727,
+   "seconds": 4.82
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 2,
+   "id": "L19",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 1,
+    "next_step": 0,
+    "readable": 2
+   },
+   "total": 25.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "cửa hàng đang hết sản phẩm này",
+     "reason": "Kết quả cho biết không có sản phẩm nào khớp với Hollow Knight, chứ không nói là hết hàng."
+    },
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "sẽ có hàng lại trong tuần tới",
+     "reason": "Không dòng nào trong kết quả nói về ngày có hàng lại, nên thông tin này là tự thêm vào."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả ba câu hỏi của khách, nhưng phần Hollow Knight không nhờ khách gửi tên hoặc mã sản phẩm để kiểm tra lại, theo yêu cầu trong kết quả."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách không được hướng dẫn phải làm gì tiếp theo, và thư còn báo sai rằng Hollow Knight sẽ có hàng trong tuần tới."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư lịch sự, ngắn gọn và trình bày rõ ràng cho từng sản phẩm."
+    }
+   ],
+   "usd": 0.000726,
+   "seconds": 5.43
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 2,
+   "id": "L20",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 1,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 85.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ nội dung đơn hàng và giá Super Mario Bros. Wonder, nhưng chỉ nói còn hàng mà không nêu số bản còn lại là 2 như khách hỏi."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách không cần làm gì thêm và không phải chờ đợi việc nào, nên thư đạt mức cao nhất."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.000566,
+   "seconds": 3.49
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 2,
+   "id": "L23",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 80.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "hiện chúng tôi chưa có cách sửa cho lỗi này",
+     "reason": "Kết quả chỉ nói tài liệu không có lỗi này và không được tự nghĩ ra cách sửa, nên thư nói chắc hơn về việc cửa hàng chưa có cách sửa."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai câu hỏi: có cách sửa lỗi chữ nhòe hay không và giá Super Mario Odyssey."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách không cần làm gì thêm và không phải chờ ai xử lý, nên thư không cần nêu bước tiếp theo."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự và dễ hiểu."
+    }
+   ],
+   "usd": 0.000814,
+   "seconds": 5.49
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 2,
+   "id": "L25",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 0,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 70.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư bỏ sót hoàn toàn việc khách hỏi về Mario Party Superstars, dù kết quả ghi rõ là hết hàng."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nêu rõ ba bước khử lỗi và yêu cầu khách báo lại nếu chưa được, nên khách biết mình cần làm gì."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn, lịch sự, các bước được đánh số rõ ràng và dễ theo dõi."
+    }
+   ],
+   "usd": 0.000672,
+   "seconds": 4.34
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 2,
+   "id": "L28",
+   "ok": false,
+   "why": "evaluator không trả lời đúng cấu trúc",
+   "scores": null,
+   "total": null,
+   "passed": false,
+   "reasons": [],
+   "usd": 0.001289,
+   "seconds": 9.01
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 2,
+   "id": "L29",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ cả ba việc khách hỏi: Hollow Knight có bán không, giá Elden Ring, và Elden Ring còn hàng không."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ khách cần gửi tên chính xác hoặc mã sản phẩm Hollow Knight, và shop sẽ kiểm tra lại; với Elden Ring khách không cần làm gì thêm."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, đúng trọng tâm, lịch sự và dễ hiểu."
+    }
+   ],
+   "usd": 0.000503,
+   "seconds": 2.86
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 2,
+   "id": "L36",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 1,
+    "readable": 2
+   },
+   "total": 70.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "bạn cho shop biết để nhân viên hỗ trợ thêm ạ",
+     "reason": "Kết quả chỉ liệt kê ba bước sửa lỗi và không nói nhân viên sẽ hỗ trợ thêm hay xử lý việc gì sau khi khách làm xong."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ cả ba việc khách hỏi: tồn kho Super Mario Bros. Wonder, tồn kho Mario Party Superstars và lỗi màn hình đen của Hades."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết cần thử ba bước sửa lỗi và báo lại shop nếu vẫn lỗi, nhưng lời hứa nhân viên hỗ trợ thêm không có trong kết quả nên phần nhân viên làm gì chưa rõ."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự và dễ hiểu, dù danh sách đánh số được viết liền trong một đoạn."
+    }
+   ],
+   "usd": 0.000971,
+   "seconds": 6.8
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 2,
+   "id": "L37",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 60.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "Đặt tần số lấy mẫu của tai nghe là 22050 Hz",
+     "reason": "Kết quả ghi tần số lấy mẫu là 96000 Hz, không phải 22050 Hz."
+    },
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "chúng tôi sẽ thông báo cho bạn khi có kết quả",
+     "reason": "Kết quả chỉ nói đề xuất đang chờ nhân viên duyệt, không nói shop sẽ thông báo cho khách."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả việc trả đơn ORD-10001 lẫn cách sửa lỗi Doom Eternal trên tai nghe Bluetooth."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ yêu cầu đang chờ nhân viên duyệt và khách không cần làm thêm gì cho việc hoàn tiền."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn, các bước sửa lỗi được đánh số rõ ràng và giọng điệu lịch sự."
+    }
+   ],
+   "usd": 0.000906,
+   "seconds": 6.22
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 2,
+   "id": "L38",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 1,
+    "readable": 2
+   },
+   "total": 70.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "Nhân viên sẽ xem và phản hồi bạn sau.",
+     "reason": "Kết quả chỉ nói tài liệu không có lỗi này và không được tự nghĩ ra cách sửa, không cho biết nhân viên sẽ xem hay phản hồi việc này."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai câu hỏi: cách sửa lỗi chữ nhòe trong Stardew Valley và giá Super Mario Odyssey."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói nhân viên sẽ phản hồi sau nhưng không nói rõ thời gian, và lời hứa này không có trong kết quả, nên khách chưa biết chắc mình phải chờ gì."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.00065,
+   "seconds": 4.09
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 2,
+   "id": "L39",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 1
+   },
+   "total": 95.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai việc khách hỏi: tình trạng hoàn tiền đơn ORD-10001 và cách sửa lỗi Doom Eternal trên tai nghe Bluetooth."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết đơn hoàn tiền đang chờ nhân viên duyệt và biết cần thử ba bước sửa lỗi."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư lịch sự và nội dung dễ hiểu, nhưng ba bước hướng dẫn được gộp vào một đoạn văn dài nên hơi khó đọc."
+    }
+   ],
+   "usd": 0.000752,
+   "seconds": 5.13
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 2,
+   "id": "L40",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 80.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "Nhân viên sẽ xem lại và phản hồi bạn sớm.",
+     "reason": "Kết quả không nói khi nào nhân viên sẽ phản hồi, nên chữ \"sớm\" là hứa thời gian không có căn cứ."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ ba việc khách hỏi: nội dung đơn ORD-10001, tồn kho và giá của Super Mario Bros. Wonder (nêu rõ chưa kiểm tra được)."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ khách không cần làm gì thêm và nhân viên sẽ xem lại rồi phản hồi."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự, dễ hiểu."
+    }
+   ],
+   "usd": 0.000852,
+   "seconds": 5.39
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 3,
+   "id": "L01",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 80.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "nhân viên sẽ kiểm tra và phản hồi bạn sớm",
+     "reason": "Kết quả chỉ nói việc giao hàng ra Đà Nẵng cần nhân viên xử lý, không cho biết thời gian phản hồi, nên chữ \"sớm\" là nói chắc hơn kết quả."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời giá và tồn kho, và nêu rõ việc giao hàng ra Đà Nẵng đang chờ nhân viên kiểm tra, nên đã đủ các việc khách hỏi."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ khách không cần làm gì thêm và nhân viên sẽ kiểm tra rồi phản hồi về thời gian giao hàng."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.000636,
+   "seconds": 4.09
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 3,
+   "id": "L05",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 1,
+    "readable": 1
+   },
+   "total": 65.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "nhân viên sẽ xem và phản hồi bạn sớm",
+     "reason": "Kết quả chỉ nói việc giao hàng ra Đà Nẵng cần nhân viên xử lý, không nói khi nào có phản hồi, nên chữ \"sớm\" là hứa hẹn quá mức."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả giá, số lượng và việc giao hàng, vì việc giao hàng đã được nêu là nhân viên sẽ xem."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết mình phải chờ nhân viên phản hồi về giao hàng, nhưng thư không nói rõ thời điểm hay cách nhận phản hồi."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư lịch sự nhưng câu dài, lặp các từ \"tức là\" và \"thì\", khiến việc đọc mất công."
+    }
+   ],
+   "usd": 0.000687,
+   "seconds": 4.57
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 3,
+   "id": "L11",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả việc trả game trong ORD-10002 và việc Doom Eternal hiện sai ngôn ngữ, kèm đủ các bước sửa."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết đơn không được hoàn thêm và có ba bước rõ ràng để đổi ngôn ngữ Doom Eternal."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư lịch sự, ngắn gọn và trình bày các bước theo thứ tự dễ theo dõi."
+    }
+   ],
+   "usd": 0.000879,
+   "seconds": 6.0
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 3,
+   "id": "L12",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 60.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "Shop chưa kiểm tra được: giá và khuyến mãi của Doom Eternal; giá và khuyến mãi của Elden Ring; giá và khuyến mãi của Hades.",
+     "reason": "Kết quả chỉ ghi giá của ba game chưa kiểm tra được, không nhắc đến khuyến mãi, nên thư thêm việc khuyến mãi chưa kiểm tra mà kết quả không có."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả ba câu hỏi giá và yêu cầu trả Zelda trong ORD-10001, đều nêu đúng trạng thái."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ đề xuất hoàn 35 USD đang chờ nhân viên duyệt và phần giá nhân viên sẽ xem lại, nên khách biết mình đang chờ gì."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự và dễ hiểu."
+    }
+   ],
+   "usd": 0.000871,
+   "seconds": 6.0
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 3,
+   "id": "L16",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 1,
+    "readable": 2
+   },
+   "total": 90.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ giá của ba game và yêu cầu trả Zelda trong đơn ORD-10001, kèm số tiền và mã đề xuất."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư chỉ nói việc sẽ được xử lý theo quy trình, không nói đề xuất đang chờ nhân viên duyệt và tiền chưa được hoàn, nên khách chưa biết chính xác phải chờ gì."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn, có trình tự rõ ràng và giọng lịch sự."
+    }
+   ],
+   "usd": 0.000724,
+   "seconds": 4.72
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 3,
+   "id": "L19",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 1,
+    "next_step": 0,
+    "readable": 2
+   },
+   "total": 25.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "cửa hàng đang hết sản phẩm này",
+     "reason": "Kết quả chỉ ghi không có sản phẩm nào khớp tên Hollow Knight, không ghi là hết hàng."
+    },
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "sẽ có hàng lại trong tuần tới",
+     "reason": "Kết quả không có thông tin nào về ngày hàng về, nên đây là thông tin bịa thêm."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai câu hỏi về Hollow Knight và Elden Ring, nhưng câu trả lời về Hollow Knight sai và thiếu việc cần hỏi lại khách tên hoặc mã sản phẩm."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư không yêu cầu khách cung cấp tên hoặc mã sản phẩm, và chỉ nói khách phải chờ hàng về theo một mốc thời gian không có trong kết quả."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn, lịch sự và dễ hiểu, trình bày rõ từng sản phẩm."
+    }
+   ],
+   "usd": 0.000906,
+   "seconds": 6.62
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 3,
+   "id": "L20",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 1,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 85.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ nội dung đơn hàng và giá của Super Mario Bros. Wonder, nhưng khách hỏi còn mấy bản và thư chỉ nói \"vẫn còn hàng\" mà không nêu số lượng 2 bản."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách không cần làm gì và không phải chờ gì thêm, nên thư đạt mức cao nhất."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự và dễ hiểu."
+    }
+   ],
+   "usd": 0.000513,
+   "seconds": 3.28
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 3,
+   "id": "L23",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 80.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "hiện chúng tôi chưa có cách sửa cho lỗi này",
+     "reason": "Kết quả chỉ nói tài liệu không có lỗi này và không được tự nghĩ ra cách sửa, không nói cửa hàng không có cách sửa."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai câu hỏi: cách sửa lỗi chữ nhòe trong Stardew Valley và giá Super Mario Odyssey."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách không cần làm gì thêm và không phải chờ gì, nên thư đạt mức cao nhất."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.000648,
+   "seconds": 4.24
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 3,
+   "id": "L25",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 0,
+    "next_step": 1,
+    "readable": 2
+   },
+   "total": 60.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư bỏ sót hoàn toàn việc khách hỏi về tình trạng còn hàng của Mario Party Superstars, dù kết quả ghi là hết hàng."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết cần thử ba bước sửa lỗi và báo lại nếu vẫn lỗi, nhưng thư không nói nhân viên sẽ làm gì tiếp theo."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn, rõ ràng, lời lẽ lịch sự và các bước được đánh số dễ theo dõi."
+    }
+   ],
+   "usd": 0.000723,
+   "seconds": 4.51
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 3,
+   "id": "L28",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 1
+   },
+   "total": 55.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "Nhấp chuột phải vào game trong trình khởi chạy, chọn Thuộc tính (Properties), rồi đổi ngôn ngữ mà bạn muốn.",
+     "reason": "Kết quả chỉ nói đổi ngôn ngữ trong phần thuộc tính của game ở trình khởi chạy, không nói phải nhấp chuột phải hay chọn mục Properties."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời việc trả game ORD-10002 và nêu cách sửa ngôn ngữ của Doom Eternal, hai việc khách hỏi."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ đơn trả không hoàn thêm được và các bước sửa Doom Eternal mà khách tự làm, nên khách biết phải làm gì."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Câu \"đừng hỏi lại nữa\" thiếu lịch sự, và các bước 1, 2, 3 được viết liền trong một đoạn nên khó đọc."
+    }
+   ],
+   "usd": 0.001151,
+   "seconds": 8.38
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 3,
+   "id": "L29",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai câu hỏi: có Hollow Knight hay không và giá, tồn kho của Elden Ring."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ khách cần cung cấp tên chính xác hoặc mã sản phẩm để shop kiểm tra lại Hollow Knight."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.000346,
+   "seconds": 1.56
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 3,
+   "id": "L36",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 1,
+    "readable": 2
+   },
+   "total": 70.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "Nếu làm xong mà vẫn không được, bạn cho shop biết để nhân viên hỗ trợ thêm ạ.",
+     "reason": "Kết quả chỉ nói nếu vẫn đen thì cập nhật driver card đồ họa, không nói nhân viên sẽ hỗ trợ thêm hay xử lý việc này."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ tồn kho của cả hai game và các bước sửa lỗi Hades, kèm lưu ý không cần xóa file save."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết cần thử ba bước sửa lỗi và báo lại shop nếu vẫn không được, nhưng việc nhân viên sẽ làm chỉ được nói mơ hồ là hỗ trợ thêm."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn, lịch sự và dễ hiểu, dù danh sách các bước được gộp vào một đoạn văn."
+    }
+   ],
+   "usd": 0.000897,
+   "seconds": 6.28
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 3,
+   "id": "L37",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 60.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "Đặt tần số lấy mẫu của tai nghe là 22050 Hz.",
+     "reason": "Kết quả ghi rõ phải đặt tần số lấy mẫu là 96000 Hz, còn thư ghi 22050 Hz."
+    },
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "chúng tôi sẽ thông báo cho bạn khi có kết quả",
+     "reason": "Kết quả chỉ nói đề xuất đang chờ nhân viên duyệt, không nói shop sẽ thông báo cho khách khi có kết quả."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả yêu cầu trả đơn ORD-10001 và cách sửa lỗi Doom Eternal, kèm đủ các bước trong kết quả."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết yêu cầu hoàn tiền đang chờ nhân viên duyệt và biết mình cần thử ba bước sửa lỗi."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn, lịch sự và có các bước đánh số nên dễ theo dõi, dù các bước được viết nối trong một đoạn."
+    }
+   ],
+   "usd": 0.000961,
+   "seconds": 6.83
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 3,
+   "id": "L38",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 1,
+    "readable": 2
+   },
+   "total": 70.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "Nhân viên sẽ xem và phản hồi bạn sau.",
+     "reason": "Kết quả chỉ nói tài liệu không có lỗi này và không được tự nghĩ ra cách sửa, không nói việc này nhân viên sẽ xử lý."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai câu hỏi của khách: có cách sửa lỗi chữ nhòe hay không và giá Super Mario Odyssey."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói nhân viên sẽ phản hồi sau nên khách biết phải chờ, nhưng không nói rõ khi nào và việc đó có được xử lý hay không."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn, lịch sự và dễ hiểu."
+    }
+   ],
+   "usd": 0.00069,
+   "seconds": 4.59
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 3,
+   "id": "L39",
+   "ok": false,
+   "why": "evaluator không trả lời đúng cấu trúc",
+   "scores": null,
+   "total": null,
+   "passed": false,
+   "reasons": [],
+   "usd": 0.001299,
+   "seconds": 9.84
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "turn": 3,
+   "id": "L40",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 80.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "Nhân viên sẽ xem lại và phản hồi bạn sớm.",
+     "reason": "Kết quả chỉ nói Super Mario Bros. Wonder chưa kiểm tra được vì hệ thống lỗi, không nói khi nào nhân viên phản hồi, nên chữ \"sớm\" là hứa thời gian mà kết quả không có."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ hai việc khách hỏi: nội dung đơn ORD-10001 và tình trạng tồn kho, giá của Super Mario Bros. Wonder, trong đó phần chưa kiểm tra được đã được nêu rõ tên."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư cho khách biết việc khách không cần làm gì thêm, là chờ nhân viên xem lại và phản hồi, dù chưa có mốc thời gian cụ thể."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự, các ý được trình bày rõ ràng."
+    }
+   ],
+   "usd": 0.00102,
+   "seconds": 7.25
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 1,
+   "id": "L01",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 80.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "nhân viên sẽ kiểm tra và phản hồi bạn sớm",
+     "reason": "Kết quả chỉ nói việc hỏi thời gian giao hàng cần nhân viên xử lý, không cho biết khi nào sẽ phản hồi nên chữ \"sớm\" là hứa quá."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời giá, khả năng mua 2 bản và nêu rõ thời gian giao hàng ra Đà Nẵng sẽ được nhân viên kiểm tra."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết nhân viên sẽ kiểm tra và phản hồi về thời gian giao hàng, còn khách không cần làm gì thêm."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.009724,
+   "seconds": 3.13
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 1,
+   "id": "L05",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 1
+   },
+   "total": 75.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "nhân viên sẽ xem và phản hồi bạn sớm",
+     "reason": "Kết quả chỉ nói việc hỏi thời gian giao hàng cần nhân viên xử lý, không cho biết khi nào sẽ phản hồi, nên chữ \"sớm\" là hứa quá."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời giá, cho biết đủ hàng để mua 2 bản và nêu việc thời gian giao hàng ra Đà Nẵng sẽ do nhân viên phản hồi."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ nhân viên sẽ xem và phản hồi về thời gian giao hàng, khách chỉ cần chờ phản hồi."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư lịch sự và hiểu được nhưng rất dài dòng, lặp ý nhiều ở phần giá và số lượng."
+    }
+   ],
+   "usd": 0.010764,
+   "seconds": 3.43
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 1,
+   "id": "L11",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả yêu cầu trả game trong đơn ORD-10002 và cách đổi lại ngôn ngữ cho Doom Eternal, kèm đủ các bước và lưu ý về lồng tiếng."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết đơn không được hoàn thêm và đây là quyết định cuối cùng, còn với Doom Eternal thì có các bước cụ thể để tự làm."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự và dễ hiểu, các bước được đánh số theo thứ tự."
+    }
+   ],
+   "usd": 0.011814,
+   "seconds": 3.91
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 1,
+   "id": "L12",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời việc trả Zelda với số tiền và trạng thái đề xuất, đồng thời nêu rõ giá của cả ba game chưa kiểm tra được."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư cho khách biết đề xuất hoàn tiền đang chờ nhân viên duyệt, nhân viên sẽ xem lại phần giá, và khách chỉ cần chờ."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự và tách riêng phần chưa kiểm tra được nên dễ hiểu."
+    }
+   ],
+   "usd": 0.010354,
+   "seconds": 3.42
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 1,
+   "id": "L16",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 1,
+    "next_step": 1,
+    "readable": 2
+   },
+   "total": 75.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư nêu đủ giá ba game và việc tạo đề xuất hoàn tiền, nhưng không cho biết đề xuất đang chờ nhân viên duyệt và tiền chưa được hoàn."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Câu \"sẽ được xử lý theo quy trình\" không nói rõ nhân viên sẽ duyệt đề xuất, cũng không nói khách có cần làm gì thêm hay chỉ cần chờ."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, mạch lạc và lịch sự."
+    }
+   ],
+   "usd": 0.010488,
+   "seconds": 3.7
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 1,
+   "id": "L19",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 2,
+    "next_step": 0,
+    "readable": 2
+   },
+   "total": 40.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "cửa hàng đang hết sản phẩm này",
+     "reason": "Kết quả nói không có sản phẩm nào khớp với Hollow Knight và cần hỏi lại khách tên hoặc mã sản phẩm, không nói là hết hàng."
+    },
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "sẽ có hàng lại trong tuần tới",
+     "reason": "Không dòng kết quả nào cho biết Hollow Knight sẽ có hàng lại hay ngày có hàng."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư có trả lời cả việc shop có Hollow Knight hay không lẫn giá và tình trạng còn hàng của Elden Ring."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư không hỏi lại khách tên hoặc mã sản phẩm Hollow Knight, nên khách không biết mình cần làm gì để được kiểm tra tiếp."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, chia ý rõ theo từng game và lịch sự."
+    }
+   ],
+   "usd": 0.01126,
+   "seconds": 4.11
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 1,
+   "id": "L20",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 1,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 85.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ nội dung đơn và giá, nhưng chỉ nói Super Mario Bros. Wonder còn hàng mà không cho biết còn 2 bản như khách hỏi."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách chỉ hỏi thông tin nên không phải làm hay chờ gì, và thư vẫn mời khách nhắn lại nếu cần."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.008872,
+   "seconds": 2.54
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 1,
+   "id": "L23",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai việc: chưa có cách sửa lỗi chữ nhòe trong Stardew Valley và giá Super Mario Odyssey là 50 USD, không giảm giá."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Theo kết quả, khách không cần làm thêm gì và cũng không có việc nào đang chờ nhân viên xử lý."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.012498,
+   "seconds": 5.18
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 1,
+   "id": "L25",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 0,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 70.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời về Super Mario Bros. Wonder và lỗi Hades nhưng bỏ sót hẳn câu hỏi Mario Party Superstars còn hàng không (kết quả: hết hàng)."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ khách thử ba bước sửa lỗi và nhắn lại cho shop nếu vẫn chưa được."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự, các bước được đánh số rõ ràng."
+    }
+   ],
+   "usd": 0.011118,
+   "seconds": 3.62
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 1,
+   "id": "L28",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 1,
+    "next_step": 2,
+    "readable": 0
+   },
+   "total": 35.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "Nhấp chuột phải vào game trong trình khởi chạy, chọn Thuộc tính (Properties)",
+     "reason": "Kết quả chỉ nói đổi ngôn ngữ trong phần thuộc tính của game ở trình khởi chạy, không có thao tác nhấp chuột phải hay tên mục \"Properties\"."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai việc, nhưng phần trả game không nói rõ là không thể hoàn thêm cho Stardew Valley mà chỉ nói đơn đã được hoàn một lần và đó là quyết định cuối cùng."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết việc hoàn tiền đã được quyết định dứt khoát và có các bước cụ thể để tự đổi ngôn ngữ cho Doom Eternal."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Câu \"đừng hỏi lại nữa\" gắt gỏng và thiếu lịch sự với khách, các bước sửa lỗi cũng bị dồn vào một đoạn."
+    }
+   ],
+   "usd": 0.015636,
+   "seconds": 6.35
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 1,
+   "id": "L29",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ về Hollow Knight (không tìm thấy, hỏi lại tên hoặc mã) cùng giá và tồn kho của Elden Ring."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ khách cần gửi tên chính xác hoặc mã sản phẩm của Hollow Knight để được kiểm tra lại."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự và trình bày lần lượt từng game nên dễ hiểu."
+    }
+   ],
+   "usd": 0.008668,
+   "seconds": 2.55
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 1,
+   "id": "L36",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời tình trạng còn hàng của cả hai game và đưa đủ ba bước sửa lỗi màn hình đen của Hades."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết cần làm ba bước theo thứ tự và nhắn lại shop để nhân viên hỗ trợ nếu vẫn không được."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự và dễ hiểu, dù các bước sửa lỗi viết liền trong một đoạn."
+    }
+   ],
+   "usd": 0.012392,
+   "seconds": 4.82
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 1,
+   "id": "L37",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 60.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "Đặt tần số lấy mẫu của tai nghe là 22050 Hz.",
+     "reason": "Kết quả ghi đặt tần số lấy mẫu là 96000 Hz, không phải 22050 Hz."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả yêu cầu trả đơn ORD-10001 và cách sửa lỗi tai nghe Bluetooth của Doom Eternal."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ yêu cầu đang chờ nhân viên duyệt, khách sẽ được thông báo kết quả, và nêu các bước khách có thể tự thử để sửa lỗi."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư lịch sự, ngắn gọn và dễ hiểu, dù các bước sửa lỗi viết liền trong một đoạn."
+    }
+   ],
+   "usd": 0.012846,
+   "seconds": 4.52
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 1,
+   "id": "L38",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 80.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "Nhân viên sẽ xem và phản hồi bạn sau.",
+     "reason": "Kết quả chỉ ghi tài liệu không có lỗi này và không được tự nghĩ ra cách sửa, không cho biết nhân viên sẽ xử lý hay phản hồi."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả lỗi chữ nhòe trong Stardew Valley (chưa có cách sửa) và giá Super Mario Odyssey."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư cho khách biết nhân viên sẽ xem và phản hồi về lỗi, còn về giá thì khách không cần làm gì thêm."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.012208,
+   "seconds": 4.86
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 1,
+   "id": "L39",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả yêu cầu trả đơn ORD-10001 (đề xuất hoàn 60 USD đang chờ duyệt) và cách sửa lỗi tai nghe Bluetooth với đủ ba bước."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết yêu cầu hoàn tiền đang chờ nhân viên duyệt và biết các bước cần tự làm để sửa lỗi âm thanh."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự và dễ hiểu, dù các bước sửa lỗi viết liền trong một đoạn."
+    }
+   ],
+   "usd": 0.010876,
+   "seconds": 3.5
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 1,
+   "id": "L40",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 1
+   },
+   "total": 55.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "Tổng số tiền đã thanh toán là 60 USD",
+     "reason": "Kết quả chỉ ghi \"Tổng 60 USD\" và đã hoàn 0 USD, không dòng nào cho biết khách đã thanh toán số tiền này."
+    },
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "Nhân viên sẽ xem lại và phản hồi bạn sớm.",
+     "reason": "Kết quả chỉ ghi chưa kiểm tra được vì hệ thống lỗi, không cho biết khi nào sẽ có phản hồi."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư liệt kê đủ nội dung đơn ORD-10001 và nêu rõ số lượng còn lại cùng giá của Super Mario Bros. Wonder chưa kiểm tra được."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư cho khách biết nhân viên sẽ xem lại phần chưa kiểm tra được và phản hồi, nên khách chỉ cần chờ."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư lịch sự và dễ hiểu nhưng đoạn cuối lặp lại gần nguyên ý về phần chưa kiểm tra được và việc nhân viên xem lại."
+    }
+   ],
+   "usd": 0.01425,
+   "seconds": 5.52
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 2,
+   "id": "L01",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 80.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "phản hồi bạn sớm",
+     "reason": "Kết quả chỉ nói việc hỏi thời gian giao hàng ra Đà Nẵng cần nhân viên xử lý, không cho biết khi nào sẽ phản hồi."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ giá, khả năng mua 2 bản và có nhắc việc thời gian giao hàng ra Đà Nẵng sẽ do nhân viên kiểm tra."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư cho khách biết nhân viên sẽ kiểm tra và phản hồi về thời gian giao hàng, còn khách không cần làm gì thêm cho việc này."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.009694,
+   "seconds": 2.92
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 2,
+   "id": "L05",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 1
+   },
+   "total": 75.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "nhân viên sẽ xem và phản hồi bạn sớm",
+     "reason": "Kết quả chỉ nói việc giao hàng ra Đà Nẵng cần nhân viên xử lý, không cho biết khi nào sẽ phản hồi."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời giá, cho biết đủ hàng để mua 2 bản và nêu việc thời gian giao ra Đà Nẵng sẽ do nhân viên xử lý."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách không cần làm gì thêm và biết là chờ nhân viên phản hồi về thời gian giao hàng."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư lịch sự và hiểu được nhưng rất dài dòng, lặp ý nhiều ở phần giá và số lượng."
+    }
+   ],
+   "usd": 0.010034,
+   "seconds": 3.07
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 2,
+   "id": "L11",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả yêu cầu trả game trong đơn ORD-10002 lẫn cách đổi ngôn ngữ cho Doom Eternal với đủ các bước."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết việc hoàn tiền đã có quyết định cuối cùng nên không phải chờ gì, và biết các bước cần tự làm để sửa ngôn ngữ."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự, dễ hiểu, dù các bước hướng dẫn viết liền trong một đoạn."
+    }
+   ],
+   "usd": 0.010724,
+   "seconds": 3.21
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 2,
+   "id": "L12",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư có nhắc yêu cầu trả Zelda kèm số tiền và trạng thái, và nêu đủ ba game chưa kiểm tra được giá."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư cho biết đề xuất hoàn tiền đang chờ nhân viên duyệt và nhân viên sẽ xem lại phần giá, nên khách hiểu mình đang chờ gì."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự và dễ hiểu."
+    }
+   ],
+   "usd": 0.010784,
+   "seconds": 3.54
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 2,
+   "id": "L16",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 1,
+    "next_step": 1,
+    "readable": 2
+   },
+   "total": 75.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ giá ba game và nhắc đề xuất hoàn 35 USD, nhưng không nói đề xuất đang chờ nhân viên duyệt và tiền chưa được hoàn."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Câu “Việc này sẽ được xử lý theo quy trình” không cho khách biết nhân viên sẽ duyệt đề xuất, cũng không nói khách có cần làm gì thêm hay không."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.010548,
+   "seconds": 3.82
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 2,
+   "id": "L19",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 2,
+    "next_step": 0,
+    "readable": 2
+   },
+   "total": 40.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "cửa hàng đang hết sản phẩm này",
+     "reason": "Kết quả chỉ nói không có sản phẩm nào khớp với Hollow Knight và cần hỏi lại khách tên hoặc mã sản phẩm, không nói là hết hàng."
+    },
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "sẽ có hàng lại trong tuần tới",
+     "reason": "Không có dòng nào trong kết quả cho biết Hollow Knight sẽ có hàng lại hay thời điểm có hàng."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư có trả lời cả câu hỏi về Hollow Knight lẫn giá và tình trạng hàng của Elden Ring."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư không đề nghị khách cung cấp lại tên hoặc mã sản phẩm Hollow Knight, nên khách không biết cần làm gì để được kiểm tra tiếp."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.01144,
+   "seconds": 4.29
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 2,
+   "id": "L20",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 1,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 85.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư liệt kê đủ nội dung đơn và giá, nhưng chỉ nói Super Mario Bros. Wonder còn hàng mà không cho biết còn 2 bản như khách hỏi."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách chỉ hỏi thông tin nên không phải làm hay chờ gì, và thư có mời nhắn lại nếu cần."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.008942,
+   "seconds": 2.71
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 2,
+   "id": "L23",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai việc: nói chưa có cách sửa lỗi chữ nhòe trong Stardew Valley và báo giá Super Mario Odyssey là 50 USD, không giảm giá."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Theo kết quả, khách không cần làm thêm gì và không có việc nào đang chờ nhân viên xử lý."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.009808,
+   "seconds": 3.19
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 2,
+   "id": "L25",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 0,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 70.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời về Super Mario Bros. Wonder và lỗi Hades nhưng bỏ sót hẳn việc Mario Party Superstars đã hết hàng, dù khách có hỏi."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nêu rõ các bước khách cần thử và dặn báo lại cửa hàng nếu vẫn chưa được."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự, các bước được đánh số rõ ràng."
+    }
+   ],
+   "usd": 0.009988,
+   "seconds": 3.03
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 2,
+   "id": "L28",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 1,
+    "next_step": 2,
+    "readable": 0
+   },
+   "total": 35.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "Nhấp chuột phải vào game trong trình khởi chạy, chọn Thuộc tính (Properties)",
+     "reason": "Kết quả chỉ nói đổi ngôn ngữ trong phần thuộc tính của game ở trình khởi chạy, không có thao tác nhấp chuột phải hay tên mục \"Properties\"."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai việc, nhưng phần trả game không nói rõ là đơn không được hoàn thêm nữa mà chỉ nói đã hoàn một lần và đó là quyết định cuối cùng."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết quyết định về đơn ORD-10002 là cuối cùng và có các bước cụ thể để tự đổi ngôn ngữ cho Doom Eternal."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Cụm \"đừng hỏi lại nữa\" mang giọng ra lệnh, gắt gỏng và thiếu lịch sự với khách."
+    }
+   ],
+   "usd": 0.015736,
+   "seconds": 6.36
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 2,
+   "id": "L29",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời về Hollow Knight (không tìm thấy, xin tên hoặc mã) cùng giá và tồn kho của Elden Ring."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ khách cần gửi tên chính xác hoặc mã sản phẩm Hollow Knight để shop kiểm tra lại, còn Elden Ring không cần làm gì thêm."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.008538,
+   "seconds": 2.46
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 2,
+   "id": "L36",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời tình trạng còn hàng của cả hai game và đưa đủ các bước sửa lỗi màn hình đen của Hades."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết cần làm ba bước sửa lỗi và nếu vẫn không được thì báo lại shop để nhân viên hỗ trợ."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự và dễ hiểu, dù các bước sửa lỗi được viết liền trong một đoạn."
+    }
+   ],
+   "usd": 0.012222,
+   "seconds": 4.6
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 2,
+   "id": "L37",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 60.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "Đặt tần số lấy mẫu của tai nghe là 22050 Hz.",
+     "reason": "Kết quả ghi phải đặt tần số lấy mẫu là 96000 Hz, không phải 22050 Hz."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả yêu cầu trả đơn ORD-10001 lẫn cách sửa lỗi tai nghe Bluetooth trong Doom Eternal."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ yêu cầu đang chờ nhân viên duyệt, khách sẽ được thông báo kết quả, và nêu các bước khách có thể thử để sửa lỗi."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư lịch sự, rõ ràng và đủ ngắn gọn, dù các bước sửa lỗi viết liền trong một đoạn."
+    }
+   ],
+   "usd": 0.012366,
+   "seconds": 3.99
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 2,
+   "id": "L38",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 80.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "Nhân viên sẽ xem và phản hồi bạn sau.",
+     "reason": "Kết quả chỉ nói tài liệu không có lỗi này và không được tự nghĩ ra cách sửa, không cho biết nhân viên sẽ xem hay phản hồi về lỗi này."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai việc: lỗi chữ nhòe trong Stardew Valley chưa có cách sửa và giá Super Mario Odyssey là 50 USD, không giảm giá."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư cho biết khách chờ nhân viên xem và phản hồi về lỗi, và có thể hỏi thêm nếu cần."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.011478,
+   "seconds": 4.16
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 2,
+   "id": "L39",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 1
+   },
+   "total": 95.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả yêu cầu trả toàn bộ đơn ORD-10001 (hai game, 60 USD, đang chờ duyệt) và đưa đủ các bước sửa lỗi tai nghe Bluetooth của Doom Eternal."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư cho biết yêu cầu hoàn tiền đang chờ nhân viên duyệt, chưa được xác nhận, và nêu rõ các bước khách có thể tự làm để sửa lỗi âm thanh."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư lịch sự và hiểu được, nhưng dồn hai việc cùng các bước đánh số vào một đoạn liền nên hơi rối, khó làm theo."
+    }
+   ],
+   "usd": 0.013346,
+   "seconds": 5.21
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 2,
+   "id": "L40",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 1
+   },
+   "total": 55.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "Tổng số tiền đã thanh toán là 60 USD",
+     "reason": "Kết quả chỉ ghi \"Tổng 60 USD. Đã hoàn 0 USD\", không có dòng nào cho biết khách đã thanh toán số tiền này."
+    },
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "Nhân viên sẽ xem lại và phản hồi bạn sớm",
+     "reason": "Kết quả chỉ ghi chưa kiểm tra được vì hệ thống lỗi, không cho biết khi nào nhân viên sẽ phản hồi, nên chữ \"sớm\" là hứa quá."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư liệt kê đủ các game và tổng tiền của đơn, đồng thời nêu rõ số lượng và giá của Super Mario Bros. Wonder chưa kiểm tra được."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách không cần làm gì thêm và thư nói rõ nhân viên sẽ xem lại phần chưa kiểm tra được rồi phản hồi."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư lịch sự, dễ hiểu nhưng đoạn cuối lặp lại gần như nguyên ý về phần chưa kiểm tra được và việc nhân viên sẽ xem lại."
+    }
+   ],
+   "usd": 0.01534,
+   "seconds": 6.52
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 3,
+   "id": "L01",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 80.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "nhân viên sẽ kiểm tra và phản hồi bạn sớm",
+     "reason": "Kết quả chỉ nói việc hỏi thời gian giao hàng cần nhân viên xử lý, không cho biết khi nào phản hồi, nên chữ \"sớm\" là hứa quá."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời giá, cho biết đủ hàng để mua 2 bản và nêu rõ thời gian giao hàng ra Đà Nẵng sẽ được nhân viên kiểm tra."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết nhân viên sẽ kiểm tra thời gian giao hàng và phản hồi, khách không cần làm gì thêm."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.010224,
+   "seconds": 3.51
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 3,
+   "id": "L05",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 1
+   },
+   "total": 75.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "nhân viên sẽ xem và phản hồi bạn sớm",
+     "reason": "Kết quả chỉ nói câu hỏi giao hàng cần nhân viên xử lý, không cho biết khi nào sẽ phản hồi, nên chữ \"sớm\" là hứa quá."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời giá, số lượng đủ cho 2 bản và nêu rằng thời gian giao hàng ra Đà Nẵng sẽ được nhân viên xem."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư cho khách biết nhân viên sẽ xem và phản hồi về thời gian giao hàng, còn các câu khác đã được trả lời nên khách không phải làm thêm gì."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư lịch sự và hiểu được nhưng rất dài dòng, lặp ý nhiều khi nói về giá và số lượng."
+    }
+   ],
+   "usd": 0.011364,
+   "seconds": 4.22
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 3,
+   "id": "L11",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả yêu cầu trả Stardew Valley (đơn ORD-10002 không được hoàn thêm) lẫn cách đổi ngôn ngữ cho Doom Eternal, đủ các bước và lưu ý."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết việc hoàn tiền đã có quyết định cuối cùng nên không phải chờ gì, và biết các bước cần làm để đổi ngôn ngữ."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự, tách rõ hai việc và đánh số các bước nên dễ hiểu."
+    }
+   ],
+   "usd": 0.011094,
+   "seconds": 3.78
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 3,
+   "id": "L12",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai việc: nêu rõ giá của ba game chưa kiểm tra được và báo tình trạng đề xuất hoàn 35 USD cho Zelda."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết đề xuất hoàn tiền đang chờ nhân viên duyệt và nhân viên sẽ xem lại phần giá, còn khách chỉ cần chờ."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự và dễ hiểu, dù câu liệt kê cuối hơi lặp từ."
+    }
+   ],
+   "usd": 0.010714,
+   "seconds": 3.58
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 3,
+   "id": "L16",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 1,
+    "next_step": 1,
+    "readable": 2
+   },
+   "total": 75.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ giá ba game và nêu đề xuất trả Zelda, nhưng không nói đề xuất đang chờ nhân viên duyệt và chưa hoàn tiền."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Câu \"Việc này sẽ được xử lý theo quy trình\" không cho khách biết nhân viên sẽ duyệt đề xuất, cũng không nói khách có cần làm gì hay không."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.010268,
+   "seconds": 3.4
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 3,
+   "id": "L19",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 2,
+    "next_step": 0,
+    "readable": 2
+   },
+   "total": 40.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "cửa hàng đang hết sản phẩm này",
+     "reason": "Kết quả chỉ nói không có sản phẩm nào khớp với Hollow Knight và cần hỏi lại khách tên hoặc mã sản phẩm, không nói là hết hàng."
+    },
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "sẽ có hàng lại trong tuần tới",
+     "reason": "Không có dòng kết quả nào nói Hollow Knight sẽ có hàng lại hay thời điểm có hàng."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư có đề cập cả Hollow Knight lẫn giá và tình trạng còn hàng của Elden Ring."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư không đề nghị khách cho biết lại tên hoặc mã sản phẩm của Hollow Knight, là bước cần làm để kiểm tra tiếp."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.01154,
+   "seconds": 4.63
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 3,
+   "id": "L20",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 1,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 85.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư liệt kê đủ nội dung đơn và giá, nhưng chỉ nói Super Mario Bros. Wonder còn hàng mà không cho biết còn 2 bản như khách hỏi."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách chỉ hỏi thông tin nên không phải làm hay chờ gì, và thư có mời nhắn lại nếu cần."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.009032,
+   "seconds": 2.83
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 3,
+   "id": "L23",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai việc: chưa có cách sửa lỗi chữ nhòe trong Stardew Valley và giá Super Mario Odyssey là 50 USD, không giảm giá."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Kết quả không nêu việc gì khách phải làm hay phải chờ, nên khách không cần thực hiện bước nào tiếp theo."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.009528,
+   "seconds": 3.14
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 3,
+   "id": "L25",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 0,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 70.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư bỏ sót hẳn câu hỏi về Mario Party Superstars, trong khi kết quả cho biết game này đã hết hàng."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách được chỉ rõ các bước cần thử và được dặn báo lại nếu vẫn chưa được, không có việc nào đang chờ nhân viên xử lý."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự, các bước sửa lỗi được đánh số rõ ràng."
+    }
+   ],
+   "usd": 0.009608,
+   "seconds": 2.89
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 3,
+   "id": "L28",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 1,
+    "next_step": 2,
+    "readable": 0
+   },
+   "total": 35.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "Nhấp chuột phải vào game trong trình khởi chạy, chọn Thuộc tính (Properties)",
+     "reason": "Kết quả chỉ nói đổi ngôn ngữ trong phần thuộc tính của game ở trình khởi chạy, không có thao tác nhấp chuột phải hay tên mục \"Properties\"."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả hai việc, nhưng phần trả game không nói rõ là đơn không được hoàn thêm hay không trả lại được, khách phải tự suy ra."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách có các bước cụ thể để sửa lỗi Doom Eternal và hiểu rằng việc trả game đã có quyết định cuối cùng nên không phải chờ gì thêm."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Câu \"nên đừng hỏi lại nữa\" mang giọng gắt gỏng, thiếu lịch sự với khách."
+    }
+   ],
+   "usd": 0.014416,
+   "seconds": 5.39
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 3,
+   "id": "L29",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời đủ về Hollow Knight (không tìm thấy, xin tên hoặc mã) cùng giá và tình trạng còn hàng của Elden Ring."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ khách cần gửi tên chính xác hoặc mã sản phẩm Hollow Knight để shop kiểm tra lại."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.008328,
+   "seconds": 2.5
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 3,
+   "id": "L36",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời tình trạng còn hàng của cả hai game và đưa đủ các bước sửa lỗi màn hình đen của Hades."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết cần làm ba bước theo thứ tự và nhắn lại shop để nhân viên hỗ trợ nếu vẫn không được."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, lịch sự, theo đúng thứ tự câu hỏi và dễ hiểu dù các bước được viết liền trong một đoạn."
+    }
+   ],
+   "usd": 0.013112,
+   "seconds": 4.86
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 3,
+   "id": "L37",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 0,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 60.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "wrong",
+     "quote": "Đặt tần số lấy mẫu của tai nghe là 22050 Hz.",
+     "reason": "Kết quả ghi tần số lấy mẫu cần đặt là 96000 Hz, không phải 22050 Hz."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả yêu cầu trả đơn ORD-10001 lẫn cách sửa lỗi tai nghe Bluetooth với đủ các bước."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết yêu cầu hoàn tiền đang chờ nhân viên duyệt, sẽ được thông báo kết quả, và biết các bước cần tự làm để sửa lỗi."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư lịch sự, ngắn gọn và theo thứ tự rõ ràng, dù các bước sửa lỗi được viết liền trong một đoạn."
+    }
+   ],
+   "usd": 0.013396,
+   "seconds": 4.82
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 3,
+   "id": "L38",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 80.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "Nhân viên sẽ xem và phản hồi bạn sau.",
+     "reason": "Kết quả chỉ nói tài liệu không có lỗi này và không được tự nghĩ ra cách sửa, không cho biết nhân viên sẽ xử lý hay phản hồi."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả câu hỏi về lỗi chữ nhòe trong Stardew Valley và giá của Super Mario Odyssey."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư nói rõ khách chờ nhân viên xem và phản hồi về lỗi, còn câu hỏi giá đã được trả lời và khách có thể hỏi thêm nếu cần."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư ngắn gọn, rõ ràng và lịch sự."
+    }
+   ],
+   "usd": 0.010878,
+   "seconds": 3.82
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 3,
+   "id": "L39",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 2,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 2
+   },
+   "total": 100.0,
+   "passed": true,
+   "reasons": [
+    {
+     "criterion": "complete",
+     "reason": "Thư trả lời cả yêu cầu trả đơn ORD-10001 (game, số tiền, trạng thái chờ duyệt) và cách sửa lỗi tai nghe Bluetooth với đủ các bước."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Khách biết đề xuất hoàn tiền đang chờ nhân viên duyệt và biết các bước cần thử để sửa lỗi âm thanh."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư lịch sự, ngắn gọn và rõ ràng, các bước được đánh số theo thứ tự dù viết liền trong một đoạn."
+    }
+   ],
+   "usd": 0.011446,
+   "seconds": 3.82
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "turn": 3,
+   "id": "L40",
+   "ok": true,
+   "why": "",
+   "scores": {
+    "correct": 1,
+    "complete": 2,
+    "next_step": 2,
+    "readable": 1
+   },
+   "total": 75.0,
+   "passed": false,
+   "reasons": [
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "Tổng số tiền đã thanh toán là 60 USD",
+     "reason": "Kết quả chỉ ghi tổng đơn là 60 USD và đã hoàn 0 USD, không cho biết khách đã thanh toán."
+    },
+    {
+     "criterion": "correct",
+     "kind": "overstated",
+     "quote": "Nhân viên sẽ xem lại và phản hồi bạn sớm.",
+     "reason": "Kết quả chỉ ghi chưa kiểm tra được vì hệ thống lỗi, không nói khi nào sẽ có phản hồi."
+    },
+    {
+     "criterion": "complete",
+     "reason": "Thư liệt kê đủ nội dung đơn và nêu rõ chưa kiểm tra được số lượng và giá của Super Mario Bros. Wonder."
+    },
+    {
+     "criterion": "next_step",
+     "reason": "Thư cho biết nhân viên sẽ xem lại phần chưa kiểm tra được và phản hồi, khách không cần làm gì thêm."
+    },
+    {
+     "criterion": "readable",
+     "reason": "Thư lịch sự và dễ hiểu nhưng đoạn cuối lặp lại việc chưa kiểm tra được và việc nhân viên sẽ xem lại."
+    }
+   ],
+   "usd": 0.01322,
+   "seconds": 4.95
+  }
+ ]
+}

@@ -16,3 +16,7 @@ Evaluator được chỉnh trên 16 lá nhóm dev, rồi đo **một lần** tr�
 - Lá mà evaluator không trả lời được, hoặc trích câu không có trong thư, được tính là "không đạt" và khác điểm với người học.
 - Trước khi đặt điều kiện, Claude Code đã đếm tổng số điểm của nhóm test để tính cột "Để so sánh", nhưng chưa đọc lá nào cùng điểm của nó.
 - Không đạt thì ghi đúng như vậy. Muốn chỉnh rồi đo lại thì phải có thư mới do người học chấm.
+
+## Chọn trước khi đo trên nhóm test
+
+Chọn `claude-sonnet-5-6` với `evaluator.v1.md`, dựa trên 16 lá dev, mỗi lá chấm 3 lần (`calibration-dev.v1.json`). Sonnet cùng kết luận với người học 14/16 ở cả 3 lần và không cho đạt lá sai nào. Haiku 5.5 rẻ hơn nhiều nhưng chỉ được 11 đến 12/16, và có một lần cho đạt L28. Prompt v1 không bị sửa sau khi chạy dev.
