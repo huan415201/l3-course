@@ -1,0 +1,4 @@
+{"run": "20270101-065926-ba7d8a", "step": 1, "type": "start", "email_id": "MAIL-93", "time": "2027-01-01T06:59:26+00:00"}
+{"run": "20270101-065926-ba7d8a", "step": 2, "type": "model", "agent": "lập danh sách", "max_tokens": 2000, "error": "AnthropicAuthenticationError", "seconds": 0.27}
+{"run": "20270101-065926-ba7d8a", "step": 3, "type": "budget", "used": {"seconds": 0.28, "usd": 0, "tokens": 0, "tool_calls": 0, "retries": 0}, "hit": []}
+{"run": "20270101-065926-ba7d8a", "step": 4, "type": "end", "result": "needs_staff", "reasons": ["API lỗi ở bước lập danh sách: AnthropicAuthenticationError, gọi lại cũng vô ích"], "seconds": 0.28, "usd": 0}

@@ -106,7 +106,7 @@ class Budgets(Base):
 
     def test_worker_short_of_budget_must_report_instead_of_calling_more_tools(self):
         budget = Budget(self.changed({"tokens.total": 5000 + 11500}))
-        budget.stage, job = "workers", JobBudget(budget)
+        budget.stage, job = "workers", JobBudget(budget, "worker")
         seen = []
 
         def call(messages, tokens):

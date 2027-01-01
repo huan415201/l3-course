@@ -1,0 +1,4 @@
+{
+  "retries_per_email": 1,
+  "breaker": {"failures_in_a_row": 3, "rest_seconds": 30}
+}
