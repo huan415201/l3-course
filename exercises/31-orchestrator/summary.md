@@ -65,7 +65,7 @@ Email, danh sách việc và thư nằm ở `coordinator-traces.md`. Từng bư�
 - Email năm yêu cầu dùng 17,47 trong 20 giây và 0,00438 trong 0,005 USD, nên gần chạm cả hai giới hạn. Lần chạy khác có thể hết giờ.
 - Thư của email năm yêu cầu đúng, nhưng lời nhắn cho nhân viên sai: model nhầm các game khách hỏi giá là game khách muốn trả. Chưa sửa.
 - Danh sách do model viết có thể thiếu việc, và code không phát hiện được điều đó.
-- Mốc "từ 2 yêu cầu thì là nhiều việc" (`MANY_FROM`) là số tạm.
+- Mốc "từ 2 yêu cầu thì là nhiều việc" (`MANY_FROM`) lúc đó là số tạm. Người học chốt giữ mốc này ở bài 34.
 - Email một việc phải trả thêm một lần gọi model để lập danh sách. Danh sách này được dùng luôn làm plan nên không lập plan lần hai.
 - Đường orchestrator chưa có checkpoint, memory về khách, prompt cache và trace trên LangSmith.
 - Gọi lại khi API lỗi, giới hạn chung và cách xử lý khi worker hỏng hẳn thuộc bài 32.

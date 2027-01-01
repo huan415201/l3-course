@@ -33,7 +33,7 @@ from tracing import Trace, cost  # noqa: E402
 
 LIST_TASKS = (HERE / "list-tasks.v1.md").read_text(encoding="utf-8")
 WRITE_LETTER = (HERE / "write-letter.v3.md").read_text(encoding="utf-8")
-MANY_FROM = 2        # từ mấy yêu cầu thì dùng orchestrator. Số tạm, người học chốt trước khi đo ở bài 34
+MANY_FROM = 2        # từ mấy yêu cầu thì dùng orchestrator. Người học chốt trước khi đo ở bài 34
 MAX_TASKS = 12       # giới hạn tổng số việc, nên cũng giới hạn tổng số lần giao. Nhiều hơn thì chuyển cho nhân viên
 MAX_LIST_TOKENS, MAX_LETTER_TOKENS = 2000, 2000
 OLD_TOOL = {"order": "get_order", "stock": "check_stock", "sale": "check_sale", "refund": "propose_refund", "fix": "none", "other": "none"}
