@@ -5,6 +5,7 @@ from unittest import mock
 
 from score import GAMES, HERE, STEPS, WRONG, body_of, money_problems, score, wanted  # thêm đường dẫn tới các bài trước, nên đứng đầu
 import compare
+import report
 from compare import CASES, Invalid, must_be_valid, reviewed, verdict
 
 GUIDES = HERE.parent / "28-subagents" / "guides"
@@ -127,6 +128,21 @@ class Gate(unittest.TestCase):
         self.assertEqual(reviewed(CASES[0], row, None, None)["letter"], "thư")
         row["results"] = [{"need": "sale", "subject": "Hades", "status": "not_found"}]
         self.assertEqual(reviewed(CASES[0], row, None, None)["stopped"], "không gọi evaluator")
+
+
+class SavedResults(unittest.TestCase):
+    """Các con số trong summary.md phải tính lại được từ file đã lưu."""
+    rows = json.loads(compare.RESULTS.read_text(encoding="utf-8"))["rows"]
+
+    def test_the_scorer_has_not_changed_since_the_measurement(self):
+        for row in self.rows:
+            self.assertEqual(score(BY_ID[row["case"]], row), row["score"], (row["case"], row["arm"], row["run"]))
+
+    def test_both_ways_of_scoring_miss_the_first_condition(self):
+        by_hand = report.read_by_hand(self.rows, json.loads((HERE / "reading.json").read_text(encoding="utf-8")))
+        for rows, a, b in ((self.rows, 150, 162), (by_hand, 158, 166)):
+            result = verdict(rows)
+            self.assertEqual((result["tasks"], result["conditions"]), ({"A": [a, 185], "B": [b, 185]}, [False, True, True]))
 
 
 if __name__ == "__main__":

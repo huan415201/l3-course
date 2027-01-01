@@ -43,6 +43,7 @@ Mọi email, đơn hàng và khách hàng trong repo đều là dữ liệu gi�
 | [31](exercises/31-orchestrator/summary.md) | Routing hay orchestrator: lý do chọn, giao việc song song, giới hạn worker và việc bị hỏng (O01) |
 | [32](exercises/32-budgets/summary.md) | Budget chung cho cả email, fallback, gọi lại và circuit breaker (O02) |
 | [33](exercises/33-evaluator/summary.md) | Rubric, evaluator chấm thư, và so với điểm người học tự chấm, vòng sửa thư có giới hạn (O03) |
+| [34](exercises/34-comparison/summary.md) | So orchestrator với một agent trên email mới: chưa hơn đủ 10 điểm, nên giữ một agent (gate G6) |
 
 `pdf-helper/` là bài thực hành riêng cho mốc Skill. Kết quả đo nằm ở `trigger-report.md` và `outcome-report.md`.
 
@@ -123,6 +124,8 @@ py exercises/32-budgets/test_budget.py
 py exercises/32-budgets/test_failures.py
 py exercises/33-evaluator/test_evaluator.py
 py exercises/33-evaluator/test_revise.py
+py exercises/34-comparison/test_cases.py
+py exercises/34-comparison/test_score.py
 ```
 
 File `.mcp.json` gắn server `game-shop` của bài 20 vào Claude Code khi mở repo này.
@@ -137,4 +140,4 @@ py -X utf8 exercises/08-reduce-hallucination/run.py
 
 Lệnh này ghi đè `results.json` của bài. File `summary.md` của từng bài ghi rõ script và kết quả.
 
-Riêng bài 18, 19 và 22 đến 33 gọi thẳng Claude API nên tính tiền riêng. Cách chạy ghi ở đầu file `exercises/18-tool-schemas/run.py`, `exercises/19-tool-selection/evaluate.py`, `exercises/22-agent-loop/run.py`, `exercises/23-agent-state/crash_demo.py`, `exercises/23-agent-state/measure_plan.py`, `exercises/24-agent-eval/evaluate.py`, `exercises/25-tool-belt/try_approval.py`, và các file `measure_*.py`, `resume_demo.py` trong `exercises/26-context-memory/`, `exercises/27-guardrails/run_attacks.py`, `exercises/28-subagents/measure.py`, `exercises/29-observability/first_trace.py`, và `integration.py`, `comparison.py`, `try_agent.py` trong `exercises/30-parallel-sessions/`, và `run_traces.py`, `run_failed_worker.py` trong `exercises/31-orchestrator/`, và `run_budgets.py`, `run_failures.py` trong `exercises/32-budgets/`, và `make_letters.py`, `calibrate.py`, `run_revisions.py` trong `exercises/33-evaluator/`.
+Riêng bài 18, 19 và 22 đến 34 gọi thẳng Claude API nên tính tiền riêng. Cách chạy ghi ở đầu file `exercises/18-tool-schemas/run.py`, `exercises/19-tool-selection/evaluate.py`, `exercises/22-agent-loop/run.py`, `exercises/23-agent-state/crash_demo.py`, `exercises/23-agent-state/measure_plan.py`, `exercises/24-agent-eval/evaluate.py`, `exercises/25-tool-belt/try_approval.py`, và các file `measure_*.py`, `resume_demo.py` trong `exercises/26-context-memory/`, `exercises/27-guardrails/run_attacks.py`, `exercises/28-subagents/measure.py`, `exercises/29-observability/first_trace.py`, và `integration.py`, `comparison.py`, `try_agent.py` trong `exercises/30-parallel-sessions/`, và `run_traces.py`, `run_failed_worker.py` trong `exercises/31-orchestrator/`, và `run_budgets.py`, `run_failures.py` trong `exercises/32-budgets/`, và `make_letters.py`, `calibrate.py`, `run_revisions.py` trong `exercises/33-evaluator/`, và `compare.py` trong `exercises/34-comparison/`.

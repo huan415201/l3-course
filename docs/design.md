@@ -45,7 +45,7 @@ Email khách
 6. Có kết quả của đề xuất -> nhân viên gửi thư báo kết quả (giả lập)
 ```
 
-Email chỉ có một việc thì bỏ qua bước 2, do một agent xử lý. Hiện nay ứng dụng dùng một agent cho mọi email (mục 11). Mốc 6 thử orchestrator ở bước 2 cho email nhiều việc, và chỉ giữ khi số đo tốt hơn (mục 12).
+Email chỉ có một việc thì bỏ qua bước 2, do một agent xử lý. Hiện nay ứng dụng dùng một agent cho mọi email (mục 11). Mốc 6 đã thử orchestrator ở bước 2 cho email nhiều việc, nhưng chưa hơn đủ mức đã chốt nên không dùng (mục 12).
 
 ## 5. Tool và quyền
 
@@ -161,7 +161,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | 3. Tool Calling, MCP (T01–T03) | MCP server với các tool ở mục 5 | Schema chặt, có test quyền cho từng tool | Xong T01 ở bài 18 và 19, T02 ở bài 20, T03 ở bài 21 |
 | 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22, A02 ở bài 23, A03 ở bài 24, A04 ở bài 25, A05 ở bài 26, A06 ở bài 27, A07 ở bài 28, A08 ở bài 29 |
 | 5. Multi-agent (M01–M03) | Nhiều session song song xây ba agent con, mỗi agent là một tool của agent chính. Yêu cầu ở mục 11 | Phần đã gộp đạt integration test, và chất lượng tăng so với một agent xứng với chi phí token và công review | Xong, kết luận dùng một agent |
-| 6. Orchestrator (O01–O03) | Orchestrator cho email nhiều việc, giới hạn chung, evaluator. Yêu cầu ở mục 12 | Tốt hơn một agent trên email mới mà không vượt giới hạn, và khi cố ý làm hỏng worker thì vẫn trả được phần còn lại, báo phần thiếu | Đang làm. Xong O01 ở bài 31, O02 ở bài 32, O03 ở bài 33. Còn so với một agent ở bài 34 |
+| 6. Orchestrator (O01–O03) | Orchestrator cho email nhiều việc, giới hạn chung, evaluator. Yêu cầu ở mục 12 | Tốt hơn một agent trên email mới mà không vượt giới hạn, và khi cố ý làm hỏng worker thì vẫn trả được phần còn lại, báo phần thiếu | Xong O01 đến O03 (bài 31 đến 33). Fallback khi worker hỏng: đạt. Hơn một agent: **chưa đạt** ở bài 34, nên giữ một agent |
 | 7. Workflow (W01–W03) | Chạy trọn từ email tới duyệt, lưu trạng thái khi chờ | Dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Chưa làm |
 
 ## 8. Đo thế nào
@@ -193,7 +193,6 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 - Có thêm tool `cancel_proposal` cho khách đổi ý không. Cần kiểm tra chủ đơn, đề xuất còn đang chờ và câu trích của khách.
 - Hoàn tiền một lần mỗi đơn, hay cho hoàn nhiều lần miễn là tổng không quá số đã trả.
 - Mốc 5: dự đoán token tăng mấy lần, và chất lượng phải tăng bao nhiêu thì đáng. Phải chốt bằng commit trước khi đo.
-- Mốc 6: từ mấy việc thì gọi là email nhiều việc, các giới hạn cho email đi qua orchestrator, ngưỡng đạt của rubric, và mức phải hơn một agent. Phải chốt bằng commit trước khi đo.
 
 ## 11. Yêu cầu của mốc 5 (Multi-agent)
 
@@ -269,7 +268,7 @@ Phần này viết theo đề bài G6. Khi đề và thiết kế khác nhau th�
 ### Hướng đã chọn
 
 - **Quyết định của người học, ngày 2026-12-31:** giữ nguyên bài toán email khách, và chỉ thử orchestrator với email nhiều việc. Không thêm tính năng mới để có chỗ dùng orchestrator.
-- Email một việc vẫn do một agent xử lý. Ứng dụng dùng một agent cho mọi email tới khi số đo của bài 34 cho thấy orchestrator tốt hơn.
+- Email một việc vẫn do một agent xử lý. Ứng dụng dùng một agent cho mọi email, vì số đo của bài 34 chưa cho thấy orchestrator tốt hơn đủ mức.
 - Lý do thử ở nhóm này: các việc trong email độc lập nên có thể chạy song song, và ở bài 30 có một email ba việc làm một agent hết 20 giây ở cả 5 lần chạy. Supervisor của bài 30 cũng hỏng cả 5 lần với email đó, nên chưa biết trước kết quả.
 - Khác với supervisor của bài 30: model lập danh sách việc một lần, code giao việc cho các worker chạy song song, rồi model viết thư một lần.
 - Hướng không chọn: làm bài toán mới là điều tra nhiều email khiếu nại (cần dữ liệu mới và nằm ngoài phạm vi), và giữ nguyên supervisor của bài 30 (đã không đạt điều kiện).
@@ -327,6 +326,10 @@ Chưa có: email đi đường một agent chưa được evaluator chấm, kể
 - Hai cách dùng cùng email mới, cùng model và cùng giới hạn. Email, đáp án, số lần chạy và mức phải hơn được chốt bằng commit trước khi đo.
 - Kết luận chỉ áp dụng cho nhóm email đã đo. Chưa có email khách thật nên không biết email nhiều việc xuất hiện thường xuyên đến đâu.
 - Orchestrator không hơn một agent thì ứng dụng tiếp tục dùng một agent, và báo cáo ghi đúng như vậy.
+- **Người học chốt trước khi đo:** dùng orchestrator từ 2 yêu cầu, và phải làm đúng nhiều việc hơn một agent ít nhất 10 điểm phần trăm, không sai về tiền nhiều hơn, trong 20 giây và 0,005 USD.
+- **Kết quả, ngày 2027-01-01:** trên 12 email mới, mỗi cách chạy 60 lần, một agent đúng 158/185 việc, orchestrator đúng 166/185. Chênh 4,3 điểm nên chưa đạt. Hai điều kiện còn lại đạt. Người học quyết định dừng đo và giữ một agent.
+- Vòng sửa thư sửa đúng vài lá nhưng tốn thêm khoảng 0,013 USD mỗi email. Nó không phát hiện được việc bị xếp sai loại từ bước lập danh sách.
+- **Lỗi đã biết của bản đang dùng:** khách trả cả đơn mà không kể tên game thì completion gate không công nhận đề xuất đã tạo, nên nhân viên nhận email mà không có thư. Chưa sửa. Xem `exercises/34-comparison/summary.md`.
 
 ### Chia PR
 
