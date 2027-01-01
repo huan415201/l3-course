@@ -148,6 +148,14 @@ class Failures(Base):
     def test_overloaded_server_is_retried_too(self):
         self.assertEqual(self.handle({"list": [overloaded, 1]})["status"], "complete")
 
+    def test_waits_as_long_as_the_api_asks(self):
+        def busy(seconds):
+            return lambda: anthropic.RateLimitError("chậm lại", response=httpx.Response(429, request=REQUEST, headers={"retry-after": seconds}), body=None)
+        self.assertEqual(self.handle({"list": [busy("4"), 1]})["status"], "complete")
+        self.assertTrue(4 <= self.waited < 5.01)
+        result = self.handle({"list": [busy("60"), 1]})  # chờ 60 giây thì quá giờ của email, nên không gọi lại sớm hơn
+        self.assertEqual((result["status"], self.model.asked, self.waited), ("needs_staff", ["list"], 0))
+
     def test_not_found_is_a_result_so_nothing_is_retried(self):
         result = self.handle(tasks=[task("stock", "Game Không Bán"), task("sale", "Elden Ring"), task("fix", "Hades", details="đen màn hình")])
         self.assertEqual((result["status"], self.retries, result["results"][0]["status"]), ("complete", [], "not_found"))

@@ -26,6 +26,14 @@ CONFIG = json.loads((HERE / "budgets.json").read_text(encoding="utf-8"))
 NAMES = {"seconds": "thời gian", "usd": "tiền", "tokens": "token", "tool_calls": "số lần gọi tool"}
 
 
+def asked_to_wait(error):
+    """Số giây API yêu cầu chờ, trong header retry-after. Không có, hoặc không phải số, thì trả về 0."""
+    try:
+        return float(error.response.headers["retry-after"])
+    except (AttributeError, KeyError, ValueError):
+        return 0
+
+
 class Budget(Limits):
     """Limits của bài 22, thêm token, phần để dành cho bước viết thư, và việc giữ chỗ trước mỗi lần worker gọi model."""
     last_turn = ("Đã hết lượt dùng tool. Hãy báo cáo ngay từ những kết quả đã có. Mục nào chưa có kết quả tool thì ghi failed.")
@@ -129,13 +137,13 @@ class Budget(Limits):
                 cut_short = isinstance(error, anthropic.APITimeoutError) and allowed < self.config["seconds"]["one_worker"]
                 result = "unknown" if cut_short else "failed" if temporary(error) else "ok"  # key sai thì API vẫn đang trả lời
                 problem = type(error).__name__
-                again = temporary(error)
+                again, asked = temporary(error), asked_to_wait(error)
             finally:
                 self.breaker.record(result)
             self.time_left()  # hết giờ thì lý do là hết giờ
             if not again:
                 raise stop(f"API lỗi ở bước {step}: {problem}, gọi lại cũng vô ích")
-            wait = 1 + random.random()  # một chút ngẫu nhiên, để nhiều nơi không gọi lại cùng một lúc
+            wait = max(asked, 1) + random.random()  # một chút ngẫu nhiên, để nhiều nơi không gọi lại cùng một lúc
             if self.breaker.state == "open" or not self.take_retry(step, problem, wait):
                 raise stop(f"API lỗi ở bước {step}: {problem}, không được gọi lại nữa")
             self.sleep(wait)

@@ -285,6 +285,7 @@ Phần này viết theo đề bài G6. Khi đề và thiết kế khác nhau th�
 - Worker trả về kết quả ngắn kèm bằng chứng. Thư chỉ dùng thông tin có trong kết quả của worker.
 - Việc bị hỏng nằm trong field `failed_tasks` do code điền. Code cũng tự viết câu báo cho khách từ field đó và thêm vào cuối thư, nên không phụ thuộc vào việc model có nhớ hay không. Không việc nào có kết quả thì không viết thư và chuyển cho nhân viên.
 - Mỗi email tối đa 12 việc, nhiều hơn thì chuyển cho nhân viên. Bảng giới hạn nằm ở `exercises/31-orchestrator/worker-limits.md`.
+- Bằng chứng: bản mô tả kiến trúc và trace của orchestrator.
 
 ### Budget chung và fallback (O02, bài 32)
 
@@ -294,17 +295,9 @@ Phần này viết theo đề bài G6. Khi đề và thiết kế khác nhau th�
 - Kết quả có `status`: `complete`, `partial` hoặc `needs_staff`. Trường hợp cuối gửi kèm những kết quả đã tra được cho nhân viên.
 - Chỉ code của ta được gọi lại, SDK thì không. Cả email có 1 lượt gọi lại, bước nào cần trước thì dùng trước (người học chọn). Chỉ gọi lại khi lỗi có thể tự hết, như mất kết nối hoặc server quá tải.
 - Circuit breaker dùng chung cho mọi email: 3 lỗi tạm thời liên tiếp thì ngừng gọi API 30 giây và chuyển email cho nhân viên, rồi cho một lời gọi đi thử. Quy định nằm trong `exercises/32-budgets/failures.md`.
+- Thiết kế ban đầu đặt circuit breaker theo từng worker. Bài 32 đổi thành theo API, vì mọi worker gọi chung một API. Thời gian chờ không tăng dần như dự định, vì cả email chỉ có một lượt gọi lại. Code vẫn chờ theo `retry-after` nếu API có gửi.
+- Tool ghi dữ liệu phải có idempotency key thì mới được gọi lại. Hiện chưa tool nào được gọi lại.
 - Retry không tạo đề xuất hoàn tiền trùng, vì chỉ lời gọi model được gọi lại. Tool tạo đề xuất do code gọi, sau khi worker đã xong.
-- Bằng chứng: bản mô tả kiến trúc và trace của orchestrator.
-
-### Gọi lại và giới hạn (O02, bài 32)
-
-- Một bộ giới hạn chung cho cả email, tính cả mọi worker: thời gian, số bước, token, tiền và số worker. Mỗi giới hạn ghi rõ khi chạm thì làm gì.
-- Lỗi tạm thời (429, 529, 5xx, hết giờ) thì được gọi lại, thời gian chờ tăng dần có phần ngẫu nhiên, và làm theo `retry-after`. Lỗi cố định (400, 401, 403, 404) thì không gọi lại y nguyên.
-- Mỗi đường gọi chỉ có một nơi được gọi lại. Số lần gọi thêm của cả email vào khoảng 10 đến 20%. Quy tắc này thay cho cách của bài 30, nơi gọi lại API và giao lại việc có thể nhân nhau.
-- Circuit breaker ngừng gọi một worker khi nó hỏng liên tiếp.
-- Tool ghi dữ liệu phải có idempotency key, không có thì không được gọi lại.
-- Hết giới hạn thì trả về kết quả tốt nhất đang có kèm trạng thái.
 - Bằng chứng: file cấu hình và trace của những lần cố ý làm hỏng worker.
 
 ### Evaluator (O03, bài 33)

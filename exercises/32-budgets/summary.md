@@ -41,7 +41,7 @@
 - **Mình phân loại đúng:** server quá tải và mất kết nối thì gọi lại. Key sai và `not_found` thì không.
 - **Mình trả lời đúng** rằng bộ đếm của circuit breaker không được về 0 ở mỗi email, vì nó theo dõi API chứ không theo dõi một email.
 - Quy định và kết quả phải có nằm trong `failures.md`, được commit trước khi viết code.
-- Code thêm ba chi tiết ngoài bảng: câu trả lời bị cắt rồi gọi lại cũng tính vào lượt chung, breaker đã mở thì không gọi lại nữa, và hết giờ vì email chỉ còn dưới 8 giây thì không tính là lỗi của API.
+- Code thêm bốn chi tiết ngoài bảng: chờ đúng thời gian API yêu cầu (`retry-after`), câu trả lời bị cắt rồi gọi lại cũng tính vào lượt chung, breaker đã mở thì không gọi lại nữa, và hết giờ vì email chỉ còn dưới 8 giây thì không tính là lỗi của API.
 
 ## Kết quả chạy thử
 
@@ -106,4 +106,4 @@ Lỗi 1 và 2 do code tạo ra. Lỗi 4 dùng key sai thật, còn lỗi 7 gọi
 - `failures.md`, `failures.json`: quy định gọi lại, circuit breaker và kết quả phải có của từng lỗi.
 - `failures.py`: circuit breaker. Phần gọi lại nằm trong `budget.py`.
 - `run_failures.py`, `failure-traces.md`, `traces-failures/`: cố ý tạo ra lỗi khi chạy với Claude thật.
-- `test_budget.py`, `test_failures.py`: 16 và 19 test bằng model giả, không gọi API.
+- `test_budget.py`, `test_failures.py`: 16 và 20 test bằng model giả, không gọi API.

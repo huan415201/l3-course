@@ -17,6 +17,8 @@ Người học chốt ngày 2027-01-01, trước khi viết code. Các con số 
 | Key không hợp lệ | Không, vì vài giây sau key vẫn sai |
 | `not_found` | Không, vì đây là kết quả chứ không phải lỗi |
 
+Bổ sung sau khi viết code: API báo phải chờ bao lâu (`retry-after`) thì chờ đúng như vậy. Thời gian chờ dài hơn phần còn lại của email thì không gọi lại. Yêu cầu này có sẵn trong `docs/design.md` nhưng bị sót ở bảng trên.
+
 ## Lỗi cố ý tạo ra và kết quả phải có
 
 | Số | Lỗi | Kết quả phải có |
