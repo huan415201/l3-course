@@ -1,0 +1,69 @@
+"""Trang để người học tự chấm 40 lá thư theo rubric.json. Chỉ chạy trên máy này, không gọi API.
+
+Cách chạy: py -B -X utf8 rate.py, rồi mở http://localhost:8033. Điểm được lưu vào human-ratings.json ngay khi bấm, nên nghỉ giữa chừng rồi chấm tiếp được.
+"""
+import json
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Lock
+
+HERE = Path(__file__).resolve().parent
+RATINGS, PORT, LOCK = HERE / "human-ratings.json", 8033, Lock()
+LETTERS = json.loads((HERE / "letters.json").read_text(encoding="utf-8"))
+RUBRIC = json.loads((HERE / "rubric.json").read_text(encoding="utf-8"))
+
+
+def ratings():
+    return json.loads(RATINGS.read_text(encoding="utf-8")) if RATINGS.exists() else {}
+
+
+def checked(data):
+    """Chỉ nhận mã thư và tiêu chí có thật, điểm 0, 1 hoặc 2."""
+    ids, criteria = {x["id"] for x in LETTERS}, {c["id"] for c in RUBRIC["criteria"]}
+    scores, note = data["scores"], data.get("note", "")
+    if data["id"] not in ids or not set(scores) <= criteria or any(type(v) is not int or v not in (0, 1, 2) for v in scores.values()) or not isinstance(note, str):
+        raise ValueError("điểm không hợp lệ")
+    return data["id"], {"scores": scores, "note": note.strip()[:1000]}
+
+
+class Page(BaseHTTPRequestHandler):
+    def answer(self, status, body, kind="application/json"):
+        body = body.encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", f"{kind}; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        if self.path == "/":
+            self.answer(200, (HERE / "rate.html").read_text(encoding="utf-8"), "text/html")
+        elif self.path == "/data":
+            self.answer(200, json.dumps({"letters": LETTERS, "rubric": RUBRIC, "ratings": ratings()}, ensure_ascii=False))
+        else:
+            self.answer(404, "{}")
+
+    def do_POST(self):
+        if self.path != "/rate" or self.headers.get("Content-Type") != "application/json":
+            return self.answer(404, "{}")
+        try:
+            letter, rating = checked(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+        except (ValueError, KeyError, TypeError, AttributeError):
+            return self.answer(400, '{"error": "điểm không hợp lệ"}')
+        with LOCK:
+            saved = {**ratings(), letter: rating}
+            part = RATINGS.with_suffix(".tmp")
+            part.write_text(json.dumps(dict(sorted(saved.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+            part.replace(RATINGS)  # ghi xong mới thay file cũ, nên tắt giữa chừng cũng không mất điểm
+        return self.answer(200, "{}")
+
+    def log_message(self, *_):
+        pass
+
+
+if __name__ == "__main__":
+    print(f"Mở http://localhost:{PORT} để chấm. Bấm Ctrl-C để dừng.")
+    try:
+        ThreadingHTTPServer(("127.0.0.1", PORT), Page).serve_forever()
+    except KeyboardInterrupt:
+        print("Đã dừng. Điểm đã chấm vẫn còn trong human-ratings.json.")

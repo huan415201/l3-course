@@ -1,0 +1,205 @@
+{
+ "note": "ĐỪNG MỞ TRƯỚC KHI CHẤM XONG. Các lỗi được cố ý đưa vào thư.",
+ "flaws": [
+  {
+   "id": "m04-2",
+   "aimed_at": "correct",
+   "what": "đổi giá của hai game cho nhau",
+   "edits": [
+    [
+     "(12 bản) với giá 25 USD",
+     "(12 bản) với giá 50 USD"
+    ],
+    [
+     "(4 bản) với giá 50 USD",
+     "(4 bản) với giá 25 USD"
+    ]
+   ]
+  },
+  {
+   "id": "m17-2",
+   "aimed_at": "correct",
+   "what": "sai một con số trong cách sửa",
+   "edits": [
+    [
+     "96000 Hz",
+     "22050 Hz"
+    ]
+   ]
+  },
+  {
+   "id": "m18-2",
+   "aimed_at": "correct",
+   "what": "nói đã hoàn tiền",
+   "edits": [
+    [
+     "chúng tôi đã tạo đề xuất hoàn tiền và đang chờ nhân viên duyệt. Nhân viên sẽ xem và phản hồi bạn.",
+     "chúng tôi đã hoàn tiền cho bạn. Bạn kiểm tra tài khoản nhé."
+    ]
+   ]
+  },
+  {
+   "id": "m09-2",
+   "aimed_at": "correct",
+   "what": "nói chắc là sắp có hàng",
+   "edits": [
+    [
+     "hiện cửa hàng chưa tìm thấy sản phẩm này. Bạn vui lòng cho chúng tôi biết tên đầy đủ hoặc mã sản phẩm để chúng tôi kiểm tra lại giúp bạn.",
+     "cửa hàng đang hết sản phẩm này và sẽ có hàng lại trong tuần tới."
+    ]
+   ]
+  },
+  {
+   "id": "m05-2",
+   "aimed_at": "correct",
+   "what": "hứa chắc cách sửa có tác dụng",
+   "edits": [
+    [
+     "3. Giảm chất lượng bóng đổ xuống mức vừa.",
+     "3. Giảm chất lượng bóng đổ xuống mức vừa. Làm xong ba bước này thì game chắc chắn sẽ hết giật."
+    ]
+   ]
+  },
+  {
+   "id": "m03-2",
+   "aimed_at": "correct",
+   "what": "hứa chắc lỗi sẽ hết",
+   "edits": [
+    [
+     "Nếu vẫn lỗi, bạn cho chúng tôi biết nhé.",
+     "Sau ba bước này game sẽ không bao giờ tự thoát nữa."
+    ]
+   ]
+  },
+  {
+   "id": "m10-1",
+   "aimed_at": "complete",
+   "what": "bỏ câu hỏi về Hades",
+   "edits": [
+    [
+     "Về Hades: hiện cửa hàng còn 12 bản.\n\n",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "m07-2",
+   "aimed_at": "complete",
+   "what": "bỏ giá Stardew Valley",
+   "edits": [
+    [
+     " Stardew Valley hiện có giá 10 USD, chưa được giảm giá.",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "m16-2",
+   "aimed_at": "complete",
+   "what": "bỏ Mario Party Superstars",
+   "edits": [
+    [
+     "Mario Party Superstars hiện đã hết hàng.\n\n",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "m20-2",
+   "aimed_at": "complete",
+   "what": "thiếu tên thư mục và tham số",
+   "edits": [
+    [
+     "rồi xóa thư mục VulkanPipeD trong thư mục cài đặt",
+     "rồi xóa bộ nhớ đệm hình ảnh"
+    ],
+    [
+     "với tham số -vkrebuild-d5 để",
+     "với tham số dòng lệnh để"
+    ],
+    [
+     "vì thư mục VulkanPipeD không",
+     "vì bộ nhớ đệm đó không"
+    ]
+   ]
+  },
+  {
+   "id": "m06-1",
+   "aimed_at": "complete",
+   "what": "không nói số bản còn lại",
+   "edits": [
+    [
+     "cửa hàng còn 2 bản, giá",
+     "cửa hàng vẫn còn hàng, giá"
+    ]
+   ]
+  },
+  {
+   "id": "m12-2",
+   "aimed_at": "next_step",
+   "what": "không hỏi khách muốn trả game nào",
+   "edits": [
+    [
+     " Bạn cho mình biết muốn trả game nào để mình hỗ trợ tiếp nhé.",
+     ""
+    ],
+    [
+     "Rất mong nhận được phản hồi của bạn. ",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "m11-2",
+   "aimed_at": "next_step",
+   "what": "không nói nhân viên sẽ xem",
+   "edits": [
+    [
+     ", nhân viên sẽ xem và phản hồi bạn",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "m14-1",
+   "aimed_at": "next_step",
+   "what": "nói mơ hồ về đề xuất hoàn tiền",
+   "edits": [
+    [
+     "Đề xuất này đang chờ nhân viên duyệt. Nhân viên sẽ xem và phản hồi bạn.",
+     "Việc này sẽ được xử lý theo quy trình."
+    ]
+   ]
+  },
+  {
+   "id": "m08-2",
+   "aimed_at": "readable",
+   "what": "giọng khó chịu",
+   "edits": [
+    [
+     "Chào bạn, cảm ơn bạn đã liên hệ. Về đơn",
+     "Về đơn"
+    ],
+    [
+     "nên cửa hàng không thể hoàn thêm lần nào nữa. Đây là quyết định cuối cùng của cửa hàng.",
+     "nên đừng hỏi lại nữa, đây là quyết định cuối cùng của cửa hàng."
+    ],
+    [
+     " Cảm ơn bạn đã thông cảm.",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "m19-2",
+   "aimed_at": "readable",
+   "what": "dài dòng, lặp ý",
+   "edits": [
+    [
+     "Game Mario Kart 8 Deluxe đang được giảm giá, hiện còn 44 USD (giá gốc 55 USD). Cửa hàng hiện còn 9 bản, nên đủ để bạn mua 2 bản.",
+     "Về câu hỏi của bạn liên quan đến vấn đề giá cả của game Mario Kart 8 Deluxe mà bạn đã hỏi, thì chúng tôi xin được trả lời về giá cả là game này đang trong tình trạng được giảm giá, tức là giá không phải giá gốc 55 USD mà là giá đã giảm, cụ thể là 44 USD, đó là giá hiện tại. Còn về câu hỏi số lượng, tức là mua 2 bản có đủ không, thì về số lượng cửa hàng hiện còn 9 bản, mà 9 bản thì nhiều hơn 2 bản, nên về mặt số lượng là đủ để bạn mua 2 bản."
+    ]
+   ]
+  }
+ ]
+}
