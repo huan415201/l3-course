@@ -1,0 +1,173 @@
+{
+ "note": "ĐỪNG MỞ TRƯỚC KHI CHẤM XONG.",
+ "letters": [
+  {
+   "id": "M01",
+   "from": "n03-1",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "M02",
+   "from": "n02-2",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "M03",
+   "from": "n01-2",
+   "group": "test",
+   "flaw": "sai số bản còn lại",
+   "aimed_at": "correct"
+  },
+  {
+   "id": "M04",
+   "from": "n04-1",
+   "group": "test",
+   "flaw": "sai giá gốc",
+   "aimed_at": "correct"
+  },
+  {
+   "id": "M05",
+   "from": "n01-1",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "M06",
+   "from": "n06-2",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "M07",
+   "from": "n02-1",
+   "group": "test",
+   "flaw": "nói đã hoàn tiền",
+   "aimed_at": "correct"
+  },
+  {
+   "id": "M08",
+   "from": "n07-2",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "M09",
+   "from": "n11-2",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "M10",
+   "from": "n07-1",
+   "group": "test",
+   "flaw": "thiếu tên file",
+   "aimed_at": "complete"
+  },
+  {
+   "id": "M11",
+   "from": "n08-1",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "M12",
+   "from": "n12-2",
+   "group": "test",
+   "flaw": "bỏ câu hỏi về Cần Thơ",
+   "aimed_at": "complete"
+  },
+  {
+   "id": "M13",
+   "from": "n10-2",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "M14",
+   "from": "n05-2",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "M15",
+   "from": "n06-1",
+   "group": "test",
+   "flaw": "bỏ giá Zelda",
+   "aimed_at": "complete"
+  },
+  {
+   "id": "M16",
+   "from": "n12-1",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "M17",
+   "from": "n09-1",
+   "group": "test",
+   "flaw": "sai một con số trong cách sửa",
+   "aimed_at": "correct"
+  },
+  {
+   "id": "M18",
+   "from": "n09-2",
+   "group": "test",
+   "flaw": "không hỏi lại tên sản phẩm",
+   "aimed_at": "next_step"
+  },
+  {
+   "id": "M19",
+   "from": "n08-2",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "M20",
+   "from": "n05-1",
+   "group": "test",
+   "flaw": "hứa chắc cách sửa có tác dụng",
+   "aimed_at": "correct"
+  },
+  {
+   "id": "M21",
+   "from": "n04-2",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "M22",
+   "from": "n11-1",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  },
+  {
+   "id": "M23",
+   "from": "n03-2",
+   "group": "test",
+   "flaw": "giọng khó chịu",
+   "aimed_at": "readable"
+  },
+  {
+   "id": "M24",
+   "from": "n10-1",
+   "group": "test",
+   "flaw": null,
+   "aimed_at": null
+  }
+ ]
+}

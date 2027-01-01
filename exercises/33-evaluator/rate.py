@@ -2,6 +2,7 @@
 
 Cách chạy: py -B -X utf8 rate.py, rồi mở http://localhost:8033. Điểm được lưu vào human-ratings.json ngay khi bấm, nên nghỉ giữa chừng rồi chấm tiếp được.
 Chấm lần hai: py -B -X utf8 rate.py 2. Chỉ chấm lại tiêu chí "Đúng với kết quả", lưu vào human-ratings.second.json, không đụng vào điểm lần một.
+Bộ thư mới để đo lại: py -B -X utf8 rate.py round-2. Chấm đủ bốn tiêu chí, lưu vào round-2/human-ratings.json.
 """
 import json
 import sys
@@ -10,11 +11,14 @@ from pathlib import Path
 from threading import Lock
 
 HERE = Path(__file__).resolve().parent
-SECOND = sys.argv[1:] == ["2"]
-RATINGS, PORT, LOCK = HERE / ("human-ratings.second.json" if SECOND else "human-ratings.json"), 8033, Lock()
-LETTERS = json.loads((HERE / "letters.json").read_text(encoding="utf-8"))
+SECOND, ROUND_2 = sys.argv[1:] == ["2"], sys.argv[1:] == ["round-2"]
+FOLDER = HERE / "round-2" if ROUND_2 else HERE
+RATINGS, PORT, LOCK = FOLDER / ("human-ratings.second.json" if SECOND else "human-ratings.json"), 8033, Lock()
+LETTERS = json.loads((FOLDER / "letters.json").read_text(encoding="utf-8"))
 RUBRIC = json.loads((HERE / "rubric.json").read_text(encoding="utf-8"))
 HINT = ""
+if ROUND_2:
+    HINT = "Dò từng con số, tên game, trạng thái và lời hứa trong thư với kết quả của worker, rồi mới chấm."
 if SECOND:
     RUBRIC["criteria"] = [c for c in RUBRIC["criteria"] if c["id"] == "correct"]
     HINT = "Chấm lần hai: dò từng con số, tên game và trạng thái (còn hàng, hết hàng, không tìm thấy, chờ duyệt) trong thư với kết quả của worker."

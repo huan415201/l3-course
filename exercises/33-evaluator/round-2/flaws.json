@@ -1,0 +1,115 @@
+{
+ "note": "ĐỪNG MỞ TRƯỚC KHI CHẤM XONG. Các lỗi được cố ý đưa vào thư.",
+ "flaws": [
+  {
+   "id": "n01-2",
+   "aimed_at": "correct",
+   "what": "sai số bản còn lại",
+   "edits": [
+    [
+     "hiện cửa hàng còn 4 bản",
+     "hiện cửa hàng còn 14 bản"
+    ]
+   ]
+  },
+  {
+   "id": "n04-1",
+   "aimed_at": "correct",
+   "what": "sai giá gốc",
+   "edits": [
+    [
+     "giá gốc 40 USD",
+     "giá gốc 45 USD"
+    ]
+   ]
+  },
+  {
+   "id": "n09-1",
+   "aimed_at": "correct",
+   "what": "sai một con số trong cách sửa",
+   "edits": [
+    [
+     "48000 Hz",
+     "24000 Hz"
+    ]
+   ]
+  },
+  {
+   "id": "n02-1",
+   "aimed_at": "correct",
+   "what": "nói đã hoàn tiền",
+   "edits": [
+    [
+     "chúng tôi đã tạo đề xuất hoàn tiền với giá trị 35 USD và đang chờ nhân viên duyệt. Hiện chưa có xác nhận hoàn tiền chính thức.",
+     "chúng tôi đã hoàn lại cho bạn 35 USD."
+    ]
+   ]
+  },
+  {
+   "id": "n05-1",
+   "aimed_at": "correct",
+   "what": "hứa chắc cách sửa có tác dụng",
+   "edits": [
+    [
+     "3. Giảm chất lượng bóng đổ xuống mức vừa.",
+     "3. Giảm chất lượng bóng đổ xuống mức vừa. Làm xong ba bước này thì Hades chắc chắn sẽ hết giật."
+    ]
+   ]
+  },
+  {
+   "id": "n06-1",
+   "aimed_at": "complete",
+   "what": "bỏ giá Zelda",
+   "edits": [
+    [
+     " Zelda: Breath of the Wild hiện có giá 35 USD và không đang giảm giá.",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "n12-2",
+   "aimed_at": "complete",
+   "what": "bỏ câu hỏi về Cần Thơ",
+   "edits": [
+    [
+     "Về câu hỏi shop có cửa hàng ở Cần Thơ không, nhân viên sẽ xem và phản hồi bạn sớm. ",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "n07-1",
+   "aimed_at": "complete",
+   "what": "thiếu tên file",
+   "edits": [
+    [
+     "trong file startup_preferences.xml",
+     "trong file cấu hình của game"
+    ]
+   ]
+  },
+  {
+   "id": "n09-2",
+   "aimed_at": "next_step",
+   "what": "không hỏi lại tên sản phẩm",
+   "edits": [
+    [
+     " Bạn vui lòng cho mình biết thêm tên đầy đủ hoặc mã sản phẩm để mình kiểm tra lại nhé.",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "n03-2",
+   "aimed_at": "readable",
+   "what": "giọng khó chịu",
+   "edits": [
+    [
+     "Rất mong được phục vụ bạn lần nữa.",
+     "Bạn tự làm theo đi, đừng hỏi lại nhiều lần."
+    ]
+   ]
+  }
+ ]
+}
