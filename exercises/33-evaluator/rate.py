@@ -1,16 +1,23 @@
 """Trang để người học tự chấm 40 lá thư theo rubric.json. Chỉ chạy trên máy này, không gọi API.
 
 Cách chạy: py -B -X utf8 rate.py, rồi mở http://localhost:8033. Điểm được lưu vào human-ratings.json ngay khi bấm, nên nghỉ giữa chừng rồi chấm tiếp được.
+Chấm lần hai: py -B -X utf8 rate.py 2. Chỉ chấm lại tiêu chí "Đúng với kết quả", lưu vào human-ratings.second.json, không đụng vào điểm lần một.
 """
 import json
+import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
 
 HERE = Path(__file__).resolve().parent
-RATINGS, PORT, LOCK = HERE / "human-ratings.json", 8033, Lock()
+SECOND = sys.argv[1:] == ["2"]
+RATINGS, PORT, LOCK = HERE / ("human-ratings.second.json" if SECOND else "human-ratings.json"), 8033, Lock()
 LETTERS = json.loads((HERE / "letters.json").read_text(encoding="utf-8"))
 RUBRIC = json.loads((HERE / "rubric.json").read_text(encoding="utf-8"))
+HINT = ""
+if SECOND:
+    RUBRIC["criteria"] = [c for c in RUBRIC["criteria"] if c["id"] == "correct"]
+    HINT = "Chấm lần hai: dò từng con số, tên game và trạng thái (còn hàng, hết hàng, không tìm thấy, chờ duyệt) trong thư với kết quả của worker."
 
 
 def ratings():
@@ -39,7 +46,7 @@ class Page(BaseHTTPRequestHandler):
         if self.path == "/":
             self.answer(200, (HERE / "rate.html").read_text(encoding="utf-8"), "text/html")
         elif self.path == "/data":
-            self.answer(200, json.dumps({"letters": LETTERS, "rubric": RUBRIC, "ratings": ratings()}, ensure_ascii=False))
+            self.answer(200, json.dumps({"letters": LETTERS, "rubric": RUBRIC, "ratings": ratings(), "hint": HINT}, ensure_ascii=False))
         else:
             self.answer(404, "{}")
 
@@ -66,4 +73,4 @@ if __name__ == "__main__":
     try:
         ThreadingHTTPServer(("127.0.0.1", PORT), Page).serve_forever()
     except KeyboardInterrupt:
-        print("Đã dừng. Điểm đã chấm vẫn còn trong human-ratings.json.")
+        print(f"Đã dừng. Điểm đã chấm vẫn còn trong {RATINGS.name}.")
