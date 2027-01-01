@@ -99,7 +99,7 @@ Hai lỗi đầu lặp lại ở cả 5 lần, nên chạy thêm cũng không h�
 
 ## Nếu làm tiếp
 
-1. Sửa `is_done` để công nhận đề xuất trả cả đơn. Đây là lỗi của bản **đang dùng**, nên đáng sửa dù không đo lại.
+1. Sửa `is_done` để công nhận đề xuất trả cả đơn. Đây là lỗi của bản **đang dùng**, nên đáng sửa dù không đo lại. **Đã sửa** trong PR sau bài này, kèm test bằng model giả. Các số đo ở trên là của bản trước khi sửa.
 2. Orchestrator: tìm tên game ở câu trước khi khách viết "game này", xếp đúng câu hỏi về save vào sửa lỗi, xử lý worker không trả lời, chia lại phần tiền, và không hỏi lại tên game khi khách hỏi chính sách chung.
 3. Code chấm: hiểu số đứng trước tên game, và tách riêng từng đoạn nói về một việc.
 4. Đo lại một lần bằng email mới, sau khi sửa cả hai cách.

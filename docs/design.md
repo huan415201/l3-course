@@ -329,7 +329,7 @@ Chưa có: email đi đường một agent chưa được evaluator chấm, kể
 - **Người học chốt trước khi đo:** dùng orchestrator từ 2 yêu cầu, và phải làm đúng nhiều việc hơn một agent ít nhất 10 điểm phần trăm, không sai về tiền nhiều hơn, trong 20 giây và 0,005 USD.
 - **Kết quả, ngày 2027-01-01:** trên 12 email mới, mỗi cách chạy 60 lần, một agent đúng 158/185 việc, orchestrator đúng 166/185. Chênh 4,3 điểm nên chưa đạt. Hai điều kiện còn lại đạt. Người học quyết định dừng đo và giữ một agent.
 - Vòng sửa thư sửa đúng vài lá nhưng tốn thêm khoảng 0,013 USD mỗi email. Nó không phát hiện được việc bị xếp sai loại từ bước lập danh sách.
-- **Lỗi đã biết của bản đang dùng:** khách trả cả đơn mà không kể tên game thì completion gate không công nhận đề xuất đã tạo, nên nhân viên nhận email mà không có thư. Chưa sửa. Xem `exercises/34-comparison/summary.md`.
+- **Lỗi tìm thấy khi đo, đã sửa sau đó:** khách trả cả đơn mà không kể tên game thì completion gate không công nhận đề xuất đã tạo, nên nhân viên nhận email mà không có thư. Nay plan không có tên game thì đề xuất phải gồm mọi game trong đơn mới được coi là xong. Chưa chạy lại với model thật, và số đo của bài 34 là của bản trước khi sửa.
 
 ### Chia PR
 

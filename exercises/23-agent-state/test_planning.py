@@ -58,6 +58,25 @@ class Gate(Base):
         both = step("propose_refund", "ORD-10003", [ZELDA, "Zelda: Tears of the Kingdom"])
         self.assertIsNone(self.run_mail(LOOK, REFUND, DONE, DONE, planner=self.plan(both))[0]["answer"])
 
+    def whole_order(self, *products):
+        """Khách trả cả đơn mà không kể tên game, nên plan có products rỗng. products: những game agent đã đề xuất."""
+        quote = "Cho mình trả cả đơn ORD-10003"
+        self.sql("UPDATE emails SET body = ?", (quote + " nhé.",))
+        refund = ask(("propose_refund", {"order_number": "ORD-10003", "products": list(products), "pending_proposal_id": None, "customer_quote": quote}))
+        return self.run_mail(refund, DONE, DONE, planner=self.plan(step("propose_refund", "ORD-10003", task="Trả cả đơn")))
+
+    def test_whole_order_without_names_is_done_when_every_game_is_proposed(self):
+        result, model, *_ = self.whole_order(ZELDA, "Zelda: Tears of the Kingdom")
+        self.assertEqual((result, len(model.limits)), ({"answer": DONE.text, "needs_staff": []}, 2))
+
+    def test_part_of_the_order_is_not_done_when_the_plan_has_no_names(self):
+        """Plan không có tên game cũng có thể vì khách chưa nói rõ. Chỉ một phần của đơn thì không được coi là xong."""
+        self.assertIsNone(self.whole_order(ZELDA)[0]["answer"])
+
+    def test_no_proposal_is_not_done_when_the_plan_has_no_names(self):
+        planner = self.plan(step("propose_refund", "ORD-10003", task="Trả cả đơn"))
+        self.assertIsNone(self.run_mail(LOOK, DONE, DONE, planner=planner)[0]["answer"])
+
     def test_lookup_of_another_game_is_not_done(self):
         other = step("check_sale", products=["Hades"])
         self.assertIsNone(self.run_mail(LOOK, DONE, DONE, planner=self.plan(other))[0]["answer"])
