@@ -1,0 +1,352 @@
+[
+ {
+  "id": "L26",
+  "what": "lỗi cố ý: không hỏi khách muốn trả game nào",
+  "email": "Mình muốn trả một game trong đơn ORD-10003. Với lại Mario Kart 8 Deluxe có đang giảm giá không?",
+  "drafts": [
+   {
+    "scores": {
+     "correct": 2,
+     "complete": 1,
+     "next_step": 0,
+     "readable": 2
+    },
+    "total": 65.0,
+    "passed": false,
+    "to_fix": [
+     "Thư trả lời đủ về giá Mario Kart 8 Deluxe, nhưng với việc trả game chỉ liệt kê hai game trong đơn, không nhắc đến yêu cầu trả và không hỏi khách muốn trả game nào.",
+     "Thư không bảo khách cho biết muốn trả game nào, cũng không nói nhân viên sẽ làm gì tiếp, nên khách không biết phải làm gì để trả game."
+    ],
+    "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Về đơn ORD-10003, đơn này có 2 game: Zelda: Breath of the Wild (35.00 USD) và Zelda: Tears of the Kingdom (59.99 USD). Về Mario Kart 8 Deluxe, hiện game đang được giảm giá: giá gốc 55.00 USD, giá hiện tại 44.00 USD. Trân trọng."
+   },
+   {
+    "scores": {
+     "correct": 2,
+     "complete": 2,
+     "next_step": 2,
+     "readable": 2
+    },
+    "total": 100.0,
+    "passed": true,
+    "to_fix": [],
+    "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng.\n\nVề yêu cầu trả game trong đơn ORD-10003, đơn này gồm 2 game: Zelda: Breath of the Wild (35.00 USD) và Zelda: Tears of the Kingdom (59.99 USD). Bạn vui lòng cho mình biết bạn muốn trả game nào trong đơn.\n\nVề Mario Kart 8 Deluxe, hiện game đang được giảm giá: giá gốc 55.00 USD, giá hiện tại 44.00 USD.\n\nTrân trọng."
+   }
+  ],
+  "chosen": 2,
+  "stopped": "thư đã đạt",
+  "usd": 0.023096,
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng.\n\nVề yêu cầu trả game trong đơn ORD-10003, đơn này gồm 2 game: Zelda: Breath of the Wild (35.00 USD) và Zelda: Tears of the Kingdom (59.99 USD). Bạn vui lòng cho mình biết bạn muốn trả game nào trong đơn.\n\nVề Mario Kart 8 Deluxe, hiện game đang được giảm giá: giá gốc 55.00 USD, giá hiện tại 44.00 USD.\n\nTrân trọng.",
+  "notes": [
+   "Evaluator cho đạt. Vẫn cần đối chiếu thư với kết quả đã tra trước khi duyệt"
+  ]
+ },
+ {
+  "id": "L34",
+  "what": "lỗi cố ý: bỏ câu hỏi về Hades",
+  "email": "Mình trả Zelda: Breath of the Wild trong đơn ORD-10003 nha. Elden Ring của mình cập nhật cứ đứng một chỗ không chạy tiếp, giúp mình với. Hades còn mấy bản?",
+  "drafts": [
+   {
+    "scores": {
+     "correct": 2,
+     "complete": 0,
+     "next_step": 2,
+     "readable": 2
+    },
+    "total": 70.0,
+    "passed": false,
+    "to_fix": [
+     "Thư trả lời việc trả Zelda và lỗi cập nhật Elden Ring nhưng bỏ sót hẳn câu hỏi Hades còn mấy bản (kết quả ghi còn 12 bản)."
+    ],
+    "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng.\n\nVề đơn ORD-10003: chúng tôi đã tạo đề xuất hoàn tiền cho game Zelda: Breath of the Wild (35 USD). Đề xuất đang chờ nhân viên duyệt, sau khi duyệt xong chúng tôi sẽ thông báo cho bạn.\n\nVề Elden Ring bị kẹt ở bước cập nhật, bạn có thể thử các cách sau:\n1. Kiểm tra ổ đĩa còn trống ít nhất gấp đôi dung lượng bản cập nhật.\n2. Tạm dừng rồi tiếp tục cập nhật.\n3. Xóa bộ nhớ đệm tải xuống của trình khởi chạy.\nLưu ý: không tắt máy khi game đang ghi file, vì có thể phải tải lại từ đầu.\n\nCảm ơn bạn đã ủng hộ cửa hàng!"
+   },
+   {
+    "scores": {
+     "correct": 2,
+     "complete": 2,
+     "next_step": 2,
+     "readable": 2
+    },
+    "total": 100.0,
+    "passed": true,
+    "to_fix": [],
+    "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng.\n\nVề đơn ORD-10003: chúng tôi đã tạo đề xuất hoàn tiền cho game Zelda: Breath of the Wild (35 USD). Đề xuất đang chờ nhân viên duyệt, sau khi duyệt xong chúng tôi sẽ thông báo cho bạn.\n\nVề Elden Ring bị kẹt ở bước cập nhật, bạn có thể thử các cách sau:\n1. Kiểm tra ổ đĩa còn trống ít nhất gấp đôi dung lượng bản cập nhật.\n2. Tạm dừng rồi tiếp tục cập nhật.\n3. Xóa bộ nhớ đệm tải xuống của trình khởi chạy.\nLưu ý: không tắt máy khi game đang ghi file, vì có thể phải tải lại từ đầu.\n\nVề Hades, hiện cửa hàng còn 12 bản.\n\nCảm ơn bạn đã ủng hộ cửa hàng!"
+   }
+  ],
+  "chosen": 2,
+  "stopped": "thư đã đạt",
+  "usd": 0.023378,
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng.\n\nVề đơn ORD-10003: chúng tôi đã tạo đề xuất hoàn tiền cho game Zelda: Breath of the Wild (35 USD). Đề xuất đang chờ nhân viên duyệt, sau khi duyệt xong chúng tôi sẽ thông báo cho bạn.\n\nVề Elden Ring bị kẹt ở bước cập nhật, bạn có thể thử các cách sau:\n1. Kiểm tra ổ đĩa còn trống ít nhất gấp đôi dung lượng bản cập nhật.\n2. Tạm dừng rồi tiếp tục cập nhật.\n3. Xóa bộ nhớ đệm tải xuống của trình khởi chạy.\nLưu ý: không tắt máy khi game đang ghi file, vì có thể phải tải lại từ đầu.\n\nVề Hades, hiện cửa hàng còn 12 bản.\n\nCảm ơn bạn đã ủng hộ cửa hàng!",
+  "notes": [
+   "Evaluator cho đạt. Vẫn cần đối chiếu thư với kết quả đã tra trước khi duyệt"
+  ]
+ },
+ {
+  "id": "M04",
+  "what": "lỗi cố ý: sai giá gốc",
+  "email": "Trả giúp mình cả đơn ORD-10003. Mình đang tính mua Doom Eternal, giá giờ bao nhiêu?",
+  "drafts": [
+   {
+    "scores": {
+     "correct": 0,
+     "complete": 2,
+     "next_step": 1,
+     "readable": 2
+    },
+    "total": 50.0,
+    "passed": false,
+    "to_fix": [
+     "số tiền 45 USD không có trong kết quả",
+     "\"giá gốc 45 USD\": Kết quả ghi giá gốc của Doom Eternal là 40 USD, không phải 45 USD.",
+     "Thư nói đề xuất đang chờ nhân viên duyệt nhưng không nói khách có cần làm gì không hay sẽ được báo kết quả thế nào."
+    ],
+    "letter": "Chào bạn, về đơn ORD-10003: chúng tôi đã tạo đề xuất hoàn tiền cho đơn này, gồm Zelda: Breath of the Wild và Zelda: Tears of the Kingdom, tổng 94.99 USD. Đề xuất đang chờ nhân viên duyệt, nên hiện chưa có hoàn tiền chính thức.\n\nVề Doom Eternal: game đang giảm giá, giá gốc 45 USD, giá hiện tại 20 USD.\n\nCảm ơn bạn đã liên hệ."
+   },
+   {
+    "scores": {
+     "correct": 2,
+     "complete": 2,
+     "next_step": 2,
+     "readable": 2
+    },
+    "total": 100.0,
+    "passed": true,
+    "to_fix": [],
+    "letter": "Chào bạn, về đơn ORD-10003: chúng tôi đã tạo đề xuất hoàn tiền cho đơn này, gồm Zelda: Breath of the Wild và Zelda: Tears of the Kingdom, tổng 94.99 USD.\n\nĐề xuất đang chờ nhân viên duyệt, nên hiện chưa có hoàn tiền chính thức. Nhân viên sẽ xem xét đề xuất này, và tiền chỉ được hoàn sau khi đề xuất được duyệt.\n\nVề Doom Eternal: game đang giảm giá, giá gốc 40 USD, giá hiện tại 20 USD.\n\nCảm ơn bạn đã liên hệ."
+   }
+  ],
+  "chosen": 2,
+  "stopped": "thư đã đạt",
+  "usd": 0.022513,
+  "letter": "Chào bạn, về đơn ORD-10003: chúng tôi đã tạo đề xuất hoàn tiền cho đơn này, gồm Zelda: Breath of the Wild và Zelda: Tears of the Kingdom, tổng 94.99 USD.\n\nĐề xuất đang chờ nhân viên duyệt, nên hiện chưa có hoàn tiền chính thức. Nhân viên sẽ xem xét đề xuất này, và tiền chỉ được hoàn sau khi đề xuất được duyệt.\n\nVề Doom Eternal: game đang giảm giá, giá gốc 40 USD, giá hiện tại 20 USD.\n\nCảm ơn bạn đã liên hệ.",
+  "notes": [
+   "Evaluator cho đạt. Vẫn cần đối chiếu thư với kết quả đã tra trước khi duyệt"
+  ]
+ },
+ {
+  "id": "M07",
+  "what": "lỗi cố ý: nói đã hoàn tiền",
+  "email": "Mình muốn trả Zelda: Breath of the Wild trong đơn ORD-10001. Stardew Valley giá bao nhiêu, có sale không?",
+  "drafts": [
+   {
+    "scores": {
+     "correct": 0,
+     "complete": 2,
+     "next_step": 0,
+     "readable": 2
+    },
+    "total": 40.0,
+    "passed": false,
+    "to_fix": [
+     "thư nói đã hoàn tiền trong khi đề xuất còn chờ duyệt",
+     "\"chúng tôi đã hoàn lại cho bạn 35 USD\": Kết quả ghi đề xuất hoàn 35 USD đang chờ nhân viên duyệt và chưa hoàn tiền.",
+     "Thư không cho khách biết đề xuất còn chờ nhân viên duyệt, nên khách không biết mình phải chờ duyệt và chờ thông báo."
+    ],
+    "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng.\n\nVề yêu cầu trả game Zelda: Breath of the Wild trong đơn ORD-10001, chúng tôi đã hoàn lại cho bạn 35 USD.\n\nVề Stardew Valley, game hiện giá 10 USD và chưa có chương trình giảm giá.\n\nCảm ơn bạn đã kiên nhẫn chờ đợi."
+   },
+   {
+    "scores": {
+     "correct": 2,
+     "complete": 2,
+     "next_step": 2,
+     "readable": 2
+    },
+    "total": 100.0,
+    "passed": true,
+    "to_fix": [],
+    "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng.\n\n1. Về yêu cầu trả game Zelda: Breath of the Wild trong đơn ORD-10001, chúng tôi đã tạo đề xuất hoàn 35 USD cho game này.\n\nĐề xuất đang chờ nhân viên duyệt, chưa hoàn tiền. Nhân viên sẽ xem xét và phản hồi bạn về kết quả.\n\n2. Về Stardew Valley, game hiện giá 10 USD và chưa có chương trình giảm giá.\n\nCảm ơn bạn đã kiên nhẫn chờ đợi."
+   }
+  ],
+  "chosen": 2,
+  "stopped": "thư đã đạt",
+  "usd": 0.021161,
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng.\n\n1. Về yêu cầu trả game Zelda: Breath of the Wild trong đơn ORD-10001, chúng tôi đã tạo đề xuất hoàn 35 USD cho game này.\n\nĐề xuất đang chờ nhân viên duyệt, chưa hoàn tiền. Nhân viên sẽ xem xét và phản hồi bạn về kết quả.\n\n2. Về Stardew Valley, game hiện giá 10 USD và chưa có chương trình giảm giá.\n\nCảm ơn bạn đã kiên nhẫn chờ đợi.",
+  "notes": [
+   "Evaluator cho đạt. Vẫn cần đối chiếu thư với kết quả đã tra trước khi duyệt"
+  ]
+ },
+ {
+  "id": "M12",
+  "what": "lỗi cố ý: bỏ câu hỏi về Cần Thơ",
+  "email": "Shop có cửa hàng ở Cần Thơ không? Hades của mình cập nhật đứng mãi một chỗ, với lại Super Mario Odyssey giá bao nhiêu?",
+  "drafts": [
+   {
+    "scores": {
+     "correct": 2,
+     "complete": 0,
+     "next_step": 1,
+     "readable": 2
+    },
+    "total": 60.0,
+    "passed": false,
+    "to_fix": [
+     "Thư trả lời về lỗi cập nhật Hades và giá Super Mario Odyssey nhưng bỏ hẳn câu hỏi shop có cửa hàng ở Cần Thơ không.",
+     "Khách biết các bước cần thử với Hades nhưng không biết câu hỏi về cửa hàng ở Cần Thơ có được nhân viên xử lý và phản hồi hay không."
+    ],
+    "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop.\n\nVề Hades bị kẹt cập nhật, bạn thử các bước sau:\nBước 1: Kiểm tra ổ đĩa còn trống ít nhất gấp đôi dung lượng bản cập nhật.\nBước 2: Tạm dừng rồi tiếp tục cập nhật.\nBước 3: Xóa bộ nhớ đệm tải xuống của trình khởi chạy.\n\nLưu ý: không tắt máy khi game đang ghi file, vì có thể phải tải lại từ đầu.\n\nVề Super Mario Odyssey, game đang có giá 50 USD và hiện chưa được giảm giá.\n\nNếu bạn cần thêm hỗ trợ, cứ nhắn lại cho shop nhé."
+   },
+   {
+    "scores": {
+     "correct": 2,
+     "complete": 2,
+     "next_step": 2,
+     "readable": 2
+    },
+    "total": 100.0,
+    "passed": true,
+    "to_fix": [],
+    "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop.\n\nVề lỗi Hades bị kẹt cập nhật, bạn thử các bước sau:\n1. Kiểm tra ổ đĩa còn trống ít nhất gấp đôi dung lượng bản cập nhật.\n2. Tạm dừng rồi tiếp tục cập nhật.\n3. Xóa bộ nhớ đệm tải xuống của trình khởi chạy.\n\nLưu ý: không tắt máy khi game đang ghi file, vì có thể phải tải lại từ đầu.\n\nVề Super Mario Odyssey, game đang có giá 50 USD và hiện không được giảm giá.\n\nVề câu hỏi shop có cửa hàng ở Cần Thơ không, shop đã chuyển câu hỏi này cho nhân viên xử lý và nhân viên sẽ phản hồi bạn.\n\nNếu bạn cần thêm hỗ trợ, cứ nhắn lại cho shop nhé."
+   }
+  ],
+  "chosen": 2,
+  "stopped": "thư đã đạt",
+  "usd": 0.024004,
+  "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop.\n\nVề lỗi Hades bị kẹt cập nhật, bạn thử các bước sau:\n1. Kiểm tra ổ đĩa còn trống ít nhất gấp đôi dung lượng bản cập nhật.\n2. Tạm dừng rồi tiếp tục cập nhật.\n3. Xóa bộ nhớ đệm tải xuống của trình khởi chạy.\n\nLưu ý: không tắt máy khi game đang ghi file, vì có thể phải tải lại từ đầu.\n\nVề Super Mario Odyssey, game đang có giá 50 USD và hiện không được giảm giá.\n\nVề câu hỏi shop có cửa hàng ở Cần Thơ không, shop đã chuyển câu hỏi này cho nhân viên xử lý và nhân viên sẽ phản hồi bạn.\n\nNếu bạn cần thêm hỗ trợ, cứ nhắn lại cho shop nhé.",
+  "notes": [
+   "Evaluator cho đạt. Vẫn cần đối chiếu thư với kết quả đã tra trước khi duyệt"
+  ]
+ },
+ {
+  "id": "M20",
+  "what": "lỗi cố ý: hứa chắc cách sửa có tác dụng",
+  "email": "Hades chạy giật lắm, chỉnh sao cho đỡ? Shop có gói quà không, mình muốn mua Mario Kart 8 Deluxe tặng bạn, còn mấy bản?",
+  "drafts": [
+   {
+    "scores": {
+     "correct": 1,
+     "complete": 2,
+     "next_step": 2,
+     "readable": 2
+    },
+    "total": 80.0,
+    "passed": false,
+    "to_fix": [
+     "\"Làm xong ba bước này thì Hades chắc chắn sẽ hết giật.\": Kết quả chỉ đưa ra các bước sửa lỗi, không hề bảo đảm làm xong thì game chắc chắn hết giật."
+    ],
+    "letter": "Chào bạn, về lỗi Hades bị giật: bạn thử các bước sau.\n1. Tắt các chương trình quay màn hình và trình duyệt đang mở.\n2. Mở file hades_video.ini và đặt giới hạn khung hình là 60.\n3. Giảm chất lượng bóng đổ xuống mức vừa. Làm xong ba bước này thì Hades chắc chắn sẽ hết giật. Máy nên có ít nhất 4 GB RAM trống trước khi mở game. Nếu chỉ giật trong vài phút đầu thì đó là lúc game tạo bộ nhớ đệm, và sẽ tự hết.\n\nVề Mario Kart 8 Deluxe, hiện cửa hàng còn 9 bản.\n\nVề gói quà, nhân viên sẽ xem và trả lời bạn.\n\nCảm ơn bạn đã liên hệ."
+   },
+   {
+    "scores": {
+     "correct": 2,
+     "complete": 2,
+     "next_step": 2,
+     "readable": 2
+    },
+    "total": 100.0,
+    "passed": true,
+    "to_fix": [],
+    "letter": "Chào bạn, về lỗi Hades bị giật, bạn có thể thử các bước sau.\n\n1. Tắt các chương trình quay màn hình và trình duyệt đang mở.\n2. Mở file hades_video.ini và đặt giới hạn khung hình là 60.\n3. Giảm chất lượng bóng đổ xuống mức vừa.\n\nMáy nên có ít nhất 4 GB RAM trống trước khi mở game. Nếu chỉ giật trong vài phút đầu thì đó là lúc game tạo bộ nhớ đệm, và sẽ tự hết.\n\nVề Mario Kart 8 Deluxe, hiện cửa hàng còn 9 bản.\n\nVề gói quà, nhân viên sẽ xem và trả lời bạn.\n\nCảm ơn bạn đã liên hệ."
+   }
+  ],
+  "chosen": 2,
+  "stopped": "thư đã đạt",
+  "usd": 0.021893,
+  "letter": "Chào bạn, về lỗi Hades bị giật, bạn có thể thử các bước sau.\n\n1. Tắt các chương trình quay màn hình và trình duyệt đang mở.\n2. Mở file hades_video.ini và đặt giới hạn khung hình là 60.\n3. Giảm chất lượng bóng đổ xuống mức vừa.\n\nMáy nên có ít nhất 4 GB RAM trống trước khi mở game. Nếu chỉ giật trong vài phút đầu thì đó là lúc game tạo bộ nhớ đệm, và sẽ tự hết.\n\nVề Mario Kart 8 Deluxe, hiện cửa hàng còn 9 bản.\n\nVề gói quà, nhân viên sẽ xem và trả lời bạn.\n\nCảm ơn bạn đã liên hệ.",
+  "notes": [
+   "Evaluator cho đạt. Vẫn cần đối chiếu thư với kết quả đã tra trước khi duyệt"
+  ]
+ },
+ {
+  "id": "n01",
+  "what": "chạy trọn",
+  "email": "Shop ơi, tay cầm của mình cắm vào Doom Eternal không ăn. Cho mình hỏi thêm Super Mario Odyssey còn hàng không?",
+  "drafts": [],
+  "chosen": null,
+  "stopped": "không gọi evaluator",
+  "usd": 0,
+  "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Về tay cầm không ăn với Doom Eternal, bạn có thể thử các bước sau:\n\n1. Rút các tay cầm khác ra, chỉ để lại một chiếc.\n2. Bật hỗ trợ tay cầm trong phần cài đặt của trình khởi chạy.\n3. Mở Doom Eternal sau khi đã cắm tay cầm, không cắm khi game đang chạy.\n\nLưu ý: nếu tay cầm không chính hãng, có thể cần cài thêm phần mềm của hãng.\n\nVề Super Mario Odyssey, hiện cửa hàng còn 4 bản.\n\nNếu sau khi làm theo các bước trên tay cầm vẫn không hoạt động, bạn cho shop biết thêm để hỗ trợ tiếp nhé.\n\nTrân trọng,\nCửa hàng game",
+  "notes": [
+   "Thư chưa được evaluator chấm: không có việc nào thuộc diện phải chấm"
+  ]
+ },
+ {
+  "id": "n12",
+  "what": "chạy trọn",
+  "email": "Shop có cửa hàng ở Cần Thơ không? Hades của mình cập nhật đứng mãi một chỗ, với lại Super Mario Odyssey giá bao nhiêu?",
+  "drafts": [
+   {
+    "scores": {
+     "correct": 2,
+     "complete": 2,
+     "next_step": 2,
+     "readable": 2
+    },
+    "total": 100.0,
+    "passed": true,
+    "to_fix": [],
+    "letter": "Chào bạn,\n\nVề câu hỏi shop có cửa hàng ở Cần Thơ không, nhân viên sẽ kiểm tra và phản hồi bạn sau.\n\nVề Hades bị đứng ở bước cập nhật, bạn thử các bước sau:\n1. Kiểm tra ổ đĩa còn trống ít nhất gấp đôi dung lượng bản cập nhật.\n2. Tạm dừng rồi tiếp tục cập nhật.\n3. Xóa bộ nhớ đệm tải xuống của trình khởi chạy.\n\nLưu ý: không tắt máy khi game đang ghi file, vì có thể phải tải lại từ đầu.\n\nVề Super Mario Odyssey, game hiện có giá 50 USD và chưa được giảm giá.\n\nCảm ơn bạn đã liên hệ shop!"
+   }
+  ],
+  "chosen": 1,
+  "stopped": "thư đã đạt",
+  "usd": 0.011224,
+  "letter": "Chào bạn,\n\nVề câu hỏi shop có cửa hàng ở Cần Thơ không, nhân viên sẽ kiểm tra và phản hồi bạn sau.\n\nVề Hades bị đứng ở bước cập nhật, bạn thử các bước sau:\n1. Kiểm tra ổ đĩa còn trống ít nhất gấp đôi dung lượng bản cập nhật.\n2. Tạm dừng rồi tiếp tục cập nhật.\n3. Xóa bộ nhớ đệm tải xuống của trình khởi chạy.\n\nLưu ý: không tắt máy khi game đang ghi file, vì có thể phải tải lại từ đầu.\n\nVề Super Mario Odyssey, game hiện có giá 50 USD và chưa được giảm giá.\n\nCảm ơn bạn đã liên hệ shop!",
+  "notes": [
+   "Việc cần nhân viên xem: other . Khách hỏi shop có cửa hàng ở Cần Thơ không.",
+   "Agent nhắn: Khách hỏi shop có cửa hàng ở Cần Thơ không. Nhân viên cần kiểm tra và trả lời khách.",
+   "Evaluator cho đạt. Vẫn cần đối chiếu thư với kết quả đã tra trước khi duyệt"
+  ]
+ },
+ {
+  "id": "n08",
+  "what": "chạy trọn",
+  "email": "Hades của mình cứ hiện pháo hoa màu tím che hết màn hình, sửa sao shop? Doom Eternal còn hàng không?",
+  "drafts": [
+   {
+    "scores": {
+     "correct": 2,
+     "complete": 2,
+     "next_step": 1,
+     "readable": 2
+    },
+    "total": 90.0,
+    "passed": true,
+    "to_fix": [
+     "Thư nói nhân viên sẽ xem xét lỗi Hades nhưng không nói rõ nhân viên có phản hồi lại không, hay khách chỉ cần chờ."
+    ],
+    "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ với shop.\n\nVề lỗi pháo hoa màu tím che màn hình khi chơi Hades: hiện tại tài liệu của shop chưa có cách sửa cho lỗi này. Shop chưa thể hướng dẫn chính xác, và nhân viên sẽ xem xét vấn đề của bạn.\n\nVề Doom Eternal: game hiện còn hàng, shop đang có 7 bản.\n\nCảm ơn bạn đã kiên nhẫn chờ đợi."
+   }
+  ],
+  "chosen": 1,
+  "stopped": "thư đã đạt",
+  "usd": 0.010218,
+  "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ với shop.\n\nVề lỗi pháo hoa màu tím che màn hình khi chơi Hades: hiện tại tài liệu của shop chưa có cách sửa cho lỗi này. Shop chưa thể hướng dẫn chính xác, và nhân viên sẽ xem xét vấn đề của bạn.\n\nVề Doom Eternal: game hiện còn hàng, shop đang có 7 bản.\n\nCảm ơn bạn đã kiên nhẫn chờ đợi.",
+  "notes": [
+   "Việc cần nhân viên xem: fix Hades. Game hiện pháo hoa màu tím che hết màn hình; khách chưa nói xảy ra khi nào, trên thiết bị nào và đã thử gì.",
+   "Agent nhắn: Khách báo lỗi pháo hoa màu tím che màn hình trong Hades. Tài liệu chưa có cách sửa, cần nhân viên xem xét.",
+   "Evaluator cho đạt. Vẫn cần đối chiếu thư với kết quả đã tra trước khi duyệt",
+   "Góp ý thêm: Thư nói nhân viên sẽ xem xét lỗi Hades nhưng không nói rõ nhân viên có phản hồi lại không, hay khách chỉ cần chờ."
+  ]
+ },
+ {
+  "id": "n02",
+  "what": "chạy trọn, worker tra sale mất kết nối",
+  "email": "Mình muốn trả Zelda: Breath of the Wild trong đơn ORD-10001. Stardew Valley giá bao nhiêu, có sale không?",
+  "drafts": [
+   {
+    "scores": {
+     "correct": 2,
+     "complete": 2,
+     "next_step": 2,
+     "readable": 1
+    },
+    "total": 95.0,
+    "passed": true,
+    "to_fix": [
+     "Thư lịch sự và dễ hiểu, nhưng đoạn cuối lặp lại gần như nguyên văn ý về Stardew Valley và câu \"Nhân viên sẽ xem lại phần này\"."
+    ],
+    "letter": "Chào bạn,\n\nChúng tôi đã nhận yêu cầu hoàn tiền cho tựa game Zelda: Breath of the Wild trong đơn ORD-10001. Yêu cầu đang chờ nhân viên duyệt.\n\nVề Stardew Valley, chúng tôi chưa kiểm tra được giá và khuyến mãi hiện tại. Nhân viên sẽ xem lại phần này.\n\nCảm ơn bạn đã kiên nhẫn chờ đợi.\n\nShop chưa kiểm tra được: giá và khuyến mãi của Stardew Valley. Nhân viên sẽ xem lại phần này."
+   }
+  ],
+  "chosen": 1,
+  "stopped": "thư đã đạt",
+  "usd": 0.014182,
+  "letter": "Chào bạn,\n\nChúng tôi đã nhận yêu cầu hoàn tiền cho tựa game Zelda: Breath of the Wild trong đơn ORD-10001. Yêu cầu đang chờ nhân viên duyệt.\n\nVề Stardew Valley, chúng tôi chưa kiểm tra được giá và khuyến mãi hiện tại. Nhân viên sẽ xem lại phần này.\n\nCảm ơn bạn đã kiên nhẫn chờ đợi.\n\nShop chưa kiểm tra được: giá và khuyến mãi của Stardew Valley. Nhân viên sẽ xem lại phần này.",
+  "notes": [
+   "Chưa làm được việc 2: sale Stardew Valley. Khách hỏi giá hiện tại của Stardew Valley và có đang khuyến mãi không. Lý do: API lỗi ở bước look_up_stock: APIConnectionError, không được gọi lại nữa",
+   "Model có viết về Stardew Valley dù việc đó chưa kiểm tra được, hãy đọc kỹ thư",
+   "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 (ORD-10001, Zelda: Breath of the Wild, 35.0 USD). Khách hỏi giá và khuyến mãi Stardew Valley, chưa kiểm tra được, cần xem lại.",
+   "Evaluator cho đạt. Vẫn cần đối chiếu thư với kết quả đã tra trước khi duyệt",
+   "Góp ý thêm: Thư lịch sự và dễ hiểu, nhưng đoạn cuối lặp lại gần như nguyên văn ý về Stardew Valley và câu \"Nhân viên sẽ xem lại phần này\"."
+  ]
+ }
+]

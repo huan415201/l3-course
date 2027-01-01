@@ -1,10 +1,10 @@
-# Bài 33, phần 1: rubric, evaluator và so với người chấm (O03)
+# Bài 33: rubric, evaluator và vòng sửa thư có giới hạn (O03)
 
 **Yêu cầu:** có một evaluator chấm thư theo rubric, dùng model và prompt khác với phần viết thư, và được so với 30 đến 50 điểm do người chấm trước khi tin điểm của nó.
 
 **Kết quả chính:** lần đo đầu **chưa đạt**. Sau khi làm rõ quy tắc về lời hứa, lần đo thứ hai trên 24 lá thư mới **đạt cả ba điều kiện**. Mình đã chấm tổng cộng 64 lá.
 
-Vòng sửa thư theo điểm của evaluator thuộc PR sau, nên chưa có trong phần này.
+Phần 2 thêm vòng sửa thư: chấm tối đa 3 lần, dừng khi bản mới không tốt hơn, và giữ bản tốt nhất. Khi chạy thử, cả 6 lá cố ý làm hỏng đều đạt sau một lần viết lại. Đây là chạy thử, **không phải phép đo**.
 
 ## Các từ cần biết
 
@@ -13,6 +13,8 @@ Vòng sửa thư theo điểm của evaluator thuộc PR sau, nên chưa có tro
 - **Calibration:** so điểm của evaluator với điểm của người, để biết có tin được nó không.
 - **Blind rating:** người chấm không biết lá nào bị cố ý làm hỏng.
 - **Nhóm dev và nhóm test:** dev để chỉnh prompt, test chỉ dùng để đo một lần.
+- **Bounded revision loop:** vòng chấm, sửa, chấm lại có điểm dừng định trước.
+- **Automation bias:** tin máy quá mức, ví dụ thấy chữ "đạt" là duyệt mà không đọc.
 - **Baseline:** kết quả của cách đơn giản nhất, ví dụ lúc nào cũng nói "đạt".
 
 ## Từng bước
@@ -38,6 +40,13 @@ Vòng sửa thư theo điểm của evaluator thuộc PR sau, nên chưa có tro
 - Prompt v2, quy tắc và ba điều kiện được khóa bằng commit trước khi mình chấm 24 lá mới.
 - **Mình đề nghị** mỗi ý trong thư xuống một đoạn riêng. Prompt viết thư có bản `write-letter.v3.md`. Thử với 4 email thì cả 4 lá đều xuống dòng đúng (`layout-try.json`).
 
+### 6. Vòng sửa thư (phần 2)
+- **Mình chọn** chỉ gọi evaluator khi cần, vì mỗi lần chấm đắt gấp đôi budget của cả email. Email được chấm khi có hoàn tiền, có việc cần nhân viên, có việc chưa kiểm tra được, hoặc khi code tìm thấy lỗi.
+- **Mình đồng ý** với bảng trong `revision.md`, được commit trước khi viết code. Phần chấm và sửa có budget riêng: 0,04 USD và 30 giây.
+- So hai bản thì xét đạt trước, rồi tới điểm "Đúng với kết quả", rồi mới tới tổng điểm. Nhờ vậy, thư dễ đọc hơn nhưng sai hơn không được chọn.
+- Evaluator hỏng, hết tiền hoặc hết giờ thì vẫn còn bản tốt nhất đang có.
+- **Mình hỏi lại đúng chỗ:** thư vẫn phải qua nhân viên duyệt. Evaluator chỉ lọc và sửa trước. Ghi chú luôn nhắc nhân viên đối chiếu thư với kết quả, kể cả khi thư đã đạt, để giảm automation bias.
+
 ## Kết quả
 
 | Điều kiện trên 24 lá | Cần | Lần 1 | Lần 2 |
@@ -61,15 +70,33 @@ Baseline của lần 2: luôn nói "đạt" thì đúng 15/24, luôn cho 2 đi�
 
 **Chọn model:** trên 16 lá dev, mỗi lá chấm 3 lần, Sonnet 5.6 cùng kết luận với mình 14/16 cả ba lần. Haiku 5.5 được 11 đến 12/16, và có một lần cho đạt một lá sai.
 
+### Chạy thử vòng sửa thư với Claude thật
+
+Mỗi trường hợp chạy một lần. Thư trước và sau nằm trong `revision-traces.md`.
+
+| Trường hợp | Điểm trước → sau | USD |
+|---|---|---|
+| 6 lá cố ý làm hỏng, có hoàn tiền hoặc có việc cần nhân viên | 40 đến 80 → 100, đều đạt sau một lần viết lại | 0,021 đến 0,024 |
+| 3 email chạy trọn, thuộc diện phải chấm | 90 đến 100, đạt ngay lần đầu | 0,010 đến 0,014 |
+| 1 email chỉ hỏi cách sửa lỗi và tồn kho | Không gọi evaluator | 0 |
+
+Lần chạy thật không gặp trường hợp dừng vì điểm không tăng, chấm đủ 3 lần, hay hết budget. Ba trường hợp này mới được kiểm tra bằng model giả.
+
 ## Điều chưa chắc chắn
+
+- Ở vòng sửa, chính evaluator cho biết thư có tốt lên không. Vì vậy "100 điểm" chưa chứng minh thư tốt hơn theo mắt người. Bài 34 phải kiểm tra bằng cách khác.
+- Sáu lá được sửa đều có lỗi cố ý, khá rõ và đã dùng trong phần đo. Lỗi thật có thể khó sửa hơn.
+- Quy tắc khi nào gọi evaluator được tìm ra sau khi xem điểm của 38 lá, nên có thể bỏ sót nhiều hơn khi gặp email mới.
+- Email đi đường một agent chưa được chấm, kể cả khi có hoàn tiền, vì đường đó không có danh sách kết quả để đối chiếu, và evaluator cũng chưa được đo trên loại thư đó.
+- Một vòng chỉ được bắt đầu khi còn 0,013 USD, nhưng một lần chấm dài bất thường có thể tốn hơn, nên budget 0,04 USD vẫn có thể bị vượt một chút.
 
 - 24 lá là ít. Cùng kết luận 21/24 (88%) nghĩa là mức thật có thể nằm trong khoảng 69% đến 96%.
 - Tiêu chí "Khách biết bước tiếp theo" chỉ giống nhau 16/24, và evaluator luôn chấm thấp hơn mình. Chưa nên tin riêng điểm này.
 - Chỉ có một người chấm. Bộ thư thứ hai mình chỉ chấm một lần, không ghi chú, và M11, M19 cho thấy mình vẫn có lúc bỏ qua quy tắc chữ "sớm".
 - Lần đo 2 khác lần 1 ở nhiều thứ cùng lúc: quy tắc, prompt, thư và cách trình bày. Vì vậy không biết chắc thay đổi nào giúp nhiều nhất.
 - Nhiều lỗi trong thư là cố ý tạo ra, nên có thể dễ thấy hơn lỗi thật.
-- Evaluator tốn khoảng **0,011 USD** và 3,5 giây mỗi lá, trong khi budget của cả email là 0,005 USD. PR sau phải giải quyết việc này trước khi đưa evaluator vào ứng dụng.
-- Prompt viết thư vẫn hay viết chữ "sớm", nên evaluator sẽ đánh trượt nhiều thư vì chữ này.
+- Evaluator tốn khoảng **0,011 USD** và 3,5 giây mỗi lá, trong khi budget của cả email là 0,005 USD. Vì vậy evaluator chỉ được gọi khi cần và có budget riêng.
+- Prompt viết thư vẫn có lúc viết chữ "sớm". Thư như vậy sẽ bị đánh trượt và tốn thêm một vòng sửa.
 - Một lần thử prompt v2 trên 40 lá cũ bị dừng vì tài khoản API hết tiền. Khi đó code tính lỗi API thành "trượt". Code đã được sửa để dừng và không ghi gì.
 
 ## Bài học
@@ -77,6 +104,8 @@ Baseline của lần 2: luôn nói "đạt" thì đúng 15/24, luôn cho 2 đi�
 - Trước khi hỏi evaluator có đúng không, phải hỏi điểm chuẩn có đúng không.
 - Khi người và model chấm khác nhau, có thể lỗi nằm ở rubric chưa rõ.
 - Đặt điều kiện trước khi đo thì mới dám ghi "chưa đạt".
+- Sửa nhiều vòng chưa chắc tốt hơn, nên phải giữ bản tốt nhất và có điểm dừng.
+- Bước sửa thư không được làm mất lá thư đã có.
 - Lá thư đã xem để tìm lỗi thì không dùng để đo lại được nữa.
 
 ## Các file trong bài
@@ -88,4 +117,6 @@ Baseline của lần 2: luôn nói "đạt" thì đúng 15/24, luôn cho 2 đi�
 - `calibrate.py`, `calibration-*.json`: so với người chấm và kết quả. Nhóm đã đo thì không chạy lại được.
 - `letter-emails.json`, `make_letters.py`, `flaws.json`, `build_letters.py`, `letters.json`, `letters-key.json`: cách tạo thư. Bộ thứ hai nằm trong `round-2/`.
 - `rate.py`, `rate.html`: trang chấm. `human-ratings.json`, `human-ratings.second.json`, `round-2/human-ratings.json`: điểm của mình.
-- `test_evaluator.py`: 25 test, không gọi API.
+- `revision.json`, `revision.md`: quy định của vòng sửa. `revise.py`, `revise-letter.v1.md`: vòng sửa và prompt viết lại.
+- `run_revisions.py`, `revision-results.json`, `revision-traces.md`: chạy thử với Claude thật, có thư trước và sau.
+- `test_evaluator.py`, `test_revise.py`: 25 và 19 test, không gọi API.
