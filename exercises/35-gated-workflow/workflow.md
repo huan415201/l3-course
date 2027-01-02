@@ -33,6 +33,7 @@ Hai vòng quay lại trong sơ đồ đều có bộ đếm, mỗi vòng tối �
 - **Tên gần đúng:** luôn hỏi lại khách. Code bỏ giá và tồn kho, và không tạo đề xuất hoàn tiền.
 - **Không tìm thấy:** là một câu trả lời thật, nên đi tiếp và báo cho khách.
 - **Trả nhiều game mà không nói "cả đơn":** giao cho agent, vì bước đọc chỉ có một field cho một tên game. Người học chọn khi viết code mới thấy trường hợp này.
+- **Câu trích hoàn tiền:** phải có tên game khách muốn trả. Thiếu thì làm lại 1 lần. Câu trích vừa nói "cả đơn" vừa nêu một game trong đơn nhiều game thì giao cho agent.
 - **Hệ thống hỏng:** chỉ gọi lại khi lỗi là tạm thời, rồi chuyển cho nhân viên. Không được báo khách là "không có".
 - **Gate 3:** giá và số lượng trong thư khớp với kết quả tra cứu. Tên gần đúng thì thư phải có câu hỏi lại.
 
