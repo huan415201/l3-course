@@ -31,8 +31,10 @@ def current_agent(db, email_id, model, saves, folder, trace_folder, limits):
                           limit_options={"seconds": limits.time_left(), "usd": limits.max_usd - limits.spent})
 
 
-def handle_workflow(db, email_id, model, folder, trace_folder=None, limits=None, agent=current_agent, sleep=time.sleep):
-    """Trả về {"route", "answer", "needs_staff", "usd"}. answer luôn phải chờ nhân viên duyệt. Lỗi bất ngờ thì chuyển cho nhân viên."""
+def handle_workflow(db, email_id, model, folder, trace_folder=None, limits=None, agent=current_agent, sleep=time.sleep, read_step=read_email):
+    """Trả về {"route", "answer", "needs_staff", "usd"}. answer luôn phải chờ nhân viên duyệt. Lỗi bất ngờ thì chuyển cho nhân viên.
+
+    read_step là bước đọc email. Bài 36 thay nó bằng bản đọc 3 lần."""
     folder, limits = Path(folder), limits or Limits()
     folder.mkdir(parents=True, exist_ok=True)
     body, path = SecureShop(db, email_id).body, folder / f"{email_id}.state.json"
@@ -67,11 +69,11 @@ def handle_workflow(db, email_id, model, folder, trace_folder=None, limits=None,
                 return to_staff(f"email dài {len(body)} ký tự, vượt giới hạn {MAX_EMAIL_CHARS}")
 
             started, resumed = time.monotonic(), state["reading"] is not None
-            read = state["reading"] or read_email(model, body, limits, SETTINGS["min_confidence"], sleep)
+            read = state["reading"] or read_step(model, body, limits, SETTINGS["min_confidence"], sleep)
             reading = read["reading"] or {}
             save(reading=read if read["route"] != "staff" else None)
             step("reading_gate", started, route=read["route"], label=reading.get("label"), confidence=reading.get("confidence"),
-                 redone=read["redone"], resumed=resumed)
+                 redone=read["redone"], resumed=resumed, **({"votes": read["votes"]} if "votes" in read else {}))
             if read["route"] == "staff":
                 return to_staff("bước đọc email: " + "; ".join(read["reasons"]))
 

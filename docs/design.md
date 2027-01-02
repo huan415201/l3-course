@@ -162,7 +162,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22, A02 ở bài 23, A03 ở bài 24, A04 ở bài 25, A05 ở bài 26, A06 ở bài 27, A07 ở bài 28, A08 ở bài 29 |
 | 5. Multi-agent (M01–M03) | Nhiều session song song xây ba agent con, mỗi agent là một tool của agent chính. Yêu cầu ở mục 11 | Phần đã gộp đạt integration test, và chất lượng tăng so với một agent xứng với chi phí token và công review | Xong, kết luận dùng một agent |
 | 6. Orchestrator (O01–O03) | Orchestrator cho email nhiều việc, giới hạn chung, evaluator. Yêu cầu ở mục 12 | Tốt hơn một agent trên email mới mà không vượt giới hạn, và khi cố ý làm hỏng worker thì vẫn trả được phần còn lại, báo phần thiếu | Xong O01 đến O03 (bài 31 đến 33). Fallback khi worker hỏng: đạt. Hơn một agent: **chưa đạt** ở bài 34, nên giữ một agent |
-| 7. Workflow (W01–W04) | Workflow có gate và routing, so sánh chất lượng với chi phí, rồi deploy kèm màn hình duyệt. Yêu cầu ở mục 13 | Đạt điều kiện qua mốc ở mục 13, dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Xong W01 ở bài 35. Còn W02 đến W04, dự kiến bài 36 đến 38 |
+| 7. Workflow (W01–W04) | Workflow có gate và routing, so sánh chất lượng với chi phí, rồi deploy kèm màn hình duyệt. Yêu cầu ở mục 13 | Đạt điều kiện qua mốc ở mục 13, dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Xong W01 ở bài 35 và W02 ở bài 36. Còn W03 và W04, dự kiến bài 37 và 38 |
 
 ## 8. Đo thế nào
 
@@ -360,10 +360,12 @@ Phần này viết theo đề bài G7. Khi đề và thiết kế khác nhau th�
 ### Chạy song song và evaluator (W02, bài 36)
 
 - Làm một workflow song song hoặc có evaluator, rồi đo chất lượng so với chi phí.
-- Phân biệt sectioning (chia thành các việc khác nhau) với voting (làm cùng một việc nhiều lần). Voting chưa có trong code.
+- Phân biệt sectioning (chia thành các việc khác nhau) với voting (làm cùng một việc nhiều lần). Voting có từ bài 36.
 - Các nhánh song song không được cùng ghi vào một dữ liệu chung. Cách gộp kết quả phải được chốt trước khi đo.
 - Hiện có: các worker chạy song song (bài 30, 31) và evaluator (bài 33).
 - Bằng chứng: trace và báo cáo so sánh.
+- **Quyết định của người học ở bài 36:** bước đọc email của workflow dùng voting. Model đọc 3 lần cùng lúc, mỗi lần đều phải đạt Gate 1 và ngưỡng 0,7, và cả 3 phải thống nhất về nhãn, tên game và mã đơn. Không thì chuyển cho nhân viên.
+- **Kết quả trên 24 email khó:** đọc sai lọt qua giảm từ 26/216 xuống 4/72, chuyển thừa giữ ở 6,7%, tiền của bước đọc tăng gấp 3. Vì vậy workflow không còn rẻ hơn agent, và người học chấp nhận để ưu tiên chất lượng. Khác biệt chỉ đến từ 3 email.
 
 ### Đưa vào sử dụng (W03, bài 37)
 
