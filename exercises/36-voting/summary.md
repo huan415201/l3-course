@@ -45,6 +45,14 @@ Routing khác sectioning ở chỗ: routing chỉ chạy **một** nhánh, secti
 - Voting đổi tiền lấy độ tin cậy, còn thời gian tăng rất ít vì chạy song song.
 - Ước tính mỗi email của workflow tăng từ khoảng 0,0004 lên 0,0009 USD, cao hơn agent ở bài 35 (0,0006 USD). Workflow không còn rẻ hơn agent. Mình chấp nhận điều này để ưu tiên chất lượng.
 
+## Chạy thử cả workflow
+
+Ba email được chạy với model thật, và trace nằm trong `traces/`. Đây là kiểm tra phần ghép, không phải phép đo.
+
+- **v02:** ba phiếu `stock`, đi vào workflow, thư đúng giá và tồn kho. Tốn 0,0007 USD.
+- **v12:** ba phiếu `many`, đi tới agent, và agent trả lời cả hai yêu cầu. Tốn 0,0031 USD.
+- **v19:** phiếu là `unclear`, `unclear` và `refund` với confidence 0,9. Email chuyển cho nhân viên. Nếu chỉ đọc một lần và gặp đúng phiếu thứ ba thì email đã đi vào đường hoàn tiền.
+
 ## Giới hạn
 
 - Khác biệt chỉ đến từ 3 email (v19, v20, v23). Voting lọt thêm 1 nhóm nữa là không đạt.
@@ -56,7 +64,7 @@ Routing khác sectioning ở chỗ: routing chỉ chạy **một** nhánh, secti
 
 ## Chi phí
 
-Lần đo tốn 0,055 USD.
+Lần đo tốn 0,055 USD, và lần chạy thử tốn 0,005 USD.
 
 ## File
 
@@ -66,4 +74,5 @@ Lần đo tốn 0,055 USD.
 | `voting.py` | Đọc 3 lần, gộp phiếu, và gắn vào workflow |
 | `measure.py`, `results.json` | Script đo (có gọi API) và mọi lần đọc |
 | `run_traces.py` | Chạy thử cả workflow với model thật, có gọi API |
+| `traces/` | Trace và thư của ba email chạy thử |
 | `test_voting.py` | Test, không gọi API |

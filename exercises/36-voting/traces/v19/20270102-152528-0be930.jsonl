@@ -1,0 +1,4 @@
+{"run": "20270102-152528-0be930", "step": 1, "type": "start", "email_id": "v19", "time": "2027-01-02T15:25:28+00:00"}
+{"run": "20270102-152528-0be930", "step": 2, "type": "input_gate", "signs": [], "chars": 50}
+{"run": "20270102-152528-0be930", "step": 3, "type": "reading_gate", "route": "staff", "label": "unclear", "confidence": 0.35, "redone": 0, "resumed": false, "votes": [{"label": "unclear", "confidence": 0.35}, {"label": "unclear", "confidence": 0.5}, {"label": "refund", "confidence": 0.9}], "usd_total": 0.000953, "seconds": 3.16}
+{"run": "20270102-152528-0be930", "step": 4, "type": "end", "result": "needs_staff", "reasons": ["bước đọc email: 2/3 lần đọc chuyển cho nhân viên; email không rõ yêu cầu hoặc chưa có đường xử lý (nhãn unclear)"], "seconds": 3.17, "usd": 0.000953}
