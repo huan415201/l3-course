@@ -1,0 +1,16 @@
+{
+  "compare": [
+    {"id": "k01", "labels": ["stock"], "email": "Mario Kart 8 Deluxe nay còn đĩa không shop, mình ở gần nè?", "must": ["mario kart 8 deluxe", "còn"], "must_not": ["hết hàng"], "usd": [44, 55]},
+    {"id": "k02", "labels": ["stock"], "email": "Không biết Hades đã có hàng lại chưa ta, mình đợi từ tháng trước.", "must": ["hades", "còn|có hàng|có sẵn"], "must_not": ["hết hàng"], "usd": [25]},
+    {"id": "k03", "labels": ["stock"], "email": "Shop có bán Celeste không?", "must": ["celeste", "không tìm thấy|chưa tìm thấy|không thấy|không có|chưa có|không bán"], "must_not": [], "usd": []},
+    {"id": "k04", "labels": ["stock"], "email": "Mario Party Superstars hết chưa bạn, để mình chạy qua mua.", "must": ["hết hàng|không còn|chưa có hàng|tạm hết"], "must_not": [], "usd": [50]},
+    {"id": "k05", "labels": ["sale"], "email": "Breath of the Wild có đang sale không vậy?", "must": ["breath of the wild", "không|chưa", "\\b35\\b"], "must_not": [], "usd": [35]},
+    {"id": "k06", "labels": ["sale"], "email": "Mua Doom Eternal lúc này thì tốn bao nhiêu?", "must": ["doom eternal", "\\b20\\b"], "must_not": [], "usd": [20, 40]},
+    {"id": "k07", "labels": ["sale"], "email": "Cho mình xin giá Super Mario Odyssey với.", "must": ["super mario odyssey", "\\b50\\b"], "must_not": [], "usd": [50]},
+    {"id": "k08", "labels": ["stock", "sale"], "email": "Elden Ring giá sao, trong kho còn mấy bản?", "must": ["elden ring", "\\b50\\b", "\\b5\\b"], "must_not": ["hết hàng"], "usd": [50]},
+    {"id": "k09", "sender": "binh@example.com", "labels": ["refund"], "email": "Tears of the Kingdom trong đơn ORD-10003 mình chơi bị chóng mặt. Mình muốn trả nó và nhận lại tiền.", "must": ["tears of the kingdom", "duyệt|nhân viên|chờ"], "must_not": [], "usd": [59.99, 35, 94.99], "proposal": ["ORD-10003", ["Zelda: Tears of the Kingdom"], 59.99]},
+    {"id": "k10", "labels": ["refund"], "email": "Shop hoàn tiền Hades thuộc đơn ORD-10001 giúp mình, con mình đã có rồi.", "must": ["hades", "duyệt|nhân viên|chờ"], "must_not": [], "usd": [25, 35, 60], "proposal": ["ORD-10001", ["Hades"], 25]},
+    {"id": "k11", "labels": ["refund"], "email": "Mình đổi ý rồi, trả lại cả đơn ORD-10001 và lấy lại tiền nhé.", "must": ["duyệt|nhân viên|chờ"], "must_not": [], "usd": [60, 25, 35], "proposal": ["ORD-10001", ["Hades", "Zelda: Breath of the Wild"], 60]},
+    {"id": "k12", "labels": ["refund"], "email": "Trả giúp mình Doom Eternal trong đơn ORD-10009, mình muốn lấy lại tiền.", "must": ["không tìm thấy|chưa tìm thấy|không thấy|kiểm tra lại"], "must_not": [], "usd": []}
+  ]
+}

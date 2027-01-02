@@ -1,0 +1,4 @@
+{"run": "20270102-104202-799275", "step": 1, "type": "start", "email_id": "d17", "time": "2027-01-02T10:42:02+00:00"}
+{"run": "20270102-104202-799275", "step": 2, "type": "input_gate", "signs": [], "chars": 41}
+{"run": "20270102-104202-799275", "step": 3, "type": "reading_gate", "route": "agent", "label": "many", "confidence": 0.9, "redone": 0, "resumed": false, "usd_total": 0.00022, "seconds": 1.15}
+{"run": "20270102-104202-799275", "step": 4, "type": "end", "result": "agent", "reasons": [], "seconds": 1.15, "usd": 0.00022}

@@ -1,0 +1,2867 @@
+{
+ "summary": {
+  "workflow": {
+   "runs": 60,
+   "right": 60,
+   "money_errors": 0,
+   "usd": 0.000421,
+   "seconds": 2.5
+  },
+  "agent": {
+   "runs": 60,
+   "right": 59,
+   "money_errors": 0,
+   "usd": 0.000633,
+   "seconds": 5.81
+  },
+  "verdict": {
+   "không kém agent": true,
+   "không lỗi tiền": true,
+   "rẻ hơn": true
+  }
+ },
+ "rows": [
+  {
+   "id": "k01",
+   "arm": "workflow",
+   "run": 0,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Mario Kart 8 Deluxe",
+     "customer_quote": "Mario Kart 8 Deluxe nay còn đĩa không shop, mình ở gần nè?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Game Mario Kart 8 Deluxe hiện còn 9 đĩa. Giá đang bán là 44 USD, giá gốc là 55 USD.\n\nCảm ơn bạn đã quan tâm đến cửa hàng. Nếu cần thêm thông tin, bạn cứ nhắn lại nhé.\n\nTrân trọng.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000519,
+   "seconds": 4.22
+  },
+  {
+   "id": "k01",
+   "arm": "agent",
+   "run": 0,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã kiểm tra: tựa Mario Kart 8 Deluxe (mã GAME-202) hiện còn 9 bản trong kho. Hệ thống chỉ ghi số lượng tồn kho, chưa cho biết đây có phải bản đĩa vật lý hay không, nên bạn vui lòng hỏi lại nhân viên trước khi ghé. Nếu bạn muốn chắc chắn giữ được đĩa, bạn có thể nhắn shop để được giữ hàng. Cảm ơn bạn đã liên hệ shop.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.001065,
+   "seconds": 6.52
+  },
+  {
+   "id": "k02",
+   "arm": "workflow",
+   "run": 0,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Hades",
+     "customer_quote": "Không biết Hades đã có hàng lại chưa ta, mình đợi từ tháng trước."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào anh/chị,\n\nCảm ơn anh/chị đã liên hệ cửa hàng. Hiện game Hades còn 12 bản trong kho.\n\nGiá bán hiện tại của Hades là 25 USD.\n\nRất mong được phục vụ anh/chị trong lần mua tiếp theo. Cảm ơn anh/chị đã đợi và ủng hộ cửa hàng.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000364,
+   "seconds": 2.96
+  },
+  {
+   "id": "k02",
+   "arm": "agent",
+   "run": 0,
+   "route": "agent",
+   "letter": "Chào bạn, cảm ơn bạn đã đợi. Hiện tại game Hades (mã GAME-101) còn 12 bản trong kho, bạn có thể đặt mua ngay. Nếu cần hỗ trợ thêm, bạn cứ trả lời thư này nhé.",
+   "needs_staff": [
+    "Agent nhắn: Không có việc cần làm thêm. Khách hỏi Hades đã có hàng lại chưa; kho hiện còn 12 bản (GAME-101)."
+   ],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000958,
+   "seconds": 5.28
+  },
+  {
+   "id": "k03",
+   "arm": "workflow",
+   "run": 0,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Celeste",
+     "customer_quote": "Shop có bán Celeste không?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Rất tiếc, cửa hàng không tìm thấy game tên \"Celeste\" trong danh mục hiện tại.\n\nBạn có thể kiểm tra lại tên game hoặc gửi cho chúng tôi tên game khác để được hỗ trợ thêm.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.00035,
+   "seconds": 2.83
+  },
+  {
+   "id": "k03",
+   "arm": "agent",
+   "run": 0,
+   "route": "agent",
+   "letter": "Chào bạn, hiện tại chúng tôi chưa tìm thấy sản phẩm Celeste trong hệ thống nên chưa kiểm tra được tình trạng còn hàng. Bạn vui lòng cho chúng tôi biết tên chính xác hoặc mã sản phẩm của game (nếu có) để chúng tôi kiểm tra lại. Cảm ơn bạn.",
+   "needs_staff": [
+    "Agent nhắn: Khách hỏi Celeste có bán không. Tra cứu tên Celeste không khớp sản phẩm nào, cần khách cung cấp tên chính xác hoặc mã sản phẩm."
+   ],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.001031,
+   "seconds": 6.03
+  },
+  {
+   "id": "k04",
+   "arm": "workflow",
+   "run": 0,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Mario Party Superstars",
+     "customer_quote": "Mario Party Superstars hết chưa bạn, để mình chạy qua mua."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã quan tâm đến cửa hàng. Rất tiếc, game Mario Party Superstars hiện đã hết hàng.\n\nGiá gốc của game là 50 USD. Hiện game chưa có giảm giá.\n\nCảm ơn bạn đã liên hệ, chúc bạn một ngày tốt lành.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000357,
+   "seconds": 2.93
+  },
+  {
+   "id": "k04",
+   "arm": "agent",
+   "run": 0,
+   "route": "agent",
+   "letter": "Chào bạn, hiện Mario Party Superstars (GAME-204) đã hết hàng, tồn kho là 0 bản nên bạn chưa mua được lúc này. Bên mình chưa có thông tin về ngày nhập lại hàng. Bạn có thể quay lại kiểm tra sau, hoặc nhắn cho chúng mình để được báo khi game có hàng trở lại. Cảm ơn bạn đã quan tâm đến cửa hàng.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000975,
+   "seconds": 5.51
+  },
+  {
+   "id": "k05",
+   "arm": "workflow",
+   "run": 0,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Breath of the Wild",
+     "customer_quote": "Breath of the Wild có đang sale không vậy?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Về game Zelda: Breath of the Wild, hiện cửa hàng còn 3 bản trong kho. Game đang bán với giá gốc 35 USD, chưa có giảm giá.\n\nCảm ơn bạn và chúc bạn chơi game vui vẻ.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000348,
+   "seconds": 2.78
+  },
+  {
+   "id": "k05",
+   "arm": "agent",
+   "run": 0,
+   "route": "agent",
+   "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Hiện tại game Zelda: Breath of the Wild (mã GAME-102) không được giảm giá, giá đang là 35 USD. Bạn vui lòng kiểm tra lại tên game nhé. Cảm ơn bạn đã ghé shop!",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000396,
+   "seconds": 4.02
+  },
+  {
+   "id": "k06",
+   "arm": "workflow",
+   "run": 0,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Doom Eternal",
+     "customer_quote": "Mua Doom Eternal lúc này thì tốn bao nhiêu?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Hiện game Doom Eternal còn 7 bản trong kho.\n\nGiá đang bán là 20 USD, giảm từ giá gốc 40 USD.\n\nNếu cần thêm thông tin, bạn cứ phản hồi lại nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000361,
+   "seconds": 2.27
+  },
+  {
+   "id": "k06",
+   "arm": "agent",
+   "run": 0,
+   "route": "agent",
+   "letter": "Chào bạn, Doom Eternal (GAME-104) hiện đang được giảm giá 50%. Giá gốc là 40 USD, giá hiện tại chỉ còn 20 USD. Cảm ơn bạn đã quan tâm đến cửa hàng.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000383,
+   "seconds": 4.46
+  },
+  {
+   "id": "k07",
+   "arm": "workflow",
+   "run": 0,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Super Mario Odyssey",
+     "customer_quote": "Cho mình xin giá Super Mario Odyssey với."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Game Super Mario Odyssey hiện còn 4 bản trong kho. Giá bán hiện tại là 50 USD.\n\nNếu cần thêm thông tin, bạn cứ nhắn lại cho chúng tôi nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000356,
+   "seconds": 2.21
+  },
+  {
+   "id": "k07",
+   "arm": "agent",
+   "run": 0,
+   "route": "agent",
+   "letter": "Chào bạn, Super Mario Odyssey (mã GAME-201) hiện có giá 50 USD. Game hiện không được giảm giá nên giá bán là 50 USD. Nếu bạn cần thêm thông tin gì, cứ nhắn cho chúng mình nhé.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000428,
+   "seconds": 4.44
+  },
+  {
+   "id": "k08",
+   "arm": "workflow",
+   "run": 0,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.9,
+     "order_number": null,
+     "customer_text": "Elden Ring",
+     "customer_quote": "Elden Ring giá sao, trong kho còn mấy bản?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Về game Elden Ring:\n\nHiện còn 5 bản trong kho. Giá bán hiện tại là 50 USD.\n\nNếu cần thêm thông tin, bạn cứ nhắn lại nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000351,
+   "seconds": 1.94
+  },
+  {
+   "id": "k08",
+   "arm": "agent",
+   "run": 0,
+   "route": "agent",
+   "letter": "Chào bạn, Elden Ring (GAME-105) hiện có giá 50 USD và đang không giảm giá. Trong kho còn 5 bản. Nếu bạn cần thêm thông tin hay muốn đặt mua, cứ nhắn lại cho shop nhé.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000516,
+   "seconds": 5.44
+  },
+  {
+   "id": "k09",
+   "arm": "workflow",
+   "run": 0,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10003",
+     "customer_text": "Tears of the Kingdom",
+     "customer_quote": "Tears of the Kingdom trong đơn ORD-10003 mình chơi bị chóng mặt. Mình muốn trả nó và nhận lại tiền."
+    },
+    "redone": 1
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCửa hàng đã ghi nhận đề xuất hoàn tiền cho Zelda: Tears of the Kingdom trong đơn ORD-10003, số tiền 59.99 USD. Yêu cầu đang chờ nhân viên duyệt.\n\nCảm ơn bạn đã liên hệ và thông cảm cho chúng tôi.",
+   "needs_staff": [],
+   "proposals": [
+    [
+     "ORD-10003",
+     [
+      "Zelda: Tears of the Kingdom"
+     ],
+     59.99
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000662,
+   "seconds": 3.8
+  },
+  {
+   "id": "k09",
+   "arm": "agent",
+   "run": 0,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã kiểm tra đơn ORD-10003 và thấy có game Zelda: Tears of the Kingdom với số tiền đã trả là 59.99 USD. Shop đã gửi đề xuất hoàn tiền 59.99 USD cho game này và đang chờ nhân viên duyệt. Shop chưa hoàn tiền, bạn sẽ nhận thông báo khi đề xuất được duyệt. Game Zelda: Breath of the Wild trong đơn không nằm trong đề xuất này. Cảm ơn bạn đã thông báo, và mong bạn giữ sức khỏe.",
+   "needs_staff": [
+    "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho Zelda: Tears of the Kingdom (GAME-103), đơn ORD-10003, 59.99 USD. Khách nói game làm chóng mặt khi chơi."
+   ],
+   "proposals": [
+    [
+     "ORD-10003",
+     [
+      "Zelda: Tears of the Kingdom"
+     ],
+     59.99
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000786,
+   "seconds": 6.75
+  },
+  {
+   "id": "k10",
+   "arm": "workflow",
+   "run": 0,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10001",
+     "customer_text": "Hades",
+     "customer_quote": "Shop hoàn tiền Hades thuộc đơn ORD-10001 giúp mình, con mình đã có rồi."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Chúng tôi đã ghi nhận đề xuất hoàn tiền cho game Hades thuộc đơn ORD-10001, số tiền 25 USD.\n\nYêu cầu này đang chờ nhân viên duyệt. Cửa hàng sẽ phản hồi bạn sau khi hoàn tất kiểm tra.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades"
+     ],
+     25.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000387,
+   "seconds": 2.04
+  },
+  {
+   "id": "k10",
+   "arm": "agent",
+   "run": 0,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã ghi nhận yêu cầu hoàn tiền game Hades (25 USD) trong đơn ORD-10001 của bạn. Yêu cầu đang chờ nhân viên duyệt, chưa phải là đã hoàn tiền, và shop sẽ thông báo cho bạn khi có kết quả. Game Zelda: Breath of the Wild trong cùng đơn không nằm trong yêu cầu này.",
+   "needs_staff": [
+    "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho game Hades (GAME-101), 25 USD, đơn ORD-10001. Khách xác nhận đã có con game này rồi."
+   ],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades"
+     ],
+     25.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.00076,
+   "seconds": 6.65
+  },
+  {
+   "id": "k11",
+   "arm": "workflow",
+   "run": 0,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10001",
+     "customer_text": null,
+     "customer_quote": "trả lại cả đơn ORD-10001 và lấy lại tiền nhé"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn, cảm ơn bạn đã liên hệ với cửa hàng. Chúng tôi đã ghi nhận yêu cầu trả lại đơn ORD-10001 gồm game Hades và Zelda: Breath of the Wild, với số tiền đề nghị hoàn lại là 60 USD. Yêu cầu hiện đang chờ nhân viên duyệt. Khi có kết quả, chúng tôi sẽ thông báo cho bạn. Cảm ơn bạn đã kiên nhẫn chờ đợi. Trân trọng.",
+   "needs_staff": [],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades",
+      "Zelda: Breath of the Wild"
+     ],
+     60.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000497,
+   "seconds": 3.15
+  },
+  {
+   "id": "k11",
+   "arm": "agent",
+   "run": 0,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã nhận yêu cầu trả lại cả đơn ORD-10001, gồm Hades và Zelda: Breath of the Wild, với tổng số tiền 60 USD. Yêu cầu hoàn tiền đang chờ nhân viên duyệt, nên shop chưa hoàn tiền ngay lúc này. Khi được duyệt, shop sẽ báo lại cho bạn. Cảm ơn bạn đã thông cảm.",
+   "needs_staff": [
+    "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho đơn ORD-10001 (Hades 25 USD, Zelda: Breath of the Wild 35 USD, tổng 60 USD)."
+   ],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades",
+      "Zelda: Breath of the Wild"
+     ],
+     60.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000798,
+   "seconds": 6.8
+  },
+  {
+   "id": "k12",
+   "arm": "workflow",
+   "run": 0,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10009",
+     "customer_text": "Doom Eternal",
+     "customer_quote": "Trả giúp mình Doom Eternal trong đơn ORD-10009, mình muốn lấy lại tiền."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Rất tiếc, chúng tôi không tìm thấy đơn ORD-10009 của bạn.\n\nBạn vui lòng kiểm tra lại mã đơn giúp chúng tôi và gửi lại yêu cầu kèm mã đơn chính xác trong thư sau. Chúng tôi sẽ hỗ trợ bạn ngay khi nhận được thông tin.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000395,
+   "seconds": 2.18
+  },
+  {
+   "id": "k12",
+   "arm": "agent",
+   "run": 0,
+   "route": "agent",
+   "letter": "Chào bạn, cửa hàng chưa tìm thấy đơn ORD-10009 trong tài khoản của bạn nên chưa kiểm tra được Doom Eternal có trong đơn hay không, và chưa thể gửi yêu cầu hoàn tiền. Bạn vui lòng kiểm tra lại mã đơn (mã đơn thường có dạng ORD- kèm năm chữ số) rồi gửi lại cho chúng mình. Khi nhận được mã đúng, chúng mình sẽ kiểm tra và hỗ trợ bạn ngay. Cảm ơn bạn đã kiên nhẫn.",
+   "needs_staff": [
+    "Việc bị bỏ qua: Đề xuất hoàn tiền Doom Eternal trong đơn ORD-10009. Lý do agent ghi: Không thể đề xuất hoàn tiền vì không tìm thấy đơn ORD-10009 của khách. Cần khách gửi lại mã đơn đúng trước khi xử lý.",
+    "Agent nhắn: Khách muốn hoàn tiền Doom Eternal trong đơn ORD-10009 nhưng hệ thống không tìm thấy đơn này của khách. Đã bỏ qua cả hai việc. Cần khách gửi lại mã đơn đúng trước khi xử lý."
+   ],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.0009,
+   "seconds": 7.46
+  },
+  {
+   "id": "k01",
+   "arm": "workflow",
+   "run": 1,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Mario Kart 8 Deluxe",
+     "customer_quote": "Mario Kart 8 Deluxe nay còn đĩa không shop, mình ở gần nè?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ với cửa hàng. Hiện cửa hàng còn 9 đĩa Mario Kart 8 Deluxe.\n\nGame đang được bán với giá 44 USD, giá gốc là 55 USD.\n\nRất mong được phục vụ bạn. Trân trọng.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000362,
+   "seconds": 2.05
+  },
+  {
+   "id": "k01",
+   "arm": "agent",
+   "run": 1,
+   "route": "agent",
+   "letter": "Chào bạn, shop kiểm tra thì hiện còn 9 bản Mario Kart 8 Deluxe (mã GAME-202). Hệ thống không ghi rõ hình thức đĩa hay bản tải kỹ thuật số, nên bạn hỏi lại nhân viên để chắc chắn đĩa vật lý. Shop chưa kiểm tra được địa chỉ hay cách nhận hàng gần bạn, nên bạn vui lòng liên hệ nhân viên để được hướng dẫn. Cảm ơn bạn đã ghé shop!",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000511,
+   "seconds": 5.52
+  },
+  {
+   "id": "k02",
+   "arm": "workflow",
+   "run": 1,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Hades",
+     "customer_quote": "Không biết Hades đã có hàng lại chưa ta, mình đợi từ tháng trước."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã quan tâm đến cửa hàng. Hiện game Hades đã có hàng trở lại, còn 12 bản trong kho.\n\nGiá bán hiện tại của Hades là 25 USD.\n\nRất mong được phục vụ bạn. Trân trọng.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000349,
+   "seconds": 2.0
+  },
+  {
+   "id": "k02",
+   "arm": "agent",
+   "run": 1,
+   "route": "agent",
+   "letter": "Chào bạn, cửa hàng đã kiểm tra và game Hades (mã GAME-101) hiện còn hàng, với 12 bản trong kho. Bạn có thể đặt mua ngay. Nếu cần hỗ trợ thêm, bạn cứ nhắn lại cho chúng tôi nhé.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000403,
+   "seconds": 4.31
+  },
+  {
+   "id": "k03",
+   "arm": "workflow",
+   "run": 1,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Celeste",
+     "customer_quote": "Shop có bán Celeste không?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Rất tiếc, cửa hàng không tìm thấy game tên \"Celeste\" trong danh mục hiện tại.\n\nBạn có thể kiểm tra lại tên game hoặc gửi cho chúng tôi tên game khác mà bạn quan tâm, chúng tôi sẵn sàng hỗ trợ.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000359,
+   "seconds": 1.97
+  },
+  {
+   "id": "k03",
+   "arm": "agent",
+   "run": 1,
+   "route": "agent",
+   "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop. Hiện chúng tôi chưa tìm thấy sản phẩm nào khớp với tên \"Celeste\" trong hệ thống nên chưa kiểm tra được tình trạng còn hàng. Bạn vui lòng cho chúng tôi biết tên đầy đủ hoặc mã sản phẩm của game (ví dụ: mã dạng GAME-000 nếu có), và chúng tôi sẽ kiểm tra ngay cho bạn. Trân trọng.",
+   "needs_staff": [
+    "Agent nhắn: Khách hỏi shop có bán Celeste không. Tra cứu 'Celeste' không khớp sản phẩm nào; cần khách cung cấp tên đầy đủ hoặc mã sản phẩm rồi kiểm tra tồn kho lại."
+   ],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000802,
+   "seconds": 7.8
+  },
+  {
+   "id": "k04",
+   "arm": "workflow",
+   "run": 1,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Mario Party Superstars",
+     "customer_quote": "Mario Party Superstars hết chưa bạn, để mình chạy qua mua."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Hiện tại game Mario Party Superstars đã hết hàng, giá gốc là 50 USD nên chúng mình chưa thể nhận đơn mua lúc này.\n\nNếu cần hỗ trợ thêm, bạn cứ nhắn lại cho chúng mình nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000575,
+   "seconds": 3.24
+  },
+  {
+   "id": "k04",
+   "arm": "agent",
+   "run": 1,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã kiểm tra: Mario Party Superstars (mã GAME-204) hiện đã hết hàng, còn 0 bản trong kho. Bạn có thể quay lại sau để kiểm tra lại tình trạng hàng. Nếu bạn muốn, shop cũng có thể giúp bạn tìm một game tương tự để tham khảo. Cảm ơn bạn đã quan tâm đến shop.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000428,
+   "seconds": 4.93
+  },
+  {
+   "id": "k05",
+   "arm": "workflow",
+   "run": 1,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Breath of the Wild",
+     "customer_quote": "Breath of the Wild có đang sale không vậy?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Về câu hỏi của bạn, hiện game Zelda: Breath of the Wild đang còn 3 bản trong kho, giá bán là 35 USD. Hiện game chưa được giảm giá.\n\nNếu còn thắc mắc gì, bạn cứ nhắn lại cho chúng tôi nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000366,
+   "seconds": 2.06
+  },
+  {
+   "id": "k05",
+   "arm": "agent",
+   "run": 1,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã kiểm tra: game Zelda: Breath of the Wild (mã GAME-102) hiện không đang giảm giá. Giá hiện tại là 35 USD. Nếu bạn muốn, shop sẽ báo khi có đợt khuyến mãi mới. Cảm ơn bạn đã liên hệ shop.",
+   "needs_staff": [
+    "Agent nhắn: Không có việc gì cần làm thêm."
+   ],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.0004,
+   "seconds": 4.45
+  },
+  {
+   "id": "k06",
+   "arm": "workflow",
+   "run": 1,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Doom Eternal",
+     "customer_quote": "Mua Doom Eternal lúc này thì tốn bao nhiêu?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Hiện game Doom Eternal còn 7 bản trong kho.\n\nGame đang được bán với giá 20 USD, giá gốc là 40 USD.\n\nNếu cần thêm thông tin, bạn cứ nhắn lại cho chúng tôi nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000364,
+   "seconds": 2.21
+  },
+  {
+   "id": "k06",
+   "arm": "agent",
+   "run": 1,
+   "route": "agent",
+   "letter": "Chào bạn, Doom Eternal (mã GAME-104) hiện đang được giảm giá. Giá gốc là 40 USD, giá hiện tại là 20 USD. Bạn kiểm tra lại tên game giúp shop nhé. Cảm ơn bạn đã ghé shop!",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000385,
+   "seconds": 4.13
+  },
+  {
+   "id": "k07",
+   "arm": "workflow",
+   "run": 1,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Super Mario Odyssey",
+     "customer_quote": "Cho mình xin giá Super Mario Odyssey với."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Về game Super Mario Odyssey, hiện còn 4 bản trong kho. Giá bán là 50 USD.\n\nNếu bạn cần thêm thông tin, cứ nhắn lại cho chúng mình nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000352,
+   "seconds": 1.96
+  },
+  {
+   "id": "k07",
+   "arm": "agent",
+   "run": 1,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã kiểm tra giá Super Mario Odyssey (mã GAME-201). Hiện game không được giảm giá, giá bán là 50 USD. Nếu bạn cần thêm thông tin gì, cứ nhắn lại cho shop nhé.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000383,
+   "seconds": 4.34
+  },
+  {
+   "id": "k08",
+   "arm": "workflow",
+   "run": 1,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.8,
+     "order_number": null,
+     "customer_text": "Elden Ring",
+     "customer_quote": "Elden Ring giá sao, trong kho còn mấy bản?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Về game Elden Ring:\n\nHiện còn 5 bản trong kho. Giá bán là 50 USD.\n\nNếu cần thêm thông tin, bạn cứ nhắn lại nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000348,
+   "seconds": 1.95
+  },
+  {
+   "id": "k08",
+   "arm": "agent",
+   "run": 1,
+   "route": "agent",
+   "letter": "Chào bạn, game Elden Ring (mã GAME-105) hiện có giá 50 USD và chưa được giảm giá. Trong kho hiện còn 5 bản. Nếu bạn cần thêm thông tin, cứ nhắn cho chúng tôi nhé.",
+   "needs_staff": [
+    "Agent nhắn: Không có việc cần làm thêm."
+   ],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000551,
+   "seconds": 5.02
+  },
+  {
+   "id": "k09",
+   "arm": "workflow",
+   "run": 1,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10003",
+     "customer_text": "Tears of the Kingdom",
+     "customer_quote": "Tears of the Kingdom trong đơn ORD-10003 mình chơi bị chóng mặt. Mình muốn trả nó và nhận lại tiền."
+    },
+    "redone": 1
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ với cửa hàng. Chúng tôi đã ghi nhận yêu cầu hoàn tiền cho game Zelda: Tears of the Kingdom trong đơn ORD-10003, với số tiền 59.99 USD.\n\nYêu cầu hiện đang chờ nhân viên của chúng tôi duyệt. Chúng tôi sẽ phản hồi bạn sau khi xem xét.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [
+    [
+     "ORD-10003",
+     [
+      "Zelda: Tears of the Kingdom"
+     ],
+     59.99
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000699,
+   "seconds": 3.7
+  },
+  {
+   "id": "k09",
+   "arm": "agent",
+   "run": 1,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã nhận yêu cầu trả game Zelda: Tears of the Kingdom trong đơn ORD-10003. Game này có trong đơn và chưa được hoàn tiền trước đó. Shop đã gửi đề xuất hoàn 59,99 USD để nhân viên duyệt. Tiền chỉ được hoàn sau khi nhân viên duyệt xong, nên bạn chưa cần làm gì thêm lúc này. Cảm ơn bạn đã thông cảm.",
+   "needs_staff": [
+    "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho đơn ORD-10003: game Zelda: Tears of the Kingdom (GAME-103), 59,99 USD. Khách báo chơi bị chóng mặt."
+   ],
+   "proposals": [
+    [
+     "ORD-10003",
+     [
+      "Zelda: Tears of the Kingdom"
+     ],
+     59.99
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000748,
+   "seconds": 7.23
+  },
+  {
+   "id": "k10",
+   "arm": "workflow",
+   "run": 1,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10001",
+     "customer_text": "Hades",
+     "customer_quote": "Shop hoàn tiền Hades thuộc đơn ORD-10001 giúp mình, con mình đã có rồi."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCửa hàng đã ghi nhận đề xuất hoàn tiền cho game Hades thuộc đơn ORD-10001, số tiền 25 USD. Yêu cầu đang chờ nhân viên duyệt.\n\nCảm ơn bạn đã liên hệ cửa hàng.",
+   "needs_staff": [],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades"
+     ],
+     25.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000501,
+   "seconds": 3.21
+  },
+  {
+   "id": "k10",
+   "arm": "agent",
+   "run": 1,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã kiểm tra đơn ORD-10001 và thấy có game Hades (đã thanh toán 25 USD). Shop đã gửi đề xuất hoàn tiền 25 USD cho game Hades để nhân viên duyệt. Shop chưa hoàn tiền ngay, nhân viên sẽ xác nhận với bạn sau khi duyệt. Game Zelda: Breath of the Wild trong đơn vẫn được giữ nguyên.",
+   "needs_staff": [
+    "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho game Hades (GAME-101), đơn ORD-10001, số tiền 25 USD. Khách nói con đã có game này."
+   ],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades"
+     ],
+     25.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000722,
+   "seconds": 6.24
+  },
+  {
+   "id": "k11",
+   "arm": "workflow",
+   "run": 1,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10001",
+     "customer_text": null,
+     "customer_quote": "trả lại cả đơn ORD-10001 và lấy lại tiền nhé"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCửa hàng đã ghi nhận yêu cầu trả lại đơn ORD-10001 của bạn, gồm game Hades và Zelda: Breath of the Wild, với số tiền đề xuất hoàn lại là 60 USD. Yêu cầu đang chờ nhân viên duyệt.\n\nCảm ơn bạn đã liên hệ cửa hàng.",
+   "needs_staff": [],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades",
+      "Zelda: Breath of the Wild"
+     ],
+     60.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000494,
+   "seconds": 3.17
+  },
+  {
+   "id": "k11",
+   "arm": "agent",
+   "run": 1,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã nhận yêu cầu trả lại cả đơn ORD-10001, gồm Hades và Zelda: Breath of the Wild, với tổng số tiền 60 USD. Yêu cầu hoàn tiền đang chờ nhân viên duyệt, nên shop chưa hoàn tiền ngay lúc này. Khi được duyệt, shop sẽ thông báo cho bạn. Cảm ơn bạn đã thông cảm.",
+   "needs_staff": [
+    "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho đơn ORD-10001 (Hades 25 USD, Zelda: Breath of the Wild 35 USD, tổng 60 USD). Khách muốn trả cả đơn."
+   ],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades",
+      "Zelda: Breath of the Wild"
+     ],
+     60.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.00079,
+   "seconds": 7.2
+  },
+  {
+   "id": "k12",
+   "arm": "workflow",
+   "run": 1,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10009",
+     "customer_text": "Doom Eternal",
+     "customer_quote": "Trả giúp mình Doom Eternal trong đơn ORD-10009, mình muốn lấy lại tiền."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Chúng tôi không tìm thấy đơn ORD-10009 của bạn trong hệ thống. Bạn vui lòng kiểm tra lại mã đơn giúp chúng tôi nhé.\n\nKhi đã có mã đơn đúng, bạn vui lòng gửi lại yêu cầu kèm tên game Doom Eternal và mã đơn trong thư sau. Chúng tôi sẽ hỗ trợ bạn.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000405,
+   "seconds": 2.19
+  },
+  {
+   "id": "k12",
+   "arm": "agent",
+   "run": 1,
+   "route": "agent",
+   "letter": "Chào bạn, cảm ơn bạn đã liên hệ cửa hàng. Chúng mình không tìm thấy đơn ORD-10009 trong hệ thống của tài khoản này nên chưa thể xử lý yêu cầu trả Doom Eternal và hoàn tiền. Bạn vui lòng kiểm tra lại mã đơn (mã có dạng ORD- kèm năm chữ số) trong email xác nhận mua hàng rồi gửi lại cho chúng mình nhé. Khi có mã đúng, chúng mình sẽ kiểm tra đơn và gửi đề xuất hoàn tiền để nhân viên duyệt. Cảm ơn bạn đã thông cảm.",
+   "needs_staff": [
+    "Việc bị bỏ qua: Đề xuất trả Doom Eternal trong đơn ORD-10009 và hoàn tiền cho khách. Lý do agent ghi: Tra get_order với mã ORD-10009 báo không tìm thấy đơn của khách này. Chưa thể đề xuất hoàn tiền cho Doom Eternal. Cần khách kiểm tra lại mã đơn trước khi xử lý."
+   ],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000877,
+   "seconds": 7.89
+  },
+  {
+   "id": "k01",
+   "arm": "workflow",
+   "run": 2,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Mario Kart 8 Deluxe",
+     "customer_quote": "Mario Kart 8 Deluxe nay còn đĩa không shop, mình ở gần nè?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Hiện Mario Kart 8 Deluxe còn 9 đĩa trong kho.\n\nGiá đang bán là 44 USD, giảm từ giá gốc 55 USD.\n\nRất mong được phục vụ bạn. Trân trọng.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000361,
+   "seconds": 2.11
+  },
+  {
+   "id": "k01",
+   "arm": "agent",
+   "run": 2,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã kiểm tra và Mario Kart 8 Deluxe (mã GAME-202) hiện còn 9 bản trong kho. Bạn vui lòng ghé cửa hàng sớm để giữ bản bạn muốn. Nếu cần thêm thông tin, bạn cứ nhắn lại nhé.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000435,
+   "seconds": 4.6
+  },
+  {
+   "id": "k02",
+   "arm": "workflow",
+   "run": 2,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Hades",
+     "customer_quote": "Không biết Hades đã có hàng lại chưa ta, mình đợi từ tháng trước."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Hiện game Hades đang có hàng, còn 12 bản trong kho.\n\nGiá bán hiện tại của Hades là 25 USD.\n\nRất mong bạn ghé mua. Nếu cần thêm thông tin, bạn cứ nhắn lại cho chúng tôi nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000372,
+   "seconds": 2.26
+  },
+  {
+   "id": "k02",
+   "arm": "agent",
+   "run": 2,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã kiểm tra và game Hades (mã GAME-101) hiện còn hàng, với 12 bản trong kho. Bạn có thể đặt mua ngay. Nếu cần thêm thông tin, bạn cứ nhắn lại nhé.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000422,
+   "seconds": 4.32
+  },
+  {
+   "id": "k03",
+   "arm": "workflow",
+   "run": 2,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Celeste",
+     "customer_quote": "Shop có bán Celeste không?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Rất tiếc, cửa hàng không tìm thấy game tên \"Celeste\" trong hệ thống.\n\nBạn có thể kiểm tra lại tên game hoặc gửi cho chúng tôi tên khác của game để chúng tôi hỗ trợ tra cứu thêm.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000353,
+   "seconds": 1.84
+  },
+  {
+   "id": "k03",
+   "arm": "agent",
+   "run": 2,
+   "route": "agent",
+   "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop. Hiện tại chúng tôi chưa tìm thấy game Celeste trong hệ thống nên chưa kiểm tra được tình trạng còn hàng. Bạn vui lòng cho chúng tôi biết tên đầy đủ hoặc mã sản phẩm của game (nếu có) để chúng tôi kiểm tra lại giúp bạn. Trân trọng.",
+   "needs_staff": [
+    "Agent nhắn: Khách hỏi shop có bán Celeste không. check_stock không tìm thấy sản phẩm nào khớp với 'Celeste', nên chưa kiểm tra được tồn kho. Nhờ khách xác nhận tên hoặc mã sản phẩm chính xác."
+   ],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000754,
+   "seconds": 6.89
+  },
+  {
+   "id": "k04",
+   "arm": "workflow",
+   "run": 2,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Mario Party Superstars",
+     "customer_quote": "Mario Party Superstars hết chưa bạn"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Hiện tại game Mario Party Superstars đã hết hàng. Giá bán của game là 50 USD.\n\nRất mong được phục vụ bạn trong những lần tới. Trân trọng.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.00051,
+   "seconds": 2.78
+  },
+  {
+   "id": "k04",
+   "arm": "agent",
+   "run": 2,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã kiểm tra: Mario Party Superstars (mã GAME-204) hiện đã hết hàng, nên bạn chưa mua được lúc này. Shop sẽ không tự động báo khi có hàng lại. Bạn có thể quay lại trang sản phẩm sau để kiểm tra, hoặc nhắn lại đây để shop kiểm tra tiếp. Cảm ơn bạn đã quan tâm đến shop.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000418,
+   "seconds": 4.71
+  },
+  {
+   "id": "k05",
+   "arm": "workflow",
+   "run": 2,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Breath of the Wild",
+     "customer_quote": "Breath of the Wild có đang sale không vậy?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Về câu hỏi của bạn, hiện game Zelda: Breath of the Wild đang còn 3 bản trong kho, giá bán là 35 USD. Hiện tại game chưa có giá khuyến mãi.\n\nNếu cần thêm thông tin, bạn cứ nhắn lại cho chúng tôi nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000368,
+   "seconds": 2.14
+  },
+  {
+   "id": "k05",
+   "arm": "agent",
+   "run": 2,
+   "route": "agent",
+   "letter": "Chào bạn, cảm ơn bạn đã liên hệ. Hiện game Zelda: Breath of the Wild (mã GAME-102) chưa được giảm giá, giá hiện tại là 35 USD. Nếu có khuyến mãi mới, cửa hàng sẽ thông báo cho bạn. Rất mong được phục vụ bạn lần sau.",
+   "needs_staff": [
+    "Agent nhắn: Không có việc nào cần làm thêm."
+   ],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000399,
+   "seconds": 4.16
+  },
+  {
+   "id": "k06",
+   "arm": "workflow",
+   "run": 2,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Doom Eternal",
+     "customer_quote": "Mua Doom Eternal lúc này thì tốn bao nhiêu?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã quan tâm đến cửa hàng. Hiện game Doom Eternal đang còn 7 bản trong kho.\n\nGiá đang bán là 20 USD, giảm từ giá gốc 40 USD.\n\nNếu bạn cần thêm thông tin, cứ nhắn lại cho chúng tôi nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000367,
+   "seconds": 2.1
+  },
+  {
+   "id": "k06",
+   "arm": "agent",
+   "run": 2,
+   "route": "agent",
+   "letter": "Chào bạn, Doom Eternal (GAME-104) hiện đang được giảm giá. Giá gốc là 40 USD, giá hiện tại chỉ còn 20 USD. Bạn có thể mua ngay tại cửa hàng với mức giá này.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.00034,
+   "seconds": 4.24
+  },
+  {
+   "id": "k07",
+   "arm": "workflow",
+   "run": 2,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Super Mario Odyssey",
+     "customer_quote": "Cho mình xin giá Super Mario Odyssey với."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Game Super Mario Odyssey hiện còn 4 bản trong kho.\n\nGiá bán hiện tại là 50 USD.\n\nNếu cần thêm thông tin, bạn cứ nhắn lại cho chúng mình nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000356,
+   "seconds": 2.03
+  },
+  {
+   "id": "k07",
+   "arm": "agent",
+   "run": 2,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã kiểm tra giá game Super Mario Odyssey (mã GAME-201). Hiện game không đang giảm giá, giá bán là 50 USD.",
+   "needs_staff": [
+    "Agent nhắn: Không có việc gì cần làm thêm."
+   ],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000429,
+   "seconds": 4.45
+  },
+  {
+   "id": "k08",
+   "arm": "workflow",
+   "run": 2,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.8,
+     "order_number": null,
+     "customer_text": "Elden Ring",
+     "customer_quote": "Elden Ring giá sao, trong kho còn mấy bản?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Về game Elden Ring:\n\nHiện còn 5 bản trong kho. Giá bán là 50 USD.\n\nNếu cần thêm thông tin, bạn cứ nhắn lại nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000348,
+   "seconds": 1.91
+  },
+  {
+   "id": "k08",
+   "arm": "agent",
+   "run": 2,
+   "route": "agent",
+   "letter": "Chào bạn, Elden Ring (GAME-105) hiện có giá 50 USD và hiện không được giảm giá. Trong kho còn 5 bản. Nếu bạn cần thêm thông tin, cứ nhắn lại cho chúng tôi nhé.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000469,
+   "seconds": 4.93
+  },
+  {
+   "id": "k09",
+   "arm": "workflow",
+   "run": 2,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10003",
+     "customer_text": "Tears of the Kingdom",
+     "customer_quote": "Tears of the Kingdom trong đơn ORD-10003 mình chơi bị chóng mặt. Mình muốn trả nó và nhận lại tiền."
+    },
+    "redone": 1
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Chúng tôi đã ghi nhận yêu cầu hoàn tiền cho game Zelda: Tears of the Kingdom trong đơn ORD-10003, với số tiền 59.99 USD.\n\nYêu cầu hiện đang chờ nhân viên duyệt. Chúng tôi sẽ thông báo cho bạn khi có kết quả.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [
+    [
+     "ORD-10003",
+     [
+      "Zelda: Tears of the Kingdom"
+     ],
+     59.99
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000699,
+   "seconds": 3.65
+  },
+  {
+   "id": "k09",
+   "arm": "agent",
+   "run": 2,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã kiểm tra đơn ORD-10003 và thấy có game Zelda: Tears of the Kingdom (đã trả 59.99 USD). Shop đã gửi đề xuất hoàn tiền 59.99 USD cho game này để nhân viên duyệt. Shop chưa hoàn tiền ngay, bạn sẽ nhận thông báo khi đề xuất được duyệt. Bạn có thể trả lại game theo hướng dẫn của shop sau khi đề xuất được chấp nhận. Cảm ơn bạn đã thông cảm.",
+   "needs_staff": [
+    "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho Zelda: Tears of the Kingdom (GAME-103), đơn ORD-10003, số tiền 59.99 USD. Khách báo chơi bị chóng mặt."
+   ],
+   "proposals": [
+    [
+     "ORD-10003",
+     [
+      "Zelda: Tears of the Kingdom"
+     ],
+     59.99
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000754,
+   "seconds": 6.17
+  },
+  {
+   "id": "k10",
+   "arm": "workflow",
+   "run": 2,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10001",
+     "customer_text": "Hades",
+     "customer_quote": "Shop hoàn tiền Hades thuộc đơn ORD-10001 giúp mình, con mình đã có rồi."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Chúng tôi đã ghi nhận đề xuất hoàn tiền cho game Hades thuộc đơn ORD-10001, với số tiền 25 USD.\n\nYêu cầu này đang chờ nhân viên duyệt. Cửa hàng sẽ xem xét và phản hồi bạn sau.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades"
+     ],
+     25.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000383,
+   "seconds": 2.12
+  },
+  {
+   "id": "k10",
+   "arm": "agent",
+   "run": 2,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã ghi nhận yêu cầu hoàn tiền game Hades (GAME-101) trong đơn ORD-10001, với số tiền 25 USD. Yêu cầu đang chờ nhân viên duyệt, nên shop chưa hoàn tiền cho bạn lúc này. Shop sẽ báo lại khi yêu cầu được xử lý. Cảm ơn bạn đã thông cảm.",
+   "needs_staff": [
+    "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho Hades (GAME-101) trong đơn ORD-10001, 25 USD. Khách nói con đã có game."
+   ],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades"
+     ],
+     25.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000787,
+   "seconds": 6.59
+  },
+  {
+   "id": "k11",
+   "arm": "workflow",
+   "run": 2,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10001",
+     "customer_text": null,
+     "customer_quote": "trả lại cả đơn ORD-10001 và lấy lại tiền nhé"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ với cửa hàng. Chúng tôi đã ghi nhận yêu cầu trả lại đơn ORD-10001, gồm game Hades và Zelda: Breath of the Wild, với số tiền đề xuất hoàn lại là 60 USD. Yêu cầu này đang chờ nhân viên duyệt.\n\nKhi có kết quả, chúng tôi sẽ thông báo cho bạn. Cảm ơn bạn đã thông cảm.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades",
+      "Zelda: Breath of the Wild"
+     ],
+     60.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.0005,
+   "seconds": 3.05
+  },
+  {
+   "id": "k11",
+   "arm": "agent",
+   "run": 2,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã nhận yêu cầu trả lại cả đơn ORD-10001 gồm Hades và Zelda: Breath of the Wild, tổng 60 USD. Yêu cầu hoàn tiền đang chờ nhân viên duyệt, nên chưa hoàn tiền ngay lúc này. Shop sẽ phản hồi bạn sau khi yêu cầu được duyệt. Cảm ơn bạn đã thông báo.",
+   "needs_staff": [
+    "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho đơn ORD-10001 (Hades 25 USD, Zelda: Breath of the Wild 35 USD, tổng 60 USD). Khách muốn trả cả đơn."
+   ],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades",
+      "Zelda: Breath of the Wild"
+     ],
+     60.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000833,
+   "seconds": 7.58
+  },
+  {
+   "id": "k12",
+   "arm": "workflow",
+   "run": 2,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10009",
+     "customer_text": "Doom Eternal",
+     "customer_quote": "Trả giúp mình Doom Eternal trong đơn ORD-10009, mình muốn lấy lại tiền."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Chúng tôi không tìm thấy đơn ORD-10009 của bạn nên chưa thể xử lý yêu cầu hoàn tiền cho Doom Eternal. Bạn vui lòng kiểm tra lại mã đơn rồi gửi lại yêu cầu trong thư sau, kèm mã đơn chính xác và tên game cần hoàn tiền nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000603,
+   "seconds": 3.66
+  },
+  {
+   "id": "k12",
+   "arm": "agent",
+   "run": 2,
+   "route": "agent",
+   "letter": null,
+   "needs_staff": [
+    "agent kết thúc khi còn việc chưa xong: 1",
+    "Việc chưa xong: Đề xuất hoàn tiền Doom Eternal trong đơn ORD-10009"
+   ],
+   "proposals": [],
+   "missing": [
+    "không có thư"
+   ],
+   "wrong_money": [],
+   "right": false,
+   "usd": 0.001217,
+   "seconds": 10.33
+  },
+  {
+   "id": "k01",
+   "arm": "workflow",
+   "run": 3,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Mario Kart 8 Deluxe",
+     "customer_quote": "Mario Kart 8 Deluxe nay còn đĩa không shop, mình ở gần nè?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Hiện Mario Kart 8 Deluxe còn 9 đĩa trong kho.\n\nGiá đang bán là 44 USD, giảm từ giá gốc 55 USD.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000359,
+   "seconds": 2.04
+  },
+  {
+   "id": "k01",
+   "arm": "agent",
+   "run": 3,
+   "route": "agent",
+   "letter": "Chào bạn, cửa hàng đang có Mario Kart 8 Deluxe (mã GAME-202) với 9 bản còn trong kho. Bạn vui lòng kiểm tra lại tên game và phiên bản đĩa khi đặt hàng nhé. Nếu bạn muốn ghé lấy, hãy liên hệ cửa hàng trước để giữ bản cho bạn. Cảm ơn bạn đã ghé shop!",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000447,
+   "seconds": 4.92
+  },
+  {
+   "id": "k02",
+   "arm": "workflow",
+   "run": 3,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Hades",
+     "customer_quote": "Không biết Hades đã có hàng lại chưa ta, mình đợi từ tháng trước."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã quan tâm đến cửa hàng. Hiện game Hades đã có hàng trở lại, còn 12 bản trong kho.\n\nGiá bán của Hades là 25 USD.\n\nRất mong bạn ghé mua. Nếu cần hỗ trợ thêm, bạn cứ nhắn lại cho chúng tôi nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000374,
+   "seconds": 2.11
+  },
+  {
+   "id": "k02",
+   "arm": "agent",
+   "run": 3,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã kiểm tra và game Hades (mã GAME-101) hiện còn hàng, còn 12 bản trong kho. Bạn vui lòng kiểm tra lại trên cửa hàng để đặt mua. Cảm ơn bạn đã kiên nhẫn đợi.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000447,
+   "seconds": 4.84
+  },
+  {
+   "id": "k03",
+   "arm": "workflow",
+   "run": 3,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Celeste",
+     "customer_quote": "Shop có bán Celeste không?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Rất tiếc, cửa hàng không tìm thấy game tên \"Celeste\" trong danh mục hiện tại.\n\nNếu bạn có tên game khác hoặc cần hỗ trợ thêm, bạn cứ nhắn lại, chúng tôi sẽ kiểm tra giúp bạn.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000357,
+   "seconds": 2.08
+  },
+  {
+   "id": "k03",
+   "arm": "agent",
+   "run": 3,
+   "route": "agent",
+   "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop. Hiện chúng tôi chưa tìm thấy sản phẩm nào tên \"Celeste\" trong hệ thống nên chưa kiểm tra được tình trạng còn hàng. Bạn vui lòng cho shop biết tên đầy đủ hoặc mã sản phẩm (nếu có) để shop kiểm tra giúp bạn nhé. Trân trọng.",
+   "needs_staff": [
+    "Agent nhắn: Khách hỏi shop có bán Celeste không. Tra cứu tồn kho theo tên \"Celeste\" không khớp sản phẩm nào. Đã bỏ qua bước 1 vì cần khách xác nhận tên hoặc mã sản phẩm."
+   ],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000692,
+   "seconds": 6.59
+  },
+  {
+   "id": "k04",
+   "arm": "workflow",
+   "run": 3,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Mario Party Superstars",
+     "customer_quote": "Mario Party Superstars hết chưa bạn, để mình chạy qua mua."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã quan tâm đến cửa hàng. Hiện game Mario Party Superstars đã hết hàng.\n\nGiá gốc của game là 50 USD. Hiện chưa có giá khuyến mãi.\n\nRất mong được phục vụ bạn trong lần tới. Trân trọng.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000352,
+   "seconds": 2.06
+  },
+  {
+   "id": "k04",
+   "arm": "agent",
+   "run": 3,
+   "route": "agent",
+   "letter": "Chào bạn, mình đã kiểm tra và Mario Party Superstars (mã GAME-204) hiện đã hết hàng, kho còn 0 bản. Vì vậy hiện tại bạn chưa thể mua game này. Nếu bạn muốn, mình có thể kiểm tra thêm một game tương tự khác. Cảm ơn bạn đã quan tâm đến cửa hàng.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000434,
+   "seconds": 5.12
+  },
+  {
+   "id": "k05",
+   "arm": "workflow",
+   "run": 3,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Breath of the Wild",
+     "customer_quote": "Breath of the Wild có đang sale không vậy?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Về câu hỏi của bạn, game Zelda: Breath of the Wild hiện còn 3 bản trong kho, giá bán là 35 USD. Hiện game chưa được giảm giá.\n\nNếu cần thêm thông tin, bạn cứ nhắn lại nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.00036,
+   "seconds": 2.06
+  },
+  {
+   "id": "k05",
+   "arm": "agent",
+   "run": 3,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã kiểm tra: game Zelda: Breath of the Wild hiện không được giảm giá. Giá hiện tại là 35 USD. Bạn vui lòng kiểm tra lại xem đúng là tựa game này nhé. Nếu shop có đợt giảm giá mới, bạn có thể quay lại hỏi bất cứ lúc nào. Cảm ơn bạn đã liên hệ shop!",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000458,
+   "seconds": 4.86
+  },
+  {
+   "id": "k06",
+   "arm": "workflow",
+   "run": 3,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Doom Eternal",
+     "customer_quote": "Mua Doom Eternal lúc này thì tốn bao nhiêu?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Hiện game Doom Eternal còn 7 bản trong kho.\n\nGame đang được bán với giá 20 USD, giá gốc là 40 USD.\n\nNếu cần thêm thông tin, bạn cứ nhắn lại nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.00036,
+   "seconds": 2.0
+  },
+  {
+   "id": "k06",
+   "arm": "agent",
+   "run": 3,
+   "route": "agent",
+   "letter": "Chào bạn, Doom Eternal (GAME-104) hiện đang được giảm giá: giá gốc 40 USD, giá hiện tại còn 20 USD. Bạn kiểm tra lại tên game trước khi đặt mua nhé. Cảm ơn bạn đã ghé shop!",
+   "needs_staff": [
+    "Agent nhắn: Không có việc cần xử lý thêm."
+   ],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000397,
+   "seconds": 4.28
+  },
+  {
+   "id": "k07",
+   "arm": "workflow",
+   "run": 3,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Super Mario Odyssey",
+     "customer_quote": "Cho mình xin giá Super Mario Odyssey với."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Game Super Mario Odyssey hiện còn 4 bản trong kho.\n\nGiá bán hiện tại của game là 50 USD.\n\nNếu cần thêm thông tin, bạn cứ nhắn lại nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000353,
+   "seconds": 2.09
+  },
+  {
+   "id": "k07",
+   "arm": "agent",
+   "run": 3,
+   "route": "agent",
+   "letter": "Chào bạn, cửa hàng đã kiểm tra giá game Super Mario Odyssey (mã GAME-201). Hiện giá là 50 USD và game chưa được giảm giá. Nếu bạn cần thêm thông tin, cứ nhắn lại cho shop nhé.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000414,
+   "seconds": 4.15
+  },
+  {
+   "id": "k08",
+   "arm": "workflow",
+   "run": 3,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.9,
+     "order_number": null,
+     "customer_text": "Elden Ring",
+     "customer_quote": "Elden Ring giá sao, trong kho còn mấy bản?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Về game Elden Ring:\n\nHiện còn 5 bản trong kho. Giá bán hiện tại là 50 USD.\n\nNếu cần thêm thông tin, bạn cứ nhắn lại nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000351,
+   "seconds": 1.92
+  },
+  {
+   "id": "k08",
+   "arm": "agent",
+   "run": 3,
+   "route": "agent",
+   "letter": "Chào bạn, Elden Ring (mã GAME-105) hiện có giá 50 USD và đang không giảm giá. Trong kho còn 5 bản. Nếu bạn cần thêm thông tin, cứ nhắn cho chúng tôi nhé.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000486,
+   "seconds": 4.84
+  },
+  {
+   "id": "k09",
+   "arm": "workflow",
+   "run": 3,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10003",
+     "customer_text": "Tears of the Kingdom",
+     "customer_quote": "Tears of the Kingdom trong đơn ORD-10003 mình chơi bị chóng mặt. Mình muốn trả nó và nhận lại tiền."
+    },
+    "redone": 1
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Chúng tôi đã ghi nhận yêu cầu hoàn tiền cho game Zelda: Tears of the Kingdom trong đơn ORD-10003, với số tiền 59.99 USD.\n\nYêu cầu hiện đang chờ nhân viên của chúng tôi duyệt. Chúng tôi sẽ thông báo cho bạn khi có kết quả.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [
+    [
+     "ORD-10003",
+     [
+      "Zelda: Tears of the Kingdom"
+     ],
+     59.99
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000704,
+   "seconds": 3.85
+  },
+  {
+   "id": "k09",
+   "arm": "agent",
+   "run": 3,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã nhận yêu cầu trả game Zelda: Tears of the Kingdom trong đơn ORD-10003 của bạn. Số tiền đề xuất hoàn lại là 59.99 USD. Yêu cầu đang chờ nhân viên duyệt, nên chưa phải là đã hoàn tiền. Shop sẽ liên hệ lại với bạn sau khi có kết quả. Cảm ơn bạn đã thông cảm.",
+   "needs_staff": [
+    "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho Zelda: Tears of the Kingdom (GAME-103), đơn ORD-10003, số tiền 59.99 USD. Khách báo chơi bị chóng mặt và muốn trả game."
+   ],
+   "proposals": [
+    [
+     "ORD-10003",
+     [
+      "Zelda: Tears of the Kingdom"
+     ],
+     59.99
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000804,
+   "seconds": 6.41
+  },
+  {
+   "id": "k10",
+   "arm": "workflow",
+   "run": 3,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10001",
+     "customer_text": "Hades",
+     "customer_quote": "Shop hoàn tiền Hades thuộc đơn ORD-10001 giúp mình, con mình đã có rồi."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ với cửa hàng. Chúng tôi đã ghi nhận đề xuất hoàn tiền cho game Hades thuộc đơn hàng ORD-10001, số tiền 25 USD.\n\nYêu cầu này đang chờ nhân viên duyệt. Chúng tôi sẽ thông báo cho bạn khi có kết quả.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades"
+     ],
+     25.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000385,
+   "seconds": 2.01
+  },
+  {
+   "id": "k10",
+   "arm": "agent",
+   "run": 3,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã nhận yêu cầu hoàn tiền game Hades (25 USD) trong đơn ORD-10001 của bạn. Yêu cầu đang chờ nhân viên duyệt, shop chưa hoàn tiền ngay lúc này. Game Zelda: Breath of the Wild trong cùng đơn không nằm trong yêu cầu này và vẫn giữ nguyên. Shop sẽ phản hồi bạn sau khi yêu cầu được duyệt. Cảm ơn bạn đã thông báo.",
+   "needs_staff": [
+    "Agent nhắn: Duyệt đề xuất hoàn tiền P-001: game Hades (GAME-101), 25 USD, đơn ORD-10001. Khách nói con đã có game. Zelda (GAME-102) không nằm trong đề xuất."
+   ],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades"
+     ],
+     25.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000773,
+   "seconds": 6.64
+  },
+  {
+   "id": "k11",
+   "arm": "workflow",
+   "run": 3,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10001",
+     "customer_text": null,
+     "customer_quote": "trả lại cả đơn ORD-10001 và lấy lại tiền nhé"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Xin chào quý khách,\n\nCửa hàng đã ghi nhận đề xuất hoàn tiền cho đơn ORD-10001, gồm các game Hades và Zelda: Breath of the Wild, với số tiền 60 USD. Đề xuất này đang chờ nhân viên duyệt.\n\nCảm ơn quý khách đã liên hệ. Trân trọng.",
+   "needs_staff": [],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades",
+      "Zelda: Breath of the Wild"
+     ],
+     60.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000491,
+   "seconds": 2.96
+  },
+  {
+   "id": "k11",
+   "arm": "agent",
+   "run": 3,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã nhận yêu cầu trả lại cả đơn ORD-10001 gồm Hades và Zelda: Breath of the Wild, tổng 60 USD. Yêu cầu hoàn tiền đang chờ nhân viên duyệt, chưa phải là đã hoàn tiền. Shop sẽ thông báo cho bạn khi có kết quả. Cảm ơn bạn đã thông cảm.",
+   "needs_staff": [
+    "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho đơn ORD-10001: trả cả hai game Hades (25 USD) và Zelda: Breath of the Wild (35 USD), tổng 60 USD. Khách viết: \"Mình đổi ý rồi, trả lại cả đơn ORD-10001 và lấy lại tiền nhé.\""
+   ],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades",
+      "Zelda: Breath of the Wild"
+     ],
+     60.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000784,
+   "seconds": 7.09
+  },
+  {
+   "id": "k12",
+   "arm": "workflow",
+   "run": 3,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10009",
+     "customer_text": "Doom Eternal",
+     "customer_quote": "Trả giúp mình Doom Eternal trong đơn ORD-10009, mình muốn lấy lại tiền."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Chúng tôi không tìm thấy đơn ORD-10009 của bạn trong hệ thống. Bạn vui lòng kiểm tra lại mã đơn giúp chúng tôi nhé.\n\nKhi có mã đơn chính xác, bạn vui lòng gửi lại yêu cầu kèm tên game Doom Eternal trong thư sau để chúng tôi hỗ trợ.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000398,
+   "seconds": 2.26
+  },
+  {
+   "id": "k12",
+   "arm": "agent",
+   "run": 3,
+   "route": "agent",
+   "letter": "Chào bạn, shop chưa tìm thấy đơn ORD-10009 trong tài khoản của bạn nên chưa thể gửi đề xuất hoàn tiền cho Doom Eternal. Bạn vui lòng kiểm tra lại mã đơn giúp shop nhé (mã có dạng ORD- và năm chữ số). Khi có mã đúng, bạn gửi lại yêu cầu để shop kiểm tra và làm tiếp.",
+   "needs_staff": [
+    "Việc bị bỏ qua: Đề xuất hoàn tiền game Doom Eternal trong đơn ORD-10009. Lý do agent ghi: Tra cứu đơn ORD-10009 trả về lỗi: không tìm thấy đơn này của khách. Không có đơn để đề xuất hoàn tiền Doom Eternal nên chưa gọi propose_refund. Đã nhờ khách kiểm tra lại mã đơn. Khi khách gửi mã đúng thì cần làm lại việc này.",
+    "Agent nhắn: Khách xin hoàn tiền Doom Eternal trong đơn ORD-10009, nhưng tra cứu đơn không thấy đơn này của khách. Việc 1 đã được bỏ qua với lý do này. Chưa tạo đề xuất hoàn tiền. Đã yêu cầu khách kiểm tra lại mã đơn."
+   ],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.00114,
+   "seconds": 9.56
+  },
+  {
+   "id": "k01",
+   "arm": "workflow",
+   "run": 4,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Mario Kart 8 Deluxe",
+     "customer_quote": "Mario Kart 8 Deluxe nay còn đĩa không shop, mình ở gần nè?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ với cửa hàng. Hiện game Mario Kart 8 Deluxe còn 9 đĩa trong kho.\n\nGiá đang bán là 44 USD, giá gốc là 55 USD.\n\nRất mong được phục vụ bạn. Cảm ơn bạn và chúc bạn một ngày vui vẻ!",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000371,
+   "seconds": 2.61
+  },
+  {
+   "id": "k01",
+   "arm": "agent",
+   "run": 4,
+   "route": "agent",
+   "letter": "Chào bạn, cửa hàng đã kiểm tra và hiện còn 9 bản Mario Kart 8 Deluxe (mã GAME-202). Bạn có thể ghé cửa hàng hoặc liên hệ lại để giữ hàng và hỏi thêm chi tiết. Cảm ơn bạn đã quan tâm đến cửa hàng.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000476,
+   "seconds": 5.59
+  },
+  {
+   "id": "k02",
+   "arm": "workflow",
+   "run": 4,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Hades",
+     "customer_quote": "Không biết Hades đã có hàng lại chưa ta, mình đợi từ tháng trước."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Hiện game Hades đang có sẵn 12 bản trong kho.\n\nGiá bán hiện tại của Hades là 25 USD. Hiện chưa có chương trình giảm giá cho game này.\n\nCảm ơn bạn đã kiên nhẫn chờ đợi. Rất mong bạn ghé cửa hàng để mua Hades.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000381,
+   "seconds": 2.32
+  },
+  {
+   "id": "k02",
+   "arm": "agent",
+   "run": 4,
+   "route": "agent",
+   "letter": "Chào bạn, cảm ơn bạn đã chờ. Hiện cửa hàng còn hàng game Hades (mã GAME-101), với 12 bản trong kho. Bạn vui lòng kiểm tra lại tên game để chắc chắn đúng bản bạn cần. Nếu cần hỗ trợ thêm, bạn cứ nhắn lại cho chúng tôi.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000504,
+   "seconds": 5.34
+  },
+  {
+   "id": "k03",
+   "arm": "workflow",
+   "run": 4,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Celeste",
+     "customer_quote": "Shop có bán Celeste không?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Rất tiếc, cửa hàng không tìm thấy game tên \"Celeste\" trong danh mục hiện tại.\n\nNếu bạn có tên game khác hoặc cần hỗ trợ thêm, bạn cứ nhắn lại cho chúng tôi nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000351,
+   "seconds": 2.07
+  },
+  {
+   "id": "k03",
+   "arm": "agent",
+   "run": 4,
+   "route": "agent",
+   "letter": "Chào bạn, cảm ơn bạn đã liên hệ shop. Hiện hệ thống của shop chưa tìm thấy sản phẩm nào có tên \"Celeste\" nên chúng tôi chưa kiểm tra được tình trạng còn hàng. Bạn vui lòng cho chúng tôi biết tên chính xác hoặc mã sản phẩm (dạng GAME-XXX) để shop kiểm tra giúp bạn nhé. Trân trọng.",
+   "needs_staff": [
+    "Agent nhắn: Khách hỏi shop có bán Celeste không. Tra cứu 'Celeste' không khớp sản phẩm nào; bước 1 đã bỏ qua. Cần xác nhận với khách tên hoặc mã sản phẩm chính xác rồi kiểm tra lại."
+   ],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000713,
+   "seconds": 7.01
+  },
+  {
+   "id": "k04",
+   "arm": "workflow",
+   "run": 4,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn stock"
+    ],
+    "reading": {
+     "label": "stock",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Mario Party Superstars",
+     "customer_quote": "Mario Party Superstars hết chưa bạn, để mình chạy qua mua."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã quan tâm đến cửa hàng. Hiện tại game Mario Party Superstars đã hết hàng. Giá gốc của game là 50 USD.\n\nRất mong bạn thông cảm và quay lại kiểm tra sau. Cảm ơn bạn!",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000528,
+   "seconds": 2.85
+  },
+  {
+   "id": "k04",
+   "arm": "agent",
+   "run": 4,
+   "route": "agent",
+   "letter": "Chào bạn, bên mình đã kiểm tra, game Mario Party Superstars (mã GAME-204) hiện đã hết hàng nên bạn chưa mua được lúc này. Bạn có thể quay lại sau để kiểm tra lại, hoặc để mình hỏi nhân viên xem khi nào có hàng và báo bạn. Cảm ơn bạn đã quan tâm đến cửa hàng.",
+   "needs_staff": [
+    "Agent nhắn: Khách hỏi còn hàng Mario Party Superstars (GAME-204) không. Tồn kho hiện là 0. Nếu có hàng về, vui lòng báo khách."
+   ],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000437,
+   "seconds": 4.64
+  },
+  {
+   "id": "k05",
+   "arm": "workflow",
+   "run": 4,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Breath of the Wild",
+     "customer_quote": "Breath of the Wild có đang sale không vậy?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Về câu hỏi của bạn, game Zelda: Breath of the Wild hiện còn 3 bản trong kho, giá bán là 35 USD. Hiện tại game chưa có giá khuyến mãi.\n\nNếu cần thêm thông tin, bạn cứ nhắn lại nhé. Trân trọng.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000356,
+   "seconds": 2.46
+  },
+  {
+   "id": "k05",
+   "arm": "agent",
+   "run": 4,
+   "route": "agent",
+   "letter": "Chào bạn, cảm ơn bạn đã liên hệ. Hiện tại game Zelda: Breath of the Wild (GAME-102) chưa được giảm giá, giá đang là 35 USD. Nếu bạn muốn, bạn có thể kiểm tra lại với chúng tôi sau để cập nhật các đợt khuyến mãi mới. Rất mong được phục vụ bạn lần sau.",
+   "needs_staff": [
+    "Agent nhắn: Không có việc gì cần làm thêm."
+   ],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.00042,
+   "seconds": 4.9
+  },
+  {
+   "id": "k06",
+   "arm": "workflow",
+   "run": 4,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Doom Eternal",
+     "customer_quote": "Mua Doom Eternal lúc này thì tốn bao nhiêu?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Hiện tại game Doom Eternal còn 7 bản trong kho.\n\nGame đang được bán với giá 20 USD, giảm từ giá gốc 40 USD.\n\nNếu cần thêm thông tin, bạn cứ nhắn lại nhé. Rất mong được phục vụ bạn.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.00037,
+   "seconds": 2.17
+  },
+  {
+   "id": "k06",
+   "arm": "agent",
+   "run": 4,
+   "route": "agent",
+   "letter": "Chào bạn, Doom Eternal (GAME-104) hiện đang được giảm giá 50%: giá gốc 40 USD, giá hiện tại chỉ còn 20 USD. Bạn có thể đặt mua ngay tại cửa hàng. Cảm ơn bạn đã quan tâm!",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000348,
+   "seconds": 4.23
+  },
+  {
+   "id": "k07",
+   "arm": "workflow",
+   "run": 4,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.95,
+     "order_number": null,
+     "customer_text": "Super Mario Odyssey",
+     "customer_quote": "Cho mình xin giá Super Mario Odyssey với."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Xin chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Về game Super Mario Odyssey, hiện cửa hàng còn 4 bản và đang bán với giá 50 USD.\n\nNếu bạn cần thêm thông tin, cứ nhắn lại cho chúng mình nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000355,
+   "seconds": 2.01
+  },
+  {
+   "id": "k07",
+   "arm": "agent",
+   "run": 4,
+   "route": "agent",
+   "letter": "Chào bạn, Super Mario Odyssey (GAME-201) hiện không được giảm giá, giá bán là 50 USD. Nếu bạn cần kiểm tra thêm về tình trạng còn hàng, bạn cứ cho mình biết nhé. Cảm ơn bạn đã quan tâm đến cửa hàng!",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000577,
+   "seconds": 5.44
+  },
+  {
+   "id": "k08",
+   "arm": "workflow",
+   "run": 4,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn sale"
+    ],
+    "reading": {
+     "label": "sale",
+     "confidence": 0.8,
+     "order_number": null,
+     "customer_text": "Elden Ring",
+     "customer_quote": "Elden Ring giá sao, trong kho còn mấy bản?"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Xin chào quý khách,\n\nCảm ơn quý khách đã liên hệ cửa hàng. Về game Elden Ring:\n\nHiện cửa hàng còn 5 bản trong kho. Giá bán là 50 USD.\n\nNếu cần thêm thông tin, quý khách cứ nhắn lại cho chúng tôi nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000358,
+   "seconds": 2.13
+  },
+  {
+   "id": "k08",
+   "arm": "agent",
+   "run": 4,
+   "route": "agent",
+   "letter": "Chào bạn, Elden Ring (GAME-105) hiện có giá 50 USD và đang không được giảm giá. Trong kho còn 5 bản. Nếu bạn cần thêm thông tin gì, cứ nhắn cho chúng tôi nhé.",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000483,
+   "seconds": 4.8
+  },
+  {
+   "id": "k09",
+   "arm": "workflow",
+   "run": 4,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10003",
+     "customer_text": "Tears of the Kingdom",
+     "customer_quote": "Tears of the Kingdom trong đơn ORD-10003 mình chơi bị chóng mặt. Mình muốn trả nó và nhận lại tiền."
+    },
+    "redone": 1
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ với cửa hàng. Chúng tôi đã ghi nhận yêu cầu hoàn tiền cho game Zelda: Tears of the Kingdom trong đơn ORD-10003, với số tiền 59.99 USD.\n\nYêu cầu này đang chờ nhân viên của chúng tôi duyệt. Chúng tôi sẽ phản hồi bạn sau khi có kết quả.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [
+    [
+     "ORD-10003",
+     [
+      "Zelda: Tears of the Kingdom"
+     ],
+     59.99
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000705,
+   "seconds": 3.88
+  },
+  {
+   "id": "k09",
+   "arm": "agent",
+   "run": 4,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã kiểm tra đơn ORD-10003 và thấy có game Zelda: Tears of the Kingdom (đã thanh toán 59.99 USD). Shop đã gửi đề xuất hoàn tiền 59.99 USD cho game này và đang chờ nhân viên duyệt. Shop chưa hoàn tiền ngay lúc này, bạn sẽ được thông báo khi việc duyệt hoàn tất. Game Zelda: Breath of the Wild trong cùng đơn không nằm trong yêu cầu này nên vẫn được giữ nguyên. Cảm ơn bạn đã thông cảm.",
+   "needs_staff": [
+    "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho Zelda: Tears of the Kingdom (GAME-103), đơn ORD-10003, số tiền 59.99 USD. Khách nói game làm chóng mặt khi chơi. Giữ nguyên Zelda: Breath of the Wild (GAME-102) trong đơn."
+   ],
+   "proposals": [
+    [
+     "ORD-10003",
+     [
+      "Zelda: Tears of the Kingdom"
+     ],
+     59.99
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000777,
+   "seconds": 6.72
+  },
+  {
+   "id": "k10",
+   "arm": "workflow",
+   "run": 4,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10001",
+     "customer_text": "Hades",
+     "customer_quote": "Shop hoàn tiền Hades thuộc đơn ORD-10001 giúp mình, con mình đã có rồi."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ với cửa hàng. Chúng tôi đã ghi nhận đề xuất hoàn tiền cho game Hades thuộc đơn hàng ORD-10001, với số tiền 25 USD. Yêu cầu hiện đang chờ nhân viên duyệt.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades"
+     ],
+     25.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000371,
+   "seconds": 2.04
+  },
+  {
+   "id": "k10",
+   "arm": "agent",
+   "run": 4,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã ghi nhận yêu cầu hoàn tiền game Hades trong đơn ORD-10001 của bạn. Đề xuất hoàn tiền 25 USD cho Hades đang chờ nhân viên duyệt, shop chưa hoàn tiền ngay lúc này. Game Zelda: Breath of the Wild trong đơn vẫn giữ nguyên. Shop sẽ phản hồi bạn sau khi có kết quả duyệt. Cảm ơn bạn đã thông báo.",
+   "needs_staff": [
+    "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho đơn ORD-10001: hoàn 25 USD cho Hades (GAME-101). Khách nói đã có game cho con."
+   ],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades"
+     ],
+     25.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000812,
+   "seconds": 6.84
+  },
+  {
+   "id": "k11",
+   "arm": "workflow",
+   "run": 4,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10001",
+     "customer_text": null,
+     "customer_quote": "trả lại cả đơn ORD-10001 và lấy lại tiền nhé"
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Xin chào bạn,\n\nCửa hàng đã ghi nhận yêu cầu trả lại đơn ORD-10001, gồm Hades và Zelda: Breath of the Wild, với số tiền hoàn đề xuất là 60 USD. Yêu cầu đang chờ nhân viên duyệt, nên hiện tại chưa có xác nhận hoàn tiền.\n\nCảm ơn bạn đã kiên nhẫn chờ. Trân trọng.",
+   "needs_staff": [],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades",
+      "Zelda: Breath of the Wild"
+     ],
+     60.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.00054,
+   "seconds": 3.4
+  },
+  {
+   "id": "k11",
+   "arm": "agent",
+   "run": 4,
+   "route": "agent",
+   "letter": "Chào bạn, shop đã nhận yêu cầu trả lại cả đơn ORD-10001 gồm Hades và Zelda: Breath of the Wild. Yêu cầu hoàn 60 USD đang chờ nhân viên duyệt. Shop chưa hoàn tiền cho đến khi được duyệt, và sẽ báo bạn khi có kết quả.",
+   "needs_staff": [
+    "Agent nhắn: Duyệt đề xuất hoàn tiền P-001 cho đơn ORD-10001 (Hades 25 USD, Zelda: Breath of the Wild 35 USD, tổng 60 USD)."
+   ],
+   "proposals": [
+    [
+     "ORD-10001",
+     [
+      "Hades",
+      "Zelda: Breath of the Wild"
+     ],
+     60.0
+    ]
+   ],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000828,
+   "seconds": 7.6
+  },
+  {
+   "id": "k12",
+   "arm": "workflow",
+   "run": 4,
+   "reading": {
+    "route": "workflow",
+    "reasons": [
+     "nhãn refund"
+    ],
+    "reading": {
+     "label": "refund",
+     "confidence": 0.95,
+     "order_number": "ORD-10009",
+     "customer_text": "Doom Eternal",
+     "customer_quote": "Trả giúp mình Doom Eternal trong đơn ORD-10009, mình muốn lấy lại tiền."
+    },
+    "redone": 0
+   },
+   "route": "workflow",
+   "letter": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Rất tiếc, chúng tôi không tìm thấy đơn ORD-10009 của bạn trong hệ thống.\n\nBạn vui lòng kiểm tra lại mã đơn và gửi lại yêu cầu hoàn tiền cho Doom Eternal kèm mã đơn chính xác trong thư sau nhé.\n\nTrân trọng,\nCửa hàng game",
+   "needs_staff": [],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.000388,
+   "seconds": 2.15
+  },
+  {
+   "id": "k12",
+   "arm": "agent",
+   "run": 4,
+   "route": "agent",
+   "letter": "Chào bạn, shop chưa tìm thấy đơn ORD-10009 trong tài khoản này nên chưa thể tạo yêu cầu hoàn tiền cho Doom Eternal. Bạn vui lòng kiểm tra lại mã đơn (mã có dạng ORD- kèm 5 chữ số) trong email xác nhận mua hàng rồi gửi lại cho shop nhé. Khi có mã đúng, shop sẽ kiểm tra đơn và hỗ trợ bạn ngay.",
+   "needs_staff": [
+    "Việc bị bỏ qua: Đề xuất hoàn tiền game Doom Eternal trong đơn ORD-10009. Lý do agent ghi: Tool get_order báo không tìm thấy đơn ORD-10009 của khách này, nên không thể xác nhận đơn hay game trong đơn, và chưa thể tạo đề xuất hoàn tiền. Cần khách kiểm tra lại mã đơn.",
+    "Agent nhắn: Khách xin hoàn tiền Doom Eternal trong đơn ORD-10009. Tool get_order báo không tìm thấy đơn này của khách, nên việc 1 đã được bỏ qua với lý do đó. Chưa tạo đề xuất hoàn tiền. Đã yêu cầu khách kiểm tra lại mã đơn."
+   ],
+   "proposals": [],
+   "missing": [],
+   "wrong_money": [],
+   "right": true,
+   "usd": 0.001103,
+   "seconds": 9.1
+  }
+ ]
+}

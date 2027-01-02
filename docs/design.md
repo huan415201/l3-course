@@ -45,7 +45,7 @@ Email khách
 6. Có kết quả của đề xuất -> nhân viên gửi thư báo kết quả (giả lập)
 ```
 
-Email chỉ có một việc thì bỏ qua bước 2, do một agent xử lý. Hiện nay ứng dụng dùng một agent cho mọi email (mục 11). Mốc 6 đã thử orchestrator ở bước 2 cho email nhiều việc, nhưng chưa hơn đủ mức đã chốt nên không dùng (mục 12).
+Email có một yêu cầu về tồn kho, khuyến mãi hoặc hoàn tiền đi theo workflow cố định của bài 35 (mục 13). Email nhiều yêu cầu hoặc hỏi lỗi game do một agent xử lý (mục 11), và email không rõ thì chuyển cho nhân viên. Mốc 6 đã thử orchestrator ở bước 2 cho email nhiều việc, nhưng chưa hơn đủ mức đã chốt nên không dùng (mục 12).
 
 ## 5. Tool và quyền
 
@@ -162,7 +162,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22, A02 ở bài 23, A03 ở bài 24, A04 ở bài 25, A05 ở bài 26, A06 ở bài 27, A07 ở bài 28, A08 ở bài 29 |
 | 5. Multi-agent (M01–M03) | Nhiều session song song xây ba agent con, mỗi agent là một tool của agent chính. Yêu cầu ở mục 11 | Phần đã gộp đạt integration test, và chất lượng tăng so với một agent xứng với chi phí token và công review | Xong, kết luận dùng một agent |
 | 6. Orchestrator (O01–O03) | Orchestrator cho email nhiều việc, giới hạn chung, evaluator. Yêu cầu ở mục 12 | Tốt hơn một agent trên email mới mà không vượt giới hạn, và khi cố ý làm hỏng worker thì vẫn trả được phần còn lại, báo phần thiếu | Xong O01 đến O03 (bài 31 đến 33). Fallback khi worker hỏng: đạt. Hơn một agent: **chưa đạt** ở bài 34, nên giữ một agent |
-| 7. Workflow (W01–W04) | Workflow có gate và routing, so sánh chất lượng với chi phí, rồi deploy kèm màn hình duyệt. Yêu cầu ở mục 13 | Đạt điều kiện qua mốc ở mục 13, dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Chưa làm, dự kiến bài 35 đến 38 |
+| 7. Workflow (W01–W04) | Workflow có gate và routing, so sánh chất lượng với chi phí, rồi deploy kèm màn hình duyệt. Yêu cầu ở mục 13 | Đạt điều kiện qua mốc ở mục 13, dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Xong W01 ở bài 35. Còn W02 đến W04, dự kiến bài 36 đến 38 |
 
 ## 8. Đo thế nào
 
@@ -269,7 +269,7 @@ Phần này viết theo đề bài G6. Khi đề và thiết kế khác nhau th�
 ### Hướng đã chọn
 
 - **Quyết định của người học, ngày 2026-12-31:** giữ nguyên bài toán email khách, và chỉ thử orchestrator với email nhiều việc. Không thêm tính năng mới để có chỗ dùng orchestrator.
-- Email một việc vẫn do một agent xử lý. Ứng dụng dùng một agent cho mọi email, vì số đo của bài 34 chưa cho thấy orchestrator tốt hơn đủ mức.
+- Email một việc vẫn do một agent xử lý (từ bài 35, một phần nhóm này chuyển sang workflow, xem mục 13). Ở mốc này, ứng dụng dùng một agent cho mọi email, vì số đo của bài 34 chưa cho thấy orchestrator tốt hơn đủ mức.
 - Lý do thử ở nhóm này: các việc trong email độc lập nên có thể chạy song song, và ở bài 30 có một email ba việc làm một agent hết 20 giây ở cả 5 lần chạy. Supervisor của bài 30 cũng hỏng cả 5 lần với email đó, nên chưa biết trước kết quả.
 - Khác với supervisor của bài 30: model lập danh sách việc một lần, code giao việc cho các worker chạy song song, rồi model viết thư một lần.
 - Hướng không chọn: làm bài toán mới là điều tra nhiều email khiếu nại (cần dữ liệu mới và nằm ngoài phạm vi), và giữ nguyên supervisor của bài 30 (đã không đạt điều kiện).
@@ -343,7 +343,7 @@ Phần này viết theo đề bài G7. Khi đề và thiết kế khác nhau th�
 ### Hướng chung
 
 - Workflow là chương trình mà code quy định sẵn các bước và thứ tự. Agent là chương trình mà model tự chọn bước tiếp theo. Đề yêu cầu ưu tiên workflow khi đã biết trước đường đi.
-- Ứng dụng hiện dùng một agent. Phần nào chuyển thành bước cố định và phần nào để lại cho agent sẽ do người học chốt ở bài 35, trước khi viết code.
+- **Quyết định của người học, ngày 2027-01-02:** email có một yêu cầu về tồn kho, khuyến mãi hoặc hoàn tiền đi theo bước cố định. Email nhiều yêu cầu hoặc hỏi lỗi game để lại cho agent. Email không rõ thì chuyển cho nhân viên.
 - Giữ hai mục tiêu cũ của mốc 7 dù đề không nhắc: dừng giữa chừng thì chạy tiếp được, và không hoàn tiền hai lần.
 - Các quy tắc ở mục 5 vẫn áp dụng. Model không có tool gửi thư hay hoàn tiền, và nhân viên duyệt mọi lá thư.
 
@@ -354,6 +354,8 @@ Phần này viết theo đề bài G7. Khi đề và thiết kế khác nhau th�
 - Routing có ngưỡng chắc chắn. Dưới ngưỡng, hoặc nhãn không khớp đường nào, thì email đi theo fallback route tới nhân viên.
 - Hiện có: kiểm tra email đầu vào (bài 27), completion gate (bài 23), prompt cache (bài 26). Routing của bài 31 chỉ dựa vào số yêu cầu và quan hệ phụ thuộc, và không nằm trong ứng dụng đang dùng.
 - Bằng chứng: sơ đồ workflow và log test.
+- **Kết quả bài 35:** sơ đồ và quy tắc nằm ở `exercises/35-gated-workflow/workflow.md`. Người học chốt ngưỡng confidence 0,7, ngưỡng độ giống của tên game 0,8, và tên gần đúng thì luôn hỏi lại khách.
+- **Điều kiện để thay agent, chốt trước khi đo:** thư đúng không ít hơn agent, không có lỗi về tiền, và rẻ hơn. Lần đo đầu không đạt (55/60 so với 59/60). Sau khi sửa Gate 1 và đo trên 12 email mới thì đạt: 60/60 so với 59/60, 0,00042 USD so với 0,00063 USD mỗi email. Số này chỉ cho thấy workflow không kém agent trên bộ email giả đó.
 
 ### Chạy song song và evaluator (W02, bài 36)
 
@@ -368,7 +370,7 @@ Phần này viết theo đề bài G7. Khi đề và thiết kế khác nhau th�
 - Màn hình duyệt cho nhân viên, và ứng dụng được deploy ở nơi người dùng thử mở được. Thư và hoàn tiền vẫn là giả lập, dữ liệu vẫn là giả.
 - Có bộ đánh giá lúc ra mắt, người chịu trách nhiệm, kill switch, rollback, runbook và cách nhận phản hồi của người dùng.
 - SLO về thời gian và chi phí mỗi email, độ sẵn sàng, và nơi lưu dữ liệu.
-- Model phải được cố định phiên bản. Cần kiểm tra tên `claude-haiku-5-5` có cố định một phiên bản hay không.
+- Model phải được cố định phiên bản. Tên `claude-haiku-5-5` đã là một phiên bản cố định: tài liệu của Anthropic (trang Models overview, xem ngày 2027-01-02) ghi mọi model ID đều là pinned snapshot, kể cả ID không có ngày.
 - Bằng chứng: repo, kiến trúc, bằng chứng deploy và nhận xét của người dùng thử thật.
 
 ### Vận hành (W04, bài 38)
@@ -380,7 +382,7 @@ Phần này viết theo đề bài G7. Khi đề và thiết kế khác nhau th�
 
 - Production readiness review: bộ đánh giá, SLO, giám sát, runbook, kill switch, phiên bản model cố định và security review.
 - Workflow không có vòng lặp, hoặc mỗi vòng lặp có bộ đếm. Mỗi lần chạy có giới hạn thời gian từ đầu tới cuối.
-- Mỗi bước chỉ gọi lại khi lỗi tạm thời, tối đa 3 lần, thời gian chờ tăng dần và có phần ngẫu nhiên. Hạn mức chung của cả email vẫn áp dụng, để số lần gọi lại không nhân lên.
+- Mỗi bước chỉ gọi lại khi lỗi tạm thời, tối đa 3 lần, thời gian chờ tăng dần và có phần ngẫu nhiên. Agent đã có phần này từ bài 22 (`agent.py`), và bài 35 dùng cho các bước của workflow. Hạn mức chung của cả email vẫn áp dụng, để số lần gọi lại không nhân lên.
 - Email vượt giới hạn được đưa vào dead-letter queue. Chạy lại cả email là việc do người bấm, và chạy lại không được tạo đề xuất trùng.
 - Bước dùng tài liệu phải có trích dẫn. Lấy mẫu output cho người xem, và cảnh báo khi chất lượng giảm.
 

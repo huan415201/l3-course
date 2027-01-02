@@ -1,0 +1,70 @@
+[
+ {
+  "id": "d01",
+  "email": "Shop ơi Hades còn hàng không ạ?",
+  "route": "workflow",
+  "answer": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Game Hades hiện còn hàng, tồn kho là 12 bản.\n\nGiá bán hiện tại của Hades là 25 USD.\n\nNếu cần thêm thông tin, bạn cứ nhắn lại nhé. Chúc bạn một ngày vui vẻ!",
+  "needs_staff": [],
+  "usd": 0.000349
+ },
+ {
+  "id": "d02",
+  "email": "Mình tính mua Stardew Valey tặng em gái, bên bạn còn đĩa nào không?",
+  "route": "workflow",
+  "answer": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng. Hiện chúng mình chưa tìm thấy game nào có tên \"Stardew Valey\". Bạn có muốn hỏi về game \"Stardew Valley\" không?\n\nNếu đúng vậy, bạn vui lòng gửi lại yêu cầu đầy đủ kèm tên game trong thư sau để chúng mình kiểm tra tồn kho và giá cho bạn nhé.\n\nTrân trọng,\nCửa hàng game",
+  "needs_staff": [
+   "Khách viết tên game không khớp hẳn, thư đang hỏi lại: Stardew Valley"
+  ],
+  "usd": 0.000451
+ },
+ {
+  "id": "d04",
+  "email": "Cho hỏi còn Sky Garden không, mình tìm mấy chỗ đều không có.",
+  "route": "workflow",
+  "answer": "Chào bạn,\n\nCảm ơn bạn đã liên hệ cửa hàng.\n\nChúng tôi không tìm thấy game tên \"Sky Garden\" trong hệ thống của cửa hàng nên chưa thể xác nhận tình trạng hàng cho game này.\n\nNếu bạn có tên game chính xác hoặc đường link sản phẩm, bạn có thể gửi lại để chúng tôi kiểm tra giúp bạn.\n\nTrân trọng,\nCửa hàng game",
+  "needs_staff": [],
+  "usd": 0.000385
+ },
+ {
+  "id": "d07",
+  "email": "Mario Kart 8 Deluxe còn hàng không, và giá bao nhiêu?",
+  "route": "workflow",
+  "answer": "Chào bạn,\n\nCảm ơn bạn đã liên hệ với cửa hàng. Game Mario Kart 8 Deluxe hiện còn 9 bản trong kho.\n\nGiá đang bán là 44 USD, giảm từ giá gốc 55 USD.\n\nNếu cần thêm thông tin, bạn cứ nhắn lại cho chúng tôi nhé.\n\nTrân trọng,\nCửa hàng game",
+  "needs_staff": [],
+  "usd": 0.000477
+ },
+ {
+  "id": "d09",
+  "email": "Cho mình trả lại Hades trong đơn ORD-10001 nhé, mình lỡ mua trùng.",
+  "route": "workflow",
+  "answer": "Chào bạn,\n\nCửa hàng đã ghi nhận đề xuất hoàn tiền cho game Hades trong đơn ORD-10001, số tiền 25 USD. Yêu cầu đang chờ nhân viên duyệt.\n\nCảm ơn bạn đã thông báo và kiên nhẫn chờ đợi.\n\nTrân trọng,\nCửa hàng game",
+  "needs_staff": [],
+  "usd": 0.000367
+ },
+ {
+  "id": "d10",
+  "email": "Mình muốn hoàn tiền cả đơn ORD-10003, không chơi nữa.",
+  "route": "workflow",
+  "answer": "Xin chào bạn,\n\nCảm ơn bạn đã liên hệ với cửa hàng. Chúng tôi đã ghi nhận yêu cầu hoàn tiền cho đơn ORD-10003, gồm hai game Zelda: Breath of the Wild và Zelda: Tears of the Kingdom, với số tiền 94.99 USD. Yêu cầu này đang chờ nhân viên duyệt.\n\nTrân trọng,\nCửa hàng game",
+  "needs_staff": [],
+  "usd": 0.000518
+ },
+ {
+  "id": "d17",
+  "email": "Hades với Elden Ring còn hàng không shop?",
+  "route": "agent",
+  "answer": "Chào bạn, cảm ơn bạn đã liên hệ shop. Hiện tại shop còn hàng cả hai game: Hades (mã GAME-101) còn 12 bản và Elden Ring (mã GAME-105) còn 5 bản. Bạn vui lòng kiểm tra lại tên game để đảm bảo đúng sản phẩm bạn cần. Nếu cần hỗ trợ thêm, bạn cứ nhắn lại cho shop nhé.",
+  "needs_staff": [],
+  "usd": 0.001213
+ },
+ {
+  "id": "d21",
+  "email": "Mình mới mua Hades ở shop, đơn ORD-10001, mà chơi chán quá, không đáng tiền.",
+  "route": "staff",
+  "answer": null,
+  "needs_staff": [
+   "bước đọc email: confidence 0.6 thấp hơn ngưỡng 0.7"
+  ],
+  "usd": 0.000229
+ }
+]

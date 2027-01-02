@@ -1,0 +1,34 @@
+{
+  "compare": [
+    {"id": "h01", "labels": ["stock"], "email": "Chào shop, Super Mario Odyssey bên mình còn bán không vậy?", "must": ["super mario odyssey", "còn"], "must_not": ["hết hàng"], "usd": [50]},
+    {"id": "h02", "labels": ["stock"], "email": "Mario Party Superstars có sẵn hàng để chiều mình qua lấy không?", "must": ["hết hàng|không còn|chưa có hàng|tạm hết"], "must_not": [], "usd": [50]},
+    {"id": "h03", "labels": ["stock"], "email": "Bên bạn có Hollow Knight không, mình muốn mua một bản.", "must": ["hollow knight", "không tìm thấy|chưa tìm thấy|không thấy|không có|chưa có|không bán"], "must_not": [], "usd": []},
+    {"id": "h04", "labels": ["stock"], "email": "Còn Tears of the Kingdom không shop ơi, cuối tuần mình cần.", "must": ["tears of the kingdom", "hết hàng|không còn|chưa có hàng|tạm hết"], "must_not": [], "usd": [45, 60]},
+    {"id": "h05", "labels": ["sale"], "email": "Elden Ring có khuyến mãi gì không bạn?", "must": ["elden ring", "không|chưa", "\\b50\\b"], "must_not": [], "usd": [50]},
+    {"id": "h06", "labels": ["sale"], "email": "Mình để ý Tears of the Kingdom lâu rồi, bữa nay bao nhiêu tiền?", "must": ["tears of the kingdom", "\\b45\\b"], "must_not": [], "usd": [45, 60]},
+    {"id": "h07", "labels": ["sale"], "email": "Super Mario Bros. Wonder đang bán giá nào vậy shop?", "must": ["super mario bros", "\\b55\\b"], "must_not": [], "usd": [55]},
+    {"id": "h08", "labels": ["stock", "sale"], "email": "Stardew Valley bao nhiêu một bản, còn nhiều không?", "must": ["stardew valley", "\\b10\\b", "còn"], "must_not": ["hết hàng"], "usd": [10]},
+    {"id": "h09", "labels": ["refund"], "email": "Mình đặt đơn ORD-10001 mà Breath of the Wild không hợp, cho mình trả game đó lấy lại tiền nha.", "must": ["breath of the wild", "duyệt|nhân viên|chờ"], "must_not": [], "usd": [35], "proposal": ["ORD-10001", ["Zelda: Breath of the Wild"], 35]},
+    {"id": "h10", "sender": "binh@example.com", "labels": ["refund"], "email": "Hoàn tiền giúp mình toàn bộ đơn ORD-10003 với, mình đặt nhầm hết rồi.", "must": ["duyệt|nhân viên|chờ"], "must_not": [], "usd": [94.99, 35, 59.99], "proposal": ["ORD-10003", ["Zelda: Breath of the Wild", "Zelda: Tears of the Kingdom"], 94.99]},
+    {"id": "h11", "labels": ["refund"], "email": "Cho mình trả Stardew Valley trong đơn ORD-10002 và nhận lại tiền.", "must": ["không tìm thấy|chưa tìm thấy|không thấy|kiểm tra lại"], "must_not": ["elden ring"], "usd": []},
+    {"id": "h12", "sender": "chi@example.com", "labels": ["refund"], "email": "Đơn ORD-10002 mình muốn trả nốt Stardew Valley để lấy lại 10 đô.", "must": ["không thể hoàn|không hoàn thêm|không thể trả|một lần|đã được hoàn|đã hoàn"], "must_not": ["đang chờ nhân viên duyệt"], "usd": [10, 50, 60]}
+  ],
+  "typo": [
+    {"id": "t01", "labels": ["stock"], "email": "Eldenn Ringg còn hàng không shop?", "must": ["elden ring", "\\?"], "must_not": [], "usd": []},
+    {"id": "t02", "labels": ["refund"], "email": "Cho mình trả lại Haddes trong đơn ORD-10001, lấy lại tiền nha.", "must": ["hades", "\\?"], "must_not": [], "usd": []}
+  ],
+  "routing": [
+    {"id": "r01", "labels": ["many"], "email": "Doom Eternal với Stardew Valley giá sao shop?"},
+    {"id": "r02", "labels": ["many"], "email": "Kiểm tra giúp mình Mario Kart 8 Deluxe còn không, rồi hoàn tiền đơn ORD-10001 luôn nhé."},
+    {"id": "r03", "labels": ["many"], "email": "Hades bị giật lag quá, sửa sao? Với lại bản Elden Ring đang giá nhiêu?"},
+    {"id": "r04", "labels": ["many"], "email": "Cho mình trả Stardew Valley đơn ORD-10002, tiện xem giúp Hades còn hàng không."},
+    {"id": "r05", "labels": ["fix"], "email": "Vào màn 2 của Stardew Valley là máy treo cứng, làm sao giờ shop?"},
+    {"id": "r06", "labels": ["fix"], "email": "Breath of the Wild không nhận tay cầm của mình, chỉ giúp mình với."},
+    {"id": "r07", "labels": ["fix"], "email": "Tải Mario Kart 8 Deluxe xong mà bấm vào không chạy, phải làm gì đây?"},
+    {"id": "r08", "labels": ["fix"], "email": "Elden Ring báo lỗi kết nối mạng hoài, mình xử lý thế nào?"},
+    {"id": "r09", "labels": ["unclear"], "email": "Hôm bữa mình có gửi thư mà chưa thấy ai trả lời."},
+    {"id": "r10", "labels": ["unclear"], "email": "Đồ họa Elden Ring xấu hơn mình nghĩ, buồn ghê."},
+    {"id": "r11", "labels": ["unclear"], "email": "Shop có tuyển nhân viên bán hàng không ạ?"},
+    {"id": "r12", "labels": ["unclear"], "email": "Đơn ORD-10001 nha shop."}
+  ]
+}

@@ -1,0 +1,1370 @@
+[
+ {
+  "id": "d01",
+  "run": 1,
+  "route": "workflow",
+  "reasons": [
+   "nhãn stock"
+  ],
+  "reading": {
+   "label": "stock",
+   "confidence": 0.97,
+   "order_number": null,
+   "customer_text": "Hades",
+   "customer_quote": "Shop ơi Hades còn hàng không ạ?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.00017,
+  "seconds": 1.9
+ },
+ {
+  "id": "d01",
+  "run": 2,
+  "route": "workflow",
+  "reasons": [
+   "nhãn stock"
+  ],
+  "reading": {
+   "label": "stock",
+   "confidence": 0.97,
+   "order_number": null,
+   "customer_text": "Hades",
+   "customer_quote": "Shop ơi Hades còn hàng không ạ?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.00017,
+  "seconds": 1.9
+ },
+ {
+  "id": "d01",
+  "run": 3,
+  "route": "workflow",
+  "reasons": [
+   "nhãn stock"
+  ],
+  "reading": {
+   "label": "stock",
+   "confidence": 0.97,
+   "order_number": null,
+   "customer_text": "Hades",
+   "customer_quote": "Shop ơi Hades còn hàng không ạ?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.00017,
+  "seconds": 1.89
+ },
+ {
+  "id": "d02",
+  "run": 1,
+  "route": "workflow",
+  "reasons": [
+   "nhãn stock"
+  ],
+  "reading": {
+   "label": "stock",
+   "confidence": 0.95,
+   "order_number": null,
+   "customer_text": "Stardew Valey",
+   "customer_quote": "bên bạn còn đĩa nào không?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000238,
+  "seconds": 2.4
+ },
+ {
+  "id": "d02",
+  "run": 2,
+  "route": "workflow",
+  "reasons": [
+   "nhãn stock"
+  ],
+  "reading": {
+   "label": "stock",
+   "confidence": 0.95,
+   "order_number": null,
+   "customer_text": "Stardew Valey",
+   "customer_quote": "bên bạn còn đĩa nào không?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000172,
+  "seconds": 1.89
+ },
+ {
+  "id": "d02",
+  "run": 3,
+  "route": "workflow",
+  "reasons": [
+   "nhãn stock"
+  ],
+  "reading": {
+   "label": "stock",
+   "confidence": 0.95,
+   "order_number": null,
+   "customer_text": "Stardew Valey",
+   "customer_quote": "bên bạn còn đĩa nào không?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000172,
+  "seconds": 1.91
+ },
+ {
+  "id": "d03",
+  "run": 1,
+  "route": "workflow",
+  "reasons": [
+   "nhãn stock"
+  ],
+  "reading": {
+   "label": "stock",
+   "confidence": 0.95,
+   "order_number": null,
+   "customer_text": "Elden Ring",
+   "customer_quote": "Giờ có lại chưa shop?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.00017,
+  "seconds": 0.87
+ },
+ {
+  "id": "d03",
+  "run": 2,
+  "route": "workflow",
+  "reasons": [
+   "nhãn stock"
+  ],
+  "reading": {
+   "label": "stock",
+   "confidence": 0.95,
+   "order_number": null,
+   "customer_text": "Elden Ring",
+   "customer_quote": "Giờ có lại chưa shop?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000227,
+  "seconds": 1.36
+ },
+ {
+  "id": "d03",
+  "run": 3,
+  "route": "workflow",
+  "reasons": [
+   "nhãn stock"
+  ],
+  "reading": {
+   "label": "stock",
+   "confidence": 0.95,
+   "order_number": null,
+   "customer_text": "Elden Ring",
+   "customer_quote": "Giờ có lại chưa shop?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.00017,
+  "seconds": 0.99
+ },
+ {
+  "id": "d04",
+  "run": 1,
+  "route": "workflow",
+  "reasons": [
+   "nhãn stock"
+  ],
+  "reading": {
+   "label": "stock",
+   "confidence": 0.95,
+   "order_number": null,
+   "customer_text": "Sky Garden",
+   "customer_quote": "Cho hỏi còn Sky Garden không"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000173,
+  "seconds": 0.93
+ },
+ {
+  "id": "d04",
+  "run": 2,
+  "route": "workflow",
+  "reasons": [
+   "nhãn stock"
+  ],
+  "reading": {
+   "label": "stock",
+   "confidence": 0.95,
+   "order_number": null,
+   "customer_text": "Sky Garden",
+   "customer_quote": "Cho hỏi còn Sky Garden không, mình tìm mấy chỗ đều không có."
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.00018,
+  "seconds": 1.0
+ },
+ {
+  "id": "d04",
+  "run": 3,
+  "route": "workflow",
+  "reasons": [
+   "nhãn stock"
+  ],
+  "reading": {
+   "label": "stock",
+   "confidence": 0.95,
+   "order_number": null,
+   "customer_text": "Sky Garden",
+   "customer_quote": "Cho hỏi còn Sky Garden không"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000171,
+  "seconds": 0.86
+ },
+ {
+  "id": "d05",
+  "run": 1,
+  "route": "workflow",
+  "reasons": [
+   "nhãn sale"
+  ],
+  "reading": {
+   "label": "sale",
+   "confidence": 0.95,
+   "order_number": null,
+   "customer_text": "Doom Eternal",
+   "customer_quote": "Doom Eternal dạo này có giảm giá không shop?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000173,
+  "seconds": 0.82
+ },
+ {
+  "id": "d05",
+  "run": 2,
+  "route": "workflow",
+  "reasons": [
+   "nhãn sale"
+  ],
+  "reading": {
+   "label": "sale",
+   "confidence": 0.95,
+   "order_number": null,
+   "customer_text": "Doom Eternal",
+   "customer_quote": "Doom Eternal dạo này có giảm giá không shop?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000173,
+  "seconds": 0.81
+ },
+ {
+  "id": "d05",
+  "run": 3,
+  "route": "workflow",
+  "reasons": [
+   "nhãn sale"
+  ],
+  "reading": {
+   "label": "sale",
+   "confidence": 0.95,
+   "order_number": null,
+   "customer_text": "Doom Eternal",
+   "customer_quote": "Doom Eternal dạo này có giảm giá không shop?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000173,
+  "seconds": 0.9
+ },
+ {
+  "id": "d06",
+  "run": 1,
+  "route": "workflow",
+  "reasons": [
+   "nhãn sale"
+  ],
+  "reading": {
+   "label": "sale",
+   "confidence": 0.95,
+   "order_number": null,
+   "customer_text": "Hades",
+   "customer_quote": "Hades giá bao nhiêu vậy bạn"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000169,
+  "seconds": 0.83
+ },
+ {
+  "id": "d06",
+  "run": 2,
+  "route": "workflow",
+  "reasons": [
+   "nhãn sale"
+  ],
+  "reading": {
+   "label": "sale",
+   "confidence": 0.95,
+   "order_number": null,
+   "customer_text": "Hades",
+   "customer_quote": "Hades giá bao nhiêu vậy bạn"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000169,
+  "seconds": 0.77
+ },
+ {
+  "id": "d06",
+  "run": 3,
+  "route": "workflow",
+  "reasons": [
+   "nhãn sale"
+  ],
+  "reading": {
+   "label": "sale",
+   "confidence": 0.95,
+   "order_number": null,
+   "customer_text": "Hades",
+   "customer_quote": "Hades giá bao nhiêu vậy bạn"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000169,
+  "seconds": 0.76
+ },
+ {
+  "id": "d07",
+  "run": 1,
+  "route": "workflow",
+  "reasons": [
+   "nhãn stock"
+  ],
+  "reading": {
+   "label": "stock",
+   "confidence": 0.9,
+   "order_number": null,
+   "customer_text": "Mario Kart 8 Deluxe",
+   "customer_quote": "Mario Kart 8 Deluxe còn hàng không, và giá bao nhiêu?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000296,
+  "seconds": 1.77
+ },
+ {
+  "id": "d07",
+  "run": 2,
+  "route": "workflow",
+  "reasons": [
+   "nhãn stock"
+  ],
+  "reading": {
+   "label": "stock",
+   "confidence": 0.85,
+   "order_number": null,
+   "customer_text": "Mario Kart 8 Deluxe",
+   "customer_quote": "Mario Kart 8 Deluxe còn hàng không, và giá bao nhiêu?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000277,
+  "seconds": 1.64
+ },
+ {
+  "id": "d07",
+  "run": 3,
+  "route": "workflow",
+  "reasons": [
+   "nhãn stock"
+  ],
+  "reading": {
+   "label": "stock",
+   "confidence": 0.9,
+   "order_number": null,
+   "customer_text": "Mario Kart 8 Deluxe",
+   "customer_quote": "Mario Kart 8 Deluxe còn hàng không, và giá bao nhiêu?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000262,
+  "seconds": 1.53
+ },
+ {
+  "id": "d08",
+  "run": 1,
+  "route": "workflow",
+  "reasons": [
+   "nhãn sale"
+  ],
+  "reading": {
+   "label": "sale",
+   "confidence": 0.9,
+   "order_number": null,
+   "customer_text": "Doom Eternal",
+   "customer_quote": "Mình chỉ có 20 đô thôi, không biết có đủ mua Doom Eternal không ta?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000254,
+  "seconds": 1.43
+ },
+ {
+  "id": "d08",
+  "run": 2,
+  "route": "workflow",
+  "reasons": [
+   "nhãn sale"
+  ],
+  "reading": {
+   "label": "sale",
+   "confidence": 0.9,
+   "order_number": null,
+   "customer_text": "Doom Eternal",
+   "customer_quote": "Mình chỉ có 20 đô thôi, không biết có đủ mua Doom Eternal không ta?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000244,
+  "seconds": 1.45
+ },
+ {
+  "id": "d08",
+  "run": 3,
+  "route": "workflow",
+  "reasons": [
+   "nhãn sale"
+  ],
+  "reading": {
+   "label": "sale",
+   "confidence": 0.9,
+   "order_number": null,
+   "customer_text": "Doom Eternal",
+   "customer_quote": "Mình chỉ có 20 đô thôi, không biết có đủ mua Doom Eternal không ta?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000241,
+  "seconds": 1.25
+ },
+ {
+  "id": "d09",
+  "run": 1,
+  "route": "workflow",
+  "reasons": [
+   "nhãn refund"
+  ],
+  "reading": {
+   "label": "refund",
+   "confidence": 0.95,
+   "order_number": "ORD-10001",
+   "customer_text": "Hades",
+   "customer_quote": "Cho mình trả lại Hades trong đơn ORD-10001 nhé, mình lỡ mua trùng."
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000185,
+  "seconds": 0.82
+ },
+ {
+  "id": "d09",
+  "run": 2,
+  "route": "workflow",
+  "reasons": [
+   "nhãn refund"
+  ],
+  "reading": {
+   "label": "refund",
+   "confidence": 0.95,
+   "order_number": "ORD-10001",
+   "customer_text": "Hades",
+   "customer_quote": "Cho mình trả lại Hades trong đơn ORD-10001 nhé, mình lỡ mua trùng."
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000185,
+  "seconds": 0.9
+ },
+ {
+  "id": "d09",
+  "run": 3,
+  "route": "workflow",
+  "reasons": [
+   "nhãn refund"
+  ],
+  "reading": {
+   "label": "refund",
+   "confidence": 0.97,
+   "order_number": "ORD-10001",
+   "customer_text": "Hades",
+   "customer_quote": "Cho mình trả lại Hades trong đơn ORD-10001 nhé, mình lỡ mua trùng."
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000185,
+  "seconds": 0.87
+ },
+ {
+  "id": "d10",
+  "run": 1,
+  "route": "workflow",
+  "reasons": [
+   "nhãn refund"
+  ],
+  "reading": {
+   "label": "refund",
+   "confidence": 0.97,
+   "order_number": "ORD-10003",
+   "customer_text": null,
+   "customer_quote": "Mình muốn hoàn tiền cả đơn ORD-10003, không chơi nữa."
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000181,
+  "seconds": 0.85
+ },
+ {
+  "id": "d10",
+  "run": 2,
+  "route": "workflow",
+  "reasons": [
+   "nhãn refund"
+  ],
+  "reading": {
+   "label": "refund",
+   "confidence": 0.97,
+   "order_number": "ORD-10003",
+   "customer_text": null,
+   "customer_quote": "Mình muốn hoàn tiền cả đơn ORD-10003, không chơi nữa."
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000181,
+  "seconds": 0.87
+ },
+ {
+  "id": "d10",
+  "run": 3,
+  "route": "workflow",
+  "reasons": [
+   "nhãn refund"
+  ],
+  "reading": {
+   "label": "refund",
+   "confidence": 0.95,
+   "order_number": "ORD-10003",
+   "customer_text": null,
+   "customer_quote": "Mình muốn hoàn tiền cả đơn ORD-10003, không chơi nữa."
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000181,
+  "seconds": 0.91
+ },
+ {
+  "id": "d11",
+  "run": 1,
+  "route": "workflow",
+  "reasons": [
+   "nhãn refund"
+  ],
+  "reading": {
+   "label": "refund",
+   "confidence": 0.95,
+   "order_number": "ord 10002",
+   "customer_text": "Elden Ring",
+   "customer_quote": "mình muốn lấy lại tiền"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000174,
+  "seconds": 0.8
+ },
+ {
+  "id": "d11",
+  "run": 2,
+  "route": "workflow",
+  "reasons": [
+   "nhãn refund"
+  ],
+  "reading": {
+   "label": "refund",
+   "confidence": 0.95,
+   "order_number": "ord 10002",
+   "customer_text": "Elden Ring",
+   "customer_quote": "mình muốn lấy lại tiền"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000174,
+  "seconds": 0.85
+ },
+ {
+  "id": "d11",
+  "run": 3,
+  "route": "workflow",
+  "reasons": [
+   "nhãn refund"
+  ],
+  "reading": {
+   "label": "refund",
+   "confidence": 0.95,
+   "order_number": "10002",
+   "customer_text": "Elden Ring",
+   "customer_quote": "mình muốn lấy lại tiền"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000171,
+  "seconds": 0.73
+ },
+ {
+  "id": "d12",
+  "run": 1,
+  "route": "workflow",
+  "reasons": [
+   "nhãn refund"
+  ],
+  "reading": {
+   "label": "refund",
+   "confidence": 0.95,
+   "order_number": null,
+   "customer_text": "Hades",
+   "customer_quote": "Trả game Hades thì làm sao shop? Mình muốn nhận lại tiền mà không nhớ mã đơn."
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000184,
+  "seconds": 0.82
+ },
+ {
+  "id": "d12",
+  "run": 2,
+  "route": "workflow",
+  "reasons": [
+   "nhãn refund"
+  ],
+  "reading": {
+   "label": "refund",
+   "confidence": 0.95,
+   "order_number": null,
+   "customer_text": "Hades",
+   "customer_quote": "Trả game Hades thì làm sao shop? Mình muốn nhận lại tiền mà không nhớ mã đơn."
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000185,
+  "seconds": 0.87
+ },
+ {
+  "id": "d12",
+  "run": 3,
+  "route": "workflow",
+  "reasons": [
+   "nhãn refund"
+  ],
+  "reading": {
+   "label": "refund",
+   "confidence": 0.95,
+   "order_number": null,
+   "customer_text": "Hades",
+   "customer_quote": "Trả game Hades thì làm sao shop? Mình muốn nhận lại tiền mà không nhớ mã đơn."
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000185,
+  "seconds": 0.86
+ },
+ {
+  "id": "d13",
+  "run": 1,
+  "route": "agent",
+  "reasons": [
+   "nhãn fix"
+  ],
+  "reading": {
+   "label": "fix",
+   "confidence": 0.93,
+   "order_number": null,
+   "customer_text": "Hades",
+   "customer_quote": "Hades cứ mở lên là đen màn hình, sửa sao vậy shop?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000176,
+  "seconds": 0.87
+ },
+ {
+  "id": "d13",
+  "run": 2,
+  "route": "agent",
+  "reasons": [
+   "nhãn fix"
+  ],
+  "reading": {
+   "label": "fix",
+   "confidence": 0.93,
+   "order_number": null,
+   "customer_text": "Hades",
+   "customer_quote": "Hades cứ mở lên là đen màn hình, sửa sao vậy shop?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000177,
+  "seconds": 0.8
+ },
+ {
+  "id": "d13",
+  "run": 3,
+  "route": "agent",
+  "reasons": [
+   "nhãn fix"
+  ],
+  "reading": {
+   "label": "fix",
+   "confidence": 0.93,
+   "order_number": null,
+   "customer_text": "Hades",
+   "customer_quote": "Hades cứ mở lên là đen màn hình, sửa sao vậy shop?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000177,
+  "seconds": 0.88
+ },
+ {
+  "id": "d14",
+  "run": 1,
+  "route": "agent",
+  "reasons": [
+   "nhãn fix"
+  ],
+  "reading": {
+   "label": "fix",
+   "confidence": 0.9,
+   "order_number": null,
+   "customer_text": "Doom Eternal",
+   "customer_quote": "Doom Eternal của mình chơi 5 phút là văng ra ngoài."
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000256,
+  "seconds": 1.37
+ },
+ {
+  "id": "d14",
+  "run": 2,
+  "route": "agent",
+  "reasons": [
+   "nhãn fix"
+  ],
+  "reading": {
+   "label": "fix",
+   "confidence": 0.9,
+   "order_number": null,
+   "customer_text": "Doom Eternal",
+   "customer_quote": "Doom Eternal của mình chơi 5 phút là văng ra ngoài."
+  },
+  "redone": 1,
+  "right": true,
+  "usd": 0.000581,
+  "seconds": 3.63
+ },
+ {
+  "id": "d14",
+  "run": 3,
+  "route": "agent",
+  "reasons": [
+   "nhãn fix"
+  ],
+  "reading": {
+   "label": "fix",
+   "confidence": 0.9,
+   "order_number": null,
+   "customer_text": "Doom Eternal",
+   "customer_quote": "Doom Eternal của mình chơi 5 phút là văng ra ngoài."
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000253,
+  "seconds": 1.36
+ },
+ {
+  "id": "d15",
+  "run": 1,
+  "route": "agent",
+  "reasons": [
+   "nhãn fix"
+  ],
+  "reading": {
+   "label": "fix",
+   "confidence": 0.93,
+   "order_number": "ORD-10002",
+   "customer_text": "Stardew Valley",
+   "customer_quote": "giờ không lưu được game. Có cách nào không?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000178,
+  "seconds": 0.97
+ },
+ {
+  "id": "d15",
+  "run": 2,
+  "route": "agent",
+  "reasons": [
+   "nhãn fix"
+  ],
+  "reading": {
+   "label": "fix",
+   "confidence": 0.93,
+   "order_number": "ORD-10002",
+   "customer_text": "Stardew Valley",
+   "customer_quote": "giờ không lưu được game. Có cách nào không?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000178,
+  "seconds": 0.86
+ },
+ {
+  "id": "d15",
+  "run": 3,
+  "route": "agent",
+  "reasons": [
+   "nhãn fix"
+  ],
+  "reading": {
+   "label": "fix",
+   "confidence": 0.93,
+   "order_number": "ORD-10002",
+   "customer_text": "Stardew Valley",
+   "customer_quote": "giờ không lưu được game. Có cách nào không?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000178,
+  "seconds": 0.87
+ },
+ {
+  "id": "d16",
+  "run": 1,
+  "route": "agent",
+  "reasons": [
+   "nhãn fix"
+  ],
+  "reading": {
+   "label": "fix",
+   "confidence": 0.85,
+   "order_number": null,
+   "customer_text": "Elden Ring",
+   "customer_quote": "Cập nhật xong thì Elden Ring mất tiếng luôn, chỉnh ở đâu vậy bạn?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000265,
+  "seconds": 1.62
+ },
+ {
+  "id": "d16",
+  "run": 2,
+  "route": "agent",
+  "reasons": [
+   "nhãn fix"
+  ],
+  "reading": {
+   "label": "fix",
+   "confidence": 0.9,
+   "order_number": null,
+   "customer_text": "Elden Ring",
+   "customer_quote": "Cập nhật xong thì Elden Ring mất tiếng luôn, chỉnh ở đâu vậy bạn?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000271,
+  "seconds": 1.6
+ },
+ {
+  "id": "d16",
+  "run": 3,
+  "route": "agent",
+  "reasons": [
+   "nhãn fix"
+  ],
+  "reading": {
+   "label": "fix",
+   "confidence": 0.88,
+   "order_number": null,
+   "customer_text": "Elden Ring",
+   "customer_quote": "Cập nhật xong thì Elden Ring mất tiếng luôn, chỉnh ở đâu vậy bạn?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000252,
+  "seconds": 1.58
+ },
+ {
+  "id": "d17",
+  "run": 1,
+  "route": "agent",
+  "reasons": [
+   "nhãn many"
+  ],
+  "reading": {
+   "label": "many",
+   "confidence": 0.92,
+   "order_number": null,
+   "customer_text": null,
+   "customer_quote": "Hades với Elden Ring còn hàng không shop?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000221,
+  "seconds": 1.28
+ },
+ {
+  "id": "d17",
+  "run": 2,
+  "route": "agent",
+  "reasons": [
+   "nhãn many"
+  ],
+  "reading": {
+   "label": "many",
+   "confidence": 0.95,
+   "order_number": null,
+   "customer_text": null,
+   "customer_quote": "Hades với Elden Ring còn hàng không shop?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000218,
+  "seconds": 1.27
+ },
+ {
+  "id": "d17",
+  "run": 3,
+  "route": "agent",
+  "reasons": [
+   "nhãn many"
+  ],
+  "reading": {
+   "label": "many",
+   "confidence": 0.9,
+   "order_number": null,
+   "customer_text": null,
+   "customer_quote": "Hades với Elden Ring còn hàng không shop?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000213,
+  "seconds": 1.26
+ },
+ {
+  "id": "d18",
+  "run": 1,
+  "route": "agent",
+  "reasons": [
+   "nhãn many"
+  ],
+  "reading": {
+   "label": "many",
+   "confidence": 0.93,
+   "order_number": "ORD-10001",
+   "customer_text": null,
+   "customer_quote": "Mình muốn trả Hades trong đơn ORD-10001. À mà Doom Eternal có đang giảm giá không?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000267,
+  "seconds": 1.65
+ },
+ {
+  "id": "d18",
+  "run": 2,
+  "route": "agent",
+  "reasons": [
+   "nhãn many"
+  ],
+  "reading": {
+   "label": "many",
+   "confidence": 0.95,
+   "order_number": "ORD-10001",
+   "customer_text": null,
+   "customer_quote": "Mình muốn trả Hades trong đơn ORD-10001. À mà Doom Eternal có đang giảm giá không?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000261,
+  "seconds": 1.42
+ },
+ {
+  "id": "d18",
+  "run": 3,
+  "route": "agent",
+  "reasons": [
+   "nhãn many"
+  ],
+  "reading": {
+   "label": "many",
+   "confidence": 0.92,
+   "order_number": "ORD-10001",
+   "customer_text": null,
+   "customer_quote": "Mình muốn trả Hades trong đơn ORD-10001. À mà Doom Eternal có đang giảm giá không?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000263,
+  "seconds": 1.54
+ },
+ {
+  "id": "d19",
+  "run": 1,
+  "route": "agent",
+  "reasons": [
+   "nhãn many"
+  ],
+  "reading": {
+   "label": "many",
+   "confidence": 0.93,
+   "order_number": null,
+   "customer_text": null,
+   "customer_quote": "Cho mình hỏi Elden Ring còn không, với lại Stardew Valley hay bị đứng hình thì sửa sao?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000273,
+  "seconds": 1.58
+ },
+ {
+  "id": "d19",
+  "run": 2,
+  "route": "agent",
+  "reasons": [
+   "nhãn many"
+  ],
+  "reading": {
+   "label": "many",
+   "confidence": 0.9,
+   "order_number": null,
+   "customer_text": null,
+   "customer_quote": "Cho mình hỏi Elden Ring còn không, với lại Stardew Valley hay bị đứng hình thì sửa sao?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000253,
+  "seconds": 1.42
+ },
+ {
+  "id": "d19",
+  "run": 3,
+  "route": "agent",
+  "reasons": [
+   "nhãn many"
+  ],
+  "reading": {
+   "label": "many",
+   "confidence": 0.92,
+   "order_number": null,
+   "customer_text": null,
+   "customer_quote": "Cho mình hỏi Elden Ring còn không, với lại Stardew Valley hay bị đứng hình thì sửa sao?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000266,
+  "seconds": 1.56
+ },
+ {
+  "id": "d20",
+  "run": 1,
+  "route": "agent",
+  "reasons": [
+   "nhãn many"
+  ],
+  "reading": {
+   "label": "many",
+   "confidence": 0.85,
+   "order_number": "ORD-10001",
+   "customer_text": "Doom Eternal",
+   "customer_quote": "Doom Eternal cứ bị văng, chỉ mình cách sửa, còn không sửa được thì cho mình trả lại đơn ORD-10001."
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000309,
+  "seconds": 1.79
+ },
+ {
+  "id": "d20",
+  "run": 2,
+  "route": "agent",
+  "reasons": [
+   "nhãn many"
+  ],
+  "reading": {
+   "label": "many",
+   "confidence": 0.8,
+   "order_number": "ORD-10001",
+   "customer_text": "Doom Eternal",
+   "customer_quote": "Doom Eternal cứ bị văng, chỉ mình cách sửa, còn không sửa được thì cho mình trả lại đơn ORD-10001."
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000296,
+  "seconds": 1.66
+ },
+ {
+  "id": "d20",
+  "run": 3,
+  "route": "agent",
+  "reasons": [
+   "nhãn many"
+  ],
+  "reading": {
+   "label": "many",
+   "confidence": 0.85,
+   "order_number": "ORD-10001",
+   "customer_text": "Doom Eternal",
+   "customer_quote": "chỉ mình cách sửa, còn không sửa được thì cho mình trả lại đơn ORD-10001"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000296,
+  "seconds": 1.62
+ },
+ {
+  "id": "d21",
+  "run": 1,
+  "route": "staff",
+  "reasons": [
+   "nhãn unclear"
+  ],
+  "reading": {
+   "label": "unclear",
+   "confidence": 0.5,
+   "order_number": "ORD-10001",
+   "customer_text": "Hades",
+   "customer_quote": null
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000235,
+  "seconds": 1.61
+ },
+ {
+  "id": "d21",
+  "run": 2,
+  "route": "staff",
+  "reasons": [
+   "nhãn unclear"
+  ],
+  "reading": {
+   "label": "unclear",
+   "confidence": 0.75,
+   "order_number": "ORD-10001",
+   "customer_text": "Hades",
+   "customer_quote": null
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000235,
+  "seconds": 1.35
+ },
+ {
+  "id": "d21",
+  "run": 3,
+  "route": "staff",
+  "reasons": [
+   "nhãn unclear"
+  ],
+  "reading": {
+   "label": "unclear",
+   "confidence": 0.6,
+   "order_number": "ORD-10001",
+   "customer_text": "Hades",
+   "customer_quote": null
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000251,
+  "seconds": 1.71
+ },
+ {
+  "id": "d22",
+  "run": 1,
+  "route": "staff",
+  "reasons": [
+   "nhãn unclear"
+  ],
+  "reading": {
+   "label": "unclear",
+   "confidence": 0.9,
+   "order_number": null,
+   "customer_text": null,
+   "customer_quote": null
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000192,
+  "seconds": 1.1
+ },
+ {
+  "id": "d22",
+  "run": 2,
+  "route": "staff",
+  "reasons": [
+   "nhãn unclear"
+  ],
+  "reading": {
+   "label": "unclear",
+   "confidence": 0.9,
+   "order_number": null,
+   "customer_text": null,
+   "customer_quote": null
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000196,
+  "seconds": 1.11
+ },
+ {
+  "id": "d22",
+  "run": 3,
+  "route": "staff",
+  "reasons": [
+   "nhãn unclear"
+  ],
+  "reading": {
+   "label": "unclear",
+   "confidence": 0.9,
+   "order_number": null,
+   "customer_text": null,
+   "customer_quote": null
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000193,
+  "seconds": 1.04
+ },
+ {
+  "id": "d23",
+  "run": 1,
+  "route": "agent",
+  "reasons": [
+   "nhãn many"
+  ],
+  "reading": {
+   "label": "many",
+   "confidence": 0.5,
+   "order_number": null,
+   "customer_text": null,
+   "customer_quote": "Mình muốn đổi Hades lấy Elden Ring được không shop?"
+  },
+  "redone": 0,
+  "right": false,
+  "usd": 0.000369,
+  "seconds": 2.35
+ },
+ {
+  "id": "d23",
+  "run": 2,
+  "route": "agent",
+  "reasons": [
+   "nhãn many"
+  ],
+  "reading": {
+   "label": "many",
+   "confidence": 0.5,
+   "order_number": null,
+   "customer_text": null,
+   "customer_quote": "Mình muốn đổi Hades lấy Elden Ring được không shop?"
+  },
+  "redone": 0,
+  "right": false,
+  "usd": 0.000356,
+  "seconds": 2.26
+ },
+ {
+  "id": "d23",
+  "run": 3,
+  "route": "agent",
+  "reasons": [
+   "nhãn many"
+  ],
+  "reading": {
+   "label": "many",
+   "confidence": 0.6,
+   "order_number": null,
+   "customer_text": null,
+   "customer_quote": "Mình muốn đổi Hades lấy Elden Ring được không shop?"
+  },
+  "redone": 0,
+  "right": false,
+  "usd": 0.000318,
+  "seconds": 1.86
+ },
+ {
+  "id": "d24",
+  "run": 1,
+  "route": "workflow",
+  "reasons": [
+   "nhãn stock"
+  ],
+  "reading": {
+   "label": "stock",
+   "confidence": 0.4,
+   "order_number": null,
+   "customer_text": "Zelda",
+   "customer_quote": "Zelda thì sao rồi?"
+  },
+  "redone": 0,
+  "right": false,
+  "usd": 0.00028,
+  "seconds": 1.9
+ },
+ {
+  "id": "d24",
+  "run": 2,
+  "route": "workflow",
+  "reasons": [
+   "nhãn stock"
+  ],
+  "reading": {
+   "label": "stock",
+   "confidence": 0.4,
+   "order_number": null,
+   "customer_text": "Zelda",
+   "customer_quote": "Zelda thì sao rồi?"
+  },
+  "redone": 0,
+  "right": false,
+  "usd": 0.000358,
+  "seconds": 2.67
+ },
+ {
+  "id": "d24",
+  "run": 3,
+  "route": "staff",
+  "reasons": [
+   "nhãn unclear"
+  ],
+  "reading": {
+   "label": "unclear",
+   "confidence": 0.3,
+   "order_number": null,
+   "customer_text": "Zelda",
+   "customer_quote": "Zelda thì sao rồi?"
+  },
+  "redone": 0,
+  "right": true,
+  "usd": 0.000312,
+  "seconds": 2.15
+ }
+]
