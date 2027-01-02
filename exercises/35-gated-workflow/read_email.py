@@ -31,13 +31,13 @@ class Reading(BaseModel):
     customer_quote: str | None
 
 
-def call_model(model, messages, limits, sleep=time.sleep):
-    """Một lần đọc. Chỉ lỗi tạm thời của API mới được gọi lại, tối đa 3 lần, lần sau chờ lâu hơn lần trước."""
+def call_model(model, schema, messages, limits, max_tokens, sleep=time.sleep):
+    """Một lần gọi model, dùng chung cho bước đọc và bước viết thư. Chỉ lỗi tạm thời của API mới được gọi lại, tối đa 3 lần, lần sau chờ lâu hơn lần trước."""
     for attempt in range(MAX_API_RETRIES + 1):
         if limits.spent >= limits.max_usd:
             raise NeedsStaff(f"hết ngân sách {limits.max_usd} USD")
         try:
-            reading, raw = ask_structured(model, Reading, messages, limits.time_left(), MAX_READ_TOKENS)
+            answer, raw = ask_structured(model, schema, messages, limits.time_left(), max_tokens)
         except anthropic.APIError as error:
             if not temporary(error):
                 raise NeedsStaff(f"API lỗi: {type(error).__name__}") from error
@@ -48,8 +48,8 @@ def call_model(model, messages, limits, sleep=time.sleep):
             continue
         limits.spent += cost(raw.usage_metadata or {}, limits.prices)
         if raw.response_metadata.get("stop_reason") == "refusal":
-            raise NeedsStaff("model từ chối đọc email")
-        return reading.model_dump() if reading else {}  # {} thì gate báo thiếu field
+            raise NeedsStaff("model từ chối trả lời")
+        return answer.model_dump() if answer else {}  # {} thì gate báo thiếu field
 
 
 def read_email(model, email, limits, threshold, sleep=time.sleep):
@@ -58,7 +58,7 @@ def read_email(model, email, limits, threshold, sleep=time.sleep):
     messages, redone, reading = first, 0, None
     while True:  # luôn dừng: gate chỉ trả về redo khi redone còn nhỏ hơn MAX_REDO
         try:
-            reading = call_model(model, messages, limits, sleep)
+            reading = call_model(model, Reading, messages, limits, MAX_READ_TOKENS, sleep)
         except NeedsStaff as problem:
             return {"route": "staff", "reasons": [str(problem)], "reading": reading, "redone": redone}
         route, reasons = choose_route(reading, email, threshold, redone)

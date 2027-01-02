@@ -14,6 +14,7 @@ flowchart LR
   G1 -->|stock, sale, refund| T[Bước 2: code<br>tra cứu]
   T --> G2{Gate 2}
   G2 -->|hệ thống hỏng| NV
+  G2 -->|trả nhiều game<br>trong một đơn| A
   G2 -->|có kết quả, tên gần đúng<br>hoặc không tìm thấy| W[Bước 3: model<br>viết thư]
   W --> G3{Gate 3}
   G3 -->|chưa đạt, còn 1 lượt| W
@@ -31,6 +32,7 @@ Hai vòng quay lại trong sơ đồ đều có bộ đếm, mỗi vòng tối �
 - **Tìm tên game:** chính xác, rồi một phần tên, rồi gần đúng (fuzzy).
 - **Tên gần đúng:** luôn hỏi lại khách. Code bỏ giá và tồn kho, và không tạo đề xuất hoàn tiền.
 - **Không tìm thấy:** là một câu trả lời thật, nên đi tiếp và báo cho khách.
+- **Trả nhiều game mà không nói "cả đơn":** giao cho agent, vì bước đọc chỉ có một field cho một tên game. Người học chọn khi viết code mới thấy trường hợp này.
 - **Hệ thống hỏng:** chỉ gọi lại khi lỗi là tạm thời, rồi chuyển cho nhân viên. Không được báo khách là "không có".
 - **Gate 3:** giá và số lượng trong thư khớp với kết quả tra cứu. Tên gần đúng thì thư phải có câu hỏi lại.
 

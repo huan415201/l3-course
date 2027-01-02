@@ -61,8 +61,8 @@ class Lookup(unittest.TestCase):
         self.assertEqual(self.go("refund", "Mình muốn hoàn tiền", None, "ORD-10001")["status"], "ask_customer")
         self.assertEqual(self.go("refund", "Mình muốn trả Elden Ring", "Elden Ring", "ORD-10001")["status"], "ask_customer")
 
-    def test_tra_nhieu_game_ma_khong_noi_ca_don_thi_nhan_vien_xem(self):
-        self.assertEqual(self.go("refund", "Mình muốn trả Hades với Zelda", None, "ORD-10001")["status"], "staff")
+    def test_tra_nhieu_game_ma_khong_noi_ca_don_thi_giao_cho_agent(self):
+        self.assertEqual(self.go("refund", "Mình muốn trả Hades với Zelda", None, "ORD-10001")["status"], "agent")
         self.assertEqual(self.proposals(), {})
 
     def test_don_cua_nguoi_khac_va_don_khong_ton_tai_tra_loi_giong_nhau(self):

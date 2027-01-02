@@ -5,6 +5,7 @@ Kết quả luôn có status:
   not_found     đã tra được, và thực tế là không có
   ask_customer  thiếu thông tin hoặc tên chỉ gần đúng, nên thư phải hỏi lại. Không kèm giá, tồn kho hay đề xuất
   refused       quy tắc của cửa hàng không cho làm
+  agent         khách muốn trả nhiều game trong đơn, nên giao cho agent hiện tại
   staff         hệ thống hỏng hoặc code không đủ chắc, nên dừng workflow
 """
 import json
@@ -22,7 +23,7 @@ from tools import MAX_MATCHES, WHOLE_ORDER, mentions, no_accents  # noqa: E402
 from find_game import find_game  # noqa: E402
 
 MAX_RETRIES = 3
-KEYS = {"found": {"content"}, "not_found": {"note"}, "ask_customer": {"note"}, "refused": {"note"}, "staff": {"note"}}
+KEYS = {"found": {"content"}, "not_found": {"note"}, "ask_customer": {"note"}, "refused": {"note"}, "agent": {"note"}, "staff": {"note"}}
 
 
 def full_number(text):
@@ -68,7 +69,7 @@ def propose_refund(reading, shop, min_similarity):
         names = [i["name"] for i in order["items"]]
     elif text is None:
         if any(mentions([shop.body], i) for i in order["items"]):  # khách có nhắc game nhưng bước đọc không chốt được một game
-            return {"status": "staff", "match": None, "note": "khách có thể muốn trả nhiều game, code không tự chọn"}
+            return {"status": "agent", "match": None, "note": "khách có thể muốn trả nhiều game trong đơn"}
         return ask(f"Khách chưa nói muốn trả game nào trong đơn {number}.", None, order["items"])
     else:
         match, games = find_game(text, order["items"], min_similarity)
