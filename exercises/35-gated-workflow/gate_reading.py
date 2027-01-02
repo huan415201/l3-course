@@ -49,6 +49,8 @@ def choose_route(reading, email, threshold, redone=0):
     errors = reading_errors(reading, email)
     if errors:
         return ("redo" if redone < MAX_REDO else "staff"), errors
+    if ROUTES[reading["label"]] == "staff":  # xét trước ngưỡng, để nhân viên thấy lý do thật là email không rõ yêu cầu
+        return "staff", [f"email không rõ yêu cầu hoặc chưa có đường xử lý (nhãn {reading['label']})"]
     if reading["confidence"] < threshold:
         return "staff", [f"confidence {reading['confidence']} thấp hơn ngưỡng {threshold}"]
     return ROUTES[reading["label"]], [f"nhãn {reading['label']}"]

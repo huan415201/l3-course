@@ -53,7 +53,9 @@ class Gate1(unittest.TestCase):
         self.assertEqual(self.go(label="fix")[0], "agent")
 
     def test_khong_ro_y_thi_chuyen_nhan_vien(self):
-        self.assertEqual(self.go(label="unclear", customer_quote=None)[0], "staff")
+        route, reasons = self.go(label="unclear", customer_quote=None, confidence=0.5)
+        self.assertEqual(route, "staff")
+        self.assertIn("không rõ yêu cầu", reasons[0])
 
 
 if __name__ == "__main__":
