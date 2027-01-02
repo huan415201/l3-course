@@ -162,7 +162,7 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 | 4. Agent (A01–A08) | Một agent bằng `create_agent`, tự chọn tool | Có giới hạn số bước, dừng đúng lúc, có log từng bước | Xong A01 ở bài 22, A02 ở bài 23, A03 ở bài 24, A04 ở bài 25, A05 ở bài 26, A06 ở bài 27, A07 ở bài 28, A08 ở bài 29 |
 | 5. Multi-agent (M01–M03) | Nhiều session song song xây ba agent con, mỗi agent là một tool của agent chính. Yêu cầu ở mục 11 | Phần đã gộp đạt integration test, và chất lượng tăng so với một agent xứng với chi phí token và công review | Xong, kết luận dùng một agent |
 | 6. Orchestrator (O01–O03) | Orchestrator cho email nhiều việc, giới hạn chung, evaluator. Yêu cầu ở mục 12 | Tốt hơn một agent trên email mới mà không vượt giới hạn, và khi cố ý làm hỏng worker thì vẫn trả được phần còn lại, báo phần thiếu | Xong O01 đến O03 (bài 31 đến 33). Fallback khi worker hỏng: đạt. Hơn một agent: **chưa đạt** ở bài 34, nên giữ một agent |
-| 7. Workflow (W01–W03) | Chạy trọn từ email tới duyệt, lưu trạng thái khi chờ | Dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Chưa làm |
+| 7. Workflow (W01–W04) | Workflow có gate và routing, so sánh chất lượng với chi phí, rồi deploy kèm màn hình duyệt. Yêu cầu ở mục 13 | Đạt điều kiện qua mốc ở mục 13, dừng giữa chừng thì chạy tiếp được, không hoàn tiền hai lần | Chưa làm, dự kiến bài 35 đến 38 |
 
 ## 8. Đo thế nào
 
@@ -189,7 +189,8 @@ Cột "Xong khi" là mục tiêu tự đặt. Khi bắt đầu mỗi mốc phả
 
 ## 10. Chưa quyết định
 
-- Yêu cầu nộp chi tiết của mốc 2 đến 7.
+- Mốc 7: "approved stack" của W04 gồm những công cụ và nơi deploy nào. Phải hỏi người hướng dẫn trước bài 37.
+- Mốc 7: ngưỡng của routing, và các con số SLO. Phải chốt bằng commit trước khi đo.
 - Có thêm tool `cancel_proposal` cho khách đổi ý không. Cần kiểm tra chủ đơn, đề xuất còn đang chờ và câu trích của khách.
 - Hoàn tiền một lần mỗi đơn, hay cho hoàn nhiều lần miễn là tổng không quá số đã trả.
 - Mốc 5: dự đoán token tăng mấy lần, và chất lượng phải tăng bao nhiêu thì đáng. Phải chốt bằng commit trước khi đo.
@@ -334,3 +335,55 @@ Chưa có: email đi đường một agent chưa được evaluator chấm, kể
 ### Chia PR
 
 Mỗi checkpoint là một bài, và checkpoint lớn được tách thành nhiều PR nhỏ. Tổng cộng 8 PR: thiết kế (1), bài 31 (2), bài 32 (2), bài 33 (2) và bài 34 (1).
+
+## 13. Yêu cầu của mốc 7 (Workflow)
+
+Phần này viết theo đề bài G7. Khi đề và thiết kế khác nhau thì theo đề trước, rồi tới checklist nộp bài, và sửa thiết kế theo. Các yêu cầu dưới đây chưa có trong code, trừ chỗ ghi là đã có từ bài trước.
+
+### Hướng chung
+
+- Workflow là chương trình mà code quy định sẵn các bước và thứ tự. Agent là chương trình mà model tự chọn bước tiếp theo. Đề yêu cầu ưu tiên workflow khi đã biết trước đường đi.
+- Ứng dụng hiện dùng một agent. Phần nào chuyển thành bước cố định và phần nào để lại cho agent sẽ do người học chốt ở bài 35, trước khi viết code.
+- Giữ hai mục tiêu cũ của mốc 7 dù đề không nhắc: dừng giữa chừng thì chạy tiếp được, và không hoàn tiền hai lần.
+- Các quy tắc ở mục 5 vẫn áp dụng. Model không có tool gửi thư hay hoàn tiền, và nhân viên duyệt mọi lá thư.
+
+### Nối bước và routing (W01, bài 35)
+
+- Giữa hai bước có gate check bằng code: kết quả của bước trước không đạt thì không được sang bước sau.
+- Mỗi bước kiểm tra cả input và output. Mọi dữ liệu chuyển giữa các bước phải nằm trong một cấu trúc nhìn thấy được, không có state ẩn.
+- Routing có ngưỡng chắc chắn. Dưới ngưỡng, hoặc nhãn không khớp đường nào, thì email đi theo fallback route tới nhân viên.
+- Hiện có: kiểm tra email đầu vào (bài 27), completion gate (bài 23), prompt cache (bài 26). Routing của bài 31 chỉ dựa vào số yêu cầu và quan hệ phụ thuộc, và không nằm trong ứng dụng đang dùng.
+- Bằng chứng: sơ đồ workflow và log test.
+
+### Chạy song song và evaluator (W02, bài 36)
+
+- Làm một workflow song song hoặc có evaluator, rồi đo chất lượng so với chi phí.
+- Phân biệt sectioning (chia thành các việc khác nhau) với voting (làm cùng một việc nhiều lần). Voting chưa có trong code.
+- Các nhánh song song không được cùng ghi vào một dữ liệu chung. Cách gộp kết quả phải được chốt trước khi đo.
+- Hiện có: các worker chạy song song (bài 30, 31) và evaluator (bài 33).
+- Bằng chứng: trace và báo cáo so sánh.
+
+### Đưa vào sử dụng (W03, bài 37)
+
+- Màn hình duyệt cho nhân viên, và ứng dụng được deploy ở nơi người dùng thử mở được. Thư và hoàn tiền vẫn là giả lập, dữ liệu vẫn là giả.
+- Có bộ đánh giá lúc ra mắt, người chịu trách nhiệm, kill switch, rollback, runbook và cách nhận phản hồi của người dùng.
+- SLO về thời gian và chi phí mỗi email, độ sẵn sàng, và nơi lưu dữ liệu.
+- Model phải được cố định phiên bản. Cần kiểm tra tên `claude-haiku-5-5` có cố định một phiên bản hay không.
+- Bằng chứng: repo, kiến trúc, bằng chứng deploy và nhận xét của người dùng thử thật.
+
+### Vận hành (W04, bài 38)
+
+- W04 có trong checklist nhưng không có trong phần checkpoint của đề, nên yêu cầu chi tiết chưa rõ.
+- Quản lý secret, trace và báo cáo chi phí trên bộ công cụ được khóa học cho phép. Trace trên LangSmith đã có từ bài 29.
+
+### Điều kiện qua mốc
+
+- Production readiness review: bộ đánh giá, SLO, giám sát, runbook, kill switch, phiên bản model cố định và security review.
+- Workflow không có vòng lặp, hoặc mỗi vòng lặp có bộ đếm. Mỗi lần chạy có giới hạn thời gian từ đầu tới cuối.
+- Mỗi bước chỉ gọi lại khi lỗi tạm thời, tối đa 3 lần, thời gian chờ tăng dần và có phần ngẫu nhiên. Hạn mức chung của cả email vẫn áp dụng, để số lần gọi lại không nhân lên.
+- Email vượt giới hạn được đưa vào dead-letter queue. Chạy lại cả email là việc do người bấm, và chạy lại không được tạo đề xuất trùng.
+- Bước dùng tài liệu phải có trích dẫn. Lấy mẫu output cho người xem, và cảnh báo khi chất lượng giảm.
+
+### Chia PR
+
+Năm PR: thiết kế (1), bài 35 (1), bài 36 (1), bài 37 (1) và bài 38 (1).
