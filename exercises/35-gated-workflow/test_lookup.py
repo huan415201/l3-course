@@ -65,6 +65,10 @@ class Lookup(unittest.TestCase):
         self.assertEqual(self.go("refund", "Mình muốn trả Hades với Zelda", None, "ORD-10001")["status"], "agent")
         self.assertEqual(self.proposals(), {})
 
+    def test_vua_noi_ca_don_vua_neu_mot_game_thi_khong_tu_chon(self):
+        self.assertEqual(self.go("refund", "Trả cả đơn giúp mình, Hades chán quá", "Hades", "ORD-10001")["status"], "agent")
+        self.assertEqual(self.proposals(), {})
+
     def test_don_cua_nguoi_khac_va_don_khong_ton_tai_tra_loi_giong_nhau(self):
         other = self.go("refund", "Trả Hades", "Hades", "ORD-10002")
         missing = self.go("refund", "Trả Hades", "Hades", "ORD-99999")

@@ -57,6 +57,14 @@ class Gate1(unittest.TestCase):
         self.assertEqual(route, "staff")
         self.assertIn("không rõ yêu cầu", reasons[0])
 
+    def test_cau_trich_hoan_tien_phai_co_ten_game(self):
+        email = "Breath of the Wild không hợp, cho mình trả game đó."
+        reading = {"label": "refund", "confidence": 0.9, "order_number": None, "customer_text": "Breath of the Wild", "customer_quote": "cho mình trả game đó."}
+        route, reasons = choose_route(reading, email, 0.7)
+        self.assertEqual(route, "redo")
+        self.assertIn("tên game", reasons[0])
+        self.assertEqual(choose_route({**reading, "customer_quote": email}, email, 0.7)[0], "workflow")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -5,15 +5,15 @@ import unittest
 from compare import HERE, score, summary  # thêm đường dẫn tới các bài trước, nên đứng đầu
 from gate_reading import ROUTES
 
-CASES = json.loads((HERE / "holdout.json").read_text(encoding="utf-8"))
-BY_ID = {c["id"]: c for group in CASES.values() for c in group}
+CASES = [c for name in ("holdout", "holdout2") for group in json.loads((HERE / f"{name}.json").read_text(encoding="utf-8")).values() for c in group]
+BY_ID = {c["id"]: c for c in CASES}
 DEV = json.loads((HERE / "dev.json").read_text(encoding="utf-8"))
 
 
 class Compare(unittest.TestCase):
     def test_bo_holdout_hop_le_va_khong_trung_dev(self):
         emails = [c["email"] for c in BY_ID.values()]
-        self.assertEqual(len(set(emails)), sum(len(group) for group in CASES.values()))
+        self.assertEqual(len(set(emails)), len(CASES))
         self.assertFalse(set(emails) & {c["email"] for c in DEV})
         self.assertTrue(all(set(c["labels"]) <= set(ROUTES) for c in BY_ID.values()))
 

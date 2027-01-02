@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent / "18-tool-schemas"))
-from tools import plain  # noqa: E402
+from tools import WHOLE_ORDER, no_accents, plain  # noqa: E402
 
 ROUTES = {"stock": "workflow", "sale": "workflow", "refund": "workflow", "many": "agent", "fix": "agent", "unclear": "staff"}
 TEXT_FIELDS = ("order_number", "customer_text", "customer_quote")  # được phép là None khi email không nhắc tới
@@ -41,6 +41,9 @@ def reading_errors(reading, email):
             errors.append(f"{field} không có trong email, phải chép đúng chữ khách viết")
     if reading["customer_quote"] is None and reading["label"] != "unclear":
         errors.append("customer_quote không được để trống khi khách có yêu cầu")
+    if not errors and reading["label"] == "refund" and reading["customer_text"] and not in_email(reading["customer_text"], reading["customer_quote"]):
+        if not WHOLE_ORDER.search(no_accents(reading["customer_quote"])):  # tool hoàn tiền từ chối câu trích không có tên game
+            errors.append("customer_quote phải chứa cả tên game khách muốn trả. Hãy chép một đoạn liền nhau dài hơn, từ tên game tới chỗ khách nói muốn trả")
     return errors
 
 

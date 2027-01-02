@@ -65,7 +65,10 @@ def propose_refund(reading, shop, min_similarity):
     if order["refunded_usd"] > 0:
         return {"status": "refused", "match": None, "note": f"Đơn {number} đã được hoàn tiền một lần nên không hoàn thêm được."}
     text, match = reading["customer_text"], None
-    if text is None and WHOLE_ORDER.search(no_accents(reading["customer_quote"])):
+    whole = WHOLE_ORDER.search(no_accents(reading["customer_quote"]))
+    if text is not None and whole and len(order["items"]) > 1:  # "trả cả đơn" mà lại nêu một game thì không rõ khách muốn bên nào
+        return {"status": "agent", "match": None, "note": "câu trích vừa nói cả đơn vừa nêu một game"}
+    if text is None and whole:
         names = [i["name"] for i in order["items"]]
     elif text is None:
         if any(mentions([shop.body], i) for i in order["items"]):  # khách có nhắc game nhưng bước đọc không chốt được một game
