@@ -52,7 +52,7 @@ def letter_errors(letter, result):
             errors.append("thư phải có câu hỏi lại khách")
         if result.get("match") == "guess" and not all(plain(name) in text for name in result["suggestions"]):
             errors.append("thư phải nêu tên game gợi ý để khách xác nhận")
-    if re.search(r"(chúng tôi|shop|cửa hàng|mình) đã hoàn", text):  # chỉ nhân viên mới hoàn được tiền
+    if status != "refused" and re.search(r"(chúng tôi|shop|cửa hàng|mình) đã hoàn", text):  # refused là đơn đã được hoàn thật từ trước
         errors.append("thư nói cửa hàng đã hoàn tiền")
     if "đề xuất" in text and not any("amount_usd" in item for item in content):
         errors.append("thư nhắc tới đề xuất hoàn tiền mà không có đề xuất nào")

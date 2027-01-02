@@ -48,6 +48,10 @@ class Gate3(unittest.TestCase):
         self.assertEqual(letter_errors("Shop đã ghi nhận đề xuất hoàn 25 USD cho Hades, đang chờ nhân viên duyệt.", refund), [])
         self.assertTrue(letter_errors("Shop đã hoàn 25 USD cho Hades.", refund))
 
+    def test_don_da_hoan_tu_truoc_thi_thu_duoc_noi_nhu_vay(self):
+        refused = {"status": "refused", "match": None, "note": "x"}
+        self.assertEqual(letter_errors("Cửa hàng đã hoàn tiền một lần cho đơn này nên không hoàn thêm được.", refused), [])
+
 
 class Workflow(unittest.TestCase):
     def setUp(self):
