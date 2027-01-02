@@ -1,0 +1,30 @@
+[
+ {
+  "id": "v02",
+  "email": "Bữa trước bạn mình mua Stardew Valley ở đây, giờ mình cũng muốn mua một bản, còn chứ?",
+  "route": "workflow",
+  "answer": "Chào bạn,\n\nCảm ơn bạn đã quan tâm đến cửa hàng. Hiện Stardew Valley còn hàng, với số lượng tồn kho là 30 bản.\n\nGiá bán hiện tại của Stardew Valley là 10 USD.\n\nRất mong được phục vụ bạn. Chúc bạn có những giờ chơi game vui vẻ!\n\nTrân trọng,\nCửa hàng game",
+  "needs_staff": [],
+  "usd": 0.000724
+ },
+ {
+  "id": "v12",
+  "email": "Mario Kart 8 Deluxe giá sao shop? Máy mình chạy Hades toàn bị tắt ngang, có cách nào không?",
+  "route": "agent",
+  "answer": "Chào bạn, Mario Kart 8 Deluxe hiện đang giảm giá: giá gốc 55 USD, giá hiện tại 44 USD. Về lỗi Hades bị tắt ngang, tài liệu sửa lỗi của shop chưa có hướng dẫn cho trường hợp game tắt giữa lúc đang chơi nên mình chưa dám gợi ý cách sửa. Bạn cho mình biết thêm: game tắt lúc mới mở hay khi đang chơi, có hiện thông báo lỗi nào không, và máy đang dùng card đồ họa gì? Có những thông tin này mình sẽ hỗ trợ bạn tiếp.",
+  "needs_staff": [
+   "Việc code không kiểm tra được: Hướng dẫn khách cách khắc phục việc Hades bị tắt ngang trên máy"
+  ],
+  "usd": 0.003096
+ },
+ {
+  "id": "v19",
+  "email": "Mình mua nhầm Hades rồi, đơn ORD-10001, chán thật.",
+  "route": "staff",
+  "answer": null,
+  "needs_staff": [
+   "bước đọc email: 2/3 lần đọc chuyển cho nhân viên; email không rõ yêu cầu hoặc chưa có đường xử lý (nhãn unclear)"
+  ],
+  "usd": 0.000953
+ }
+]

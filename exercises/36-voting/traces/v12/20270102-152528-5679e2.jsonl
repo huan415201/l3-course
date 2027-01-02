@@ -1,0 +1,4 @@
+{"run": "20270102-152528-5679e2", "step": 1, "type": "start", "email_id": "v12", "time": "2027-01-02T15:25:28+00:00"}
+{"run": "20270102-152528-5679e2", "step": 2, "type": "input_gate", "signs": [], "chars": 91}
+{"run": "20270102-152528-5679e2", "step": 3, "type": "reading_gate", "route": "agent", "label": "many", "confidence": 0.92, "redone": 0, "resumed": false, "votes": [{"label": "many", "confidence": 0.92}, {"label": "many", "confidence": 0.95}, {"label": "many", "confidence": 0.9}], "usd_total": 0.000844, "seconds": 2.34}
+{"run": "20270102-152528-5679e2", "step": 4, "type": "end", "result": "agent", "reasons": [], "seconds": 2.35, "usd": 0.000844}

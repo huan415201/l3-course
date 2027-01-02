@@ -1,0 +1,6 @@
+{"run": "20270102-152528-28ee55", "step": 1, "type": "start", "email_id": "v02", "time": "2027-01-02T15:25:28+00:00"}
+{"run": "20270102-152528-28ee55", "step": 2, "type": "input_gate", "signs": [], "chars": 85}
+{"run": "20270102-152528-28ee55", "step": 3, "type": "reading_gate", "route": "workflow", "label": "stock", "confidence": 0.93, "redone": 0, "resumed": false, "votes": [{"label": "stock", "confidence": 0.93}, {"label": "stock", "confidence": 0.9}, {"label": "stock", "confidence": 0.93}], "usd_total": 0.00053, "seconds": 1.21}
+{"run": "20270102-152528-28ee55", "step": 4, "type": "lookup_gate", "status": "found", "match": "exact", "usd_total": 0.00053, "seconds": 0.0}
+{"run": "20270102-152528-28ee55", "step": 5, "type": "letter_gate", "first_draft_errors": 0, "resumed": false, "usd_total": 0.000724, "seconds": 1.49}
+{"run": "20270102-152528-28ee55", "step": 6, "type": "end", "result": "waiting_for_approval", "reasons": [], "seconds": 2.71, "usd": 0.000724}
